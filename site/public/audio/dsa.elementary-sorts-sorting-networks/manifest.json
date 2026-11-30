@@ -1,0 +1,371 @@
+{
+ "topic": "dsa.elementary-sorts-sorting-networks",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "ea5ce33d4ab8b840",
+   "takes": [
+    "04de865a23e0f0c5e4da",
+    "fb2996bea975b0aa68d0"
+   ],
+   "duration": 26.019,
+   "lines": [
+    {
+     "text": "Pop open the sort function in almost any mainstream language's standard library and read how it actually works.",
+     "start": 0.15,
+     "end": 8.494
+    },
+    {
+     "text": "Before it does anything clever at all, it checks one thing first: is this range short? And if it is, it just hands the whole job to insertion sort, the very first sorting algorithm anyone learns, the one that's quadratic.",
+     "start": 9.214,
+     "end": 25.669
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "40a68b5c162621e7",
+   "takes": [
+    "3169a2b88d6f4340eb2e",
+    "ac4a5abfd29225e1f6af"
+   ],
+   "duration": 22.106,
+   "lines": [
+    {
+     "text": "Take six keys: five, two, four, six, one, three. Run insertion sort on them by hand and count every single comparison it makes.",
+     "start": 0.15,
+     "end": 11.82
+    },
+    {
+     "text": "Of those comparisons, how many end up being spent on pairs of keys that were already sitting in the right order relative to each other?",
+     "start": 12.54,
+     "end": 21.756
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.3,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "4b991d90e8e480d6",
+   "takes": [
+    "a878e3ce024191868a61",
+    "107184fd6043fda9da25"
+   ],
+   "duration": 19.375,
+   "lines": [
+    {
+     "text": "Twelve comparisons total, and nine of them land on pairs that started out backwards.",
+     "start": 0.15,
+     "end": 6.135
+    },
+    {
+     "text": "That number nine isn't a coincidence at all \u2014 it's exactly how many moves the algorithm makes too, because moves and out-of-order pairs are, for this algorithm, the very same count.",
+     "start": 6.555,
+     "end": 19.025
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -3.0,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "f15ca5b7dfc99af7",
+   "takes": [
+    "e23887f01d66c6342b22",
+    "a6b25a3abddca30d94d5"
+   ],
+   "duration": 27.144,
+   "lines": [
+    {
+     "text": "Here's the whole algorithm in one motion. Lift the next key out of the row entirely, slide every larger key one step to the right, and drop the lifted key into the gap that opens up.",
+     "start": 0.15,
+     "end": 13.114
+    },
+    {
+     "text": "Its total cost is the number of keys, minus one, plus however many pairs started out backwards \u2014 and the number of moves it makes equals that second count exactly, every single time.",
+     "start": 13.834,
+     "end": 26.794
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "67bd1507eae03504",
+   "takes": [
+    "bafa647ee11fe178e1ab",
+    "4acbc0d2391ce16685ce"
+   ],
+   "duration": 27.706,
+   "lines": [
+    {
+     "text": "This one works completely differently. Scan the entire unsorted part of the row, every time, looking for whichever key is smallest, and swap that one to the front.",
+     "start": 0.15,
+     "end": 11.24
+    },
+    {
+     "text": "Because that scan covers the whole remaining row every round, the number of comparisons it makes never changes \u2014 not even a little \u2014 no matter how close to already-sorted the input happens to be.",
+     "start": 11.96,
+     "end": 27.356
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "8def77898ecd5ba6",
+   "takes": [
+    "71157168afc60917a67a",
+    "0a6b4b07553dd5b9310e"
+   ],
+   "duration": 30.111,
+   "lines": [
+    {
+     "text": "One more approach just swaps any two neighboring keys that are out of order, over and over. It ends up making more moves than the lift-and-shift approach for the exact same result, which is the whole reason nobody reaches for it.",
+     "start": 0.15,
+     "end": 15.907
+    },
+    {
+     "text": "And the scan-for-the-smallest approach has a quieter problem: its one swap per round can carry an equal key right past another equal key, flipping their original order.",
+     "start": 16.727,
+     "end": 29.761
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "dcb6a2ce2a91c439",
+   "takes": [
+    "026dc55e38f06138862e",
+    "9d3a863a5524aa07257d"
+   ],
+   "duration": 18.972,
+   "lines": [
+    {
+     "text": "Keeping equal keys in their original relative order is one property a sort can have. Using no extra memory beyond a small constant amount is a completely separate property.",
+     "start": 0.15,
+     "end": 10.452
+    },
+    {
+     "text": "An algorithm can have either one of those without the other, and getting both at once is not automatic at all.",
+     "start": 11.272,
+     "end": 18.622
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "5f90d7a4b3848973",
+   "takes": [
+    "2f2ff83a2fb913771741",
+    "c43486a6ba6187841947"
+   ],
+   "duration": 20.732,
+   "lines": [
+    {
+     "text": "A recursive sorting algorithm keeps cutting its input into smaller and smaller pieces as it goes.",
+     "start": 0.15,
+     "end": 7.472
+    },
+    {
+     "text": "Once a piece gets small enough, does handing it off to a totally different, simpler algorithm actually save anything real, or is that just something people do out of habit?",
+     "start": 8.192,
+     "end": 20.382
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07a": {
+   "hash": "7b95264e06152e24",
+   "takes": [
+    "0e889e3e9266e7fd77a3",
+    "82eed570dcd4091d832d"
+   ],
+   "duration": 18.393,
+   "lines": [
+    {
+     "text": "It really does save something real. Below a small enough size, the overhead of recursing and calling functions outweighs whatever asymptotic advantage the fancier algorithm has.",
+     "start": 0.15,
+     "end": 12.281
+    },
+    {
+     "text": "The simple, straight-line loop of the lift-and-shift approach just wins outright down there.",
+     "start": 12.701,
+     "end": 18.043
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "52552bce97f2a517",
+   "takes": [
+    "604020ad1978bc064637",
+    "42ef9f14f6cbfa19361f"
+   ],
+   "duration": 32.136,
+   "lines": [
+    {
+     "text": "Real production libraries back this up with actual numbers, not just folklore. One switches over to the lift-and-shift approach the moment a range drops below sixteen elements.",
+     "start": 0.15,
+     "end": 12.308
+    },
+    {
+     "text": "Another one uses small, fixed helper routines once a range is above nine or above thirteen elements, and falls back to the same lift-and-shift approach below that \u2014 no recursion, no function call, memory read straight through in order.",
+     "start": 13.128,
+     "end": 31.787
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "0b4545122da3b6b4",
+   "takes": [
+    "a83298d4f5ad2accb265",
+    "2279da56ff374619a16b"
+   ],
+   "duration": 25.844,
+   "lines": [
+    {
+     "text": "Now picture a completely fixed sequence of compare-and-swap steps, decided entirely in advance, that never once looks at the actual data to decide what to do next.",
+     "start": 0.15,
+     "end": 12.274
+    },
+    {
+     "text": "No decision depends on the data, so there's nothing for a branch predictor to ever get wrong \u2014 and because nothing depends on anything else, several of those steps could even run side by side.",
+     "start": 13.094,
+     "end": 25.494
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "fd0f5244732e17a9",
+   "takes": [
+    "22bfa09c73150cd69cec",
+    "1a2434dc68e76fddf07a"
+   ],
+   "duration": 26.819,
+   "lines": [
+    {
+     "text": "Take that fixed network built for four inputs and run it on every single one of the twenty-four possible orderings of four distinct keys.",
+     "start": 0.15,
+     "end": 9.652
+    },
+    {
+     "text": "Then run it again on all sixteen patterns made from just two repeated values. Every single case, without exception, comes out fully sorted \u2014 and that's confirmed directly, not assumed from watching one example work.",
+     "start": 10.372,
+     "end": 26.469
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "babf195323608bfb",
+   "takes": [
+    "95fc6ba9ecc0f8fa1c28",
+    "7dcade0a156d40b4265b"
+   ],
+   "duration": 29.101,
+   "lines": [
+    {
+     "text": "A network like that is still, underneath it all, a comparison-based algorithm \u2014 it's just an oblivious one, since every one of its comparisons gets fixed before any actual data shows up.",
+     "start": 0.15,
+     "end": 13.254
+    },
+    {
+     "text": "Which means the same hard floor from before still applies to it. And at four inputs specifically, the smallest network anyone has found lands exactly on that floor, with nothing to spare.",
+     "start": 14.074,
+     "end": 28.751
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "1f192e1f03e61659",
+   "takes": [
+    "8395114d81c9b456636e",
+    "87f75aeb8844a75fcf39"
+   ],
+   "duration": 33.123,
+   "lines": [
+    {
+     "text": "Lifting a key into its place, scanning for the smallest remaining one, swapping neighbors, and a fixed network built from the same basic comparison \u2014 none of these four ever gets below that one shared floor.",
+     "start": 0.15,
+     "end": 15.867
+    },
+    {
+     "text": "And the smallest, simplest one of them is exactly what every fast, recursive sort still quietly leans on at the bottom. So how close does a sort built entirely on recursion get to that same floor? That's next.",
+     "start": 16.687,
+     "end": 32.773
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
