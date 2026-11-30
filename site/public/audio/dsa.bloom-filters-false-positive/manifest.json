@@ -1,0 +1,481 @@
+{
+ "topic": "dsa.bloom-filters-false-positive",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "9d797c4fa52fc49a",
+   "takes": [
+    "2fe6ef6c3bb3d0d70608",
+    "bccc14934829079ca755",
+    "88463b4ab59447823307"
+   ],
+   "duration": 44.706,
+   "lines": [
+    {
+     "text": "A system that keeps its data sorted on disk, in separate pieces, faces an awkward question every time someone asks for a key that simply isn't there: which of those pieces should it even bother opening?",
+     "start": 0.15,
+     "end": 14.094
+    },
+    {
+     "text": "One earlier design answered that almost for free, by keeping a small, cheap structure that can say 'definitely not here' most of the time, at a cost of only a handful of bits for every key it was built from.",
+     "start": 15.044,
+     "end": 31.86
+    },
+    {
+     "text": "That structure is occasionally wrong on purpose. The question for today is exactly how wrong it's allowed to be, and what it costs to make it far less wrong.",
+     "start": 32.68,
+     "end": 44.356
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "ac91c4a18c11ed23",
+   "takes": [
+    "27a403e757f9a99baa2b",
+    "c8db08c8207bc2cb12f4",
+    "ce9c2820552f81cf1e62",
+    "1c09a9e209d20a6614b5"
+   ],
+   "duration": 41.716,
+   "lines": [
+    {
+     "text": "Here is the whole mechanism. Take a row of empty slots, and a handful of independent ways to pick a slot from any given key.",
+     "start": 0.15,
+     "end": 9.085
+    },
+    {
+     "text": "Storing a key means flipping on every one of the slots its own ways point to.",
+     "start": 9.905,
+     "end": 15.801
+    },
+    {
+     "text": "Asking about a key means checking those same slots. If even one of them is still off, the answer is a flat, certain no. If every one of them is on, the answer is only a maybe.",
+     "start": 16.621,
+     "end": 32.301
+    },
+    {
+     "text": "And notice what never happens here: a slot that's been switched on never gets switched back off by this structure on its own.",
+     "start": 33.121,
+     "end": 41.366
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "b8fab6a3f5ef9cd6",
+   "takes": [
+    "e34280d80a05abd6a3f4",
+    "0fdfb91a2a25dbd3d63a",
+    "ebd4f117be5a726dc538"
+   ],
+   "duration": 16.485,
+   "lines": [
+    {
+     "text": "Suppose two completely different keys happen to point at the very same slot, and that slot is already switched on from the first one.",
+     "start": 0.15,
+     "end": 7.748
+    },
+    {
+     "text": "The second key comes along and tries to switch that same slot on too.",
+     "start": 8.568,
+     "end": 13.337
+    },
+    {
+     "text": "What actually happens to that slot?",
+     "start": 14.157,
+     "end": 16.135
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.5,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "c16c3f2cba94750b",
+   "takes": [
+    "4ddef34f4612f7090c47",
+    "936d6c47e619a1eb02f8"
+   ],
+   "duration": 19.354,
+   "lines": [
+    {
+     "text": "Nothing happens to it \u2014 it was already on, and it stays on.",
+     "start": 0.15,
+     "end": 4.507
+    },
+    {
+     "text": "This structure never tracks who flipped a slot or how many keys share it, only whether it's on or off, and that's precisely why a maybe can never be undone into a certain yes.",
+     "start": 4.927,
+     "end": 19.004
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "1b9744419731f070",
+   "takes": [
+    "d5b6b2098323eff59c40",
+    "0b7dac231ed943c9089f",
+    "37e1bd18c7958d39e096",
+    "f831f613f3a7bbe03b06"
+   ],
+   "duration": 48.548,
+   "lines": [
+    {
+     "text": "Here's the derivation, and it only takes one line of reasoning. Every time a key is stored, each of its slots gets a chance to be switched on.",
+     "start": 0.15,
+     "end": 9.982
+    },
+    {
+     "text": "After a great many keys have been stored, the odds that one particular slot is still off settle into a clean, shrinking curve.",
+     "start": 10.702,
+     "end": 19.625
+    },
+    {
+     "text": "A wrong maybe needs every single one of a key's slots to already be on from something else \u2014 so the odds of that happening are that same shrinking curve, multiplied by itself once for every slot a key checks.",
+     "start": 20.445,
+     "end": 34.743
+    },
+    {
+     "text": "Build a real version of this and measure it at several different amounts of memory per key, and the actual wrong-answer rate lands right where that reasoning says it should, every time.",
+     "start": 35.563,
+     "end": 48.198
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "eec02717b5fd69e9",
+   "takes": [
+    "4c9e719f9482ebb57a40",
+    "cf47440ef831d80d6410",
+    "59b2a5d8d86fd3b15d1a",
+    "ed21c7613b485600fa70"
+   ],
+   "duration": 45.97,
+   "lines": [
+    {
+     "text": "Given a fixed amount of memory per key, there turns out to be one single best number of slots to check for each and every key.",
+     "start": 0.15,
+     "end": 8.541
+    },
+    {
+     "text": "Too few slots, and the same handful get reused too often. Too many, and each additional slot stops buying much improvement.",
+     "start": 9.361,
+     "end": 19.246
+    },
+    {
+     "text": "Right at that best number, something clean falls out: exactly half of every slot in the whole structure ends up switched on.",
+     "start": 20.066,
+     "end": 30.003
+    },
+    {
+     "text": "And the curve around that best number is remarkably flat \u2014 a slot more or fewer barely changes anything, which is exactly why real implementations feel free to round that number however's convenient.",
+     "start": 30.823,
+     "end": 45.62
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And the curve around that best number is remarkably flat \u2014 a slot more or fewer barely changes anything, which is exactly why real implementations feel free to round that number however's convenient.",
+     "said": "howevers",
+     "heard": "however is"
+    }
+   ]
+  },
+  "06": {
+   "hash": "1d44ef61ade9b827",
+   "takes": [
+    "8c78c496e06977a01395",
+    "a5cead311a7065984623"
+   ],
+   "duration": 19.504,
+   "lines": [
+    {
+     "text": "Here's a number worth sitting with. Going from one wrong answer in a hundred down to one wrong answer in a million means getting it right ten thousand times more often.",
+     "start": 0.15,
+     "end": 12.232
+    },
+    {
+     "text": "Does reaching that requires something like ten thousand times the memory for every key stored?",
+     "start": 13.052,
+     "end": 19.154
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.3,
+   "wpm": 142,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Does reaching that requires something like ten thousand times the memory for every key stored?",
+     "said": "requires",
+     "heard": "require"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "5fadf2dc3639c685",
+   "takes": [
+    "910cdf327f0207604829",
+    "cee4a20155cdf79b69b1"
+   ],
+   "duration": 22.587,
+   "lines": [
+    {
+     "text": "No \u2014 it takes only a small, fixed number of additional bits for every key, nowhere close to ten thousand times the memory.",
+     "start": 0.15,
+     "end": 8.705
+    },
+    {
+     "text": "Each additional bit per key multiplies the wrong-answer rate down by roughly the same constant factor every time, so reaching a much rarer rate costs addition in memory, never multiplication.",
+     "start": 9.125,
+     "end": 22.237
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "71102000c273916c",
+   "takes": [
+    "5a65526ce034e46af4b7",
+    "18439f593c2da0599590",
+    "b5f9380dd5033c4bf85c"
+   ],
+   "duration": 52.558,
+   "lines": [
+    {
+     "text": "Step back from this one structure entirely and ask a harder question: could any structure at all, built to never give a false no, do meaningfully better than this one does?",
+     "start": 0.15,
+     "end": 12.468
+    },
+    {
+     "text": "There's a clean counting argument that says no. Any such structure, representing a set this size at a wrong-answer rate this rare, needs at least a certain fixed number of bits per key \u2014 full stop, regardless of how it's built inside.",
+     "start": 13.418,
+     "end": 31.638
+    },
+    {
+     "text": "And the structure built from slots and independent probes doesn't fall far short of that floor. It sits within one fixed, unchanging multiple of the best anything could possibly do \u2014 and that multiple never grows, no matter how rare the target rate gets.",
+     "start": 32.458,
+     "end": 52.208
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "73151b6a50850e9f",
+   "takes": [
+    "72d8958d3587d445f3e5",
+    "768f609e1eeb9036955f"
+   ],
+   "duration": 18.597,
+   "lines": [
+    {
+     "text": "If checking several slots per key calls for several ways to pick a slot, here's the question worth asking before building anything.",
+     "start": 0.15,
+     "end": 7.607
+    },
+    {
+     "text": "Does each of those slot-picking rules need to be built and computed completely independently of the others, or could far fewer actually do the job?",
+     "start": 8.427,
+     "end": 18.247
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "4fb83a03430cb5c3",
+   "takes": [
+    "5c694766c93818233a81",
+    "e367ba9e1406a262174e"
+   ],
+   "duration": 22.139,
+   "lines": [
+    {
+     "text": "Far fewer \u2014 as few as two, combined arithmetically, can stand in for however many are needed.",
+     "start": 0.15,
+     "end": 8.171
+    },
+    {
+     "text": "Take two values computed independently and combine them with a small varying step, and the results land across just as many distinct slots as a whole collection of separately built rules would.",
+     "start": 8.591,
+     "end": 21.789
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "5a83ee28b506ea91",
+   "takes": [
+    "186741cbfbeecc361bbb",
+    "d5925de4aa832fb65840",
+    "3a024ab9e34b3b978c63"
+   ],
+   "duration": 37.915,
+   "lines": [
+    {
+     "text": "Here's the trick made concrete. Compute two values from a key, then generate every slot a key needs by adding one of those values to a small, varying multiple of the other.",
+     "start": 0.15,
+     "end": 12.492
+    },
+    {
+     "text": "Build that version and a version using a whole collection of genuinely independent slot-picking rules, run both at the same amount of memory per key, and measure the wrong-answer rate each one actually produces.",
+     "start": 13.312,
+     "end": 27.03
+    },
+    {
+     "text": "They land on essentially the same number. Two combined values do the work that an entire collection of independent ones would have done, with no real loss.",
+     "start": 27.85,
+     "end": 37.565
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "c41c0886e7344431",
+   "takes": [
+    "8ba2067e8792f2baeae6",
+    "5d4d1b1cc9701ea1ffc8",
+    "a62c909e1aa46ec0d1e8",
+    "e3908db3314fdee91bff"
+   ],
+   "duration": 48.484,
+   "lines": [
+    {
+     "text": "Now for the one thing this structure flatly cannot do: take something back out.",
+     "start": 0.15,
+     "end": 5.741
+    },
+    {
+     "text": "Switching off one key's slots to 'remove' it switches off slots that other keys may depend on just as much \u2014 and suddenly a key that's still genuinely there gets a certain, wrong no. That's precisely the kind of mistake this structure promised could never happen.",
+     "start": 6.561,
+     "end": 24.68
+    },
+    {
+     "text": "This isn't a hand-picked worst case either \u2014 searching through a small version of the structure finds a real instance of exactly this failure without much effort at all.",
+     "start": 25.5,
+     "end": 36.039
+    },
+    {
+     "text": "An unchanging collection of keys, built once and never edited afterward, simply never runs into this, because nothing ever needs to be taken back out of it.",
+     "start": 36.859,
+     "end": 48.134
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "49ed42502022ed7d",
+   "takes": [
+    "595506c419426d8263bf",
+    "eaa62370dd70d34149ab"
+   ],
+   "duration": 27.276,
+   "lines": [
+    {
+     "text": "Recall the number from an earlier lesson: about ten bits of memory for every key, checked against a widely cited table, coming out to roughly one wrong answer in a hundred, using seven slots per key.",
+     "start": 0.15,
+     "end": 14.598
+    },
+    {
+     "text": "That number was never a separate fact to memorize. Plug that same amount of memory per key into today's one line of reasoning, and the exact same number falls straight out.",
+     "start": 15.418,
+     "end": 26.926
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "9e34b535f8710719",
+   "takes": [
+    "99cd064be5426a6a6fa6",
+    "41ba352d758be53879f5"
+   ],
+   "duration": 29.26,
+   "lines": [
+    {
+     "text": "So here's where this one structure lands. It spends a little more than the fewest bits any structure possibly could, just to answer one yes-or-no question about one key.",
+     "start": 0.15,
+     "end": 13.075
+    },
+    {
+     "text": "And it pays for that savings in two ways: every yes is only ever a maybe, never a certainty, and the structure can neither take a key back out nor list what it's holding at all.",
+     "start": 13.896,
+     "end": 28.91
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
