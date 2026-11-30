@@ -1,0 +1,391 @@
+{
+ "topic": "dsa.merge-sort",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "ac224c79c1e0e84a",
+   "takes": [
+    "3430114cc2566a991d93",
+    "d17e9435aa1db56ddcbe"
+   ],
+   "duration": 11.996,
+   "lines": [
+    {
+     "text": "Take two lists, each one already sorted, and merge them into one.",
+     "start": 0.15,
+     "end": 4.687
+    },
+    {
+     "text": "How many comparisons does that take? It depends entirely on how the two lists happen to interleave.",
+     "start": 5.107,
+     "end": 11.646
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "fd20760778b992d8",
+   "takes": [
+    "d75a41da398e2f4e48b8",
+    "1d0da7e52e24aa3a993e"
+   ],
+   "duration": 10.697,
+   "lines": [
+    {
+     "text": "Here, every key in the first list is smaller than every key in the second.",
+     "start": 0.15,
+     "end": 5.51
+    },
+    {
+     "text": "Merge those two lists. How many comparisons does it actually take?",
+     "start": 6.23,
+     "end": 10.347
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "120c4ec253e50aa5",
+   "takes": [
+    "2d7ccb9777bc04b3dd82"
+   ],
+   "duration": 11.249,
+   "lines": [
+    {
+     "text": "Eight. Every key in the first list loses once to the smallest key still waiting in the second, and then the second list just empties out with nothing left to compare.",
+     "start": 0.15,
+     "end": 10.899
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "5310341393a7277b",
+   "takes": [
+    "152cb77175ab3d7f781b",
+    "4fc348456130c8934099"
+   ],
+   "duration": 19.446,
+   "lines": [
+    {
+     "text": "One pointer per list, one comparison each step, the smaller key copied out and its own pointer moved forward.",
+     "start": 0.15,
+     "end": 8.839
+    },
+    {
+     "text": "Interleave the two lists perfectly instead, and the cost climbs to one less than their combined length \u2014 the most a merge can ever ask for.",
+     "start": 9.259,
+     "end": 19.096
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "8476a803964a5778",
+   "takes": [
+    "e03890735aa922c44a57",
+    "bd2139000f9c4b32a9d8"
+   ],
+   "duration": 13.283,
+   "lines": [
+    {
+     "text": "Split the range in half, sort each half the identical way, and merge whatever comes back.",
+     "start": 0.15,
+     "end": 6.536
+    },
+    {
+     "text": "Every single node of that recursion is a merge of two pieces already sorted below it.",
+     "start": 6.956,
+     "end": 12.933
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "ef10cbf874bc01ab",
+   "takes": [
+    "2f3d948903d59744e8da",
+    "b753ee48f7d734ec4a2d"
+   ],
+   "duration": 21.308,
+   "lines": [
+    {
+     "text": "Reach the identical sorted order with no recursion at all: merge every adjacent pair of single keys first, then every adjacent pair of those pairs, doubling each time.",
+     "start": 0.15,
+     "end": 12.926
+    },
+    {
+     "text": "Nothing here ever calls itself. It's the same merges, built from the bottom instead of the top.",
+     "start": 13.346,
+     "end": 20.958
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "c3a863d4b20dcb59",
+   "takes": [
+    "57a586013f27b814b8a9",
+    "1b93c6630174e89cd1d8"
+   ],
+   "duration": 18.129,
+   "lines": [
+    {
+     "text": "At a size that's a clean power of two, every split either strategy makes lands exactly in half, so the two comparison counts always agree.",
+     "start": 0.15,
+     "end": 9.709
+    },
+    {
+     "text": "Away from that, the two strategies can divide some of the smaller pieces differently \u2014 and this time, the counts don't have to match.",
+     "start": 10.129,
+     "end": 17.779
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "0c834281cbab176d",
+   "takes": [
+    "31ac6ecb2ffb23873cd3",
+    "2babdbe8f0c0739c79b9"
+   ],
+   "duration": 18.419,
+   "lines": [
+    {
+     "text": "Watch what a merge does with two equal keys: it always takes the one from the left list first.",
+     "start": 0.15,
+     "end": 6.538
+    },
+    {
+     "text": "That single habit is the entire proof that merge sort is stable. Change it by one character, and two equal keys can come out in the opposite order they went in.",
+     "start": 6.958,
+     "end": 18.069
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "eab8da3861ccebcb",
+   "takes": [
+    "a09190bbceadbb2c0533",
+    "193042699f66a9d9e392"
+   ],
+   "duration": 15.782,
+   "lines": [
+    {
+     "text": "Merge sort is already stable, and it already guarantees n log n in the worst case, no matter the input.",
+     "start": 0.15,
+     "end": 7.59
+    },
+    {
+     "text": "Does any real comparison sort give you stable, n log n, and in place, all three at once?",
+     "start": 8.31,
+     "end": 15.432
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "4fff3f0da408e101",
+   "takes": [
+    "072feb88667297fec47c"
+   ],
+   "duration": 10.896,
+   "lines": [
+    {
+     "text": "No. Every one gives up exactly one. Merge sort keeps its guarantee and its stability, and pays for both with a second array.",
+     "start": 0.15,
+     "end": 10.546
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "b9bd3cdf9139e106",
+   "takes": [
+    "fc8c8e6c278cbd2a8c1f",
+    "40ae37c2bf51fd84450f"
+   ],
+   "duration": 18.17,
+   "lines": [
+    {
+     "text": "The simple way to pay for that array copies the entire input, every single merge.",
+     "start": 0.15,
+     "end": 6.55
+    },
+    {
+     "text": "A better way copies only the left half. And the cleverest real one copies only whichever of the two runs happens to be shorter \u2014 sometimes a lot less than half.",
+     "start": 6.97,
+     "end": 17.82
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "430b16fa1e457e27",
+   "takes": [
+    "c051acf87ed74da7bd75",
+    "889420ecd42dc9874232"
+   ],
+   "duration": 22.797,
+   "lines": [
+    {
+     "text": "Instead of splitting blindly down the middle, look at what the input already hands you: the long ascending stretches already sitting inside it.",
+     "start": 0.15,
+     "end": 10.432
+    },
+    {
+     "text": "Find those runs in a single pass, then merge the neighboring ones together. Give it input that's already fully sorted, and there's exactly one run \u2014 nothing left to merge at all.",
+     "start": 10.852,
+     "end": 22.447
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "eaa21342669e65c6",
+   "takes": [
+    "eeba0cc8a6d4037944c9",
+    "1d68ce3d1bee68fcfb35"
+   ],
+   "duration": 20.04,
+   "lines": [
+    {
+     "text": "Shuffle a deck entirely at random, and it ends up with close to half as many total runs as it has keys.",
+     "start": 0.15,
+     "end": 7.384
+    },
+    {
+     "text": "Hand it something already sorted, and that drops to one run. Hand it something reversed, and every single key starts its own run \u2014 the worst a detector like this can ever see.",
+     "start": 7.804,
+     "end": 19.69
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "91e12d0852b145cb",
+   "takes": [
+    "4332cc5063ca909442b6",
+    "e41153c4add06323f0f6"
+   ],
+   "duration": 27.456,
+   "lines": [
+    {
+     "text": "Check every possible arrangement of up to eight keys, not just a handful: merge sort's own worst case lands exactly one comparison above the lowest number any comparison sort could ever manage.",
+     "start": 0.15,
+     "end": 13.681
+    },
+    {
+     "text": "Push that out to a thousand and twenty-four keys, and it's still only about five percent above that same floor \u2014 and that gap never grows any faster than the input itself does.",
+     "start": 14.101,
+     "end": 27.106
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "26721369b225ce3d",
+   "takes": [
+    "d79db10817e62bc3f089",
+    "3d079df131a19fee4b2a"
+   ],
+   "duration": 29.382,
+   "lines": [
+    {
+     "text": "A guaranteed n log n, and equal keys that never trade places \u2014 merge sort pays for both of those with one extra array the size of the input.",
+     "start": 0.15,
+     "end": 11.582
+    },
+    {
+     "text": "There's another way to divide a list: choose a key first, and shove everything smaller to one side of it and everything larger to the other. Do that, and the two halves never need merging back together at all. Quicksort and partitioning schemes, next.",
+     "start": 12.002,
+     "end": 29.032
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "There's another way to divide a list: choose a key first, and shove everything smaller to one side of it and everything larger to the other. Do that, and the two halves never need merging back together at all. Quicksort and partitioning schemes, next.",
+     "said": "quicksort",
+     "heard": "quick sort"
+    }
+   ]
+  }
+ }
+}
