@@ -1,0 +1,505 @@
+{
+ "topic": "dsa.integer-compression",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e178622805a3d54b",
+   "takes": [
+    "760d46255740dedcd5ce",
+    "6f4a50e8a7d295fed997",
+    "4a0fd845f11c455930e0"
+   ],
+   "duration": 44.13,
+   "lines": [
+    {
+     "text": "A sorted list of about a million numbers, stored plainly, takes a fixed amount of memory for every single one of them, no matter how those numbers happen to be spread out.",
+     "start": 0.15,
+     "end": 11.686
+    },
+    {
+     "text": "A counting argument says something sharper is possible: across every list of that size and range, no encoding can average fewer than a certain number of bits per entry \u2014 call it the honest floor.",
+     "start": 12.506,
+     "end": 26.553
+    },
+    {
+     "text": "Real schemes spend more than that floor, some by a little, some by a surprising amount. So here's the real question worth sitting with: whichever of them spends the fewest bits, is that also the one that decodes the fastest?",
+     "start": 27.373,
+     "end": 43.78
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "f6b6a69df6fc61bc",
+   "takes": [
+    "2133b5646ecca4de8cfc",
+    "4b1ec8ad522220f7bce8"
+   ],
+   "duration": 31.148,
+   "lines": [
+    {
+     "text": "Here's a scheme built entirely around one small idea. Spend most of a byte on actual payload, and reserve just one bit of it to say whether another byte follows.",
+     "start": 0.15,
+     "end": 12.621
+    },
+    {
+     "text": "A small number fits in that payload with nothing left over, so it's written as a single byte. A larger number spills past what one byte's payload can hold, so a second byte gets chained on, flagged as a continuation of the first.",
+     "start": 13.441,
+     "end": 30.798
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's a scheme built entirely around one small idea. Spend most of a byte on actual payload, and reserve just one bit of it to say whether another byte follows.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Here's a scheme built entirely around one small idea. Spend most of a byte on actual payload, and reserve just one bit of it to say whether another byte follows.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "03": {
+   "hash": "5e91f41513c13d99",
+   "takes": [
+    "2078cc2d3c52b4fc696b",
+    "6644e35e2609ceed164b"
+   ],
+   "duration": 17.258,
+   "lines": [
+    {
+     "text": "Here's something worth noticing about decoding this scheme, one byte at a time.",
+     "start": 0.15,
+     "end": 5.188
+    },
+    {
+     "text": "Before reading any of a particular number's bytes, does the decoder already know how many of them it's about to read \u2014 or does it only find that out byte by byte, as it goes?",
+     "start": 6.008,
+     "end": 16.907
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 163,
+   "wer": 0.07692307692307693,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's something worth noticing about decoding this scheme, one byte at a time.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Before reading any of a particular number's bytes, does the decoder already know how many of them it's about to read \u2014 or does it only find that out byte by byte, as it goes?",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Before reading any of a particular number's bytes, does the decoder already know how many of them it's about to read \u2014 or does it only find that out byte by byte, as it goes?",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "03a": {
+   "hash": "de4c050050aa234b",
+   "takes": [
+    "b5bdee37a2ba81eacaa8",
+    "7add29189086be4ddfe4"
+   ],
+   "duration": 21.685,
+   "lines": [
+    {
+     "text": "It only finds out byte by byte \u2014 there's no way to know in advance.",
+     "start": 0.15,
+     "end": 4.758
+    },
+    {
+     "text": "Each byte's own continuation flag has to actually be read before the decoder knows whether there's more coming, which makes every single one of those checks a genuine guess the processor has to make and might get wrong.",
+     "start": 5.178,
+     "end": 21.335
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 144,
+   "wer": 0.14285714285714285,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It only finds out byte by byte \u2014 there's no way to know in advance.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "It only finds out byte by byte \u2014 there's no way to know in advance.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "04": {
+   "hash": "44a79240c24f57c0",
+   "takes": [
+    "834c9d395a2e293a6d66",
+    "6f66260c05975b2c2d83"
+   ],
+   "duration": 31.794,
+   "lines": [
+    {
+     "text": "Measure how many of those genuine guesses a real list of numbers actually forces, byte by byte, and the number lands just under two for every single entry decoded.",
+     "start": 0.15,
+     "end": 13.209
+    },
+    {
+     "text": "That's not a flaw in any particular implementation. It's the direct, unavoidable cost of a scheme whose very shape depends on the value being read \u2014 the processor simply cannot know ahead of time what's coming, so it has to guess, and sometimes it guesses wrong.",
+     "start": 14.029,
+     "end": 31.445
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.06896551724137931,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Measure how many of those genuine guesses a real list of numbers actually forces, byte by byte, and the number lands just under two for every single entry decoded.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Measure how many of those genuine guesses a real list of numbers actually forces, byte by byte, and the number lands just under two for every single entry decoded.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "05": {
+   "hash": "c062041a0d0a7ec7",
+   "takes": [
+    "6069a381c6c1476dcf6c",
+    "6233dc88d8f573e08205",
+    "be6e17b0a3430ba4a267"
+   ],
+   "duration": 35.099,
+   "lines": [
+    {
+     "text": "Here's a completely different way to spend those bits. Instead of deciding one byte at a time, break the whole list into fixed-size groups first.",
+     "start": 0.15,
+     "end": 8.669
+    },
+    {
+     "text": "For each group, find the widest number it contains, and give every single entry in that group exactly that many bits \u2014 not one bit more, and critically, not one flag bit, for any of them.",
+     "start": 9.489,
+     "end": 24.75
+    },
+    {
+     "text": "Nothing inside the group needs deciding anymore. The width was settled once, for the whole group, before a single value gets unpacked.",
+     "start": 25.57,
+     "end": 34.749
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.038461538461538464,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's a completely different way to spend those bits. Instead of deciding one byte at a time, break the whole list into fixed-size groups first.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "06": {
+   "hash": "49e58ae2392974f1",
+   "takes": [
+    "7cad1ea3323a41745ab0",
+    "c1044733db6240f28a70"
+   ],
+   "duration": 19.393,
+   "lines": [
+    {
+     "text": "Suppose a group of entries is almost entirely small and tidy \u2014 except for one number that happens to be much larger than all the rest.",
+     "start": 0.15,
+     "end": 9.459
+    },
+    {
+     "text": "That group still has to settle on exactly one width for every entry inside it. So what happens to that width?",
+     "start": 10.279,
+     "end": 19.043
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "b04ab7c573619c51",
+   "takes": [
+    "3db07044ef5e528603b4",
+    "b4cce3acb7c7b85bd86c"
+   ],
+   "duration": 22.107,
+   "lines": [
+    {
+     "text": "It widens to cover the one large number \u2014 and every other entry in that same group now pays for a width none of them actually needed.",
+     "start": 0.15,
+     "end": 9.201
+    },
+    {
+     "text": "A group's width is set by its single largest member, full stop. One outlier doesn't just cost itself extra bits; it drags every ordinary neighbor sharing its group along with it.",
+     "start": 9.621,
+     "end": 21.757
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "bd162d82017c7b8c",
+   "takes": [
+    "989eef33fd33bbdb7fb8",
+    "da854cddd85d2803527f",
+    "612354a4d7f9edb399ff"
+   ],
+   "duration": 34.881,
+   "lines": [
+    {
+     "text": "So here's the fix, and it's a small one. Choose a width that comfortably covers most of a group's entries, and simply set the rare oversized ones aside in their own separate list.",
+     "start": 0.15,
+     "end": 13.11
+    },
+    {
+     "text": "Decode the group at that narrow, comfortable width, then go back and patch each set-aside value into its rightful place afterward.",
+     "start": 13.93,
+     "end": 21.979
+    },
+    {
+     "text": "Measured against a group that had to widen for its outliers, this costs dramatically less \u2014 and it still never needs a single per-entry flag while decoding the group itself.",
+     "start": 22.799,
+     "end": 34.531
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "95d5cdbe9dfe9890",
+   "takes": [
+    "875ca05bb7775d225597",
+    "9230575c7427bfd85a39"
+   ],
+   "duration": 27.905,
+   "lines": [
+    {
+     "text": "Back to the byte-at-a-time scheme for a moment, with one change. Instead of one flag bit living inside every single byte, pull four numbers together and describe all four of their lengths with a single shared length-prefix, set just ahead of them.",
+     "start": 0.15,
+     "end": 15.42
+    },
+    {
+     "text": "Now decoding only has to consult one of these shared bytes for every four numbers, instead of checking a flag inside every single byte along the way.",
+     "start": 16.24,
+     "end": 27.555
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Back to the byte-at-a-time scheme for a moment, with one change. Instead of one flag bit living inside every single byte, pull four numbers together and describe all four of their lengths with a single shared length-prefix, set just ahead of them.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Back to the byte-at-a-time scheme for a moment, with one change. Instead of one flag bit living inside every single byte, pull four numbers together and describe all four of their lengths with a single shared length-prefix, set just ahead of them.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "09": {
+   "hash": "af40d130db744240",
+   "takes": [
+    "558ea73aea1c2606e3a7",
+    "eb00bcfc58bf75306cc8"
+   ],
+   "duration": 22.976,
+   "lines": [
+    {
+     "text": "A later version of this same grouped idea takes one more step: instead of weaving those shared length-bytes in among the actual numbers, it pulls every single one of them out into its own stream entirely, read just ahead of all the data.",
+     "start": 0.15,
+     "end": 17.414
+    },
+    {
+     "text": "Does moving them out like that change how many bits the whole encoding spends?",
+     "start": 18.234,
+     "end": 22.626
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "2959de39bdc37eda",
+   "takes": [
+    "f5fa52b063eadc888d5b",
+    "656785809e918638dd15"
+   ],
+   "duration": 22.179,
+   "lines": [
+    {
+     "text": "No \u2014 it's the exact same number of bits. Only where they sit changes, not how many there are.",
+     "start": 0.15,
+     "end": 7.157
+    },
+    {
+     "text": "What that separation buys isn't a smaller encoding at all \u2014 it's a data portion that now sits together as one uninterrupted run, which is exactly the shape a wide, single-instruction read wants to work with.",
+     "start": 7.577,
+     "end": 21.829
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "6545040f05539903",
+   "takes": [
+    "4ec6a79ed5cc6498443e",
+    "33280cdaea595edebc50",
+    "4525d8f64d15efea7647"
+   ],
+   "duration": 39.805,
+   "lines": [
+    {
+     "text": "Now put the two measurements side by side for every scheme covered so far: how many bits each one spends, and how many genuine guesses its decoder has to make.",
+     "start": 0.15,
+     "end": 11.882
+    },
+    {
+     "text": "Here's the twist: those two rankings don't agree with each other. The fixed-width group scheme, on this particular list, actually spends more bits than the simple byte-at-a-time one did \u2014 yet it asks its decoder to make almost no guesses at all.",
+     "start": 12.702,
+     "end": 28.694
+    },
+    {
+     "text": "Patch away that scheme's rare outliers, and it keeps that same tiny guess count while taking back nearly everything the extra bits had cost.",
+     "start": 29.514,
+     "end": 39.455
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.022222222222222223,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the twist: those two rankings don't agree with each other. The fixed-width group scheme, on this particular list, actually spends more bits than the simple byte-at-a-time one did \u2014 yet it asks its decoder to make almost no guesses at all.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "11": {
+   "hash": "0ebf5265296449ff",
+   "takes": [
+    "e3809087d3f72042e18f",
+    "425191089de8fb7901d3",
+    "dfcaeff63f85b7ae36da"
+   ],
+   "duration": 38.252,
+   "lines": [
+    {
+     "text": "This same family of ideas shows up directly inside real systems that have to decode enormous lists, fast, over and over.",
+     "start": 0.15,
+     "end": 10.362
+    },
+    {
+     "text": "One well-known search engine's own list format decodes fixed groups at a time, patching away outliers in one kind of group but not another, depending on what each group is actually used for.",
+     "start": 11.182,
+     "end": 23.975
+    },
+    {
+     "text": "A widely used columnar file format names its own two separate schemes for exactly this job \u2014 one built on the group-and-patch idea, another on run-length grouping instead.",
+     "start": 24.795,
+     "end": 37.902
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "06cd6cb284abbd92",
+   "takes": [
+    "352dda1c88b77234216d",
+    "e9e8f7aeda6b4edd5857",
+    "5778c2b573234cc22d54"
+   ],
+   "duration": 33.64,
+   "lines": [
+    {
+     "text": "So here's the lesson this whole topic was really building toward: the fastest way to decode something was never about finding the smallest encoding of it.",
+     "start": 0.15,
+     "end": 10.753
+    },
+    {
+     "text": "It was about removing the decisions a value's own content could otherwise force the decoder to make, one guess at a time.",
+     "start": 11.573,
+     "end": 18.662
+    },
+    {
+     "text": "And the plain sorted list from the previous lesson \u2014 the one container that simply stored its values as they were \u2014 turns out to have been exactly this scheme's own starting point the entire time.",
+     "start": 19.482,
+     "end": 33.29
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
