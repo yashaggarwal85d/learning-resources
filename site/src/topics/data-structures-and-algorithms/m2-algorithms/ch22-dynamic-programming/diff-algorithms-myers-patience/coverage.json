@@ -1,0 +1,57 @@
+{
+  "topic": "dsa.diff-algorithms-myers-patience",
+  "expert": [
+    {
+      "clause": "The edit graph is the same DP table redrawn as a DAG: a vertex at every (x,y) grid point, horizontal and vertical edges always present, and a diagonal edge exactly where the two sequences match at that position.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "The LCS problem and the shortest-edit-script problem are dual: both reduce to finding a minimum-cost path from (0,0) to (N,M) in the edit graph, where diagonal edges are free and horizontal/vertical edges cost one each.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "A D-path is a path from (0,0) with exactly D non-diagonal edges; it must end on diagonal k = x-y with k ≡ D (mod 2), because each non-diagonal edge shifts the diagonal by exactly 1.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "The 'furthest reaching' D-path on diagonal k is the one ending at the greatest row/column on that diagonal among all D-paths ending there — a one-number summary of the whole frontier on that diagonal.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "Furthest-reaching D-paths are built greedily from furthest-reaching (D-1)-paths: take one on an adjacent diagonal, add one non-diagonal edge, then extend for free along the longest available diagonal 'snake'.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "The algorithm's outer loop tries D = 0, 1, 2, ... in increasing order and stops at the first D whose frontier reaches (N,M); this is what makes it output-sensitive — O(ND) in the actual edit distance D, not in N alone.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "This is a greedy, breadth-first-like expansion of a frontier across diagonals, not a fill of a full N-by-M table the way Wagner-Fischer is -- it only ever touches O(D) diagonals at O(N) cost each.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "Myers' O(ND) algorithm is the one git diff actually runs by default (confirmed directly from git's own documentation, not assumed from the paper alone).",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "Patience diff is a different objective than minimum edit distance: it optimizes for a diff that reads well to a human, which is not the same thing as the fewest edits.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "Patience diff's four-step algorithm: match identical lines from the start, match identical lines from the end, find lines occurring exactly once on both sides and run LCS on just those as anchors, then recurse steps 1-2 on each section between anchors.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "The motivating failure mode patience diff fixes: a plain LCS/Myers diff can match incidental repeated tokens (closing braces, blank lines) across unrelated functions, producing a diff that is a provably minimal edit script but reads as scrambled nonsense to a human.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "Histogram diff is explicitly described (by Git's own docs) as an extension of patience diff that supports 'low-occurrence' common elements, not just lines occurring exactly once -- it generalizes patience diff's uniqueness anchor rather than replacing its idea.",
+      "at": [{"out": "planning"}]
+    },
+    {
+      "clause": "Patience diff's uniquely-occurring-line step is itself a longest-increasing-subsequence problem on the positions of matched lines -- the direct bridge this topic hands off to next topic's LIS algorithm.",
+      "at": [{"out": "planning"}]
+    }
+  ]
+}
