@@ -1,0 +1,424 @@
+{
+ "topic": "dsa.skip-lists",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "fbc9ac22eeab0fc3",
+   "takes": [
+    "314e92ff24eacd3578c3",
+    "48f0391c11173ef316fb",
+    "8ebcad071a6334bef189"
+   ],
+   "duration": 34.849,
+   "lines": [
+    {
+     "text": "Picture the write buffer inside a storage engine. New entries land constantly, the buffer has to stay sorted, and something needs to read it while that's happening.",
+     "start": 0.15,
+     "end": 10.215
+    },
+    {
+     "text": "A balanced tree keeps its shape by rotating subtrees, and a rotation touches a handful of pointers at once, as a unit. Catch a reader mid-rotation and it sees nonsense.",
+     "start": 11.035,
+     "end": 23.524
+    },
+    {
+     "text": "So throw away the rotation entirely. Let a coin decide how tall each entry's shortcut gets, once, and never touch that decision again.",
+     "start": 24.344,
+     "end": 34.499
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 139,
+   "wer": 0.06451612903225806,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture the write buffer inside a storage engine. New entries land constantly, the buffer has to stay sorted, and something needs to read it while that's happening.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "A balanced tree keeps its shape by rotating subtrees, and a rotation touches a handful of pointers at once, as a unit. Catch a reader mid-rotation and it sees nonsense.",
+     "said": "subtrees",
+     "heard": "sub trees"
+    }
+   ]
+  },
+  "02": {
+   "hash": "3540829cc11507bc",
+   "takes": [
+    "5beb5af49cbdff4d7269",
+    "10dfedc3de63603a1067",
+    "a39f49668ae912c97ef7"
+   ],
+   "duration": 21.082,
+   "lines": [
+    {
+     "text": "Level zero is nothing special, just the sorted list itself.",
+     "start": 0.15,
+     "end": 4.531
+    },
+    {
+     "text": "Every key also gets a tower built from coin flips: heads climbs a level, tails stops it there.",
+     "start": 5.351,
+     "end": 12.383
+    },
+    {
+     "text": "Notice what's missing from that rule \u2014 no reference to how many keys exist, or to any other key's tower.",
+     "start": 13.203,
+     "end": 20.732
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "c4d459d6d7ce1c1a",
+   "takes": [
+    "548307d0767016d944e6",
+    "9dc1f226f259e648dfee"
+   ],
+   "duration": 12.923,
+   "lines": [
+    {
+     "text": "Say half the entries that reach the first level also reach a second, because the coin is fair.",
+     "start": 0.15,
+     "end": 6.582
+    },
+    {
+     "text": "Of the entries standing on that second level, about what share climb on to a third?",
+     "start": 7.402,
+     "end": 12.573
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "2ed55a293295d93f",
+   "takes": [
+    "f03b6ee5ffe7b51de8d2",
+    "60b2a0d8e0fe3ee07cf6"
+   ],
+   "duration": 12.445,
+   "lines": [
+    {
+     "text": "The same half, again.",
+     "start": 0.15,
+     "end": 1.888
+    },
+    {
+     "text": "Each climb is its own fresh flip. A tower doesn't remember how it got to where it is, so the chance of going one level higher never changes.",
+     "start": 2.308,
+     "end": 12.095
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "68380eb1521d5050",
+   "takes": [
+    "e02e53fe3fe71f4ada18",
+    "539c8b63f160d7f0c1ff",
+    "3e203da7b50b63ce1cb3"
+   ],
+   "duration": 37.274,
+   "lines": [
+    {
+     "text": "That forgetfulness is the entire engine behind this shape. Tilt the coin toward tails and fewer towers climb at each level; tilt it toward heads and more do.",
+     "start": 0.15,
+     "end": 12.32
+    },
+    {
+     "text": "Run the tilted coin on a real list and count: close to one climb in four survives each level under the first setting, close to one in two under the second.",
+     "start": 13.14,
+     "end": 23.718
+    },
+    {
+     "text": "Count the pointers instead of the climbs and a similar story appears: a little over one pointer per entry on average, not dozens \u2014 cheap insurance against ever rebalancing anything.",
+     "start": 24.538,
+     "end": 36.924
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "90e783c987652093",
+   "takes": [
+    "ebdabf7b2d134df2acc0",
+    "56c70d712b81c17f6afa",
+    "6cbf21d5a40fb65f81c5",
+    "b1ef2b10cb45ff40db38"
+   ],
+   "duration": 22.181,
+   "lines": [
+    {
+     "text": "Follow one search by hand. Begin at the tallest tower on the left.",
+     "start": 0.15,
+     "end": 4.88
+    },
+    {
+     "text": "Keep moving sideways as long as the next stop is still below the target.",
+     "start": 5.6,
+     "end": 10.273
+    },
+    {
+     "text": "The instant it isn't, step down a level instead and keep going.",
+     "start": 10.993,
+     "end": 14.968
+    },
+    {
+     "text": "Every search in this structure repeats that same two-move pattern until it runs out of levels.",
+     "start": 15.788,
+     "end": 21.831
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "97684ee2284a1553",
+   "takes": [
+    "3cf5983c87203515fe5e"
+   ],
+   "duration": 12.312,
+   "lines": [
+    {
+     "text": "Imagine a list holding twenty thousand entries. Guess: does one search typically cost around twenty comparisons, around two hundred, or around two thousand?",
+     "start": 0.15,
+     "end": 11.962
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 112,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "76e9acafb4e561eb",
+   "takes": [
+    "f6ba32a93c1a483488f6",
+    "e1fe868e5365343dce40"
+   ],
+   "duration": 13.029,
+   "lines": [
+    {
+     "text": "Around twenty.",
+     "start": 0.15,
+     "end": 1.033
+    },
+    {
+     "text": "That's the logarithmic shape at work \u2014 doubling the list barely nudges the cost, which is the entire reason to climb down from a random height instead of crawling along the base.",
+     "start": 1.453,
+     "end": 12.679
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "1f5a68087c7de9bf",
+   "takes": [
+    "13105250473d972ccddc",
+    "5fb48210d2a31dabb640",
+    "8964000b5060e91297b6"
+   ],
+   "duration": 38.328,
+   "lines": [
+    {
+     "text": "Running that exact search on twenty thousand real entries lands comfortably under thirty comparisons either way the coin is tilted, and comfortably inside the theoretical ceiling each time.",
+     "start": 0.15,
+     "end": 16.05
+    },
+    {
+     "text": "Tilt the coin further toward tails and that ceiling actually drops a little further \u2014 the original author's own argument for preferring the less even coin.",
+     "start": 16.87,
+     "end": 26.001
+    },
+    {
+     "text": "He goes further still: past a couple hundred entries, a search running triple its typical cost is, by his own estimate, a once-in-a-million event.",
+     "start": 26.821,
+     "end": 37.978
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "10cf071130dc21ff",
+   "takes": [
+    "6ef3527e8e83f3929fd9",
+    "6c354870f874ea043a19",
+    "6b600e99f69a5aab32ef"
+   ],
+   "duration": 33.677,
+   "lines": [
+    {
+     "text": "Here's the part that actually protects a reader. Dropping a new entry into the structure touches one pointer at each level that entry's tower reaches \u2014 nothing beyond that, no matter how large the structure already is.",
+     "start": 0.15,
+     "end": 14.423
+    },
+    {
+     "text": "Compare that to rebalancing a tree, where several pointers must flip together or the shape breaks.",
+     "start": 15.243,
+     "end": 22.2
+    },
+    {
+     "text": "One pointer at a time means a reader passing through mid-insert either sees the old picture or the new one complete \u2014 never something half-built in between.",
+     "start": 23.02,
+     "end": 33.327
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "5e289fc9bbb62052",
+   "takes": [
+    "ee8526c219de6dc4d402",
+    "b0e8528763b580249c2f",
+    "3bf1b31d13a4e0cef193"
+   ],
+   "duration": 33.244,
+   "lines": [
+    {
+     "text": "Two pieces of software you may already rely on run exactly this idea.",
+     "start": 0.15,
+     "end": 5.408
+    },
+    {
+     "text": "A widely used storage engine's own write buffer is built this way, specifically so nothing reading it ever has to wait.",
+     "start": 6.128,
+     "end": 15.316
+    },
+    {
+     "text": "A widely used in-memory database keeps its ordered sets this way too, but tags each shortcut with how many entries it jumps over \u2014 turning 'where does this item rank' into adding up jumps instead of counting from the beginning.",
+     "start": 16.136,
+     "end": 32.894
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.5,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "4936b8a7ecefc4ab",
+   "takes": [
+    "2cd2dff86d467eaf6264",
+    "5794305278e9cabc89f8"
+   ],
+   "duration": 24.577,
+   "lines": [
+    {
+     "text": "Notice what was never required anywhere in this: no rebalancing step, no invariant to repair, nothing recomputed after the fact.",
+     "start": 0.15,
+     "end": 10.534
+    },
+    {
+     "text": "One random choice, made once per entry at the moment it's inserted, is the whole mechanism \u2014 and that randomness is precisely why nothing ever has to stop the readers.",
+     "start": 11.354,
+     "end": 24.227
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "95edae7e8b275e74",
+   "takes": [
+    "98c1b7683c7c76ff2b6f",
+    "7672c2add996ecc9ad52"
+   ],
+   "duration": 18.17,
+   "lines": [
+    {
+     "text": "One more wrinkle before we close. The same storage engine's cursor can step forward or backward through its data, yet nothing in the structure stores a backward link at all.",
+     "start": 0.15,
+     "end": 14.306
+    },
+    {
+     "text": "So how does stepping backward actually happen?",
+     "start": 15.126,
+     "end": 17.82
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.6,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11a": {
+   "hash": "1b9f9e5c7329f08f",
+   "takes": [
+    "8849ce8c7dd9ba443742",
+    "b34e80ce35749bc83502"
+   ],
+   "duration": 17.721,
+   "lines": [
+    {
+     "text": "By running a brand new search, aimed at finding whatever sits just below where the cursor currently is.",
+     "start": 0.15,
+     "end": 7.089
+    },
+    {
+     "text": "No backward link was ever needed. Going backward is just a forward search with a different target, costing exactly what any other search here costs.",
+     "start": 7.509,
+     "end": 17.371
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.1,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
