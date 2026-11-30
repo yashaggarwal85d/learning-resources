@@ -1,0 +1,469 @@
+{
+ "topic": "dsa.compressed-bitmaps-roaring",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b5c1e4966fe92100",
+   "takes": [
+    "44f5683703f9f542d4a8",
+    "4350629e54b71d284d92",
+    "0df4f2267f58e646c75f"
+   ],
+   "duration": 45.461,
+   "lines": [
+    {
+     "text": "A question against billions of rows usually comes down to several conditions at once, each one matching some set of rows, and the final answer is wherever those sets overlap.",
+     "start": 0.15,
+     "end": 13.106
+    },
+    {
+     "text": "One way to hold such a set costs the same fixed amount of memory no matter how many rows it actually matches. Another costs a little for every single matching row, and stays smaller right up until a sizeable fraction of everything matches.",
+     "start": 13.926,
+     "end": 33.071
+    },
+    {
+     "text": "Neither one is honest about a set that happens to be crowded in one region, empty in another, and strung out in long unbroken stretches somewhere else. What does?",
+     "start": 33.891,
+     "end": 45.111
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "8590ed0c89844fc7",
+   "takes": [
+    "5da6e57d6ae7e034c95a",
+    "a0ecf971c649f0922969",
+    "bbfb7141b61824e17cf1"
+   ],
+   "duration": 33.032,
+   "lines": [
+    {
+     "text": "Here's the structure that answers that. Split the whole range of possible row numbers into many equal pieces, each one covering the same stretch of numbers.",
+     "start": 0.15,
+     "end": 9.615
+    },
+    {
+     "text": "A set becomes a short, sorted list of which pieces it actually touches at all, and for each piece touched, a small container holding only that piece's own matching numbers.",
+     "start": 10.435,
+     "end": 24.723
+    },
+    {
+     "text": "A piece a set never touches costs nothing whatsoever \u2014 it simply isn't in the list.",
+     "start": 25.543,
+     "end": 32.682
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "696f2407f8be75e7",
+   "takes": [
+    "35e07d9d5a74ab2b11c7",
+    "377796d683de9da0e7a5"
+   ],
+   "duration": 19.579,
+   "lines": [
+    {
+     "text": "Take one piece holding a hundred matching numbers, scattered with no two of them next to each other, and a second piece holding many more matching numbers, but bunched into just a few long unbroken stretches.",
+     "start": 0.15,
+     "end": 13.883
+    },
+    {
+     "text": "Does whichever container shape wins for the first piece also win for the second?",
+     "start": 14.704,
+     "end": 19.229
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "e37be57eafde4e84",
+   "takes": [
+    "ac7aa62e065dbf8be44d",
+    "65230145e2c004d7ef3a"
+   ],
+   "duration": 28.076,
+   "lines": [
+    {
+     "text": "No. The right container for a piece depends entirely on that piece's own shape, never on a fixed rule and never on count alone.",
+     "start": 0.15,
+     "end": 10.64
+    },
+    {
+     "text": "A hundred scattered numbers and thirty thousand bunched numbers can each favor a completely different container, because what each container actually charges for depends on how the numbers are arranged, not how many there are.",
+     "start": 11.06,
+     "end": 27.726
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.041666666666666664,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "No. The right container for a piece depends entirely on that piece's own shape, never on a fixed rule and never on count alone.",
+     "said": "rule",
+     "heard": "roll"
+    }
+   ]
+  },
+  "04": {
+   "hash": "7c44d42a429880ee",
+   "takes": [
+    "c9bbc57f174f753cfe7b",
+    "5afd1bfead25d06b74c8",
+    "5dc5cb353773139d4c1e",
+    "c36bff7b87346848eb73"
+   ],
+   "duration": 42.714,
+   "lines": [
+    {
+     "text": "So every piece gets measured honestly, against three real containers.",
+     "start": 0.15,
+     "end": 5.18
+    },
+    {
+     "text": "A short sorted list, charging a little for every number it holds \u2014 cheapest when a piece is sparse. A fixed-size row of on-off switches, charging exactly the same no matter how many numbers are on \u2014 cheapest when a piece is dense.",
+     "start": 6.0,
+     "end": 23.577
+    },
+    {
+     "text": "And a list of unbroken stretches, charging almost nothing extra the longer a single stretch runs \u2014 cheapest when a piece is clustered.",
+     "start": 24.297,
+     "end": 32.835
+    },
+    {
+     "text": "Whichever of the three actually comes out smallest for a given piece is the one that piece gets. Never guessed, always measured.",
+     "start": 33.655,
+     "end": 42.364
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "9a543a9a5d403104",
+   "takes": [
+    "22217d10abb794e7ff62",
+    "2345f5825632d8310470",
+    "f9e765bceeb11821842a"
+   ],
+   "duration": 38.243,
+   "lines": [
+    {
+     "text": "Here's where the crossover between the first two containers actually falls, and it isn't a tuned number someone picked by eye.",
+     "start": 0.15,
+     "end": 7.822
+    },
+    {
+     "text": "The sorted-list container charges a little for every number; the switches container charges a fixed amount regardless. Set those two costs equal to each other and solve, and one particular count of matching numbers falls straight out as the exact point where neither container beats the other.",
+     "start": 8.642,
+     "end": 30.542
+    },
+    {
+     "text": "Below that count, the sorted list wins. Above it, the fixed row of switches wins.",
+     "start": 31.362,
+     "end": 37.893
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "0f515f58f17960ef",
+   "takes": [
+    "c101431721cad334a594",
+    "7fb8805f99634b7f76ca"
+   ],
+   "duration": 24.749,
+   "lines": [
+    {
+     "text": "Now imagine the most extreme piece possible: every single number in its whole range matches, with nothing left out at all \u2014 one unbroken stretch from the very first number to the very last.",
+     "start": 0.15,
+     "end": 15.127
+    },
+    {
+     "text": "Does holding that piece cost almost nothing, or does it cost something for every one of those many thousands of matching numbers?",
+     "start": 15.947,
+     "end": 24.399
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "82d83fa3f068490c",
+   "takes": [
+    "e565592dc97f845083d0",
+    "380394cde84e148f6aeb"
+   ],
+   "duration": 22.235,
+   "lines": [
+    {
+     "text": "Almost nothing \u2014 a handful of bytes, full stop, however long that single stretch runs.",
+     "start": 0.15,
+     "end": 6.324
+    },
+    {
+     "text": "The stretch container only ever charges for how many separate unbroken runs a piece breaks into, never for how many numbers those runs actually cover \u2014 and one single stretch covering everything is the cheapest case there is.",
+     "start": 6.744,
+     "end": 21.885
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "4d6d0351e84b93ca",
+   "takes": [
+    "5ff9e25199a1c8b25c0a",
+    "2107d030e1ea061811de",
+    "24d42e1f504837966ed5",
+    "e3813e749a36aa4055e7"
+   ],
+   "duration": 35.443,
+   "lines": [
+    {
+     "text": "That container barely notices how many numbers a piece holds, only how many separate unbroken stretches those numbers fall into.",
+     "start": 0.15,
+     "end": 9.74
+    },
+    {
+     "text": "A set typically starts out built from only the first two container shapes. A separate pass can scan it afterward and switch any piece over to the stretch container, wherever doing so actually shrinks it",
+     "start": 10.56,
+     "end": 22.721
+    },
+    {
+     "text": "\u2014 a pass normally run just once, right before the whole set is handed off to be queried.",
+     "start": 23.441,
+     "end": 28.784
+    },
+    {
+     "text": "Few long stretches win decisively this way; many short ones barely move at all.",
+     "start": 29.604,
+     "end": 35.093
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "c5b2a0d1d3b80792",
+   "takes": [
+    "98f791817b6bad5eb791",
+    "b14540f9c0afa5d62f24"
+   ],
+   "duration": 33.127,
+   "lines": [
+    {
+     "text": "Take three different shapes of a real condition over several million row numbers \u2014 one crowded everywhere, one scattered thinly, one strung out into clusters \u2014 and measure all three against the fixed-cost structure, the per-number structure, and this one, picking a container piece by piece.",
+     "start": 0.15,
+     "end": 19.006
+    },
+    {
+     "text": "Picking per piece beats the fixed-cost structure every single time, and beats the per-number structure every single time too, regardless of which of the three shapes is being measured.",
+     "start": 19.826,
+     "end": 32.777
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "a26bd8760efb23e1",
+   "takes": [
+    "bed70f71f2240003e711",
+    "f54b5eb728023dab8f00"
+   ],
+   "duration": 16.088,
+   "lines": [
+    {
+     "text": "Now intersect two of these sets, piece by piece. One of them simply has no container at all for some particular piece that the other one does hold.",
+     "start": 0.15,
+     "end": 11.803
+    },
+    {
+     "text": "What does that missing piece cost the intersection?",
+     "start": 12.623,
+     "end": 15.738
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "c340e986b19f9322",
+   "takes": [
+    "9675d911dcaf1e5b2ce1",
+    "2e83a048da126f74356d"
+   ],
+   "duration": 21.42,
+   "lines": [
+    {
+     "text": "Nothing whatsoever \u2014 a piece missing from one side is simply skipped outright, never computed and thrown away.",
+     "start": 0.15,
+     "end": 7.855
+    },
+    {
+     "text": "The two short sorted lists of pieces are merged exactly the way any two sorted lists are merged, and a piece with nothing to match on the other side is never even visited.",
+     "start": 8.275,
+     "end": 21.07
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "03a7948631615ff8",
+   "takes": [
+    "c6203788364de69304e1",
+    "3bb2c11e4df1b16159af",
+    "926cae3aac2cf210d40c",
+    "31cb4a9bdf9490a83322"
+   ],
+   "duration": 52.74,
+   "lines": [
+    {
+     "text": "Walk only the pieces every side actually shares, and inside a shared piece, the comparison depends on which containers met there.",
+     "start": 0.15,
+     "end": 9.283
+    },
+    {
+     "text": "Two fixed rows of switches combine in one single pass, matched position against matched position.",
+     "start": 10.103,
+     "end": 17.321
+    },
+    {
+     "text": "Two sorted lists of numbers get merged the ordinary way when they're close to the same size \u2014 but once one list dwarfs the other, jumping ahead by rapidly growing steps and then narrowing back in finds the overlap in far fewer comparisons than a plain merge ever would.",
+     "start": 18.041,
+     "end": 36.513
+    },
+    {
+     "text": "Measure both approaches as the size gap between two lists widens, and the jumping approach pulls decisively ahead exactly once that gap gets large, while costing nothing extra when the two lists started out close in size.",
+     "start": 37.333,
+     "end": 52.39
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "d6733cb27d24042f",
+   "takes": [
+    "1e819b2be6b48e704315",
+    "24ed8d9298b0bd5bd5ba",
+    "f76b1ae03333be587930"
+   ],
+   "duration": 32.256,
+   "lines": [
+    {
+     "text": "This exact structure shows up, in different strengths, across more than one real system.",
+     "start": 0.15,
+     "end": 5.638
+    },
+    {
+     "text": "A search engine's own filtering code, built independently but clearly inspired by this same two-level idea. A cluster computing engine that pulls in this very structure directly for its own internal bookkeeping.",
+     "start": 6.458,
+     "end": 20.806
+    },
+    {
+     "text": "A real-time analytics store's inverted index. And another analytics store that picked this exact design as its default way of compressing a bitmap index.",
+     "start": 21.526,
+     "end": 31.906
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "43621864f2753858",
+   "takes": [
+    "0222e30e681896446f48",
+    "87ac568a5660df067eff",
+    "e79e0a0bbd984e4b0f6a"
+   ],
+   "duration": 40.561,
+   "lines": [
+    {
+     "text": "So here's where this one lands, set against the structure from the previous lesson. That earlier one answered one yes-or-no question honestly most of the time, at a steep discount in memory, and paid for the discount with an occasional wrong yes.",
+     "start": 0.15,
+     "end": 17.611
+    },
+    {
+     "text": "This one gives up none of that honesty \u2014 no wrong answer in either direction \u2014 while still landing close to whatever the tightest truthful encoding of each piece's own shape would need.",
+     "start": 18.431,
+     "end": 30.652
+    },
+    {
+     "text": "And what it stores one way, as a short sorted list of small numbers, turns out to be compressible still further than that.",
+     "start": 31.472,
+     "end": 40.211
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
