@@ -111,8 +111,11 @@ export function OpeningProblem({ t }: StepCtx) {
           />
         );
       })}
-      <T x={300} y={225} s={14} f={C.crema} a="middle" o={label}>
-        one match out of eight — what's the right way to compare two sequences that can slip?
+      <T x={300} y={218} s={14} f={C.crema} a="middle" o={label}>
+        one match out of eight —
+      </T>
+      <T x={300} y={242} s={14} f={C.crema} a="middle" o={label}>
+        what's the right way to compare sequences that slip?
       </T>
     </Svg>
   );
@@ -127,8 +130,11 @@ export function PredictEditCount({ t }: StepCtx) {
         <Box x={180} y={90} label="SATURDAY" s={14} />
         <Box x={420} y={90} label="SUNDAY" s={14} stroke={C.caramel} textColor={C.caramel} />
       </g>
-      <T x={300} y={150} s={13} f={C.taupe} a="middle" o={l}>
-        insert, delete, or substitute — fewest edits to turn one into the other?
+      <T x={300} y={148} s={13} f={C.taupe} a="middle" o={l}>
+        insert, delete, or substitute —
+      </T>
+      <T x={300} y={170} s={13} f={C.taupe} a="middle" o={l}>
+        fewest edits to turn one into the other?
       </T>
     </Svg>
   );
@@ -292,9 +298,10 @@ export function Banded({ t }: StepCtx) {
               y={gy + i * cellS}
               width={cellS - 1}
               height={cellS - 1}
-              fill={inBand ? C.roast : C.cocoa}
-              stroke={C.mocha}
-              strokeWidth={0.6}
+              fill={inBand ? C.caramel : 'none'}
+              fillOpacity={inBand ? 0.85 : 1}
+              stroke={inBand ? C.ink : C.mocha}
+              strokeWidth={inBand ? 1.2 : 0.6}
               opacity={inBand ? band : full}
             />
           );
