@@ -1,0 +1,459 @@
+{
+ "topic": "dsa.compressed-sparse-row-csr",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7bc7250fc8895f02",
+   "takes": [
+    "4d85707dcce6f16f9178",
+    "eb80620bfbf2759d30d5"
+   ],
+   "duration": 16.526,
+   "lines": [
+    {
+     "text": "An adjacency list's own cost was never wrong, back when this graph had six vertices.",
+     "start": 0.15,
+     "end": 5.858
+    },
+    {
+     "text": "It never had to pay for a billion separate allocations, one heap allocation and one pointer, per edge. At that scale, it does.",
+     "start": 6.278,
+     "end": 16.177
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "56de7416782cef2b",
+   "takes": [
+    "5360f9e1c575a7988ca3",
+    "5faae8bc0f0fa7a64cb0"
+   ],
+   "duration": 20.778,
+   "lines": [
+    {
+     "text": "No per-vertex allocation at all here. Just two flat arrays, sized by how many vertices there are, and how many edges there are.",
+     "start": 0.15,
+     "end": 9.768
+    },
+    {
+     "text": "One of those two arrays has one more slot than there are vertices. That extra slot looks like a mistake, until the next pass shows exactly what it's for.",
+     "start": 10.188,
+     "end": 20.428
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "7990feec50804ed9",
+   "takes": [
+    "6c19d6d54da09aa66056",
+    "080c91c401a26f311f24"
+   ],
+   "duration": 18.621,
+   "lines": [
+    {
+     "text": "Offsets isn't each vertex's own count. It's a running total of every count before it.",
+     "start": 0.15,
+     "end": 7.391
+    },
+    {
+     "text": "That's why it has to sweep left to right. The very last vertex's own entry only makes sense once every other vertex's degree has already been folded in.",
+     "start": 7.811,
+     "end": 18.271
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "30d1f2eda615213c",
+   "takes": [
+    "36a30fe18df57db25b2b",
+    "a7725886566173e52252"
+   ],
+   "duration": 17.89,
+   "lines": [
+    {
+     "text": "The first pass just finished filling that running total in. A second pass still has to place every edge into its own slot.",
+     "start": 0.15,
+     "end": 9.891
+    },
+    {
+     "text": "Can that second pass just write straight into the array the first pass built, using it as its own moving cursor?",
+     "start": 10.611,
+     "end": 17.54
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.7,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04a": {
+   "hash": "556ef1fdcf00263c",
+   "takes": [
+    "4b81475da7976b020665",
+    "e27002981f29828de9eb"
+   ],
+   "duration": 16.791,
+   "lines": [
+    {
+     "text": "No. That array has to keep meaning one thing forever after: where a vertex's own slice starts.",
+     "start": 0.15,
+     "end": 8.866
+    },
+    {
+     "text": "Writing into it directly as a cursor would corrupt the very thing every later lookup depends on.",
+     "start": 9.286,
+     "end": 16.441
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "aa0141be9af1c2ff",
+   "takes": [
+    "f34225e6cb7df9e14c03",
+    "ec3ced826ca52ec2bc05",
+    "f906853e4727d3a79cb0"
+   ],
+   "duration": 32.872,
+   "lines": [
+    {
+     "text": "So the second pass gets its own copy instead, a cursor, separate from the array it started from.",
+     "start": 0.15,
+     "end": 6.772
+    },
+    {
+     "text": "Watch it tick forward one slot at a time, one edge at a time, until every slot anyone claimed is filled.",
+     "start": 7.192,
+     "end": 16.113
+    },
+    {
+     "text": "Set this vertex's own finished slice beside the chain the earlier topic already built for it. Same three neighbours. Same multi-edge, twice. Just laid out differently.",
+     "start": 16.533,
+     "end": 32.522
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 120,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Set this vertex's own finished slice beside the chain the earlier topic already built for it. Same three neighbours. Same multi-edge, twice. Just laid out differently.",
+     "said": "neighbours",
+     "heard": "neighbors"
+    }
+   ]
+  },
+  "06": {
+   "hash": "470aac0bf26ea618",
+   "takes": [
+    "5366390ee7bbb693e2c8",
+    "0e8480764b99c6402f26"
+   ],
+   "duration": 11.259,
+   "lines": [
+    {
+     "text": "Here's a question the array just built cannot answer in one step: who points at this vertex?",
+     "start": 0.15,
+     "end": 6.958
+    },
+    {
+     "text": "Which structure actually answers that in one lookup?",
+     "start": 7.808,
+     "end": 10.909
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.5,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "e40a2101697499bf",
+   "takes": [
+    "6934aced9445bc0563ab",
+    "a294ebfaaae5b2a7f7c8"
+   ],
+   "duration": 13.166,
+   "lines": [
+    {
+     "text": "Not the array already on screen \u2014 it was built to answer the other direction.",
+     "start": 0.15,
+     "end": 5.252
+    },
+    {
+     "text": "A second pair of arrays, indexed by destination instead of source, built the identical way.",
+     "start": 5.672,
+     "end": 12.816
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "20b14c73b79b155c",
+   "takes": [
+    "7b95d382842f7995cfe1",
+    "5caee35e20a147236d40"
+   ],
+   "duration": 18.82,
+   "lines": [
+    {
+     "text": "Run the identical two passes, with source and destination swapped, and the reverse question gets just as cheap an answer.",
+     "start": 0.15,
+     "end": 7.93
+    },
+    {
+     "text": "This vertex's own slice, read backward, names exactly who sends it an edge \u2014 including both halves of the one pair that sends it twice.",
+     "start": 8.35,
+     "end": 18.47
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "44e91ee91d38d096",
+   "takes": [
+    "b4874b7c686ddd761b68",
+    "1f64bbf804c56c2330c9",
+    "829f0a431c1ff4501d0b"
+   ],
+   "duration": 29.569,
+   "lines": [
+    {
+     "text": "Zoom out now, to a graph with a billion edges instead of ten.",
+     "start": 0.15,
+     "end": 4.731
+    },
+    {
+     "text": "A few vertices here get read constantly. Everyone else's edges keep pointing at them. But their own ids landed wherever the graph happened to list them first, scattered far apart.",
+     "start": 5.151,
+     "end": 19.735
+    },
+    {
+     "text": "Nothing about the arrays already on screen ever fixed which id a vertex gets. That choice is still sitting open.",
+     "start": 20.155,
+     "end": 29.219
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.03333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A few vertices here get read constantly. Everyone else's edges keep pointing at them. But their own ids landed wherever the graph happened to list them first, scattered far apart.",
+     "said": "read",
+     "heard": "red"
+    }
+   ]
+  },
+  "09": {
+   "hash": "98d6c46c2212ef44",
+   "takes": [
+    "2a2c986b18bfa264940b",
+    "e17560b3ea7d705b2bd4"
+   ],
+   "duration": 22.986,
+   "lines": [
+    {
+     "text": "Three different ways to make that choice, toward the identical goal.",
+     "start": 0.15,
+     "end": 4.463
+    },
+    {
+     "text": "Sort every vertex by its own degree alone. Or walk the graph breadth first, from its sparsest vertex, and number them in the order visited. Or find which cluster each vertex falls into, and number by cluster.",
+     "start": 4.883,
+     "end": 22.636
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.4,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "5b8b5e8b58d78479",
+   "takes": [
+    "f7875ecb8d71add5ce85",
+    "ebfe57d817927ace44a4"
+   ],
+   "duration": 24.769,
+   "lines": [
+    {
+     "text": "Say the first of those three gets run on the scattered vertices just shown, relabeling the busiest ones down into the smallest ids.",
+     "start": 0.15,
+     "end": 8.979
+    },
+    {
+     "text": "A cache fetches memory in fixed-size blocks, eight of these values at a time, not one value at a time. What happens to one of those blocks, once the busiest vertices are packed into the smallest ids?",
+     "start": 9.699,
+     "end": 24.419
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "3aae3965421f3587",
+   "takes": [
+    "d0ee418a0c1b80a4a942",
+    "ede84969dda2e6855cee"
+   ],
+   "duration": 11.62,
+   "lines": [
+    {
+     "text": "Most blocks in that tiny range now hold several busy vertices at once, not just one.",
+     "start": 0.15,
+     "end": 6.372
+    },
+    {
+     "text": "Fetching one of them for free brings several of the others along with it.",
+     "start": 6.792,
+     "end": 11.27
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "e38e0378c9306524",
+   "takes": [
+    "e24e89ca5f6ffe258348",
+    "421bea17be376ea35668",
+    "2446b5739c481c585a99"
+   ],
+   "duration": 37.679,
+   "lines": [
+    {
+     "text": "Before relabeling, two thousand busy vertices, spread across two million ids, land in essentially two thousand separate blocks. One each. Almost nothing shared.",
+     "start": 0.15,
+     "end": 13.456
+    },
+    {
+     "text": "After relabeling, those same two thousand vertices sit packed into the smallest two thousand ids. That's exactly two hundred fifty blocks, eight ids to a block.",
+     "start": 13.876,
+     "end": 26.625
+    },
+    {
+     "text": "Eight times fewer blocks. Nothing about any one of those vertices changed. Only which id, and so which block, it lives in now.",
+     "start": 27.045,
+     "end": 37.329
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 115,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "7be37ad825439c32",
+   "takes": [
+    "2646762d75526c39a698",
+    "fd62a695f6e6c0473422"
+   ],
+   "duration": 25.665,
+   "lines": [
+    {
+     "text": "Every number here came from actually building these two arrays over this graph, checking every slice against the chain-based structure the earlier topic built, then doing it again at two million vertices.",
+     "start": 0.15,
+     "end": 14.228
+    },
+    {
+     "text": "Watch that cache-line count. Before relabeling, close to two thousand. After, two hundred fifty. Eight times fewer, measured directly, not timed.",
+     "start": 14.648,
+     "end": 25.315
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.0,
+   "wpm": 129,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Watch that cache-line count. Before relabeling, close to two thousand. After, two hundred fifty. Eight times fewer, measured directly, not timed.",
+     "said": "cache line",
+     "heard": "cashline"
+    }
+   ]
+  },
+  "13": {
+   "hash": "dc5b42779255ebda",
+   "takes": [
+    "ff26684a63c553eabf4d",
+    "54dd415eba9a85d17305"
+   ],
+   "duration": 25.835,
+   "lines": [
+    {
+     "text": "Two flat arrays instead of a pointer per edge. The identical pair, transposed, for the reverse direction. And a relabeling, free to apply on top of either one, that decides how much either one actually costs to read at scale.",
+     "start": 0.15,
+     "end": 15.713
+    },
+    {
+     "text": "Three separate answers, to the one question this chapter opened on: how a graph's own edges actually sit in memory.",
+     "start": 16.133,
+     "end": 25.485
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
