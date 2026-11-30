@@ -36,6 +36,17 @@ const MERGES: MergeNode[] = [
 const NODE_X: Record<string, number> = { ...LEAF_X, ...Object.fromEntries(MERGES.map((m) => [m.label, m.x])) };
 const NODE_Y: Record<string, number> = { ...Object.fromEntries(SYMS.map((s) => [s, LEAF_Y])), ...Object.fromEntries(MERGES.map((m) => [m.label, m.y])) };
 const NODE_W: Record<string, number> = { ...FREQ, m1: 3, m2: 7, m3: 12, m4: 18, m5: 30, m6: 50, root: 100 };
+// A line between two node centres, pulled back by each end's own circle radius, so it meets the
+// circle's edge instead of crossing straight through the weight label drawn at its centre.
+function edgeToEdge(p1: Pt, r1: number, p2: Pt, r2: number): [Pt, Pt] {
+  const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len;
+  return [
+    [p1[0] + ux * r1, p1[1] + uy * r1],
+    [p2[0] - ux * r2, p2[1] - uy * r2],
+  ];
+}
 
 // 1 · Opening. The eight frequency bars, and two cost meters: fixed (300, filled) against the
 // greedy merge rule's own cost (220, revealed last, unexplained).
@@ -132,10 +143,12 @@ export function BuildTree({ t }: StepCtx) {
         const k = easeOut(seg(t, start, start + beat * 0.7));
         if (k <= 0) return null;
         const [c1, c2] = m.children;
+        const r1 = c1 in FREQ ? 14 : 13;
+        const r2 = c2 in FREQ ? 14 : 13;
         return (
           <g key={m.label}>
-            <Draw pts={[[NODE_X[c1], NODE_Y[c1]], [m.x, m.y]]} t={t} from={start} to={start + beat * 0.6} stroke={C.caramel} w={1.8} pen={false} />
-            <Draw pts={[[NODE_X[c2], NODE_Y[c2]], [m.x, m.y]]} t={t} from={start} to={start + beat * 0.6} stroke={C.caramel} w={1.8} pen={false} />
+            <Draw pts={edgeToEdge([NODE_X[c1], NODE_Y[c1]], r1, [m.x, m.y], 13)} t={t} from={start} to={start + beat * 0.6} stroke={C.caramel} w={1.8} pen={false} />
+            <Draw pts={edgeToEdge([NODE_X[c2], NODE_Y[c2]], r2, [m.x, m.y], 13)} t={t} from={start} to={start + beat * 0.6} stroke={C.caramel} w={1.8} pen={false} />
             <circle cx={m.x} cy={m.y} r={13} fill={C.roast} stroke={C.caramel} strokeWidth={1.4} opacity={k} />
             <T x={m.x} y={m.y + 4} s={13} f={C.caramel} a="middle" o={k}>
               {m.label === 'root' ? NODE_W.root : NODE_W[m.label]}
@@ -223,29 +236,32 @@ export function ExchangeIntoSiblings({ t }: StepCtx) {
       <T x={300} y={26} s={13} f={C.latte} a="middle">
         deepest, sibling slots
       </T>
-      <circle cx={220} cy={80} r={10} fill="none" stroke={C.taupe} strokeWidth={1.3} opacity={base} />
-      <T x={220} y={65} s={13} f={C.taupe} a="middle" o={base}>
+      <circle cx={220} cy={80} r={10} fill="none" stroke={C.taupe} strokeWidth={1.3} opacity={base * (1 - swapIn)} />
+      <T x={220} y={65} s={13} f={C.taupe} a="middle" o={base * (1 - swapIn)}>
         alpha's old slot
       </T>
       <g opacity={base * swapOut}>
         <circle cx={380} cy={220} r={11} fill={C.cocoa} stroke={C.taupe} strokeWidth={1.3} />
         <T x={380} y={224} s={13} f={C.taupe} a="middle">
-          alpha
+          α
+        </T>
+        <circle cx={220} cy={220} r={11} fill={C.cocoa} stroke={C.caramel} strokeWidth={1.3} />
+        <T x={220} y={224} s={13} f={C.caramel} a="middle">
+          H
         </T>
       </g>
-      <circle cx={220} cy={220} r={11} fill={C.cocoa} stroke={C.caramel} strokeWidth={1.3} opacity={base} />
-      <T x={220} y={224} s={13} f={C.caramel} a="middle" o={base}>
-        H
-      </T>
-      <Draw pts={[[220, 220], [220, 90]]} t={t} from={0.8} to={1.3} stroke={C.caramel} w={2} />
-      <circle cx={220} cy={80} r={11} fill={C.cocoa} stroke={C.caramel} strokeWidth={1.4} opacity={swapIn} />
-      <T x={220} y={84} s={13} f={C.caramel} a="middle" o={swapIn}>
-        H
-      </T>
-      <circle cx={380} cy={220} r={11} fill={C.cocoa} stroke={C.taupe} strokeWidth={1.3} opacity={swapIn} />
-      <T x={380} y={224} s={13} f={C.taupe} a="middle" o={swapIn}>
-        alpha
-      </T>
+      <Draw pts={[[220, 209], [220, 90]]} t={t} from={0.8} to={1.3} stroke={C.caramel} w={2} />
+      <Draw pts={[[369, 220], [231, 220]]} t={t} from={0.8} to={1.3} stroke={C.taupe} w={1.6} />
+      <g opacity={swapIn}>
+        <circle cx={220} cy={80} r={11} fill={C.cocoa} stroke={C.caramel} strokeWidth={1.4} />
+        <T x={220} y={84} s={13} f={C.caramel} a="middle">
+          H
+        </T>
+        <circle cx={220} cy={220} r={11} fill={C.cocoa} stroke={C.taupe} strokeWidth={1.3} />
+        <T x={220} y={224} s={13} f={C.taupe} a="middle">
+          α
+        </T>
+      </g>
       <T x={300} y={280} s={13} f={C.crema} a="middle" o={label}>
         alpha's frequency can only be at least H's — the swap can't cost more
       </T>
