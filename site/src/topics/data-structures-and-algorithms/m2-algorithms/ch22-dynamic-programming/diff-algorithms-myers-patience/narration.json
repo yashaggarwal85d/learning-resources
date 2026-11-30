@@ -1,0 +1,93 @@
+{
+  "topic": "dsa.diff-algorithms-myers-patience",
+  "steps": [
+    {
+      "lines": [
+        "Here's a function moved, and a new one added beside it.",
+        "Match every line to its cheapest-possible partner, and you can still get this.",
+        "Every connector drawn here is, in some narrow sense, a legitimate match.",
+        "But look at where the lines cross.",
+        "Cheapest match and correct match are not the same promise.",
+        "That gap is what the rest of this reel is actually about."
+      ]
+    },
+    {
+      "lines": [
+        "Before any graph, commit to a number.",
+        "Two short words, six and seven letters, one edit graph between them.",
+        "Not edit distance with substitution — this graph only has two kinds of moves off the diagonal: insert, and delete.",
+        "No shortcut for swapping one letter for another.",
+        "So: how many of those moves does the shortest path actually take?"
+      ],
+      "answer": "Five. Four is the right answer to a different question — ordinary edit distance, which allows substitution. This graph doesn't have that move, so its count is higher: the longest run the two words already share has length four, and five is what's left once that's accounted for."
+    },
+    {
+      "lines": [
+        "Take last topic's table and look at it differently.",
+        "Every cell is a vertex now.",
+        "Every transition is an edge: across for a delete, down for an insert, diagonal wherever the two words already agree at that spot.",
+        "A diagonal edge costs nothing — it's free, because nothing needs to change there.",
+        "Every other edge costs one.",
+        "Finding the fewest edits is now a shortest-path problem: cheapest way from one corner of this grid to the other."
+      ]
+    },
+    {
+      "lines": [
+        "Don't search this graph vertex by vertex.",
+        "Track, for each diagonal, only the single furthest point any path with a given number of off-diagonal moves can reach.",
+        "A furthest point for the next round is always built the same way: take last round's furthest point one diagonal over, spend one move, then run for free along the diagonal for as long as the words keep agreeing.",
+        "Repeat that once per round, and the frontier expands outward, round by round, never needing to revisit a point it already knows isn't the best.",
+        "Watch it reach the far corner, and stop."
+      ]
+    },
+    {
+      "lines": [
+        "Three names, one terminal command.",
+        "Greedy. Patience. Histogram.",
+        "People praise patience and histogram for being the readable ones — the ones that don't confuse you.",
+        "So it's tempting to assume one of them must be what runs when you type the plain command, no flags at all.",
+        "Which one actually does?"
+      ],
+      "answer": "The greedy one — the frontier algorithm this reel just built. Git's own documentation calls it the default, plainly. Patience and histogram are opt-in, precisely because the default sometimes produces a diff that's minimal but confusing — that's the problem the rest of this reel gets to."
+    },
+    {
+      "lines": [
+        "Here's the entire outer loop, in plain language.",
+        "Try zero off-diagonal moves first. Then one. Then two, and so on, upward.",
+        "At each count, check every diagonal that count could possibly reach.",
+        "The instant any of them lands on the far corner, stop — that count is the answer, and nothing further is computed.",
+        "Notice what that buys: the work done scales with that count, not with how long the two things being compared are.",
+        "When the two things mostly agree, that count stays small, no matter how long they are — and that's exactly the situation diffing two files is usually in."
+      ]
+    },
+    {
+      "lines": [
+        "Back to the opening tangle, and now look closely at one connector.",
+        "A function's closing brace has nothing distinguishing about it — every closing brace in the file looks exactly the same as every other.",
+        "So a search that just wants the cheapest overall match is completely free to match this brace to some other function's brace, if that happens to be slightly cheaper.",
+        "That's not a bug in the search. It followed its own rule perfectly.",
+        "The rule itself — cheapest wins, no matter what the line actually means — is what needs fixing."
+      ]
+    },
+    {
+      "lines": [
+        "Here's the fix, in four steps.",
+        "Match whatever's identical from the very start of both files.",
+        "Match whatever's identical from the very end.",
+        "For what's left in the middle, find only the lines that occur exactly once on both sides — ignore everything that repeats, braces included — and match those, in an order that never crosses itself.",
+        "Then recurse the first two steps on whatever's still unmatched between those anchors.",
+        "That third step — an order that never crosses itself — has a name: the longest increasing subsequence of where those anchors sit."
+      ]
+    },
+    {
+      "lines": [
+        "One graph, two very different answers to 'what's a good diff.'",
+        "The frontier search is git's default: fast, and provably minimal in the number of edits.",
+        "Patience trades a little of that speed for anchors a person would actually agree with.",
+        "Histogram goes one step further — its anchors just have to be rare, not perfectly unique.",
+        "And that anchoring step patience relies on — finding the longest increasing run of matched positions — is itself an algorithm worth knowing on its own.",
+        "That's exactly where this goes next."
+      ]
+    }
+  ]
+}

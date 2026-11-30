@@ -2,19 +2,14 @@
   "topic": "dsa.diff-algorithms-myers-patience",
   "syllabus": [
     {
-      "clause": "Myers' O(ND) greedy diff as a shortest path in the edit graph",
+      "clause": "Myers' O(ND) greedy diff as a shortest path in the edit graph (Git's default)",
       "at": [
         {
           "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
         },
         {
           "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
-        }
-      ]
-    },
-    {
-      "clause": "(Git's default)",
-      "at": [
+        },
         {
           "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
         },
@@ -24,261 +19,272 @@
       ]
     },
     {
-      "clause": "patience ... diffs for human-readable output",
+      "clause": "patience and histogram diffs for human-readable output",
       "at": [
         {
           "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
         },
         {
           "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
-        }
-      ]
-    },
-    {
-      "clause": "histogram diffs for human-readable output",
-      "at": [
-        {
-          "step": "One edit graph, two ideas of a good diff: Myers' frontier for speed, patience's anchors — and histogram's extension — for a diff a human can read."
         },
         {
-          "deep": "frontier"
+          "step": "One edit graph, two ideas of a good diff: Myers' frontier for speed, patience's anchors — and histogram's extension — for a diff a human can read."
         }
       ]
     }
   ],
   "sources": [
     {
-      "clause": "The dual framing: LCS and shortest edit script are the same problem, both equivalent to a shortest path in the edit graph",
-      "at": [
+      "source": "An O(ND) Difference Algorithm and Its Variations (Myers, 1986)",
+      "items": [
         {
-          "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
-        }
-      ]
-    },
-    {
-      "clause": "The edit graph itself: a DAG on the grid (x,y), horizontal/vertical edges always present, a diagonal edge exactly where the two sequences match",
-      "at": [
-        {
-          "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
-        }
-      ]
-    },
-    {
-      "clause": "The worked example (A = abcabba, B = cbabac) used throughout the paper's own Figure 1",
-      "at": [
-        {
-          "step": "How many non-diagonal moves does the shortest edit from abcabba to cbabac take?"
+          "item": "The dual framing: LCS and shortest edit script are the same problem, both equivalent to a shortest path in the edit graph.",
+          "at": [
+            {
+              "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
+            }
+          ]
         },
         {
-          "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
-        }
-      ]
-    },
-    {
-      "clause": "The D-path / furthest-reaching-diagonal formalism",
-      "at": [
-        {
-          "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
-        }
-      ]
-    },
-    {
-      "clause": "The algorithm's outer loop: try D = 0, 1, 2, ... in order, stop at the first D that reaches (N,M)",
-      "at": [
-        {
-          "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
-        }
-      ]
-    },
-    {
-      "clause": "The headline complexity O(ND) time and space, and why it outperforms full-table algorithms when D is small",
-      "at": [
-        {
-          "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
+          "item": "The edit graph itself: a DAG on the grid (x,y), horizontal/vertical edges always present, a diagonal edge exactly where the two sequences match at that position.",
+          "at": [
+            {
+              "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
+            }
+          ]
         },
         {
-          "deep": "internals"
-        }
-      ]
-    },
-    {
-      "clause": "Patience diff's own four-step outline",
-      "at": [
-        {
-          "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
-        }
-      ]
-    },
-    {
-      "clause": "The stated motivation: plain LCS-based diffs can match incidental repeated tokens across unrelated functions",
-      "at": [
-        {
-          "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
-        }
-      ]
-    },
-    {
-      "clause": "The curly-brace example: moving one function and adding another scrambles which lines read as added versus moved",
-      "at": [
-        {
-          "step": "Two files, one function moved and one added — a mathematically minimal diff still tangles the wrong lines together."
+          "item": "The worked example (A = abcabba, B = cbabac) used throughout the paper's own Figure 1 — reused verbatim as this topic's running example.",
+          "at": [
+            {
+              "step": "How many non-diagonal moves does the shortest edit from abcabba to cbabac take?"
+            },
+            {
+              "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
+            }
+          ]
         },
         {
-          "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
-        }
-      ]
-    },
-    {
-      "clause": "Patience diff's simplicity as an advantage distinct from readability",
-      "at": [
-        {
-          "deep": "production"
-        }
-      ]
-    },
-    {
-      "clause": "Git's --diff-algorithm option's four named variants (default/myers, minimal, patience, histogram)",
-      "at": [
-        {
-          "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
+          "item": "The D-path / furthest-reaching-diagonal formalism: a D-path has exactly D non-diagonal edges, ends on diagonal k ≡ D (mod 2), and a furthest-reaching D-path extends a furthest-reaching (D-1)-path by one move plus a free snake.",
+          "at": [
+            {
+              "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
+            }
+          ]
         },
         {
-          "deep": "production"
+          "item": "The algorithm's outer loop: try D = 0, 1, 2, ... in order, stop at the first D that reaches (N,M) — a greedy, frontier-expanding search rather than filling a full table.",
+          "at": [
+            {
+              "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
+            }
+          ]
+        },
+        {
+          "item": "The headline complexity O(ND) time and space, and why it outperforms a full-table algorithm when D (the amount of real difference) is small, the common case for diffing files.",
+          "at": [
+            {
+              "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
+            },
+            {
+              "deep": "Furthest-reaching, not \"any\" D-path"
+            }
+          ]
         }
       ]
     },
     {
-      "clause": "Histogram diff as an explicit extension of patience diff for low-occurrence common elements",
-      "at": [
+      "source": "Patience Diff Advantages (Bram Cohen, 2010)",
+      "items": [
         {
-          "step": "One edit graph, two ideas of a good diff: Myers' frontier for speed, patience's anchors — and histogram's extension — for a diff a human can read."
+          "item": "The algorithm's own four-step outline: match from the start, match from the end, LCS-match lines occurring exactly once on both sides, then recurse the first two steps between anchors.",
+          "at": [
+            {
+              "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
+            }
+          ]
         },
         {
-          "deep": "frontier"
+          "item": "The stated motivation: plain LCS-based diffs can match incidental repeated tokens (closing braces, blank lines) across unrelated functions, producing a diff that's minimal but humanly confusing.",
+          "at": [
+            {
+              "step": "Two files, one function moved and one added — a mathematically minimal diff still tangles the wrong lines together."
+            },
+            {
+              "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
+            }
+          ]
+        },
+        {
+          "item": "The curly-brace example: moving one function and adding another can make an LCS diff match the wrong braces, scrambling which lines read as added versus moved.",
+          "at": [
+            {
+              "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
+            }
+          ]
+        },
+        {
+          "item": "The claim that patience diff's simplicity (unlike LCS's low-level complexity) makes it easy to reason about and extend, presented as an advantage distinct from readability.",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
         }
       ]
     },
     {
-      "clause": "Confirmation that the Myers-style greedy algorithm is Git's actual current default",
-      "at": [
+      "source": "git-diff Documentation (git-scm.com)",
+      "items": [
         {
-          "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
+          "item": "The --diff-algorithm option's four named variants: default/myers (the basic greedy algorithm, stated as Git's current default), minimal, patience, and histogram.",
+          "at": [
+            {
+              "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
+            },
+            {
+              "deep": "In production"
+            }
+          ]
         },
         {
-          "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
+          "item": "Histogram diff described explicitly as an extension of patience diff, aimed at handling lines that occur a small number of times, not just exactly once, on both sides.",
+          "at": [
+            {
+              "step": "One edit graph, two ideas of a good diff: Myers' frontier for speed, patience's anchors — and histogram's extension — for a diff a human can read."
+            },
+            {
+              "deep": "At the frontier"
+            }
+          ]
+        },
+        {
+          "item": "Confirmation, from Git's own documentation, that the Myers-style greedy algorithm is Git's actual current default.",
+          "at": [
+            {
+              "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
+            },
+            {
+              "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
+            }
+          ]
         }
       ]
     }
   ],
-  "expert": [
-    {
-      "clause": "The edit graph is the same DP table redrawn as a DAG: a vertex at every (x,y) grid point, horizontal and vertical edges always present, and a diagonal edge exactly where the two sequences match at that position.",
-      "at": [
-        {
-          "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
-        }
-      ]
-    },
-    {
-      "clause": "The LCS problem and the shortest-edit-script problem are dual: both reduce to finding a minimum-cost path from (0,0) to (N,M) in the edit graph, where diagonal edges are free and horizontal/vertical edges cost one each.",
-      "at": [
-        {
-          "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
-        }
-      ]
-    },
-    {
-      "clause": "A D-path is a path from (0,0) with exactly D non-diagonal edges; it must end on diagonal k = x-y with k ≡ D (mod 2), because each non-diagonal edge shifts the diagonal by exactly 1.",
-      "at": [
-        {
-          "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
-        }
-      ]
-    },
-    {
-      "clause": "The 'furthest reaching' D-path on diagonal k is the one ending at the greatest row/column on that diagonal among all D-paths ending there — a one-number summary of the whole frontier on that diagonal.",
-      "at": [
-        {
-          "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
-        }
-      ]
-    },
-    {
-      "clause": "Furthest-reaching D-paths are built greedily from furthest-reaching (D-1)-paths: take one on an adjacent diagonal, add one non-diagonal edge, then extend for free along the longest available diagonal 'snake'.",
-      "at": [
-        {
-          "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
-        }
-      ]
-    },
-    {
-      "clause": "The algorithm's outer loop tries D = 0, 1, 2, ... in increasing order and stops at the first D whose frontier reaches (N,M); this is what makes it output-sensitive — O(ND) in the actual edit distance D, not in N alone.",
-      "at": [
-        {
-          "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
-        }
-      ]
-    },
-    {
-      "clause": "This is a greedy, breadth-first-like expansion of a frontier across diagonals, not a fill of a full N-by-M table the way Wagner-Fischer is -- it only ever touches O(D) diagonals at O(N) cost each.",
-      "at": [
-        {
-          "deep": "internals"
-        }
-      ]
-    },
-    {
-      "clause": "Myers' O(ND) algorithm is the one git diff actually runs by default (confirmed directly from git's own documentation, not assumed from the paper alone).",
-      "at": [
-        {
-          "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
-        }
-      ]
-    },
-    {
-      "clause": "Patience diff is a different objective than minimum edit distance: it optimizes for a diff that reads well to a human, which is not the same thing as the fewest edits.",
-      "at": [
-        {
-          "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
-        }
-      ]
-    },
-    {
-      "clause": "Patience diff's four-step algorithm: match identical lines from the start, match identical lines from the end, find lines occurring exactly once on both sides and run LCS on just those as anchors, then recurse steps 1-2 on each section between anchors.",
-      "at": [
-        {
-          "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
-        }
-      ]
-    },
-    {
-      "clause": "The motivating failure mode patience diff fixes: a plain LCS/Myers diff can match incidental repeated tokens (closing braces, blank lines) across unrelated functions, producing a diff that is a provably minimal edit script but reads as scrambled nonsense to a human.",
-      "at": [
-        {
-          "step": "Two files, one function moved and one added — a mathematically minimal diff still tangles the wrong lines together."
-        },
-        {
-          "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
-        }
-      ]
-    },
-    {
-      "clause": "Histogram diff is explicitly described (by Git's own docs) as an extension of patience diff that supports 'low-occurrence' common elements, not just lines occurring exactly once -- it generalizes patience diff's uniqueness anchor rather than replacing its idea.",
-      "at": [
-        {
-          "step": "One edit graph, two ideas of a good diff: Myers' frontier for speed, patience's anchors — and histogram's extension — for a diff a human can read."
-        }
-      ]
-    },
-    {
-      "clause": "Patience diff's uniquely-occurring-line step is itself a longest-increasing-subsequence problem on the positions of matched lines -- the direct bridge this topic hands off to next topic's LIS algorithm.",
-      "at": [
-        {
-          "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
-        }
-      ]
-    }
-  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-11-30",
+    "items": [
+      {
+        "item": "The edit graph is the same DP table redrawn as a DAG: a vertex at every (x,y) grid point, horizontal and vertical edges always present, and a diagonal edge exactly where the two sequences match at that position.",
+        "at": [
+          {
+            "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
+          }
+        ]
+      },
+      {
+        "item": "The LCS problem and the shortest-edit-script problem are dual: both reduce to finding a minimum-cost path from (0,0) to (N,M) in the edit graph, where diagonal edges are free and horizontal/vertical edges cost one each.",
+        "at": [
+          {
+            "step": "The same table, redrawn as a graph: diagonal edges are free, and they sit exactly where the strings already agree."
+          }
+        ]
+      },
+      {
+        "item": "A D-path is a path from (0,0) with exactly D non-diagonal edges; it must end on diagonal k = x-y with k ≡ D (mod 2), because each non-diagonal edge shifts the diagonal by exactly 1.",
+        "at": [
+          {
+            "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
+          }
+        ]
+      },
+      {
+        "item": "The 'furthest reaching' D-path on diagonal k is the one ending at the greatest row/column on that diagonal among all D-paths ending there — a one-number summary of the whole frontier on that diagonal.",
+        "at": [
+          {
+            "step": "Each round only extends last round's furthest point on each diagonal — a frontier expanding outward, not a table filling in."
+          }
+        ]
+      },
+      {
+        "item": "Furthest-reaching D-paths are built greedily from furthest-reaching (D-1)-paths: take one on an adjacent diagonal, add one non-diagonal edge, then extend for free along the longest available diagonal 'snake'.",
+        "at": [
+          {
+            "deep": "Furthest-reaching, not \"any\" D-path"
+          }
+        ]
+      },
+      {
+        "item": "The algorithm's outer loop tries D = 0, 1, 2, ... in increasing order and stops at the first D whose frontier reaches (N,M); this is what makes it output-sensitive — O(ND) in the actual edit distance D, not in N alone.",
+        "at": [
+          {
+            "step": "Stop at the first D that reaches the far corner — that's the whole trick behind O(ND), and it's what `git diff` runs by default."
+          }
+        ]
+      },
+      {
+        "item": "This is a greedy, breadth-first-like expansion of a frontier across diagonals, not a fill of a full N-by-M table the way Wagner-Fischer is — it only ever touches O(D) diagonals at O(N) cost each.",
+        "at": [
+          {
+            "deep": "Furthest-reaching, not \"any\" D-path"
+          }
+        ]
+      },
+      {
+        "item": "Myers' O(ND) algorithm is the one git diff actually runs by default (confirmed directly from git's own documentation, not assumed from the paper alone).",
+        "at": [
+          {
+            "step": "Which diff algorithm does `git diff` actually run with no flags: Myers, patience, or histogram?"
+          }
+        ]
+      },
+      {
+        "item": "Patience diff is a different objective than minimum edit distance: it optimizes for a diff that reads well to a human, which is not the same thing as the fewest edits.",
+        "at": [
+          {
+            "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
+          }
+        ]
+      },
+      {
+        "item": "Patience diff's four-step algorithm: match identical lines from the start, match identical lines from the end, find lines occurring exactly once on both sides and run LCS on just those as anchors, then recurse steps 1-2 on each section between anchors.",
+        "at": [
+          {
+            "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
+          }
+        ]
+      },
+      {
+        "item": "The motivating failure mode patience diff fixes: a plain LCS/Myers diff can match incidental repeated tokens (closing braces, blank lines) across unrelated functions, producing a diff that is a provably minimal edit script but reads as scrambled nonsense to a human.",
+        "at": [
+          {
+            "step": "Two files, one function moved and one added — a mathematically minimal diff still tangles the wrong lines together."
+          },
+          {
+            "step": "A diff can be a provably minimal edit script and still match the wrong closing brace to the wrong function."
+          }
+        ]
+      },
+      {
+        "item": "Histogram diff is explicitly described (by Git's own docs) as an extension of patience diff that supports 'low-occurrence' common elements, not just lines occurring exactly once — it generalizes patience diff's uniqueness anchor rather than replacing its idea.",
+        "at": [
+          {
+            "step": "One edit graph, two ideas of a good diff: Myers' frontier for speed, patience's anchors — and histogram's extension — for a diff a human can read."
+          }
+        ]
+      },
+      {
+        "item": "Patience diff's uniquely-occurring-line step is itself a longest-increasing-subsequence problem on the positions of matched lines — the direct bridge this topic hands off to next topic's LIS algorithm.",
+        "at": [
+          {
+            "step": "Match the easy ends, then anchor on lines that occur exactly once on both sides — in increasing order, that's a longest increasing subsequence."
+          }
+        ]
+      }
+    ]
+  },
   "gapReview": {
     "date": "2026-11-30",
     "by": "self-review",

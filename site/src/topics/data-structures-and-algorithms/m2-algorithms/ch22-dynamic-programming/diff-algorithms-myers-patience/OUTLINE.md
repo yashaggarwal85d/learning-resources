@@ -18,9 +18,10 @@
 ## Running examples
 - **Edit graph / Myers frontier:** the paper's own A = abcabba, B = cbabac (Figure 1) — small
   enough to draw every vertex and diagonal edge on screen, reused exactly as the paper presents it.
-- **Patience diff's motivating failure:** a two-function code snippet where one function is moved
-  and another is added, built in `examples.py`, with an actual Python difflib (Myers-family) run
-  showing a scrambled match against a hand-verified "sensible" patience-style match.
+- **Patience diff's motivating failure:** a two-function code snippet (`foo`/`bar`) where `bar` is
+  moved ahead of `foo` and a new function `extra` is added, built in `examples.py`. A plain
+  LCS backtrack crosses `foo`'s closing brace onto `extra`'s closing brace; patience's once-only-
+  line anchors exclude every brace by construction and so never can.
 
 ## Reel steps (storyboard)
 
@@ -186,10 +187,11 @@
 - A synthetic "two 2,000-character strings differing in 6 positions" pair: assert `myers_d` work
   (dots touched) is far smaller than N×M, to numerically back the O(ND) claim without relying on
   wall-clock timing.
-- `patience_match(lines_a, lines_b)`: the once-only-line anchor matcher, asserted against a
-  hand-built two-function code snippet to show it does NOT cross-match the wrong closing braces,
-  while confirming (via Python's own `difflib.SequenceMatcher`, which is Myers-family) that a plain
-  minimal diff on the same snippet does produce the crossed match.
+- `patience_anchor_pairs(lines_a, lines_b)`: the once-only-line LIS anchor matcher, asserted
+  against the hand-built `foo`/`bar`/`extra` snippet to show its anchors can never include a
+  closing-brace line (braces repeat 3× and are excluded by the once-only filter), while
+  `naive_lcs_crosses_braces` confirms a plain textbook LCS backtrack on the same snippet *does*
+  cross-match `foo`'s closing brace onto an unrelated function's closing brace.
 
 ## Bridge and handoff
 - **Bridge** (from `dsa.edit-distance-lcs`): topic 76 built the DP table and traced one path
