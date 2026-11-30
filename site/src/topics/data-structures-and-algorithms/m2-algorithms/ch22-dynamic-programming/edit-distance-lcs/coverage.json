@@ -1,5 +1,64 @@
 {
   "topic": "dsa.edit-distance-lcs",
+  "syllabus": [
+    {
+      "clause": "Wagner–Fischer tables",
+      "at": [
+        { "step": "State: how far through each string (a pair of indices i, j, into SATURDAY and SUNDAY). Transition: at each state, the four options are match/substitute the next pair of letters (move diagonally), insert a letter of the second string (move right), or delete a letter of the first (move down) — three candidate costs, take the minimum." },
+        { "step": "The full 9×7 table fills to completion; final cell reads 3, matching the prediction; the traceback path is drawn backward from the final cell." }
+      ]
+    },
+    {
+      "clause": "Hirschberg's linear-space reconstruction",
+      "at": [
+        { "step": "Hirschberg's trick cuts the table's space from the whole grid down to two strings' worth. What does that cost in time?" },
+        { "step": "The table is never built in full. Instead: a forward half-table from SATURDAY's first half against all of SUNDAY, and a backward half-table from SATURDAY's second half (read in reverse) against all of SUNDAY in reverse." }
+      ]
+    },
+    {
+      "clause": "banded DP for bounded distance",
+      "at": [
+        { "step": "Switches to the longer pair to make the savings real: a stripe of width k=2 around the diagonal is highlighted and filled, reaching the true distance 2; then k=0 (diagonal only) is tried and returns 10." }
+      ]
+    },
+    {
+      "clause": "Myers' bit-parallel algorithm",
+      "at": [
+        { "step": "Myers' bit-vector packing: the SATURDAY/SUNDAY column of vertical deltas is packed into two 8-bit patterns (Pv, Mv) side by side; a single column update is shown as a handful of bitwise operations producing the next column's bits directly." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "A Linear Space Algorithm for Computing Maximal Common Subsequences (Hirschberg, 1975)",
+      "items": [
+        { "item": "Algorithm A: the ordinary O(mn)-time, O(mn)-space table for longest common subsequence length.", "at": [{ "step": "State: how far through each string (a pair of indices i, j, into SATURDAY and SUNDAY). Transition: at each state, the four options are match/substitute the next pair of letters (move diagonally), insert a letter of the second string (move right), or delete a letter of the first (move down) — three candidate costs, take the minimum." }] },
+        { "item": "Algorithm B: the same recurrence computed with only the last two rows kept, O(mn) time, O(m+n) space, losing the ability to reconstruct the sequence.", "at": [{ "step": "Hirschberg's trick cuts the table's space from the whole grid down to two strings' worth. What does that cost in time?" }] },
+        { "item": "The split theorem (M(i) = L(m,n)): a forward half-table and a backward half-table always agree on a column that lies on an optimal alignment.", "at": [{ "step": "The table is never built in full. Instead: a forward half-table from SATURDAY's first half against all of SUNDAY, and a backward half-table from SATURDAY's second half (read in reverse) against all of SUNDAY in reverse." }] },
+        { "item": "Algorithm C: recursively finds that column and recurses on each half — O(mn) time, O(m+n) space, 2m-1 total calls.", "at": [{ "step": "Hirschberg's trick cuts the table's space from the whole grid down to two strings' worth. What does that cost in time?" }] },
+        { "item": "The closing paragraph: the same halving trick applies directly to edit distance (minimize D instead of maximize L).", "at": [{ "step": "The table is never built in full. Instead: a forward half-table from SATURDAY's first half against all of SUNDAY, and a backward half-table from SATURDAY's second half (read in reverse) against all of SUNDAY in reverse." }] }
+      ]
+    },
+    {
+      "source": "A Fast Bit-Vector Algorithm for Approximate String Matching (Myers, 1999)",
+      "items": [
+        { "item": "The problem statement: approximate matching with k-or-fewer differences, measured against machine word size w.", "at": [{ "step": "Myers' bit-vector packing: the SATURDAY/SUNDAY column of vertical deltas is packed into two 8-bit patterns (Pv, Mv) side by side; a single column update is shown as a handful of bitwise operations producing the next column's bits directly." }] },
+        { "item": "Prior results summary: Sellers' O(mn), Ukkonen's O(kn) expected, Landau-Vishkin's O(kn) worst-case, 4-Russians, earlier bit-vector line.", "at": { "out": "narrated as the historical lineage the algorithm improves on, covered in post-notes' frontier section rather than as its own reel step" } },
+        { "item": "The core idea: pack one column's vertical deltas into two bit-vectors (Pv, Mv) so a whole column updates with word-wide bitwise operations.", "at": [{ "step": "Myers' bit-vector packing: the SATURDAY/SUNDAY column of vertical deltas is packed into two 8-bit patterns (Pv, Mv) side by side; a single column update is shown as a handful of bitwise operations producing the next column's bits directly." }] },
+        { "item": "The explicit C-operator formulas for a column update (Ph, Mv in terms of Xv, Xh, Pv, Mv, bitwise or/and/xor/not/shift).", "at": [{ "step": "Myers' bit-vector packing: the SATURDAY/SUNDAY column of vertical deltas is packed into two 8-bit patterns (Pv, Mv) side by side; a single column update is shown as a handful of bitwise operations producing the next column's bits directly." }] },
+        { "item": "The headline complexity O(nm/w), independent of k.", "at": [{ "step": "Myers' bit-vector packing: the SATURDAY/SUNDAY column of vertical deltas is packed into two 8-bit patterns (Pv, Mv) side by side; a single column update is shown as a handful of bitwise operations producing the next column's bits directly." }] }
+      ]
+    },
+    {
+      "source": "Edit distance / Levenshtein distance (Wikipedia)",
+      "items": [
+        { "item": "The Wagner-Fischer DP and its traceback for the actual edit script.", "at": [{ "step": "The full 9×7 table fills to completion; final cell reads 3, matching the prediction; the traceback path is drawn backward from the final cell." }] },
+        { "item": "The two-row memory reduction and that it loses the edit script.", "at": [{ "step": "Hirschberg's trick cuts the table's space from the whole grid down to two strings' worth. What does that cost in time?" }] },
+        { "item": "Ukkonen's banded variant and its O(s·min(m,n)) time bound.", "at": [{ "step": "Switches to the longer pair to make the savings real: a stripe of width k=2 around the diagonal is highlighted and filled, reaching the true distance 2; then k=0 (diagonal only) is tried and returns 10." }] },
+        { "item": "Wagner & Fischer 1974 attribution and the 'multiple invention' history.", "at": [{ "step": "State: how far through each string (a pair of indices i, j, into SATURDAY and SUNDAY). Transition: at each state, the four options are match/substitute the next pair of letters (move diagonally), insert a letter of the second string (move right), or delete a letter of the first (move down) — three candidate costs, take the minimum." }] }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-11-30",
