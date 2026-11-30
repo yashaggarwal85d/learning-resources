@@ -1,0 +1,457 @@
+{
+ "topic": "dsa.bounded-mpmc-ring-queues",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "2a4465d56fbd2b93",
+   "takes": [
+    "ac926988421434681f8a",
+    "58f4663e715056ddac8f",
+    "88de9ad3587e835be69a"
+   ],
+   "duration": 29.513,
+   "lines": [
+    {
+     "text": "Picture several threads writing into a shared ring and several more threads reading out of it, all at once.",
+     "start": 0.15,
+     "end": 7.466
+    },
+    {
+     "text": "Wrapping the whole ring in a single lock makes every one of those accesses correct, but once enough threads are waiting on that lock, it becomes the only thing anyone's actually waiting on.",
+     "start": 8.186,
+     "end": 19.489
+    },
+    {
+     "text": "A different design gets by on a single compare-and-swap for each operation, and never hands out a lock to anyone at all.",
+     "start": 20.309,
+     "end": 29.163
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "b7c18d83dfc1a04a",
+   "takes": [
+    "59717f4cee0257daa5ad",
+    "3c8f0171024f4fcd6ded",
+    "271e999bab5b2f3c762a"
+   ],
+   "duration": 28.511,
+   "lines": [
+    {
+     "text": "Here's a schedule worth sitting with. One thread claims the very next slot in the ring, and then gets suspended before it actually writes anything into that slot.",
+     "start": 0.15,
+     "end": 10.782
+    },
+    {
+     "text": "A second thread comes right behind it, claims the slot after that one, writes its own message, and finishes normally.",
+     "start": 11.602,
+     "end": 20.195
+    },
+    {
+     "text": "Now a reading thread shows up and asks for whatever's next. What does it actually get back?",
+     "start": 21.015,
+     "end": 28.161
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "79e6311362cec555",
+   "takes": [
+    "3b652f1e2381f6887991",
+    "0a363b067b7e277c989d"
+   ],
+   "duration": 24.843,
+   "lines": [
+    {
+     "text": "It gets back empty, even though a slot right next door already has a real message waiting in it.",
+     "start": 0.15,
+     "end": 7.179
+    },
+    {
+     "text": "The reading side only ever looks at the one slot its own counter is currently pointing to, in strict order. It has no way to look ahead, and no reason to \u2014 so a slot further along that already has data in it simply doesn't help.",
+     "start": 7.599,
+     "end": 24.493
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "4cff3742d53c1732",
+   "takes": [
+    "3a8406b9c1727588d5a2",
+    "c0a6fd000fec23d173bb"
+   ],
+   "duration": 28.836,
+   "lines": [
+    {
+     "text": "Keep asking that same reading thread for whatever's next, over and over, while the stalled slot stays stalled. Every single time, the answer comes back the same: nothing's there yet.",
+     "start": 0.15,
+     "end": 11.874
+    },
+    {
+     "text": "That's not a bug anywhere in particular. It's the direct consequence of a reading thread that only ever consults the one slot in front of it, never anything further along, no matter what that further slot happens to be holding.",
+     "start": 12.694,
+     "end": 28.486
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "6a2838f1e050d93a",
+   "takes": [
+    "4d9b25bf8a3b330e6788",
+    "c9c1c344f1bb7c48bddf"
+   ],
+   "duration": 28.714,
+   "lines": [
+    {
+     "text": "Give every single slot in the ring its own number, starting out equal to that slot's own position. Keep two more shared counters off to the side: one for the next slot a writer should claim, one for the next a reader should claim.",
+     "start": 0.15,
+     "end": 16.958
+    },
+    {
+     "text": "A slot's own number isn't really counting anything \u2014 it's answering one question. Whose turn is this slot, right now?",
+     "start": 17.778,
+     "end": 28.364
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "1d75343cfdd96daf",
+   "takes": [
+    "8c87860fe90aee9be6a2",
+    "d2275daae5c3de258ed4",
+    "01005f02527b7ce3295a",
+    "56f97d16358535a21bc5"
+   ],
+   "duration": 35.623,
+   "lines": [
+    {
+     "text": "Compare a slot's own number against whichever position a thread happens to be holding. Three outcomes, and only three, cover every case.",
+     "start": 0.15,
+     "end": 8.397
+    },
+    {
+     "text": "Equal means this slot is free, right now, for exactly this thread's turn.",
+     "start": 9.217,
+     "end": 14.96
+    },
+    {
+     "text": "Less means it's still carrying something from a previous pass around the ring \u2014 full, as far as a writer's concerned, or already taken, as far as a reader's concerned.",
+     "start": 15.68,
+     "end": 27.087
+    },
+    {
+     "text": "Greater means some other thread already claimed this very turn a moment ago, so there's nothing to do but check again.",
+     "start": 27.807,
+     "end": 35.273
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "af703a4381602732",
+   "takes": [
+    "7c61070a1ee542e035e4",
+    "6b08369803c8a9a1fa78"
+   ],
+   "duration": 18.68,
+   "lines": [
+    {
+     "text": "Go back to that stalled thread from earlier. It never comes back. It never writes anything, and it never updates its own slot's number.",
+     "start": 0.15,
+     "end": 9.492
+    },
+    {
+     "text": "Left completely alone, with absolutely nothing else stepping in to help, does the ring ever recover from this by itself?",
+     "start": 10.312,
+     "end": 18.33
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "145e7d16128cc485",
+   "takes": [
+    "853498102d50ca9bc4f6",
+    "da0c837618980a022ac0"
+   ],
+   "duration": 23.845,
+   "lines": [
+    {
+     "text": "No \u2014 that one slot stays stuck exactly as it is, and so does any reading thread that's waiting specifically on it.",
+     "start": 0.15,
+     "end": 8.62
+    },
+    {
+     "text": "Nothing inside the data structure itself has any way to notice a stalled thread, let alone do anything about it. The slot simply sits there, claimed and empty, for exactly as long as that thread stays gone.",
+     "start": 9.04,
+     "end": 23.495
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "e34b09495658cd21",
+   "takes": [
+    "f9dac3e05f4257144e52",
+    "1ffddee2a9da33514980",
+    "22df77a33c52dba3e18b"
+   ],
+   "duration": 42.66,
+   "lines": [
+    {
+     "text": "Measured directly: ten thousand straight attempts to read from that one stalled slot, and every single one of them comes back the same way, with nothing there.",
+     "start": 0.15,
+     "end": 11.96
+    },
+    {
+     "text": "There's a single compare-and-swap doing all the coordination here, and not one lock anywhere in the whole design \u2014 and it's still blocking, not lock-free, by the exact same definition from before. A single suspended thread holds up one specific other thread, for as long as it takes.",
+     "start": 12.78,
+     "end": 34.868
+    },
+    {
+     "text": "A design with no lock in it can still be a blocking design. Those two things were never the same promise.",
+     "start": 35.688,
+     "end": 42.31
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "ee6daa4f926f50e1",
+   "takes": [
+    "e647d2c0954b150688b0",
+    "b412f307f56b511a5dba",
+    "115ab0235729131ba82c"
+   ],
+   "duration": 38.504,
+   "lines": [
+    {
+     "text": "Write down that exact sequence of events as a formal history: the second thread's write finishes completely, and only afterward does the reading thread begin and come back with nothing.",
+     "start": 0.15,
+     "end": 14.045
+    },
+    {
+     "text": "Run that history through the very same checker built last time, the one that searches for any legal order consistent with real time. For this particular history, it finds none at all.",
+     "start": 14.865,
+     "end": 28.785
+    },
+    {
+     "text": "Change just one thing \u2014 let the read overlap the write instead of strictly following it \u2014 and a legal order appears immediately.",
+     "start": 29.605,
+     "end": 38.154
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Change just one thing \u2014 let the read overlap the write instead of strictly following it \u2014 and a legal order appears immediately.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "09": {
+   "hash": "a04065e90baf70d2",
+   "takes": [
+    "b9f99c22fab3392e09df",
+    "6f055481173128ffbf24"
+   ],
+   "duration": 36.256,
+   "lines": [
+    {
+     "text": "A completely different design splits this same job three ways: something that tracks where a producer is, something that coordinates producers directly, and something that tells a consumer what's safe to read next.",
+     "start": 0.15,
+     "end": 17.658
+    },
+    {
+     "text": "Writing into that design is also split into two separate steps: first claim a spot, and only afterward actually publish into it. Does organizing the work this way get rid of the earlier stalling problem, or does it just move that problem somewhere else?",
+     "start": 18.478,
+     "end": 35.906
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "e1ed724e4c8aad9a",
+   "takes": [
+    "c72bd1448b84b8423573",
+    "f40613764f8738d8214a"
+   ],
+   "duration": 23.433,
+   "lines": [
+    {
+     "text": "It just moves it \u2014 a spot that's claimed but never actually published still stalls every consumer waiting behind it.",
+     "start": 0.15,
+     "end": 8.676
+    },
+    {
+     "text": "The design's own documentation says exactly this: a claimed spot that never gets published leaves every dependent consumer stuck, with no way back short of restarting the whole thing.",
+     "start": 9.096,
+     "end": 23.083
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "aa5cc014748f5100",
+   "takes": [
+    "5e620e741a6de1e5d5e8",
+    "179a4a72a51e49018dc2",
+    "e2b629a69900e5a69975"
+   ],
+   "duration": 39.325,
+   "lines": [
+    {
+     "text": "Underneath two very different-looking designs sits the very same idea: some per-slot marker that says whose turn it currently is, whether that marker lives right inside the slot or off to the side of it.",
+     "start": 0.15,
+     "end": 14.624
+    },
+    {
+     "text": "Both designs also guard their own shared counters the same way, with empty space on either side, so that two threads updating two different counters never end up fighting over the same small stretch of memory.",
+     "start": 15.444,
+     "end": 30.209
+    },
+    {
+     "text": "Splitting the work differently doesn't make a stall cheaper to deal with. It only decides which thread ends up waiting for it.",
+     "start": 31.029,
+     "end": 38.975
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "b727f1cd0f46e811",
+   "takes": [
+    "0b17dd2ba9d49f2b5bea",
+    "2f2ac23c08a84daffa58",
+    "71dc146643d9da086711"
+   ],
+   "duration": 45.096,
+   "lines": [
+    {
+     "text": "Take two ordinary counters, each one bumped over and over by its own dedicated thread, and put them right next to each other in memory, close enough to share the same small stretch a processor's cache actually moves around as a single unit.",
+     "start": 0.15,
+     "end": 17.587
+    },
+    {
+     "text": "Every bump from either thread now forces the other thread's entire cached copy to be thrown out and reloaded, even though the two threads never once touch each other's actual value.",
+     "start": 18.407,
+     "end": 31.446
+    },
+    {
+     "text": "Spread those same two counters out onto separate stretches of memory instead, measured on a real machine running real threads, and that entire cost simply disappears.",
+     "start": 32.266,
+     "end": 44.746
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "56facdde12ddcb57",
+   "takes": [
+    "ca59b8060f84f327c42a",
+    "da41e44e1955ea64780c",
+    "1aa6e5fe210f18c1a7f4"
+   ],
+   "duration": 36.347,
+   "lines": [
+    {
+     "text": "Correctness now has a name, and a stalled thread's effect on everyone else now has a rank on a ladder.",
+     "start": 0.15,
+     "end": 8.199
+    },
+    {
+     "text": "Neither one, by itself, says how to actually go build something that earns both at once \u2014 this one does, with a single compare-and-swap, and its own honestly measured curve on a real machine that doesn't always favor it the way you might expect.",
+     "start": 8.919,
+     "end": 25.959
+    },
+    {
+     "text": "A shared table is hard in a different way entirely: it has to keep growing while threads are actively using it. Next time, exactly that.",
+     "start": 26.779,
+     "end": 35.997
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
