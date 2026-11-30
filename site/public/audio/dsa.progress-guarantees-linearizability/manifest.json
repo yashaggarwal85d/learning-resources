@@ -1,0 +1,470 @@
+{
+ "topic": "dsa.progress-guarantees-linearizability",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f62ea1b57deadc26",
+   "takes": [
+    "82404fa282a2fee68814",
+    "3a4163b0de7f453dfee1",
+    "34aebcd74d0ab525d635"
+   ],
+   "duration": 41.435,
+   "lines": [
+    {
+     "text": "Picture two threads, each one simply adding one to a shared counter that starts out at zero. Run them with absolutely nothing coordinating them, and the counter can finish at one instead of two.",
+     "start": 0.15,
+     "end": 14.88
+    },
+    {
+     "text": "Wrap that counter in a lock and the arithmetic stops going wrong \u2014 but now whichever thread is holding that lock can get suspended, and every other thread that wants the counter simply waits behind it, for however long that suspension lasts.",
+     "start": 15.7,
+     "end": 31.954
+    },
+    {
+     "text": "So here's the real question worth sitting with: could a counter ever be built that nobody has to wait behind at all?",
+     "start": 32.774,
+     "end": 41.086
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "06290442819e96f4",
+   "takes": [
+    "f7262126159ba6caed80",
+    "b2af22e9c64f8206f871"
+   ],
+   "duration": 20.733,
+   "lines": [
+    {
+     "text": "Each thread's own three steps here are read the counter, add one, and write the result back. Those three-step runs, one per thread, can interleave with each other in quite a few different orders.",
+     "start": 0.15,
+     "end": 13.729
+    },
+    {
+     "text": "Of every single one of those possible orders, how many of them actually end up losing an update?",
+     "start": 14.549,
+     "end": 20.383
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "2f52b9f5f6059a9b",
+   "takes": [
+    "565f1d2c92e3c6300d20",
+    "b3a25c34c451125e1eb6"
+   ],
+   "duration": 17.583,
+   "lines": [
+    {
+     "text": "Eighteen out of twenty of them.",
+     "start": 0.15,
+     "end": 2.342
+    },
+    {
+     "text": "Only the two fully serial orders, where one thread's whole run finishes before the other even starts, land on the correct result. Every order where the two runs actually interleave loses an update.",
+     "start": 2.762,
+     "end": 17.233
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3a67501af58c7f5e",
+   "takes": [
+    "d0134fcff68bbd9c1c4d",
+    "d246ff70f18deb6cd98d"
+   ],
+   "duration": 31.093,
+   "lines": [
+    {
+     "text": "Replay every one of those interleavings and sort each one by where the counter actually lands. The split that falls out is eighteen landing on one, and only two landing on the correct two.",
+     "start": 0.15,
+     "end": 13.024
+    },
+    {
+     "text": "There's a clean rule hiding behind that split: a run is correct exactly when neither thread's own read falls inside the other thread's stretch from its read to its write. That one rule picks out precisely those two correct orders, no more and no fewer.",
+     "start": 13.845,
+     "end": 30.743
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "d449e2766ff05919",
+   "takes": [
+    "54fb6e5d88803fd5649b",
+    "41ced3a014fcbe897038"
+   ],
+   "duration": 31.868,
+   "lines": [
+    {
+     "text": "A mutual-exclusion lock fixes every single one of those interleavings \u2014 with the lock held, there's simply no way for the bad orders to happen anymore.",
+     "start": 0.15,
+     "end": 9.898
+    },
+    {
+     "text": "It trades that fix for a different failure. Whichever thread is holding the lock can be suspended, descheduled, or just plain slow, and every other thread waiting on that same counter sits behind it for exactly as long as that takes, however long that turns out to be.",
+     "start": 10.718,
+     "end": 31.518
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "6f15050b836edbd2",
+   "takes": [
+    "a5553b9adf1220abfe40",
+    "fe4f8c5010e5d1e7e41c"
+   ],
+   "duration": 25.736,
+   "lines": [
+    {
+     "text": "Here's a primitive built to avoid needing a lock at all. Read the value, work out what it ought to become, and then swap in that new value, but only if nothing else has touched it since the read.",
+     "start": 0.15,
+     "end": 12.715
+    },
+    {
+     "text": "If something else did get there first, don't overwrite it \u2014 read again and try the whole thing over. A counter built this way never once has to hand out a lock.",
+     "start": 13.535,
+     "end": 25.386
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "424b19a350bab00c",
+   "takes": [
+    "f3c1550b6009319a116a",
+    "202cb0c88a60a6b63076"
+   ],
+   "duration": 16.9,
+   "lines": [
+    {
+     "text": "Imagine one thread's own attempt at that swap keeps losing to the other thread's attempt, every single time, for a thousand tries straight in a row.",
+     "start": 0.15,
+     "end": 10.224
+    },
+    {
+     "text": "While that's happening, does the system as a whole ever actually make progress?",
+     "start": 11.044,
+     "end": 16.55
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "a7c90ba2f64e8189",
+   "takes": [
+    "461923190569ca2abebf",
+    "2faebce3f4198fba67f7"
+   ],
+   "duration": 19.994,
+   "lines": [
+    {
+     "text": "Yes \u2014 the thread that keeps winning finishes every single time.",
+     "start": 0.15,
+     "end": 4.838
+    },
+    {
+     "text": "The winning thread's own swap succeeds on every one of those attempts, so the system as a whole keeps moving the entire time, even though the losing thread, on this particular schedule, never gets anywhere at all.",
+     "start": 5.258,
+     "end": 19.644
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "1c6f78f34e14cc97",
+   "takes": [
+    "ab1a1176b889378b08c4",
+    "f63559d14cc9fc62b3e8",
+    "6be280e0577cd80db7ba"
+   ],
+   "duration": 53.746,
+   "lines": [
+    {
+     "text": "Measured on exactly that adversarial schedule, the losing thread fails every single one of a thousand straight attempts, while the winning thread succeeds immediately, every single time.",
+     "start": 0.15,
+     "end": 17.43
+    },
+    {
+     "text": "A hardware atomic add sits above even that: it finishes in one single step, no matter what any other thread happens to be doing at all. That's the top rung of a ladder with four rungs: blocking, obstruction-free, lock-free, and wait-free, now all four of them named.",
+     "start": 18.25,
+     "end": 42.059
+    },
+    {
+     "text": "Lock-free only guarantees that the system as a whole keeps moving. Only wait-free goes further and guarantees that every single thread does.",
+     "start": 42.879,
+     "end": 53.396
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 113,
+   "wer": 0.02,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A hardware atomic add sits above even that: it finishes in one single step, no matter what any other thread happens to be doing at all. That's the top rung of a ladder with four rungs: blocking, obstruction-free, lock-free, and wait-free, now all four of them named.",
+     "said": "add",
+     "heard": "ad"
+    }
+   ]
+  },
+  "08": {
+   "hash": "22fcc1ebc6c32cd8",
+   "takes": [
+    "b77c1a2f2f28dd24f365",
+    "c4be197d9b257e2c48e5"
+   ],
+   "duration": 20.165,
+   "lines": [
+    {
+     "text": "Draw an operation as a stretch of time, from the moment it gets called to the moment it returns. Two operations whose stretches overlap are called concurrent.",
+     "start": 0.15,
+     "end": 9.902
+    },
+    {
+     "text": "And here's the subtle part: nothing about the clock on the wall alone can say which of two overlapping operations actually happened first.",
+     "start": 10.722,
+     "end": 19.815
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "abcf65305bf4ce39",
+   "takes": [
+    "35e909e1ca75811828e1",
+    "fc4d19ae48785f3463d2"
+   ],
+   "duration": 23.263,
+   "lines": [
+    {
+     "text": "Suppose an enqueue of some value finishes entirely, called and returned, before a dequeue even begins. That dequeue then comes back saying the structure is empty.",
+     "start": 0.15,
+     "end": 14.628
+    },
+    {
+     "text": "Could an ordinary queue, the kind only one thread ever touches at a time, ever actually behave this way?",
+     "start": 15.448,
+     "end": 22.913
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.07692307692307693,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Suppose an enqueue of some value finishes entirely, called and returned, before a dequeue even begins. That dequeue then comes back saying the structure is empty.",
+     "said": "dequeue",
+     "heard": "deque"
+    },
+    {
+     "line": "Suppose an enqueue of some value finishes entirely, called and returned, before a dequeue even begins. That dequeue then comes back saying the structure is empty.",
+     "said": "dequeue",
+     "heard": "deque"
+    },
+    {
+     "line": "Could an ordinary queue, the kind only one thread ever touches at a time, ever actually behave this way?",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "09a": {
+   "hash": "211d04d7f19b7569",
+   "takes": [
+    "a846baf730aa50379350",
+    "7574d7dd3ed357ed61ca"
+   ],
+   "duration": 21.763,
+   "lines": [
+    {
+     "text": "No \u2014 once that enqueue finished, nothing can un-happen it.",
+     "start": 0.15,
+     "end": 5.268
+    },
+    {
+     "text": "An ordinary queue, touched by only one thread at a time, could never come back empty right after an enqueue that already finished. There's simply no sequential retelling of events where that value isn't already sitting inside the queue.",
+     "start": 5.688,
+     "end": 21.413
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.3,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "No \u2014 once that enqueue finished, nothing can un-happen it.",
+     "said": "enqueue",
+     "heard": "enkui"
+    },
+    {
+     "line": "No \u2014 once that enqueue finished, nothing can un-happen it.",
+     "said": "un happen",
+     "heard": "unhappen"
+    },
+    {
+     "line": "An ordinary queue, touched by only one thread at a time, could never come back empty right after an enqueue that already finished. There's simply no sequential retelling of events where that value isn't already sitting inside the queue.",
+     "said": "queue",
+     "heard": "cue"
+    },
+    {
+     "line": "An ordinary queue, touched by only one thread at a time, could never come back empty right after an enqueue that already finished. There's simply no sequential retelling of events where that value isn't already sitting inside the queue.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "10": {
+   "hash": "0a30edae53fc6c98",
+   "takes": [
+    "46339bd6beea08443362",
+    "35903e2a35cc1d3d34a3",
+    "403ef94569293f59881f"
+   ],
+   "duration": 36.069,
+   "lines": [
+    {
+     "text": "Check a sequence of operations by searching for any legal sequential order of them that still respects what the clock on the wall already decided.",
+     "start": 0.15,
+     "end": 9.772
+    },
+    {
+     "text": "One sequence, where an enqueue overlaps a dequeue that returns that very same value, does have such an order, even though the two operations overlapped in time.",
+     "start": 10.592,
+     "end": 23.568
+    },
+    {
+     "text": "The other sequence, the one where the structure claims to be empty right after a completed enqueue, has no such order at all. It gets rejected outright.",
+     "start": 24.388,
+     "end": 35.719
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 131,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "One sequence, where an enqueue overlaps a dequeue that returns that very same value, does have such an order, even though the two operations overlapped in time.",
+     "said": "dequeue",
+     "heard": "deque"
+    }
+   ]
+  },
+  "11": {
+   "hash": "060591d03558baeb",
+   "takes": [
+    "c4fc876bc7a134dc7024",
+    "b8b34615d49342ae71a1",
+    "04e8d48fbdc98caf8471"
+   ],
+   "duration": 33.675,
+   "lines": [
+    {
+     "text": "Here's the part that makes this whole idea actually usable: a system built out of several separate structures is correct overall exactly when each one of those structures is correct on its own.",
+     "start": 0.15,
+     "end": 12.838
+    },
+    {
+     "text": "So a queue and a map living in the very same program can each be checked completely separately, with nobody needing to reason about the two of them together at once.",
+     "start": 13.659,
+     "end": 25.072
+    },
+    {
+     "text": "The transaction world's own correctness condition, by contrast, does not have that same property at all.",
+     "start": 25.892,
+     "end": 33.325
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "e6660fba815310b0",
+   "takes": [
+    "63ae454c48ff287a1bb0",
+    "ca3329a531c6b6ab66f3"
+   ],
+   "duration": 25.653,
+   "lines": [
+    {
+     "text": "What makes a structure correct under many threads at once now has a name and a precise definition. What a structure does when one of those threads stalls now has a name too, and a ranking.",
+     "start": 0.15,
+     "end": 13.128
+    },
+    {
+     "text": "Neither one of those, on its own, actually says how to go build a structure that earns them. Next time, the smallest real one that actually tries.",
+     "start": 13.948,
+     "end": 25.303
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
