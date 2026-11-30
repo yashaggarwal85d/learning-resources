@@ -1,0 +1,433 @@
+{
+ "topic": "dsa.concurrent-hash-maps",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "59bf6b26ef54afcb",
+   "takes": [
+    "a5d4d19a4c136ad4f320",
+    "87913658a0e1053dd567",
+    "62c743696af825625bb5"
+   ],
+   "duration": 32.886,
+   "lines": [
+    {
+     "text": "Picture a map from a request's own id to a running count, with sixteen separate threads all updating it at once.",
+     "start": 0.15,
+     "end": 9.515
+    },
+    {
+     "text": "Wrap the whole thing in one lock, and every one of those sixteen threads is correct, and every one of them is also waiting on everyone else.",
+     "start": 10.235,
+     "end": 19.716
+    },
+    {
+     "text": "Split that single lock into several independent locks, one per stripe of the table, and that waiting mostly goes away. Mostly, because the table still has to grow.",
+     "start": 20.536,
+     "end": 32.536
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "bbd271c0b7f8276d",
+   "takes": [
+    "f49ee2f92d008176c511",
+    "820a87d9b61396bf6e1f"
+   ],
+   "duration": 22.456,
+   "lines": [
+    {
+     "text": "Here's the question growth raises. The table a thread is searching has to become a bigger table, while other threads are still reading and writing it.",
+     "start": 0.15,
+     "end": 10.061
+    },
+    {
+     "text": "So what does a reading thread do in the middle of that? Does it wait for the whole move to finish, does it check two tables itself, or is there something else going on?",
+     "start": 10.881,
+     "end": 22.106
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "1420854eaeb8bc56",
+   "takes": [
+    "1388731551cbe0bf818a",
+    "03a4383ab13b764d8192"
+   ],
+   "duration": 22.061,
+   "lines": [
+    {
+     "text": "It follows a note. The bin it lands on, once that bin has already been moved, has its very first entry replaced by a marker that simply says where the real data went.",
+     "start": 0.15,
+     "end": 13.594
+    },
+    {
+     "text": "No waiting, no searching two places by hand \u2014 a reader that meets that marker just follows it straight to the new table.",
+     "start": 14.014,
+     "end": 21.711
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "e2e825ad11227b4b",
+   "takes": [
+    "aa318ff76231dc263d6a",
+    "b119a8e70bec59cbdb0d",
+    "9a692ad9272f7ea5d8e8"
+   ],
+   "duration": 29.854,
+   "lines": [
+    {
+     "text": "A single lock around the whole table serializes every thread, no matter which keys they're actually touching.",
+     "start": 0.15,
+     "end": 7.828
+    },
+    {
+     "text": "Splitting that table into several independently locked stripes buys back a lot of that \u2014 two threads on two different stripes never even meet.",
+     "start": 8.548,
+     "end": 17.668
+    },
+    {
+     "text": "What it costs is that any operation needing the whole table, like a resize, still has to take every single one of those locks before it can start.",
+     "start": 18.488,
+     "end": 29.504
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "dacb09bbedfa3e2b",
+   "takes": [
+    "d9b0fa6812b7143a5ea2",
+    "3ab41d20e691ee6fd5e0"
+   ],
+   "duration": 22.51,
+   "lines": [
+    {
+     "text": "Now look at the smallest possible update: inserting the very first entry into a bin that's completely empty.",
+     "start": 0.15,
+     "end": 7.582
+    },
+    {
+     "text": "That doesn't need a lock at all. One compare-and-swap either lands that entry, or tells the thread someone else got there first \u2014 and under an even spread of keys, this is by far the most common case.",
+     "start": 8.302,
+     "end": 22.16
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "fbc2a7d9e6a0ff38",
+   "takes": [
+    "9a18f67d7eaf089458b5",
+    "6eb317fd8095cc09f520"
+   ],
+   "duration": 22.901,
+   "lines": [
+    {
+     "text": "Once a bin already holds something, inserting into it does take a lock \u2014 but not a separate lock object sitting off to the side.",
+     "start": 0.15,
+     "end": 8.861
+    },
+    {
+     "text": "The bin's own first entry is used as the lock. No separate lock object anywhere means an empty bin is free to guard, and nothing happening in this one bin touches any other bin at all.",
+     "start": 9.681,
+     "end": 22.551
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "451068743e380620",
+   "takes": [
+    "be29644998dce4443d7c",
+    "198fbdd661c1c7ed5181"
+   ],
+   "duration": 17.522,
+   "lines": [
+    {
+     "text": "A plain lookup never takes that lock in the first place. It just reads whatever's already sitting there.",
+     "start": 0.15,
+     "end": 5.907
+    },
+    {
+     "text": "Which means a lookup can run at exactly the same moment an update is working its way through that very same bin, and neither one has to wait on the other.",
+     "start": 6.727,
+     "end": 17.172
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "c31c1d81b158e60f",
+   "takes": [
+    "67f1c4237f5e11a7be46"
+   ],
+   "duration": 10.704,
+   "lines": [
+    {
+     "text": "Keys land in bins through a hash function. Under a fair, honest hash, how long does one bin's own chain of entries plausibly grow?",
+     "start": 0.15,
+     "end": 10.354
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.2,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07a": {
+   "hash": "1fd9c92ac71905d3",
+   "takes": [
+    "0826e8974839ab1a8dde",
+    "5de5f8a5bacc358ca8fa"
+   ],
+   "duration": 21.537,
+   "lines": [
+    {
+     "text": "It falls off sharply. Each additional entry in one bin is roughly four times less likely than the one before it, purely by chance.",
+     "start": 0.15,
+     "end": 10.294
+    },
+    {
+     "text": "Which means a genuinely long chain almost never happens from an honest hash alone \u2014 it's a sign of a bad or even a hostile set of keys.",
+     "start": 10.714,
+     "end": 21.187
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "1d8c050af463a075",
+   "takes": [
+    "0a081d10056aa809139c",
+    "d6b99bd61f199c5997b2"
+   ],
+   "duration": 24.486,
+   "lines": [
+    {
+     "text": "The map's own source states exactly how sharp that fall-off is, as a short table of probabilities, one for each possible bin length.",
+     "start": 0.15,
+     "end": 9.98
+    },
+    {
+     "text": "Computing those same nine numbers independently and checking them against the source's own figures confirms it: a bin with eight entries, by chance alone, is something like a one in many-million event.",
+     "start": 10.8,
+     "end": 24.136
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The map's own source states exactly how sharp that fall-off is, as a short table of probabilities, one for each possible bin length.",
+     "said": "fall off",
+     "heard": "falloff"
+    }
+   ]
+  },
+  "09": {
+   "hash": "5313346fb8afff8a",
+   "takes": [
+    "45936b55cb8116a356cf",
+    "74947f79177381144cff"
+   ],
+   "duration": 27.53,
+   "lines": [
+    {
+     "text": "So once a chain does reach that threshold, and the table itself is already large enough, the bin stops being a straight chain and becomes a small, balanced tree instead \u2014 bounding how long a search through it can possibly take.",
+     "start": 0.15,
+     "end": 15.697
+    },
+    {
+     "text": "If the table isn't yet large enough for that to be worth doing, it resizes instead. Either way, a defence against hostile keys is built directly into the structure.",
+     "start": 16.517,
+     "end": 27.18
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 150,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "If the table isn't yet large enough for that to be worth doing, it resizes instead. Either way, a defence against hostile keys is built directly into the structure.",
+     "said": "defence",
+     "heard": "defense"
+    }
+   ]
+  },
+  "10": {
+   "hash": "83c011ee278ea49e",
+   "takes": [
+    "f25625979244fb973db7",
+    "68ace97247b58ea9d862"
+   ],
+   "duration": 25.878,
+   "lines": [
+    {
+     "text": "Growing the table doesn't happen all at once. Bins are moved over one range at a time, and every bin that's already been moved has its head replaced with a note, a forwarding marker.",
+     "start": 0.15,
+     "end": 12.44
+    },
+    {
+     "text": "A thread that meets that note follows it straight to the new table. And a second thread doesn't have to wait its turn either \u2014 it can simply take the next unmoved range for itself.",
+     "start": 13.26,
+     "end": 25.528
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "bb0f014ac5a59bc3",
+   "takes": [
+    "290ea89ef998625b36aa",
+    "75e180351b6ca1add81c"
+   ],
+   "duration": 25.622,
+   "lines": [
+    {
+     "text": "There's a completely different way to build this with no lock anywhere. Keep every single item in one list, ordered not by its key directly, but by the bits of its hash reversed end to end.",
+     "start": 0.15,
+     "end": 12.86
+    },
+    {
+     "text": "Dummy markers sit in that list wherever a bucket is supposed to begin. Doubling the number of buckets only threads in new dummy markers \u2014 it never has to move one single real item.",
+     "start": 13.68,
+     "end": 25.272
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "45eb06ce93420c50",
+   "takes": [
+    "d6183a8fa7b50ad9eea6",
+    "871f37438c2d515422a3"
+   ],
+   "duration": 27.636,
+   "lines": [
+    {
+     "text": "A language without this map built in reaches for the same idea in a different shape: an array of shards, each one its own small table with its own lock.",
+     "start": 0.15,
+     "end": 11.676
+    },
+    {
+     "text": "The shard a key lands in comes straight from bits of its own hash. Two threads landing on two different shards run fully in parallel. Two threads landing on the same shard simply take turns.",
+     "start": 12.496,
+     "end": 27.286
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.6,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "4c65275ecb1e957d",
+   "takes": [
+    "9b2d8b86fa7cdb82a68f",
+    "158c651ee9a4a9fdf860",
+    "09872425dd86b4313f3d",
+    "91c6bbfbeffd79353ceb"
+   ],
+   "duration": 32.23,
+   "lines": [
+    {
+     "text": "Three structures, three very different answers to the same question this whole chapter has been asking. What does a thread that stalls cost everyone else?",
+     "start": 0.15,
+     "end": 11.545
+    },
+    {
+     "text": "Striped locks make a resize wait behind every lock they hold.",
+     "start": 12.495,
+     "end": 16.603
+    },
+    {
+     "text": "Compare-and-swap on bins is lock-free on its common path, and only blocks where it actually locks.",
+     "start": 17.023,
+     "end": 23.41
+    },
+    {
+     "text": "A list ordered by reversed bits is lock-free the whole way through, at the price of a short walk inside every bucket.",
+     "start": 23.83,
+     "end": 31.88
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 145,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Striped locks make a resize wait behind every lock they hold.",
+     "said": "wait",
+     "heard": "weight"
+    }
+   ]
+  }
+ }
+}
