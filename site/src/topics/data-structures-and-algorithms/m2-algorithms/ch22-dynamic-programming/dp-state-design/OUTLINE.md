@@ -69,9 +69,8 @@ thought:** she names what makes this recursion a DP recursion rather than just a
 overlapping subproblems (the same `best(i)` gets asked for by both `best(i+1)` and `best(i+2)`)
 and optimal substructure (the best total overall is built only from best totals of smaller
 prefixes, never from a non-optimal one).
-**Takeaway:** "A DP recursion needs four decisions: what a state means, how its answer reads off
-smaller states, where recursion stops, and what order makes that always already computed." (20
-words)
+**Takeaway:** "Four decisions make a DP recursion: a state, its transition, a base case, and an
+evaluation order." (17 words)
 
 ### 4 · FillTable — `FillTable`
 **Title:** "Filled left to right, each cell reads only the two cells already behind it."

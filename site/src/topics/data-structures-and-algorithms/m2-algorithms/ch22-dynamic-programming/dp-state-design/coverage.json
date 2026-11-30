@@ -1,45 +1,167 @@
 {
   "topic": "dsa.dp-state-design",
-  "syllabus": [],
-  "sources": [],
+  "syllabus": [
+    {
+      "clause": "optimal substructure and overlapping subproblems",
+      "at": [
+        { "step": "A recursive rule that looks fine on paper takes sixty-seven calls to answer eight houses — and the sixty-seventh call could have been free." },
+        { "step": "State: which house are we deciding. Transition: skip it, or take it and skip the one before." }
+      ]
+    },
+    {
+      "clause": "state, transition, base case and evaluation order",
+      "at": [
+        { "step": "State: which house are we deciding. Transition: skip it, or take it and skip the one before." },
+        { "step": "Filled left to right, each cell reads only the two cells already behind it." }
+      ]
+    },
+    {
+      "clause": "memoization vs tabulation",
+      "at": [
+        { "step": "If every repeated question only had to be answered once, would sixty-seven calls become eight?" },
+        { "step": "Same recurrence, read from both ends: cache it going down, or fill it coming up." }
+      ]
+    },
+    {
+      "clause": "rolling arrays for space",
+      "at": [
+        { "step": "Every cell only ever reads the two before it — so only two cells ever need to exist." }
+      ]
+    },
+    {
+      "clause": "reconstructing the argmax path",
+      "at": [
+        { "step": "The rolled version still returns thirty. Can it still say which four houses?" },
+        { "step": "Keep the full table, and the choice at every house reads straight off it." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Jeff Erickson, CS 473: Fundamental Algorithms, Fall 2011, Lecture 7 notes: \"Binary Search, Introduction to Dynamic Programming\"",
+      "items": [
+        {
+          "item": "Dynamic programming defined as recursion on overlapping subproblems with memoization, contrasted with divide-and-conquer's independent subproblems and tail recursion's single-call reduction",
+          "at": [{ "step": "State: which house are we deciding. Transition: skip it, or take it and skip the one before." }]
+        },
+        {
+          "item": "Fibonacci's naive recursion is Θ(φⁿ) additions — exponential — motivating the question of whether it can be done better",
+          "at": [{ "step": "A recursive rule that looks fine on paper takes sixty-seven calls to answer eight houses — and the sixty-seventh call could have been free." }]
+        },
+        {
+          "item": "The explicit-vs-implicit memoization distinction (an array sized ahead of time vs a dynamic dictionary), and when each is preferable",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "Backtrack search over a recursion tree as a separate, later technique (pruning a tree rather than reusing its nodes) — named to contrast with DP, not taught here",
+          "at": [{ "topic": "Backtracking with pruning", "domain": "data-structures-and-algorithms", "quote": "subsets, permutations and combinations" }]
+        }
+      ]
+    },
+    {
+      "source": "Jeff Erickson, CS 473: Fundamental Algorithms, Fall 2011, Lecture 8 notes: \"Dynamic Programming: Longest Increasing Subsequence, Weighted Interval Scheduling\"",
+      "items": [
+        {
+          "item": "The generic reconstruction strategy: keep the decision that achieved each state's optimal value, then walk those decisions backward from the final state",
+          "at": [{ "step": "Keep the full table, and the choice at every house reads straight off it." }]
+        },
+        {
+          "item": "Two memoized LIS formulations with different space costs (Θ(n) vs Θ(n²)) for the same asymptotic time, illustrating that state design, not just the recurrence, decides space",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "A full worked LIS/weighted-interval-scheduling build, with the O(n log n) LIS speed-up — this topic's own worked example only, not LIS itself",
+          "at": [{ "out": "LIS in full, including its O(n log n) speed-up, is this chapter's own later topic (Longest increasing subsequence); this topic only borrows its reconstruction strategy, not its algorithm." }]
+        }
+      ]
+    },
+    {
+      "source": "MIT OpenCourseWare, 6.006 Introduction to Algorithms, Fall 2011, Lecture 19: \"Dynamic Programming I: Memoization, Fibonacci, Shortest Paths, Guessing\"",
+      "items": [
+        {
+          "item": "DP's real complexity is (number of subproblems) × (time per subproblem), stated as the general principle, demonstrated on Fibonacci",
+          "at": [{ "step": "If every repeated question only had to be answered once, would sixty-seven calls become eight?" }]
+        },
+        {
+          "item": "Bottom-up tabulation is the same computation as memoized recursion, unrolled in a topological-sort order of the subproblem dependency DAG",
+          "at": [{ "step": "Filled left to right, each cell reads only the two cells already behind it." }]
+        },
+        {
+          "item": "A memoized recursion can take infinite time if the subproblem dependency graph has a cycle, illustrated on shortest paths with a negative cycle",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "Space can be reduced to Θ(1) for Fibonacci by remembering only the last two values — the direct model for this topic's rolling array",
+          "at": [{ "step": "Every cell only ever reads the two before it — so only two cells ever need to exist." }]
+        },
+        {
+          "item": "\"Guessing\" (enumerate a small number of candidates for an unknown piece of the solution, take the best) as a third named ingredient of DP design, alongside recursion and memoization",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "The k-bounded shortest-path reformulation (δ_k(s,v)) that removes the dependency cycle, and its resulting Bellman-Ford-equivalent running time",
+          "at": [{ "out": "Shortest paths as a DP (the k-bounded reformulation, its O(VE) running time, and the DAG-replication view) is a worked example in the source but not this topic's own worked example — the syllabus's state/transition/base-case/evaluation-order discipline is taught once, on the house-robber instance, and this richer example is left for the reader rather than repeated." }]
+        },
+        {
+          "item": "Bellman's own bureaucratic reason for the name \"dynamic programming\", via John Rust's 2006 account",
+          "at": [{ "deep": "Into the internals" }]
+        }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-11-30",
     "items": [
       {
-        "item": "Overlapping subproblems: naive recursion on a problem whose subproblems recur (Fibonacci's F(n-1) and F(n-2) both eventually call F(n-2) again) re-solves the same subproblem exponentially many times, which is exactly what memoization fixes"
+        "item": "Overlapping subproblems: naive recursion on a problem whose subproblems recur (Fibonacci's F(n-1) and F(n-2) both eventually call F(n-2) again) re-solves the same subproblem exponentially many times, which is exactly what memoization fixes",
+        "at": [{ "step": "A recursive rule that looks fine on paper takes sixty-seven calls to answer eight houses — and the sixty-seventh call could have been free." }]
       },
       {
-        "item": "Optimal substructure: an optimal solution to the whole problem is built from optimal solutions to its subproblems, stated explicitly as the justification for the shortest-path recurrence (\"by optimal substructure\")"
+        "item": "Optimal substructure: an optimal solution to the whole problem is built from optimal solutions to its subproblems, stated explicitly as the justification for the shortest-path recurrence (\"by optimal substructure\")",
+        "at": [{ "step": "State: which house are we deciding. Transition: skip it, or take it and skip the one before." }]
       },
       {
-        "item": "The state/transition/base-case/evaluation-order discipline: a state indexes a subproblem, a transition expresses its answer in terms of smaller states' answers, a base case stops the recursion, and an evaluation order (a topological sort of the subproblem dependency DAG) guarantees every state's dependencies are ready before it is computed"
+        "item": "The state/transition/base-case/evaluation-order discipline: a state indexes a subproblem, a transition expresses its answer in terms of smaller states' answers, a base case stops the recursion, and an evaluation order (a topological sort of the subproblem dependency DAG) guarantees every state's dependencies are ready before it is computed",
+        "at": [{ "step": "Filled left to right, each cell reads only the two cells already behind it." }]
       },
       {
-        "item": "Memoization (top-down recursion plus a cache, explicit via an array or implicit via a dictionary) versus tabulation (bottom-up, filling the table in evaluation order) compute identically but trade recursion overhead and stack depth against needing the full evaluation order decided up front"
+        "item": "Memoization (top-down recursion plus a cache, explicit via an array or implicit via a dictionary) versus tabulation (bottom-up, filling the table in evaluation order) compute identically but trade recursion overhead and stack depth against needing the full evaluation order decided up front",
+        "at": [{ "step": "Same recurrence, read from both ends: cache it going down, or fill it coming up." }]
       },
       {
-        "item": "Rolling arrays: when a transition's dependency window is bounded (Fibonacci only ever needs the last two values), the table can be collapsed to O(window) space instead of O(n), at the cost of losing cheap access to earlier rows"
+        "item": "Rolling arrays: when a transition's dependency window is bounded (Fibonacci only ever needs the last two values), the table can be collapsed to O(window) space instead of O(n), at the cost of losing cheap access to earlier rows",
+        "at": [{ "step": "Every cell only ever reads the two before it — so only two cells ever need to exist." }]
       },
       {
-        "item": "Reconstructing the argmax path: storing, alongside each state's optimal value, which transition (which earlier state, which choice) achieved it, then walking that choice backward from the final state to recover an actual optimal solution, not just its value"
+        "item": "Reconstructing the argmax path: storing, alongside each state's optimal value, which transition (which earlier state, which choice) achieved it, then walking that choice backward from the final state to recover an actual optimal solution, not just its value",
+        "at": [{ "step": "Keep the full table, and the choice at every house reads straight off it." }]
       },
       {
-        "item": "\"Guessing\": the general DP design move of enumerating a small (polynomial) number of candidates for an unknown piece of the solution (e.g. the last edge of a shortest path) and taking the best — turning a recursive formulation into an actual transition"
+        "item": "\"Guessing\": the general DP design move of enumerating a small (polynomial) number of candidates for an unknown piece of the solution (e.g. the last edge of a shortest path) and taking the best — turning a recursive formulation into an actual transition",
+        "at": [{ "deep": "Into the internals" }]
       },
       {
-        "item": "A memoized recursion can take infinite time or give a wrong answer if the subproblem dependency graph has a cycle (shortest paths with a negative cycle); DP's correctness depends on the dependency structure being acyclic, which evaluation order exploits"
+        "item": "A memoized recursion can take infinite time or give a wrong answer if the subproblem dependency graph has a cycle (shortest paths with a negative cycle); DP's correctness depends on the dependency structure being acyclic, which evaluation order exploits",
+        "at": [{ "deep": "Into the internals" }]
       },
       {
-        "item": "DP is not a fixed algorithm but a design discipline applied per-problem: time complexity is (number of distinct subproblems) × (time per subproblem, i.e. per transition), the first general complexity argument the chapter's later topics all reuse"
+        "item": "DP is not a fixed algorithm but a design discipline applied per-problem: time complexity is (number of distinct subproblems) × (time per subproblem, i.e. per transition), the first general complexity argument the chapter's later topics all reuse",
+        "at": [{ "step": "If every repeated question only had to be answered once, would sixty-seven calls become eight?" }]
       },
       {
-        "item": "The term \"dynamic programming\" itself has nothing to do with programming in the software sense or with mathematical optimization's broader meaning of \"programming\" (linear programming) — Bellman chose the name for bureaucratic reasons unrelated to the technique's content, a fact worth knowing so the name is never mistaken for a description of the method"
+        "item": "The term \"dynamic programming\" itself has nothing to do with programming in the software sense or with mathematical optimization's broader meaning of \"programming\" (linear programming) — Bellman chose the name for bureaucratic reasons unrelated to the technique's content, a fact worth knowing so the name is never mistaken for a description of the method",
+        "at": [{ "deep": "Into the internals" }]
       },
       {
-        "item": "Space-reduction via rolling arrays is not free: it typically destroys cheap reconstruction of the optimal path/choice sequence (the rolled-away rows are exactly what a traceback would need), so a topic choosing to roll a table must say explicitly whether it still needs reconstruction"
+        "item": "Space-reduction via rolling arrays is not free: it typically destroys cheap reconstruction of the optimal path/choice sequence (the rolled-away rows are exactly what a traceback would need), so a topic choosing to roll a table must say explicitly whether it still needs reconstruction",
+        "at": [{ "step": "The rolled version still returns thirty. Can it still say which four houses?" }]
       }
     ]
   },
-  "gapReview": { "date": "", "by": "", "open": [] }
+  "gapReview": {
+    "date": "2026-11-30",
+    "by": "self-review",
+    "open": []
+  }
 }

@@ -1,0 +1,65 @@
+{
+  "topic": "dsa.dp-state-design",
+  "steps": [
+    {
+      "lines": [
+        "Eight houses, one simple rule at each: skip it, or take it and skip the one right before it.",
+        "Watch the recursion tree grow underneath, and notice the same house's question getting asked more than once before the tree is done."
+      ]
+    },
+    {
+      "lines": [
+        "Before you answer, look at which branches of that tree are asking the exact same question twice."
+      ],
+      "answer": [
+        "Yes. However many times the tree re-asks a house's question, there are only as many distinct questions as there are houses. Cache each one the first time, and the rest of the tree's work disappears."
+      ]
+    },
+    {
+      "lines": [
+        "Name the state first: which house are we deciding right now.",
+        "Then the transition: the best total from here is either the best total without this house, or this house's value plus the best total from two houses back.",
+        "That second half is the whole discipline. An optimal total is only ever built from other optimal totals, never from a choice that was already second best."
+      ]
+    },
+    {
+      "lines": [
+        "Fill the table left to right, one house at a time.",
+        "Every cell only ever looks at the one or two cells already sitting behind it, so by the time a cell needs an answer, that answer is already there."
+      ]
+    },
+    {
+      "lines": [
+        "Here is the same recurrence, read two different ways.",
+        "On the left, recursion that checks a cache before it does any work. On the right, the same table, just filled forward instead of asked for backward.",
+        "Forward filling never touches the call stack at all, but it does need the whole order decided before the first cell is written."
+      ]
+    },
+    {
+      "lines": [
+        "Look again at which cells each new cell actually reads. Always the one right behind it, and the one behind that.",
+        "Nothing further back than two cells is ever touched again, so nothing further back than two cells needs to still exist."
+      ]
+    },
+    {
+      "lines": [
+        "The running total still comes out right with only two cells alive. Before you answer, ask what got thrown away to make that true."
+      ],
+      "answer": [
+        "No. The decision at a later house depended on a specific earlier cell's value, and that cell is gone. The total survived; the trail that produced it did not."
+      ]
+    },
+    {
+      "lines": [
+        "Keep the whole table instead, and walk backward from the final house.",
+        "At each step, ask which choice actually produced that cell's value, follow that choice back, and the exact set of houses falls out on its own."
+      ]
+    },
+    {
+      "lines": [
+        "Four decisions, asked of every table this chapter builds from here: what counts as a state, how its answer reads off smaller states, where the recursion stops, and what order keeps all of that already true.",
+        "The next table answers a question this course already watched a greedy rule lose."
+      ]
+    }
+  ]
+}
