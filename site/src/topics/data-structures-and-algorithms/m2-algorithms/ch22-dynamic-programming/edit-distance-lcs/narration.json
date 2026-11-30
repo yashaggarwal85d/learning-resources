@@ -1,0 +1,96 @@
+{
+  "topic": "dsa.edit-distance-lcs",
+  "steps": [
+    {
+      "lines": [
+        "Line these two words up by position, and almost every position disagrees.",
+        "That's not because the words are unrelated.",
+        "It's because one of them is shorter, so everything after the gap gets compared to the wrong letter.",
+        "Position-by-position comparison silently assumes the two sequences never slip relative to each other.",
+        "The moment one is missing a letter the other has, that assumption breaks, and the whole rest of the comparison is meaningless.",
+        "The chapter's table so far tracked one sequence against a budget.",
+        "This one has to track two sequences against each other, and let either one slip past the other."
+      ]
+    },
+    {
+      "lines": [
+        "So here's the real question.",
+        "Not how many letters differ by position — how much of the first word can survive, unchanged, into the second?",
+        "Insert a letter, delete a letter, substitute a letter — count the fewest of those moves that gets you there.",
+        "Take a guess before the table answers it."
+      ],
+      "answer": "Three moves does it: delete one letter, delete another, and change a third. Any fewer provably can't fix every remaining mismatch; this script shows any more isn't necessary."
+    },
+    {
+      "lines": [
+        "Here's the state this table needs: not one position, but two — how far through the first word, how far through the second.",
+        "At every pair of positions, there are exactly three moves to consider.",
+        "Delete the next letter of the first word and move down a row.",
+        "Insert the next letter of the second word and move over a column.",
+        "Or match or substitute both next letters at once and move diagonally.",
+        "Whichever of those three costs least is this state's answer.",
+        "That's the whole transition — the same discipline as a single-array table, just carrying two independent positions instead of one."
+      ]
+    },
+    {
+      "lines": [
+        "Filled all the way to the last cell, the table lands exactly where the guess landed.",
+        "And the table doesn't just give you the number — it gives you the actual moves, if you walk backward from that last cell.",
+        "At every cell along the way, remember which of the three options actually won.",
+        "Walk that chain backward once, and you have the edit script itself, not just its length.",
+        "That's the traceback: no separate algorithm, just a second read of the same table."
+      ]
+    },
+    {
+      "lines": [
+        "Most linear-space tricks aren't free.",
+        "Keep only the rows you still need, and you usually give something up — here, it was the ability to recover the actual script, only the number survives.",
+        "So here's a real guess: a trick that gets the script back, in linear space, instead of the whole grid — what does that cost in time?",
+        "Does it double? Does it square? Or is there a way to get it back for nothing?"
+      ],
+      "answer": "Nothing, in the sense that matters: the time bound stays exactly the same shape it always was. The trick runs twice over problems whose sizes still add up to the original, not twice over the original itself."
+    },
+    {
+      "lines": [
+        "Here's how that actually works.",
+        "Split the first word exactly in half.",
+        "Scan forward from the start, using only the first half, against every prefix of the second word.",
+        "Scan backward from the end, using only the second half reversed, against every suffix of the second word reversed.",
+        "Neither scan ever needs more than two rows alive at once.",
+        "Add the two scans together, column by column, and exactly one column gives back the true answer for the whole problem.",
+        "Split there, and recurse on each half separately — a quarter of the size, every time."
+      ]
+    },
+    {
+      "lines": [
+        "Switch to a longer pair of sequences, so the saving actually shows.",
+        "If you already know the true distance is small, you don't need the whole table — only a stripe around the diagonal can ever hold the optimal path.",
+        "Fill just that stripe, and you still get the exact right answer, in a fraction of the cells.",
+        "But that soundness depends entirely on the stripe being wide enough.",
+        "Make it too narrow, and the table doesn't fail loudly, or refuse to answer.",
+        "It hands back a specific, finite, wrong number — too large — with nothing to tell you it's wrong.",
+        "A band is a bet on a bound you already have, not a shortcut you get for free."
+      ]
+    },
+    {
+      "lines": [
+        "One more way to speed up the exact same table, and this one changes nothing about what's being computed.",
+        "Take one whole column of this table — every cell's difference from the cell above it — and pack it into two patterns of bits, one word wide.",
+        "A handful of bitwise operations — and, or, exclusive or, a shift — advances that entire column at once.",
+        "Check it against the row the full table computed earlier, cell by cell, and it's identical.",
+        "Same recurrence, same worst-case shape — just computed a whole word at a time instead of one comparison at a time.",
+        "And unlike the band, its speed never depends on the answer being small."
+      ]
+    },
+    {
+      "lines": [
+        "Four ways to work with one table.",
+        "Fill the whole thing.",
+        "Or never build it in full, splitting forward and backward until the pieces are trivial.",
+        "Or fill only a stripe, when you already have a bound to justify it.",
+        "Or pack a whole column into a machine word and let the hardware do the comparing.",
+        "Next, this exact table gets redrawn — not as a grid of numbers, but as a graph of moves — and the search for the fewest edits becomes a search for the shortest path through it."
+      ]
+    }
+  ]
+}
