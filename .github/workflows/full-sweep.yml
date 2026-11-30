@@ -25,7 +25,9 @@ concurrency:
 jobs:
   sweep:
     name: Live reels, ${{ matrix.device }}, shard ${{ matrix.shard }} of 12
-    runs-on: ubuntu-latest
+    # Pinned for the same reason as ci.yml's site job: ubuntu-latest moved to 26.04, which
+    # Playwright 1.56.1's dependency installer doesn't support yet.
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
       fail-fast: false

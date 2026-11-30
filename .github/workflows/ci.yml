@@ -35,7 +35,11 @@ jobs:
 
   site:
     name: Site build and reel tests
-    runs-on: ubuntu-latest
+    # Pinned below ubuntu-latest (26.04 as of 2026-11-30): Playwright 1.56.1's dependency
+    # installer doesn't recognize that image yet ("ERROR: Playwright does not support
+    # chromium on ubuntu26.04-x64"), which broke every push's reel smoke test. 24.04 is
+    # the newest image Playwright's installer currently supports.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
