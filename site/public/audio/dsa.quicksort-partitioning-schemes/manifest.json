@@ -1,0 +1,417 @@
+{
+ "topic": "dsa.quicksort-partitioning-schemes",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "bf80ac2096dde936",
+   "takes": [
+    "7a12fd8a19773e84eb02",
+    "1c6490d420cbeb1743e4"
+   ],
+   "duration": 28.75,
+   "lines": [
+    {
+     "text": "Merge sort pays for its guarantee with a second array. There is another way to divide: split first, moving everything smaller to one side and everything larger to the other, so the two halves never need to be merged at all.",
+     "start": 0.15,
+     "end": 16.035
+    },
+    {
+     "text": "Watch what happens when every key is identical. A partition scheme that still treats this like the hardest possible input is paying for a danger that was never actually there.",
+     "start": 16.455,
+     "end": 28.4
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "fe16e009f9a7273f",
+   "takes": [
+    "1276b5d5af51a9300dc7",
+    "da99f826b9e111d7030c"
+   ],
+   "duration": 21.824,
+   "lines": [
+    {
+     "text": "A textbook partition, the one with a single boundary index and the last key as pivot, makes five hundred twenty three thousand, seven hundred seventy six comparisons on a thousand and twenty four equal keys.",
+     "start": 0.15,
+     "end": 13.888
+    },
+    {
+     "text": "Roughly how many comparisons is that, and why does equal input cost the same as the worst case?",
+     "start": 14.608,
+     "end": 21.474
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "a297e08cbe417e85",
+   "takes": [
+    "449ea4cfb14b76424431"
+   ],
+   "duration": 17.053,
+   "lines": [
+    {
+     "text": "About five hundred twenty three thousand. Every key equals the pivot, so none of them ever counts as strictly smaller, and the boundary never advances past the pivot itself. The range only ever shrinks by one key at a time.",
+     "start": 0.15,
+     "end": 16.703
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "8125b8aefff275a0",
+   "takes": [
+    "673625c65acc42bcac87",
+    "20dd7ee799766640b89a"
+   ],
+   "duration": 24.15,
+   "lines": [
+    {
+     "text": "Every partition scheme follows the same contract: rearrange a range around a pivot so nothing on the left is larger and nothing on the right is smaller, then hand back where the split landed.",
+     "start": 0.15,
+     "end": 15.068
+    },
+    {
+     "text": "Everything that follows comes down to one choice. Which key becomes the pivot, and how does the range get rearranged around it?",
+     "start": 15.488,
+     "end": 23.8
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.8,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "ab2570da34513d34",
+   "takes": [
+    "7a6222f75ae4b4b9176b",
+    "d642f3031cbedf801fc1"
+   ],
+   "duration": 21.788,
+   "lines": [
+    {
+     "text": "The simplest version: one scan, a single boundary index, the last element chosen as pivot. Everything at or below the pivot swaps behind that boundary as the scan passes over it.",
+     "start": 0.15,
+     "end": 13.887
+    },
+    {
+     "text": "Simple to write, simple to prove correct, and, as the opening just showed, simple to defeat.",
+     "start": 14.307,
+     "end": 21.438
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "145773a62ccfb51c",
+   "takes": [
+    "805118c8ad3c660e0e28",
+    "5d52740a0170eb18f3fb"
+   ],
+   "duration": 28.33,
+   "lines": [
+    {
+     "text": "A second version walks two indices inward from both ends instead, swapping pairs that are out of place, and stopping as soon as a key equals the pivot.",
+     "start": 0.15,
+     "end": 10.918
+    },
+    {
+     "text": "That single difference means an all equal range splits evenly down the middle, instead of shrinking by one key at a time. Measured directly, it also makes far fewer swaps than the first version on ordinary random input.",
+     "start": 11.338,
+     "end": 27.98
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "bd4ede8b71c54a45",
+   "takes": [
+    "6be5e07db1f5c281110b",
+    "5f5fd023383d660f6c2c"
+   ],
+   "duration": 25.823,
+   "lines": [
+    {
+     "text": "One rule keeps the recursion itself under control no matter which of these partitions is used: recurse on the smaller side, and simply loop on the larger one.",
+     "start": 0.15,
+     "end": 10.017
+    },
+    {
+     "text": "Measured directly on sorted input, the single worst case for the first version's comparison count, the recursion depth never leaves zero. The call stack stays shallow even when the comparison count does not.",
+     "start": 10.437,
+     "end": 25.473
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "7d6c2bd7579e92ed",
+   "takes": [
+    "bd79ee59f7fa93d9616b",
+    "a83f35fd8559240c7adb"
+   ],
+   "duration": 21.643,
+   "lines": [
+    {
+     "text": "Choosing the pivot at random changes the guarantee entirely. Its expected cost has a known closed form, and averaging many runs lands within a tenth of a percent of that formula.",
+     "start": 0.15,
+     "end": 13.1
+    },
+    {
+     "text": "Expected here means averaged over the coin flips, for every possible input, not a promise about any single run.",
+     "start": 13.52,
+     "end": 21.293
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "c1d621c7f0b47d97",
+   "takes": [
+    "2c19e13087eea2e7f592",
+    "e711c81248d06e4c88a1"
+   ],
+   "duration": 18.009,
+   "lines": [
+    {
+     "text": "Taking the median of the first, middle and last key as the pivot defeats the two simplest attacks outright: sorted input and reversed input.",
+     "start": 0.15,
+     "end": 10.351
+    },
+    {
+     "text": "Measured directly, both stay far below a loose ceiling for how expensive sorting should ever get.",
+     "start": 10.771,
+     "end": 17.659
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "4beecc31bde678b1",
+   "takes": [
+    "919d0fa60ccc487e20cb",
+    "8ffb41bbfe2ca4dcc96b"
+   ],
+   "duration": 17.231,
+   "lines": [
+    {
+     "text": "Sorted input failed to break it. Reversed input failed to break it. Is there anything that can defeat a fixed median of three rule at all?",
+     "start": 0.15,
+     "end": 10.116
+    },
+    {
+     "text": "Think about what the middle index actually samples when the input isn't one single run.",
+     "start": 10.966,
+     "end": 16.881
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "48dc3b03118dc4f1",
+   "takes": [
+    "6bd8684d3cd9c4c04e67"
+   ],
+   "duration": 17.397,
+   "lines": [
+    {
+     "text": "Yes, but it takes two runs stitched together, each one individually sorted, not one longer run. Once the middle index can land inside either run, the three sampled points stop tracking the true middle of the whole range.",
+     "start": 0.15,
+     "end": 17.047
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "52915333adde7f3d",
+   "takes": [
+    "e7b76d9a25406376e288",
+    "8fdc7b574b7566e0e3d5"
+   ],
+   "duration": 33.562,
+   "lines": [
+    {
+     "text": "Two ascending runs placed end to end do exactly that. Measured across a sixteen fold range of sizes, the cost divided by the input size squared stays almost perfectly flat, at about a quarter.",
+     "start": 0.15,
+     "end": 15.891
+    },
+    {
+     "text": "That is the signature of a genuine quadratic blow up, not merely a worse constant. It is the whole reason a depth limit or randomness still rides along with quicksort in production, on top of whatever fixed pivot rule is chosen.",
+     "start": 16.311,
+     "end": 33.212
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "ce0fbcda57c3ea83",
+   "takes": [
+    "91d658cef75da0afcd82",
+    "aa35a9242517f3404836"
+   ],
+   "duration": 31.947,
+   "lines": [
+    {
+     "text": "A third partition, named for the flag of the Netherlands, uses three indices in one pass so that every key equal to the pivot is already done before the recursion even starts.",
+     "start": 0.15,
+     "end": 12.201
+    },
+    {
+     "text": "Measured on four distinct values, the three versions fall sharply in that order. On random distinct keys, with no duplicates to collapse, the three way version actually makes more swaps than the second one, which is why production sorts reach for it only when duplicates look likely.",
+     "start": 12.621,
+     "end": 31.597
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "ce3f26d13d70426e",
+   "takes": [
+    "e545a1cd111a6d86ac1a",
+    "ce5454a788c694b9cec5"
+   ],
+   "duration": 36.218,
+   "lines": [
+    {
+     "text": "A production sort can also use two pivots at once, splitting a range into three parts instead of two. The real system here is the Java platform's own sort for primitive arrays, read directly from its source.",
+     "start": 0.15,
+     "end": 15.306
+    },
+    {
+     "text": "It carries a depth limit that falls back to heap sort, a cheap check for runs the input already has, and counting sort for small value ranges. What two pivots buy, in theory and in measured practice, is stated only from what those two papers themselves report.",
+     "start": 15.726,
+     "end": 35.868
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.02127659574468085,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It carries a depth limit that falls back to heap sort, a cheap check for runs the input already has, and counting sort for small value ranges. What two pivots buy, in theory and in measured practice, is stated only from what those two papers themselves report.",
+     "said": "buy",
+     "heard": "by"
+    }
+   ]
+  },
+  "13": {
+   "hash": "a33e7c23a0643a55",
+   "takes": [
+    "e2ced2e333baa8db6f0e",
+    "1270cbf1a8240466b25c"
+   ],
+   "duration": 24.876,
+   "lines": [
+    {
+     "text": "On random data, a comparison against the pivot is unpredictable, and about half of those branches get mispredicted by the processor.",
+     "start": 0.15,
+     "end": 9.603
+    },
+    {
+     "text": "One published fix compares a whole fixed block of elements against the pivot first, storing every outcome in a buffer, and only then replays the swaps, with no branch left to mispredict on the comparison itself.",
+     "start": 10.023,
+     "end": 24.526
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "0e07bc63970c71e9",
+   "takes": [
+    "e1f57ab83cab21a179a8",
+    "bfe81a5a5c35f505bd2e"
+   ],
+   "duration": 32.313,
+   "lines": [
+    {
+     "text": "Quicksort is usually the fastest comparison based sort there is, and every improvement to it, randomness, median of three, a depth counter, exists for the identical reason: an unlucky pivot makes it quadratic, and an adversary can arrange exactly that.",
+     "start": 0.15,
+     "end": 20.101
+    },
+    {
+     "text": "There is a sort that gives the faster guarantee outright, in place, with no spare array at all, built on the heap from an earlier chapter. Heapsort, next.",
+     "start": 20.521,
+     "end": 31.963
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.7,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
