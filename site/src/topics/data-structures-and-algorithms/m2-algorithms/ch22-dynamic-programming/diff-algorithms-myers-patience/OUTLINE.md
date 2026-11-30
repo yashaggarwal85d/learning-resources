@@ -232,3 +232,20 @@
 ## Progress
 - Research done (SOURCES.md, coverage.json → expert, committed as "WIP ...: research done").
 - Content plan (this file) written next.
+- Shipped live.
+
+## Changes from the chapter plan
+- `introduces`/`uses` were built with different concept-id spellings than `CHAPTER.md`'s own entry
+  for this topic (`edit-graph-dag`/`myers-furthest-reaching-frontier`/`patience-diff-anchoring`
+  instead of the plan's `edit-graph-shortest-path`/`myers-diff`/`patience-diff`, and
+  `histogram-diff` was not introduced as its own concept id at all — it's covered as content on the
+  Recap step and in post-notes' "At the frontier" section, but not registered as a concept). This
+  topic is already live and its registry entry is locked; editing a live registry entry needs the
+  owner's `Unlock:` line, which this session can't write on its own behalf. Flagging it here rather
+  than self-approving the change. Topic 78 (`dsa.longest-increasing-subsequence`) should declare
+  `uses: ['patience-diff-anchoring']` (this topic's actual id) rather than the chapter plan's
+  `patience-diff`, and should `introduce` `longest-increasing-subsequence` itself as planned — the
+  `declared` forward-reference on this topic's own entry already uses that exact id, so that part
+  lines up correctly. The owner can rename this topic's concept ids to match `CHAPTER.md` exactly
+  with an `Unlock: dsa.diff-algorithms-myers-patience` commit whenever convenient; it's a pure
+  rename with no content change.
