@@ -1,0 +1,117 @@
+{
+  "topic": "dsa.knapsack-coin-change",
+  "syllabus": [
+    {
+      "clause": "0/1, unbounded and bounded knapsack",
+      "at": [
+        { "step": "State: how many items considered and how much capacity used. Transition: skip this item, or take it and use less capacity." },
+        { "step": "Flip the one line that walks capacity backward to walk it forward instead. What changes?" },
+        { "step": "Capped at a count per item, the same transition just enumerates how many copies to take." }
+      ]
+    },
+    {
+      "clause": "coin change count vs minimum",
+      "at": [
+        { "step": "The same table, read for the fewest coins or for how many ways — not two different algorithms." }
+      ]
+    },
+    {
+      "clause": "pseudo-polynomial time and why it does not contradict NP-hardness (Ch.33)",
+      "at": [
+        { "step": "0/1, unbounded, bounded, coin change — one table, four questions, and a running time that is polynomial in the wrong thing on purpose." },
+        { "topic": "Pseudo-polynomial time and strong NP-hardness", "domain": "data-structures-and-algorithms", "quote": "pseudo-polynomial algorithm unless P = NP" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "cp-algorithms.com, \"Knapsack Problem\"",
+      "items": [
+        {
+          "item": "0/1 knapsack state f(i,j) = max value using the first i items with capacity j, and the transition f(i,j) = max(f(i-1,j), f(i-1,j-w_i)+v_i) — take or skip, moving to a smaller row",
+          "at": [{ "step": "State: how many items considered and how much capacity used. Transition: skip this item, or take it and use less capacity." }]
+        },
+        {
+          "item": "The rolled 0/1 knapsack array must iterate capacity j in decreasing order, so f(j-w_i) still refers to the previous item's row and each item is taken at most once",
+          "at": [{ "step": "Flip the one line that walks capacity backward to walk it forward instead. What changes?" }]
+        },
+        {
+          "item": "Unbounded (\"complete\") knapsack has the identical state and an almost identical transition, f(i,j) = max(f(i-1,j), f(i,j-w_i)+v_i) — reading the same row, not the row before, since an item may be reused",
+          "at": [{ "step": "Flip the one line that walks capacity backward to walk it forward instead. What changes?" }]
+        },
+        {
+          "item": "The rolled unbounded knapsack array must iterate capacity j in increasing order — the one difference from 0/1 in the rolled form — so f(j-w_i) already reflects item i being taken again",
+          "at": [{ "step": "Backward: twenty-one, one of each. Forward: twenty-four, reusing one item twice." }]
+        },
+        {
+          "item": "Bounded (\"multiple\") knapsack adds a per-item count cap k_i: the naive transition enumerates how many of item i to take, f(i,j) = max over k in [0,k_i] of f(i-1,j-k*w_i)+k*v_i, and can be optimized (binary grouping, monotone queue) but the naive enumeration is the shape this topic teaches",
+          "at": [{ "step": "Capped at a count per item, the same transition just enumerates how many copies to take." }]
+        },
+        {
+          "item": "Mixed knapsack combines all three variants per item, applying whichever transition fits that item's own constraint — confirms the three transitions are genuinely interchangeable building blocks on the same table",
+          "at": [{ "deep": "Into the internals" }]
+        }
+      ]
+    },
+    {
+      "source": "Wikipedia, \"Change-making problem\"",
+      "items": [
+        {
+          "item": "The change-making (minimum coins) problem is a special case of the integer knapsack problem",
+          "at": [{ "step": "The same table, read for the fewest coins or for how many ways — not two different algorithms." }]
+        },
+        {
+          "item": "Change-making is weakly NP-hard but solvable optimally in pseudo-polynomial time by dynamic programming — the exact non-contradiction this topic names and declares forward to Chapter 33",
+          "at": [{ "step": "0/1, unbounded, bounded, coin change — one table, four questions, and a running time that is polynomial in the wrong thing on purpose." }]
+        },
+        {
+          "item": "The minimum-coins DP works upward by threshold, needing O(nW) steps for n coin types and target W — the same unbounded-knapsack shape, read for a minimum instead of a maximum",
+          "at": [{ "step": "The same table, read for the fewest coins or for how many ways — not two different algorithms." }]
+        },
+        {
+          "item": "A second matrix alongside the minimum-coins table can record which coin was used at each threshold, to reconstruct an optimal set of coins, not just the count",
+          "at": [{ "out": "Full path reconstruction via a second decision matrix was already taught in general in topic 74 (dp-state-design); this topic reuses that discipline rather than re-teaching it." }]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-11-30",
+    "items": [
+      {
+        "item": "0/1, unbounded, and bounded knapsack share one state (max value with the first i items and capacity j) and differ only in the transition's shape: skip-or-take-once, skip-or-take-any-number, skip-or-take-up-to-k — the state/transition discipline from topic 74 applied to a new state shape (indexed by both item and capacity, not just position)",
+        "at": [{ "step": "State: how many items considered and how much capacity used. Transition: skip this item, or take it and use less capacity." }]
+      },
+      {
+        "item": "When the table is rolled to one dimension, the direction of iteration over capacity is the only thing that distinguishes 0/1 knapsack (decreasing) from unbounded knapsack (increasing) in code, even though their un-rolled transitions look identical on paper",
+        "at": [{ "step": "Flip the one line that walks capacity backward to walk it forward instead. What changes?" }]
+      },
+      {
+        "item": "Coin change \"minimum number of coins\" and \"number of ways to make change\" are the same table shape (an amount axis, read against a set of coin denominations) read with two different aggregations at each cell — min over options versus sum over options — not two different algorithms",
+        "at": [{ "step": "The same table, read for the fewest coins or for how many ways — not two different algorithms." }]
+      },
+      {
+        "item": "The \"number of ways\" coin-change variant must iterate coins in the outer loop and amount in the inner loop (not the reverse) to count combinations rather than permutations — an ordering mistake that silently overcounts if made, verified computationally in examples.py against a brute-force count",
+        "at": [{ "step": "The same table, read for the fewest coins or for how many ways — not two different algorithms." }]
+      },
+      {
+        "item": "Pseudo-polynomial time means the running time is polynomial in the numeric value of an input (here, the capacity/amount W), not in the number of bits needed to encode it — so an O(nW) algorithm is not a polynomial-time algorithm in the complexity-theoretic sense once W is allowed to be exponential in its own bit length, which is why it does not contradict knapsack's NP-hardness",
+        "at": [{ "step": "0/1, unbounded, bounded, coin change — one table, four questions, and a running time that is polynomial in the wrong thing on purpose." }]
+      },
+      {
+        "item": "Topic 72's own counter-example (items A/B/C, weight 6/5/5, value 30/21/21, capacity 10) is the direct demonstration that greedy-by-ratio is not just suboptimal in theory but concretely wrong here (reaches 30) while the 0/1 knapsack DP table reaches the true optimum (42, via B+C) — the same instance, not a new one, closing the loop this chapter opened",
+        "at": [{ "step": "Greedy reached thirty here. A table that tracks every capacity, not just a sorted order, reaches forty-two." }]
+      },
+      {
+        "item": "Exchange arguments (topic 72's technique) have no answer for knapsack because there is no exchange that provably improves an arbitrary feasible solution without knowing the remaining capacity and remaining items together — which is exactly why DP's whole-subproblem-space approach, not a greedy rule, is needed here",
+        "at": [{ "deep": "Into the internals" }]
+      }
+    ]
+  },
+  "gapReview": {
+    "date": "2026-11-30",
+    "by": "self-review",
+    "open": []
+  }
+}
