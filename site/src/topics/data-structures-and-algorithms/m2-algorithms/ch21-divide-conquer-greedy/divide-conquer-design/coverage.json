@@ -1,0 +1,64 @@
+{
+  "topic": "dsa.divide-conquer-design",
+  "syllabus": [
+    {
+      "clause": "split, solve, combine",
+      "at": [
+        { "step": "Merge sort splits the sixteen-key deck down to single elements, then merges back up. Each level’s merges together cost close to sixteen comparisons — the combine step does real work." },
+        { "step": "Binary search applies the same shape to the twelve-element array: split the range, recurse on the one half that can hold the target, and combine is just returning what that half found — one comparison, not a merge." }
+      ]
+    },
+    {
+      "clause": "merge sort and binary search as the template",
+      "at": [
+        { "step": "Two algorithms you already know, both splitting their input in half before doing anything else — merge sort’s 16-key deck, binary search’s 12-element array." },
+        { "step": "Merge sort splits the sixteen-key deck down to single elements, then merges back up. Each level’s merges together cost close to sixteen comparisons — the combine step does real work." },
+        { "step": "Binary search applies the same shape to the twelve-element array: split the range, recurse on the one half that can hold the target, and combine is just returning what that half found — one comparison, not a merge." }
+      ]
+    },
+    {
+      "clause": "reading the cost off the recurrence (Ch.1)",
+      "at": [
+        { "step": "Write each one as a recurrence and the master theorem reads its cost straight off: two T of n over two plus theta of n lands in case two, theta of n log n; T of n over two plus theta of one lands in case two as well, theta of log n." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Jeff Erickson, Algorithms, Appendix II: Solving Recurrences",
+      "items": [
+        { "item": "the standard form T(n) = aT(n/b) + f(n)", "at": [{ "step": "Write each one as a recurrence and the master theorem reads its cost straight off: two T of n over two plus theta of n lands in case two, theta of n log n; T of n over two plus theta of one lands in case two as well, theta of log n." }] },
+        { "item": "the master theorem's three cases, by comparing f(n) against n^log_b(a)", "at": [{ "step": "Write each one as a recurrence and the master theorem reads its cost straight off: two T of n over two plus theta of n lands in case two, theta of n log n; T of n over two plus theta of one lands in case two as well, theta of log n." }] }
+      ]
+    },
+    {
+      "source": "Bloch, \"Nearly All Binary Searches and Mergesorts are Broken\" (Google Research blog, 2006)",
+      "items": [
+        { "item": "the binary-search midpoint bug applies equally to mergesort and to other divide-and-conquer algorithms", "at": [{ "deep": "Into the internals" }] },
+        { "item": "the bug lay undetected in Bentley's proven-correct binary search and in the JDK's own implementation for years", "at": [{ "out": "a correctness pitfall of the overflow-safe midpoint, already covered in dsa.binary-search-invariants-boundaries and dsa.merge-sort; this refresher names the shared template, not implementation bugs" }] }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-11-30",
+    "items": [
+      { "item": "recognize the split-solve-combine shape inside an algorithm not explicitly labelled divide-and-conquer", "at": [{ "step": "Two algorithms you already know, both splitting their input in half before doing anything else — merge sort’s 16-key deck, binary search’s 12-element array." }, { "step": "Which shape best describes what both algorithms do?" }] },
+      { "item": "write an algorithm's own recurrence from its recursive calls and the cost of its combine step", "at": [{ "step": "Merge sort splits the sixteen-key deck down to single elements, then merges back up. Each level’s merges together cost close to sixteen comparisons — the combine step does real work." }, { "step": "Binary search applies the same shape to the twelve-element array: split the range, recurse on the one half that can hold the target, and combine is just returning what that half found — one comparison, not a merge." }] },
+      { "item": "apply the master theorem's three cases to read off a bound without re-deriving it by recursion tree", "at": [{ "step": "Write each one as a recurrence and the master theorem reads its cost straight off: two T of n over two plus theta of n lands in case two, theta of n log n; T of n over two plus theta of one lands in case two as well, theta of log n." }] },
+      { "item": "know that the combine step's cost, not the recursion depth, is usually what separates two divide-and-conquer recurrences of the same depth", "at": [{ "step": "Both trees are exactly four levels deep on these sizes — and one totals forty-eight comparisons while the other totals four. Same depth, because the combine step is what you pay for, not the depth." }] },
+      { "item": "know the master theorem's limits (constant a, b; a polynomial-ish f(n); only three named cases) and that Akra–Bazzi generalizes it to unequal-size recursive calls", "at": [{ "deep": "The frontier" }] },
+      { "item": "know further divide-and-conquer algorithms beyond the two shown here: closest pair of points, Karatsuba and Strassen, FFT-based convolution", "at": [{ "deep": "Into the internals" }] },
+      { "item": "know that the master theorem and merge sort/binary search's recurrences are not new claims here, but reapplications of already-verified analyses", "at": [{ "out": "a sourcing note about this refresher's own method, not a content item to teach" }] },
+      { "item": "distinguish divide-and-conquer from plain recursion without a combine step (e.g. a tail-recursive loop), since combine is what makes the recurrence's f(n) term nonzero", "at": [{ "step": "Merge sort splits the sixteen-key deck down to single elements, then merges back up. Each level’s merges together cost close to sixteen comparisons — the combine step does real work." }] },
+      { "item": "know that the master theorem requires a and b constant and f(n) comparable to a polynomial, and does not apply when the recursive calls are unequal in size", "at": [{ "deep": "The frontier" }] },
+      { "item": "connect divide-and-conquer's exchange-free optimality (merge sort is simply correct by induction on the merge) against the next topic's greedy algorithms, which need a proof of optimality (exchange argument) rather than getting it for free", "at": [{ "step": "One template, two algorithms you already had, and a recurrence read off a theorem instead of re-derived. The other habit this chapter names does not shrink the problem at all." }] },
+      { "item": "recognize that a shared implementation detail (the midpoint computation) can be a shared bug across every divide-and-conquer algorithm that computes one, independent of which algorithm it is", "at": [{ "deep": "Into the internals" }] }
+    ]
+  },
+  "gapReview": {
+    "date": "2026-11-30",
+    "by": "self-review",
+    "open": []
+  }
+}
