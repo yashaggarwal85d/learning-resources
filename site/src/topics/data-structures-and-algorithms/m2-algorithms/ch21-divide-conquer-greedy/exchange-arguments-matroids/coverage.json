@@ -1,0 +1,142 @@
+{
+  "topic": "dsa.exchange-arguments-matroids",
+  "syllabus": [
+    {
+      "clause": "proving a greedy choice safe by exchange",
+      "at": [
+        { "step": "What makes Kruskal's greedy choice always safe, when the flow's greedy choice got stuck?" },
+        { "step": "Kruskal's own safety proof, the cut property, restated as a general technique: swap any optimal solution's edges for the greedy ones, one at a time, without ever losing value." }
+      ]
+    },
+    {
+      "clause": "matroids as exactly the structures where greedy is optimal",
+      "at": [
+        { "step": "A matroid: a ground set, an independence family closed under taking subsets, and the exchange property between independent sets of different sizes." },
+        { "step": "The graphic matroid: edge sets with no cycle are independent, a basis is a spanning tree — exactly Kruskal's own cycle test, relabelled." },
+        { "step": "On any matroid, for any weight function, sorting by weight and keeping what stays independent returns an optimal basis — proved once, by the same exchange argument, never proved again per problem." }
+      ]
+    },
+    {
+      "clause": "counter-examples where greedy fails (coin systems, 0/1 knapsack)",
+      "at": [
+        { "step": "A cashier who always hands over the largest coin that still fits — is 'take the biggest that fits' guaranteed optimal for every coin system?" },
+        { "step": "Coins {1, 3, 4}, six cents owed: greedy takes four, one, one — three coins — where three plus three pays it in two." },
+        { "step": "A ten-unit knapsack and three items by value-per-weight: the best-ratio item alone is worth thirty; skipping it for the other two is worth forty-two." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Jeff Erickson, Algorithms, Lecture 8: Matroids (UIUC CS 473, Fall 2013)",
+      "items": [
+        {
+          "item": "The three matroid axioms (non-emptiness, heredity, exchange)",
+          "at": [{ "step": "A matroid: a ground set, an independence family closed under taking subsets, and the exchange property between independent sets of different sizes." }]
+        },
+        {
+          "item": "The graphic matroid, stated as exactly Kruskal's own independent sets (acyclic edge subsets)",
+          "at": [{ "step": "The graphic matroid: edge sets with no cycle are independent, a basis is a spanning tree — exactly Kruskal's own cycle test, relabelled." }]
+        },
+        {
+          "item": "GREEDYBASIS and Theorem 1 with its exchange-argument proof",
+          "at": [
+            { "step": "On any matroid, for any weight function, sorting by weight and keeping what stays independent returns an optimal basis — proved once, by the same exchange argument, never proved again per problem." },
+            { "deep": "Into the internals" }
+          ]
+        },
+        {
+          "item": "Theorem 2 (the converse: without the exchange property, greedy can be made to fail)",
+          "at": [{ "deep": "In production" }]
+        },
+        {
+          "item": "Other matroid examples named in the source (uniform matroid, cographic matroid, matching matroid, disjoint-path matroid)",
+          "at": [{ "out": "Breadth beyond this topic's scope: only the graphic matroid is needed to certify Kruskal; the others are a different lecture's worth of examples and are not named even in post-notes." }]
+        },
+        {
+          "item": "The scheduling-with-deadlines matroid (Section 8.2 of the source)",
+          "at": [{ "out": "A second full worked matroid-optimization example beyond this topic's scope; the topic needs only one worked matroid (graphic) to make its point about Kruskal, and covers the \"what matroids are good for beyond MSTs\" question only by naming matroid intersection in the frontier." }]
+        }
+      ]
+    },
+    {
+      "source": "Andreas Klappenecker, \"Giving Change: An Example of a Greedy Algorithm\" (Texas A&M CSCE 411, lecture slides)",
+      "items": [
+        {
+          "item": "The coin system {1, 3, 4}, target 6, with greedy's own output (4+1+1, 3 coins) stated explicitly",
+          "at": [{ "step": "Coins {1, 3, 4}, six cents owed: greedy takes four, one, one — three coins — where three plus three pays it in two." }]
+        },
+        {
+          "item": "The general statement that greedy fails on this coin system \"in general,\" not just for one target",
+          "at": [{ "deep": "In production" }]
+        },
+        {
+          "item": "The named \"greedy-choice property\" (an optimal solution exists starting with the greedy choice) and \"optimal substructure\"",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "The canonical-coin-system case (v = {5, 2, 1}), where this same greedy rule is proved optimal by a direct argument",
+          "at": [{ "out": "A positive (greedy succeeds) example from the same source; this topic's coin step only needs the negative case, since the positive case does not illustrate what a matroid buys you that a case-by-case proof doesn't." }]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-11-30",
+    "items": [
+      {
+        "item": "A matroid's three axioms: non-emptiness, heredity (downward closure), and the exchange property between independent sets of unequal size",
+        "at": [{ "step": "A matroid: a ground set, an independence family closed under taking subsets, and the exchange property between independent sets of different sizes." }]
+      },
+      {
+        "item": "Every basis of a matroid has the same cardinality — a direct consequence of the exchange property",
+        "at": [{ "deep": "Into the internals" }]
+      },
+      {
+        "item": "The graphic matroid's independent sets are exactly the acyclic edge subsets, and its bases are exactly the spanning trees",
+        "at": [{ "step": "The graphic matroid: edge sets with no cycle are independent, a basis is a spanning tree — exactly Kruskal's own cycle test, relabelled." }]
+      },
+      {
+        "item": "GREEDYBASIS (sort by weight, keep what stays independent) is the single algorithm underlying both minimum and maximum spanning tree constructions, differing only in sort order",
+        "at": [{ "deep": "Into the internals" }]
+      },
+      {
+        "item": "The exchange-argument proof technique: take any optimal solution, show it can be transformed into the greedy one by a sequence of swaps that never decrease (or increase, for minimization) the total weight, then conclude by induction",
+        "at": [{ "step": "Kruskal's own safety proof, the cut property, restated as a general technique: swap any optimal solution's edges for the greedy ones, one at a time, without ever losing value." }]
+      },
+      {
+        "item": "The cut property (every lightest edge crossing a cut is safe) is itself an instance of the exchange argument, not a separate proof technique",
+        "at": [{ "step": "Kruskal's own safety proof, the cut property, restated as a general technique: swap any optimal solution's edges for the greedy ones, one at a time, without ever losing value." }]
+      },
+      {
+        "item": "A subset system without the exchange property is not automatically safe for greedy: an adversarial weight function can always be built that defeats it (Theorem 2)",
+        "at": [{ "deep": "In production" }]
+      },
+      {
+        "item": "Coin-change's \"stays under budget\" sets are not a matroid in general: maximal independent sets can have different sizes, directly violating the equal-basis-size consequence of the exchange property",
+        "at": [{ "step": "Coins {1, 3, 4}, six cents owed: greedy takes four, one, one — three coins — where three plus three pays it in two." }]
+      },
+      {
+        "item": "0/1 knapsack's \"feasible item sets\" are not a matroid: unlike an edge set, which composes structurally, a feasible set's only relevant property is its total weight, so no exchange property can hold in general",
+        "at": [{ "step": "A ten-unit knapsack and three items by value-per-weight: the best-ratio item alone is worth thirty; skipping it for the other two is worth forty-two." }]
+      },
+      {
+        "item": "0/1 knapsack's lack of matroid structure is exactly why it needs a different algorithmic idea (dynamic programming, pseudo-polynomial in the weight), not why it is unsolvable",
+        "at": [{ "deep": "Where this goes next" }]
+      },
+      {
+        "item": "A matroid is a combinatorial generalization of linear independence (Whitney, 1935); the linear matroid's bases are literally bases of the spanned vector space",
+        "at": [{ "deep": "Into the internals" }]
+      },
+      {
+        "item": "The general theorem (greedy is optimal on any matroid, for any weights) was proved independently of any single application — Rado (1942) and Edmonds (1971) are its origin, cited but not re-proved here beyond the graphic-matroid case",
+        "at": [{ "deep": "The frontier" }]
+      }
+    ]
+  },
+  "gapReview": {
+    "date": "2026-11-30",
+    "by": "self-review",
+    "open": []
+  }
+}

@@ -1,0 +1,4 @@
+- **A set and a subset**: a collection of distinct elements, and a smaller collection drawn entirely from it. *Where you meet it:* independent sets, ground sets and subset systems are the whole vocabulary of this topic.
+- **Independence (everyday sense)**: no element in the collection is forced or determined by the others. *Where you meet it:* a matroid's "independent set" is this same idea, made precise for edges, coins or items instead of facts.
+- **Induction as a proof technique**: show a base case, then show one step always preserves the property, and conclude it holds everywhere. *Where you meet it:* the exchange argument proves optimality by inducting on the number of swaps needed to match the greedy solution.
+- **A weight function**: a number assigned to each element of a set, such as an edge's length or a coin's value. *Where you meet it:* every greedy rule this topic studies sorts elements by their weight before making a choice.
