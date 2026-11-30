@@ -1,0 +1,445 @@
+{
+ "topic": "dsa.lru-caches",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "738b66a8d73d3359",
+   "takes": [
+    "3aa122a91cd77d9ddecf",
+    "106f4eb81bf25b4e118f",
+    "dc4906772bd98cf4e30b"
+   ],
+   "duration": 25.417,
+   "lines": [
+    {
+     "text": "Picture a small cache, every slot already holding something.",
+     "start": 0.15,
+     "end": 4.374
+    },
+    {
+     "text": "A fresh request arrives for something not yet inside, and the cache has to let one entry go before it can take the new one.",
+     "start": 5.194,
+     "end": 13.37
+    },
+    {
+     "text": "Stamp every entry with the moment it was last touched and finding the stalest one means checking every stamp \u2014 exactly the work a cache exists to avoid.",
+     "start": 14.19,
+     "end": 25.067
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A fresh request arrives for something not yet inside, and the cache has to let one entry go before it can take the new one.",
+     "said": "cache",
+     "heard": "cash"
+    }
+   ]
+  },
+  "02": {
+   "hash": "a214b17ded3d01d7",
+   "takes": [
+    "7bf437ab55d4a78a0f72",
+    "e71e394517903588c6ee",
+    "d9bd733de5ca510f9281"
+   ],
+   "duration": 31.141,
+   "lines": [
+    {
+     "text": "Split the job in two. One structure answers where is this, instantly; the other answers which one is oldest, instantly.",
+     "start": 0.15,
+     "end": 8.394
+    },
+    {
+     "text": "Neither does the other's job well on its own \u2014 a lookup table has no sense of order, and an ordered chain can't be searched quickly by key.",
+     "start": 9.214,
+     "end": 18.742
+    },
+    {
+     "text": "Put them together and a single lookup hands back not just a value, but a direct handle into the ordered chain, ready to move without searching for it.",
+     "start": 19.562,
+     "end": 30.791
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.07407407407407407,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Neither does the other's job well on its own \u2014 a lookup table has no sense of order, and an ordered chain can't be searched quickly by key.",
+     "said": "lookup",
+     "heard": "look up"
+    }
+   ]
+  },
+  "03": {
+   "hash": "8f3e3b22379e2377",
+   "takes": [
+    "084fd60ea5ce28351177",
+    "9d7a21d8738e90f1f8af"
+   ],
+   "duration": 20.824,
+   "lines": [
+    {
+     "text": "Here's the trap. Reading a value out of the cache feels like it should leave everything else untouched.",
+     "start": 0.15,
+     "end": 6.567
+    },
+    {
+     "text": "But if the cache only remembers order from writes, a value that gets read constantly and never rewritten would look exactly as old as one nobody has touched in ages.",
+     "start": 7.387,
+     "end": 20.474
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 138,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But if the cache only remembers order from writes, a value that gets read constantly and never rewritten would look exactly as old as one nobody has touched in ages.",
+     "said": "cache",
+     "heard": "cash"
+    },
+    {
+     "line": "But if the cache only remembers order from writes, a value that gets read constantly and never rewritten would look exactly as old as one nobody has touched in ages.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "03a": {
+   "hash": "a9f05f4f5cc52d17",
+   "takes": [
+    "c920c2855bfbf912823a",
+    "e158438b6933a3172efd"
+   ],
+   "duration": 16.308,
+   "lines": [
+    {
+     "text": "It has to move \u2014 a plain lookup quietly becomes an update to the ordering structure.",
+     "start": 0.15,
+     "end": 6.371
+    },
+    {
+     "text": "That is the uncomfortable part: the busiest operation in the whole system is also the one doing bookkeeping work on every single call.",
+     "start": 6.791,
+     "end": 15.958
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f3d499bdcdd97bc7",
+   "takes": [
+    "cb8850f99c4c51ce8412",
+    "1542cc86a361a37dbabc",
+    "310a3b472cfdcffa6cd4"
+   ],
+   "duration": 31.413,
+   "lines": [
+    {
+     "text": "Run that bookkeeping on a cache with a hundred slots, then again on one with tens of thousands, and count exactly how many internal links get rewritten each time.",
+     "start": 0.15,
+     "end": 11.964
+    },
+    {
+     "text": "The count doesn't move. Whatever the cache's size, touching one entry only ever touches its two immediate neighbours.",
+     "start": 12.784,
+     "end": 21.071
+    },
+    {
+     "text": "That's the entire payoff of pairing the two structures: a handle straight to the right spot means nothing downstream of it has to shift.",
+     "start": 21.891,
+     "end": 31.063
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The count doesn't move. Whatever the cache's size, touching one entry only ever touches its two immediate neighbours.",
+     "said": "neighbours",
+     "heard": "neighbors"
+    }
+   ]
+  },
+  "05": {
+   "hash": "2ae11eb7c8f010e6",
+   "takes": [
+    "547df27be1c6a0c44986",
+    "c402de1cafb5baca5c5c"
+   ],
+   "duration": 19.013,
+   "lines": [
+    {
+     "text": "Now watch a short sequence of requests land on a cache that can only hold a few things at once.",
+     "start": 0.15,
+     "end": 6.456
+    },
+    {
+     "text": "Some keys repeat. Follow one of them closely: does it survive long enough to still be sitting there the second time it's asked for, or has something already pushed it out?",
+     "start": 7.276,
+     "end": 18.663
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "6e229913f24658eb",
+   "takes": [
+    "b4a5801566bb8ffb7cd0",
+    "2b3e7648e6ea328515fb",
+    "1951e4b4590f3e0cb461"
+   ],
+   "duration": 22.79,
+   "lines": [
+    {
+     "text": "Suppose every thread touching this cache has to grab the same lock just to slide one entry to the front.",
+     "start": 0.15,
+     "end": 7.302
+    },
+    {
+     "text": "At that point the ordering structure, not the actual lookup, becomes the bottleneck.",
+     "start": 8.122,
+     "end": 13.971
+    },
+    {
+     "text": "What if the cache gave up remembering the exact order altogether, and settled for something rougher but far cheaper to update?",
+     "start": 14.791,
+     "end": 22.44
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "What if the cache gave up remembering the exact order altogether, and settled for something rougher but far cheaper to update?",
+     "said": "cache",
+     "heard": "cash"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "979cf9aba676180b",
+   "takes": [
+    "e4f7c67365259ccbc141",
+    "3e53a12146b52faef09c"
+   ],
+   "duration": 13.907,
+   "lines": [
+    {
+     "text": "Approximate the order instead of keeping it exact.",
+     "start": 0.15,
+     "end": 3.773
+    },
+    {
+     "text": "Give up knowing precisely which of several recently touched entries came last, and in exchange make the per-touch cost almost disappear.",
+     "start": 4.193,
+     "end": 13.557
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "76a6202ec1391ecf",
+   "takes": [
+    "76d5e8ef9bd2a45cda05",
+    "527bc8fa754334dc40e0",
+    "83652a6618a65635ada7"
+   ],
+   "duration": 39.872,
+   "lines": [
+    {
+     "text": "Here's the rougher version: one flag per entry, flipped on whenever it's touched, and a single pointer that sweeps around all the entries in a fixed circle.",
+     "start": 0.15,
+     "end": 10.229
+    },
+    {
+     "text": "A touch costs nothing more than flipping that one flag. Choosing a victim means the sweeping pointer walking forward, turning off any flag it finds lit, until it lands on one already dark.",
+     "start": 11.049,
+     "end": 24.546
+    },
+    {
+     "text": "Run it on the very same request sequence as the exact version, and the two throw out almost the same entries \u2014 the rough version loses almost nothing here, for a touch that costs far less.",
+     "start": 25.366,
+     "end": 39.522
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "2133a5eae432b65c",
+   "takes": [
+    "a8d91baee212c13743eb",
+    "b9c4d2758f5aa4040a32",
+    "3f41a8d73c36147ad633"
+   ],
+   "duration": 29.777,
+   "lines": [
+    {
+     "text": "Now imagine something unusual passes through: a one-time job that reads a huge run of entries, each exactly once, far more than the cache could ever hold.",
+     "start": 0.15,
+     "end": 11.774
+    },
+    {
+     "text": "From the cache's point of view, every one of those reads looks identical to a normal, meaningful touch.",
+     "start": 12.594,
+     "end": 19.252
+    },
+    {
+     "text": "So does the stuff that was genuinely popular before that job started survive it, or does the job itself count as the most recent activity everywhere?",
+     "start": 20.072,
+     "end": 29.427
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now imagine something unusual passes through: a one-time job that reads a huge run of entries, each exactly once, far more than the cache could ever hold.",
+     "said": "cache",
+     "heard": "cash"
+    },
+    {
+     "line": "From the cache's point of view, every one of those reads looks identical to a normal, meaningful touch.",
+     "said": "caches",
+     "heard": "cautious"
+    }
+   ]
+  },
+  "08a": {
+   "hash": "ee161e3bd9bc6c64",
+   "takes": [
+    "5b61c0b77dee8e17be9b",
+    "ed98c91edc407ac62a68"
+   ],
+   "duration": 18.74,
+   "lines": [
+    {
+     "text": "It gets pushed out \u2014 a rule built only on recency has no way to tell 'used once by something huge' apart from 'used constantly.'",
+     "start": 0.15,
+     "end": 10.348
+    },
+    {
+     "text": "Both look like the newest touch at the moment they happen, and that's all a purely recency-based rule can see.",
+     "start": 10.768,
+     "end": 18.39
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Both look like the newest touch at the moment they happen, and that's all a purely recency-based rule can see.",
+     "said": "rule",
+     "heard": "role"
+    }
+   ]
+  },
+  "09": {
+   "hash": "7e9d84b2db00be55",
+   "takes": [
+    "a7ca0b24451656192f68",
+    "c3434eac52f69c3a7e93",
+    "1eb4bd79ca819190a59f"
+   ],
+   "duration": 39.845,
+   "lines": [
+    {
+     "text": "Measure the hit rate right after that huge one-time job finishes, and compare it to the same short window with no such job beforehand.",
+     "start": 0.15,
+     "end": 9.646
+    },
+    {
+     "text": "Under the exact ordering version and under the rough, flag-based version alike, that rate drops hard, right after the intrusion \u2014 the popular stuff really is gone.",
+     "start": 10.466,
+     "end": 22.766
+    },
+    {
+     "text": "A third approach gives up tracking order at all, just a timestamp and a few random guesses at eviction time, and it does a little worse still on ordinary traffic \u2014 the price of carrying almost no structure whatsoever.",
+     "start": 23.586,
+     "end": 39.495
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "7c0a46406d203893",
+   "takes": [
+    "3dbc798ac4650dbd23a5",
+    "3c4d1f4e38a755723312",
+    "c4c0ffe605d2872a77fc"
+   ],
+   "duration": 32.832,
+   "lines": [
+    {
+     "text": "Pulling the three apart: pairing a lookup table with an ordered chain gives an exact answer, at the cost of touching that chain on every single read.",
+     "start": 0.15,
+     "end": 10.979
+    },
+    {
+     "text": "Swapping in a flag and a sweeping pointer keeps nearly the same accuracy while making that per-read cost almost disappear.",
+     "start": 11.799,
+     "end": 19.367
+    },
+    {
+     "text": "But notice what none of them solved: a single oversized, one-time pass still wrecks either approach, because both are built entirely out of recency and nothing else.",
+     "start": 20.187,
+     "end": 32.482
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
