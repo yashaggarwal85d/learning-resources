@@ -1,0 +1,49 @@
+{
+  "topic": "dsa.edit-distance-lcs",
+  "expert": {
+    "by": "self-review",
+    "date": "2026-11-30",
+    "items": [
+      {
+        "item": "The Wagner-Fischer table is a prefix-pair state: d[i,j] is the cost to turn the first i characters of one string into the first j characters of the other, with base cases d[i,0]=i and d[0,j]=j (deleting/inserting the whole prefix).",
+        "at": { "topic": "Levenshtein distance (Wikipedia)", "domain": "edit-distance-lcs-sources", "quote": "d[i, 0] := i" }
+      },
+      {
+        "item": "The transition is a min of three: delete (d[i-1,j]+1), insert (d[i,j-1]+1), match-or-substitute (d[i-1,j-1]+cost) — the same three-way choice LCS's own recurrence specializes when only match/skip-one-side are allowed.",
+        "at": { "topic": "Levenshtein distance (Wikipedia)", "domain": "edit-distance-lcs-sources", "quote": "d[i, j] := minimum(" }
+      },
+      {
+        "item": "LCS and (insert/delete-only) edit distance are the same table read differently: edit distance without substitution equals n+m-2|LCS|, so LCS's max-of-two recurrence and edit distance's min-of-three recurrence are two readings of one state shape, not two algorithms.",
+        "at": { "step": "State: one two-index table, read as a maximum (how much survives) or a minimum (how much is spent)." }
+      },
+      {
+        "item": "Hirschberg's trick needs the table only in one direction at a time: a forward half-table from one end and a backward half-table from the other, each computed with only two live rows, meeting at a provably optimal split column — the recursion halves the problem without ever materializing the full O(nm) table.",
+        "at": { "topic": "A Linear Space Algorithm for Computing Maximal Common Subsequences (Hirschberg, 1975)", "domain": "edit-distance-lcs-sources", "quote": "THEOREM. For 0 < i < m, M(i) = L(m, n)." }
+      },
+      {
+        "item": "Hirschberg's algorithm pays nothing in asymptotic time for the space cut: Algorithm C is still O(mn) time (shown by solving a recurrence on the split sizes) and O(m+n) space, not a time/space trade.",
+        "at": { "step": "Reconstruction in linear space: split the table in half, from both ends, and recurse." }
+      },
+      {
+        "item": "A banded table is sound exactly when the true distance is already known to be at most k: only cells within k of the main diagonal can ever be read by the optimal path, so the band can be computed in O(k·min(m,n)) time without touching the rest of the table — but with no such bound, the band can miss the optimal path and silently return a wrong, too-large answer.",
+        "at": { "step": "Banded: only a stripe is filled — sound when the answer is bounded in advance, silently wrong when it isn't." }
+      },
+      {
+        "item": "Myers' bit-parallel algorithm doesn't change the DP's recurrence or its asymptotic O(nm) time in the worst case — it changes the constant by packing an entire column's vertical deltas (+1/0/-1 relative to the row above) into two machine words (Pv, Mv) and updating a whole column with a fixed handful of word-wide bitwise ops, giving O(nm/w) time, independent of k.",
+        "at": { "topic": "A Fast Bit-Vector Algorithm for Approximate String Matching (Myers, 1999)", "domain": "edit-distance-lcs-sources", "quote": "In C, the operation u is bitwise-or, & is bitwise-and" }
+      },
+      {
+        "item": "Myers' speed-up is an engineering answer, not an asymptotic one in the fixed-k sense the earlier Ukkonen/Landau-Vishkin line chased: it is explicitly k-independent, which is why it wins specifically when k is not small enough for the O(kn) family to dominate.",
+        "at": { "topic": "A Fast Bit-Vector Algorithm for Approximate String Matching (Myers, 1999)", "domain": "edit-distance-lcs-sources", "quote": "Thus, the algorithm's performance is independent of k" }
+      },
+      {
+        "item": "Four Russians / Masek-Paterson-style table lookups speed up the same DP by a log factor using precomputed blocks, a different lever from both banding (restricting which cells are computed) and bit-packing (shrinking the per-cell cost) — out of scope here, named only as the frontier.",
+        "at": { "out": "a distinct sub-quadratic speed-up lever (block lookup tables), not built in this topic's examples; mentioned in post-notes as the frontier beyond what this topic computes" }
+      },
+      {
+        "item": "A practical pitfall: Hirschberg's own 1975 split theorem is for longest common subsequence (a max), and needs to be re-derived as a min for edit distance (which Hirschberg's own closing paragraph does explicitly) — conflating the two forms, or assuming the split column is the same index under both readings, is a real bug class this topic's examples guard against with an independent brute-force check on both directions.",
+        "at": { "step": "Reconstruction in linear space: split the table in half, from both ends, and recurse." }
+      }
+    ]
+  }
+}
