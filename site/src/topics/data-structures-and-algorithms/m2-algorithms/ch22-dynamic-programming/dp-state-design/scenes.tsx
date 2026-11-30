@@ -22,12 +22,19 @@ const N = VALUES.length;
 const HOUSE_X = (i: number) => 68 + i * 65;
 const BOX_W = 54;
 const BOX_H = 30;
+const CHAR_W = 0.62; // JetBrains Mono's advance width, as a fraction of font size.
 
-/** A rounded box node, centered at (x, y), with a label inside. */
+/** A label's own box width: wide enough for its text at its font size, never narrower than BOX_W. */
+function boxWidth(label: string, s: number): number {
+  return Math.max(BOX_W, label.length * s * CHAR_W + 16);
+}
+
+/** A rounded box node, centered at (x, y), with a label inside, sized to fit the label. */
 function Box({ x, y, label, stroke = C.taupe, fill = C.cocoa, textColor = C.crema, s = 14, o = 1 }: { x: number; y: number; label: string; stroke?: string; fill?: string; textColor?: string; s?: number; o?: number }) {
+  const w = boxWidth(label, s);
   return (
     <g opacity={o}>
-      <rect x={x - BOX_W / 2} y={y - BOX_H / 2} width={BOX_W} height={BOX_H} rx={6} fill={fill} stroke={stroke} strokeWidth={1.4} />
+      <rect x={x - w / 2} y={y - BOX_H / 2} width={w} height={BOX_H} rx={6} fill={fill} stroke={stroke} strokeWidth={1.4} />
       <T x={x} y={y + 5} s={s} f={textColor} a="middle">
         {label}
       </T>
@@ -35,18 +42,24 @@ function Box({ x, y, label, stroke = C.taupe, fill = C.cocoa, textColor = C.crem
   );
 }
 
-/** Edge between two boxes' facing edges (never their centers), so a line never crosses a label. */
-function boxEdge(p1: Pt, p2: Pt): [Pt, Pt] {
+/** Edge between two boxes' facing edges (never their centers, and never through either label),
+ * so a line never crosses a label — each box's real half-width (from its own label) is used. */
+function boxEdge(p1: Pt, p2: Pt, w1 = BOX_W, w2 = BOX_W): [Pt, Pt] {
   const dx = p2[0] - p1[0];
   const dy = p2[1] - p1[1];
   const len = Math.hypot(dx, dy) || 1;
   const ux = dx / len;
   const uy = dy / len;
-  // Pull back along the line until it clears each box's half-height/half-width roughly.
-  const pull = Math.max(BOX_H / 2, (Math.abs(uy) > 0.1 ? BOX_H / 2 / Math.abs(uy) : BOX_W / 2));
+  const exitDist = (w: number) => {
+    const ex = Math.abs(ux) > 1e-6 ? w / 2 / Math.abs(ux) : Infinity;
+    const ey = Math.abs(uy) > 1e-6 ? BOX_H / 2 / Math.abs(uy) : Infinity;
+    return Math.min(ex, ey, len / 2);
+  };
+  const pull1 = exitDist(w1);
+  const pull2 = exitDist(w2);
   return [
-    [p1[0] + ux * Math.min(pull, len / 2), p1[1] + uy * Math.min(pull, len / 2)],
-    [p2[0] - ux * Math.min(pull, len / 2), p2[1] - uy * Math.min(pull, len / 2)],
+    [p1[0] + ux * pull1, p1[1] + uy * pull1],
+    [p2[0] - ux * pull2, p2[1] - uy * pull2],
   ];
 }
 
@@ -78,21 +91,22 @@ export function NaiveBlowup({ t }: StepCtx) {
         <Box x={ROOT[0]} y={ROOT[1]} label="best(7)" stroke={C.crema} />
         {L1.map((p, i) => (
           <g key={i}>
-            <Draw pts={boxEdge(ROOT, p)} t={t} from={1.0} to={1.3} stroke={C.taupe} w={1.4} />
+            <Draw pts={boxEdge(ROOT, p, boxWidth('best(7)', 14), boxWidth(l1Labels[i], 14))} t={t} from={1.0} to={1.3} stroke={C.taupe} w={1.4} />
             <Box x={p[0]} y={p[1]} label={l1Labels[i]} />
           </g>
         ))}
         {L2.map((p, i) => {
           const parent = i < 2 ? L1[0] : L1[1];
+          const parentLabel = i < 2 ? l1Labels[0] : l1Labels[1];
           const isRepeat = i === 0 || i === 1 || i === 2; // best(5) and both best(4) boxes
           return (
             <g key={i}>
-              <Draw pts={boxEdge(parent, p)} t={t} from={1.4} to={1.7} stroke={C.taupe} w={1.2} />
+              <Draw pts={boxEdge(parent, p, boxWidth(parentLabel, 14), boxWidth(l2Labels[i], 13))} t={t} from={1.4} to={1.7} stroke={C.taupe} w={1.2} />
               <Box
                 x={p[0]}
                 y={p[1]}
                 label={l2Labels[i]}
-                s={12}
+                s={13}
                 stroke={isRepeat ? C.caramel : C.taupe}
                 textColor={isRepeat ? C.caramel : C.latte}
                 o={isRepeat ? 1 : 0.8}
@@ -131,8 +145,11 @@ export function PredictMemoize({ t }: StepCtx) {
         <Box x={440} y={160} label="best(4)" stroke={C.caramel} textColor={C.caramel} />
         <Draw pts={[[440, 105], [440, 145]]} t={t} from={0.3} to={0.6} stroke={C.caramel} w={1.4} dash="3 3" />
       </g>
-      <T x={300} y={230} s={14} f={C.crema} a="middle" o={l}>
-        eight houses, eight distinct questions — how many need answering once?
+      <T x={300} y={222} s={14} f={C.crema} a="middle" o={l}>
+        eight houses, eight distinct questions —
+      </T>
+      <T x={300} y={244} s={14} f={C.crema} a="middle" o={l}>
+        how many need answering once?
       </T>
     </Svg>
   );
@@ -153,8 +170,8 @@ export function StateTransition({ t }: StepCtx) {
         <Box x={120} y={120} label="best(i-2)" s={12} />
         <Box x={300} y={120} label="best(i-1)" s={12} />
         <Box x={480} y={120} label="best(i)" stroke={C.caramel} textColor={C.caramel} />
-        <Draw pts={boxEdge([480, 120], [120, 120])} t={t} from={1.0} to={1.3} stroke={C.caramel} w={1.4} />
-        <Draw pts={boxEdge([480, 120], [300, 120])} t={t} from={1.0} to={1.3} stroke={C.caramel} w={1.4} />
+        <Draw pts={boxEdge([480, 120], [120, 120], boxWidth('best(i)', 14), boxWidth('best(i-2)', 12))} t={t} from={1.0} to={1.3} stroke={C.caramel} w={1.4} />
+        <Draw pts={boxEdge([480, 120], [300, 120], boxWidth('best(i)', 14), boxWidth('best(i-1)', 12))} t={t} from={1.0} to={1.3} stroke={C.caramel} w={1.4} />
       </g>
       <T x={300} y={180} s={14} f={C.crema} a="middle" o={trans}>
         best(i) = max( best(i-1), value(i) + best(i-2) )
@@ -229,8 +246,8 @@ export function MemoVsTab({ t }: StepCtx) {
         <Box x={150} y={80} label="best(7)" />
         <Box x={90} y={140} label="best(6)" />
         <Box x={210} y={140} label="best(5)" stroke={C.caramel} textColor={C.caramel} />
-        <Draw pts={boxEdge([150, 80], [90, 140])} t={t} from={0.3} to={0.6} stroke={C.taupe} w={1.2} />
-        <Draw pts={boxEdge([150, 80], [210, 140])} t={t} from={0.3} to={0.6} stroke={C.taupe} w={1.2} />
+        <Draw pts={boxEdge([150, 80], [90, 140], boxWidth('best(7)', 14), boxWidth('best(6)', 14))} t={t} from={0.3} to={0.6} stroke={C.taupe} w={1.2} />
+        <Draw pts={boxEdge([150, 80], [210, 140], boxWidth('best(7)', 14), boxWidth('best(5)', 14))} t={t} from={0.3} to={0.6} stroke={C.taupe} w={1.2} />
         <T x={210} y={175} s={11} f={C.caramel} a="middle">
           cache hit
         </T>
@@ -243,8 +260,11 @@ export function MemoVsTab({ t }: StepCtx) {
           <Box key={i} x={340 + i * 72} y={140} label={String(v)} stroke={C.latte} />
         ))}
       </g>
-      <T x={300} y={230} s={14} f={C.crema} a="middle" o={easeOut(seg(t, 1.6, 2.1))}>
-        no call stack on the right; the full order had to be fixed first
+      <T x={300} y={222} s={14} f={C.crema} a="middle" o={easeOut(seg(t, 1.6, 2.1))}>
+        no call stack on the right —
+      </T>
+      <T x={300} y={244} s={14} f={C.crema} a="middle" o={easeOut(seg(t, 1.6, 2.1))}>
+        the full order had to be fixed first
       </T>
     </Svg>
   );
@@ -318,7 +338,7 @@ export function Reconstruction({ t }: StepCtx) {
           <g key={i} opacity={table}>
             <Box x={HOUSE_X(i)} y={110} label={String(TABLE[i])} stroke={settled ? (chosen ? C.caramel : C.taupe) : C.mocha} textColor={settled ? (chosen ? C.caramel : C.latte) : C.taupe} />
             <T x={HOUSE_X(i)} y={145} s={11} f={chosen && settled ? C.caramel : C.taupe} a="middle">
-              {chosen && settled ? 'taken' : 'skipped'}
+              {chosen && settled ? 'taken' : '·'}
             </T>
           </g>
         );
@@ -344,27 +364,30 @@ export function Recap({ t }: StepCtx) {
     ['state', 'which subproblem'],
     ['transition', 'how it reads smaller states'],
     ['base case', 'where it stops'],
-    ['evaluation order', 'what keeps it all already true'],
+    ['evaluation order', 'what keeps that true'],
   ];
   const opac = [l1, l2, l3, l4];
   return (
-    <Svg label="State, transition, base case, evaluation order — four decisions, answered differently on every table in this chapter" h={300}>
+    <Svg label="State, transition, base case, evaluation order — four decisions, answered differently on every table in this chapter" h={320}>
       {rows.map(([k, v], i) => (
         <g key={k} opacity={opac[i]}>
-          <T x={80} y={60 + i * 42} s={14} f={C.caramel} w={600}>
+          <T x={80} y={55 + i * 62} s={14} f={C.caramel} w={600}>
             {k}
           </T>
-          <T x={250} y={60 + i * 42} s={13} f={C.latte}>
+          <T x={80} y={78 + i * 62} s={13} f={C.latte} w={600}>
             {v}
           </T>
         </g>
       ))}
       <g opacity={preview}>
         {Array.from({ length: 3 }).map((_, r) =>
-          Array.from({ length: 4 }).map((_, c) => <rect key={`${r}-${c}`} x={420 + c * 20} y={230 + r * 20} width={16} height={16} fill="none" stroke={C.mocha} strokeWidth={1} />),
+          Array.from({ length: 4 }).map((_, c) => <rect key={`${r}-${c}`} x={420 + c * 20} y={240 + r * 20} width={16} height={16} fill="none" stroke={C.mocha} strokeWidth={1} />),
         )}
-        <T x={480} y={210} s={11} f={C.taupe} a="middle">
-          next: a table over a sequence and a capacity
+        <T x={480} y={208} s={11} f={C.taupe} a="middle">
+          next: a table over a
+        </T>
+        <T x={480} y={236} s={11} f={C.taupe} a="middle">
+          sequence and a capacity
         </T>
       </g>
     </Svg>

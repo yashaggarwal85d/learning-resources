@@ -69,8 +69,6 @@ thought:** she names what makes this recursion a DP recursion rather than just a
 overlapping subproblems (the same `best(i)` gets asked for by both `best(i+1)` and `best(i+2)`)
 and optimal substructure (the best total overall is built only from best totals of smaller
 prefixes, never from a non-optimal one).
-**Takeaway:** "Four decisions make a DP recursion: a state, its transition, a base case, and an
-evaluation order." (17 words)
 
 ### 4 · FillTable — `FillTable`
 **Title:** "Filled left to right, each cell reads only the two cells already behind it."
@@ -82,6 +80,8 @@ in bright. **Narrator's line of thought:** evaluation order is the fourth decisi
 explicitly as the reason bottom-up needs no recursion at all once the order is fixed.
 **Body:** "Every cell's value is settled before anything that needs it is computed — that's what
 'evaluation order' means in practice."
+**Takeaway:** "Four decisions make a DP recursion: a state, its transition, a base case, and an
+evaluation order." (17 words)
 
 ### 5 · MemoVsTab — `MemoVsTab`
 **Title:** "Same recurrence, read from both ends: cache it going down, or fill it coming up."

@@ -44,7 +44,6 @@ const reel: Reel = {
       body: <>A DP recursion needs four decisions: what a state means, how its answer reads off smaller states, where recursion stops, and what order makes that always already computed.</>,
       duration: 5,
       fig: 'StateTransition',
-      takeaway: 'Four decisions make a DP recursion: a state, its transition, a base case, and an evaluation order.',
       Visual: S.StateTransition,
     },
     {
@@ -52,6 +51,7 @@ const reel: Reel = {
       body: <>Every cell's value is settled before anything that needs it is computed — that's what "evaluation order" means in practice.</>,
       duration: 4.5,
       fig: 'FillTable',
+      takeaway: 'Four decisions make a DP recursion: a state, its transition, a base case, and an evaluation order.',
       Visual: S.FillTable,
     },
     {
