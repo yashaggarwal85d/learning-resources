@@ -1,0 +1,67 @@
+{
+  "topic": "dsa.knapsack-coin-change",
+  "steps": [
+    {
+      "lines": [
+        "This is the exact instance from two topics ago. Three items, one capacity, and a greedy rule that stopped at thirty.",
+        "Watch what a table that tracks every possible capacity, not just a sorted order, reaches instead."
+      ]
+    },
+    {
+      "lines": [
+        "Before you answer, think about what the state of this table actually ranges over. Not a prefix of a sorted list — every amount of capacity, for every number of items considered."
+      ],
+      "answer": [
+        "Yes. The table is every reachable combination of items considered and capacity used, computed once each. For three items that's a handful of cells; the same shape scales to thousands without re-deriving anything."
+      ]
+    },
+    {
+      "lines": [
+        "Name the state: how many items have been considered, and how much capacity has been used so far.",
+        "The transition: skip this item and carry the row above forward unchanged, or take it and read the row above at a smaller capacity, plus this item's own value.",
+        "Two numbers in the state instead of one. Same discipline, new shape."
+      ]
+    },
+    {
+      "lines": [
+        "Fill every cell, and the very last one reads forty-two.",
+        "Trace it back and it's items two and three together — the same forty-two a full check over every possible subset agrees with."
+      ]
+    },
+    {
+      "lines": [
+        "This table rolls down to one row, the same way last topic's did. The one line that matters is which direction the capacity loop walks.",
+        "Right now it walks backward. Before you answer, think about what changes if it walked forward instead, with every other line left exactly as it is."
+      ],
+      "answer": [
+        "It becomes an entirely different algorithm. Walking forward lets a cell already updated for this item feed into a later cell for that same item — which is exactly 'take this item again.' One direction, two algorithms."
+      ]
+    },
+    {
+      "lines": [
+        "Same three items, same code, only the direction changed.",
+        "Backward reaches twenty-one, one of each item. Forward reaches twenty-four, by taking one item a second time."
+      ]
+    },
+    {
+      "lines": [
+        "Cap each item at a count instead of banning or allowing unlimited reuse, and the transition just tries every count up to that cap.",
+        "Nothing new here — unbounded knapsack with an enumeration bolted on, reaching eleven on this capacity."
+      ]
+    },
+    {
+      "lines": [
+        "Six coins of value one, three, and four. The same table answers two different questions.",
+        "Read for the fewest coins, it reaches two. Read for how many ways to make that amount, it reaches four.",
+        "Get the loop order backward, counting coin types before amounts, and this same transition quietly starts counting ordered sequences instead of combinations — nine instead of four."
+      ]
+    },
+    {
+      "lines": [
+        "Four knapsack shapes, one table, and a running time that's polynomial in the capacity's value, not in how many digits it takes to write that value down.",
+        "That's the whole reason an algorithm this fast doesn't contradict knapsack being NP-hard — the full proof is two chapters away.",
+        "The next table leaves one sequence behind entirely, and lines up two sequences against each other instead."
+      ]
+    }
+  ]
+}
