@@ -1,0 +1,45 @@
+{
+  "topic": "dsa.dp-state-design",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-11-30",
+    "items": [
+      {
+        "item": "Overlapping subproblems: naive recursion on a problem whose subproblems recur (Fibonacci's F(n-1) and F(n-2) both eventually call F(n-2) again) re-solves the same subproblem exponentially many times, which is exactly what memoization fixes"
+      },
+      {
+        "item": "Optimal substructure: an optimal solution to the whole problem is built from optimal solutions to its subproblems, stated explicitly as the justification for the shortest-path recurrence (\"by optimal substructure\")"
+      },
+      {
+        "item": "The state/transition/base-case/evaluation-order discipline: a state indexes a subproblem, a transition expresses its answer in terms of smaller states' answers, a base case stops the recursion, and an evaluation order (a topological sort of the subproblem dependency DAG) guarantees every state's dependencies are ready before it is computed"
+      },
+      {
+        "item": "Memoization (top-down recursion plus a cache, explicit via an array or implicit via a dictionary) versus tabulation (bottom-up, filling the table in evaluation order) compute identically but trade recursion overhead and stack depth against needing the full evaluation order decided up front"
+      },
+      {
+        "item": "Rolling arrays: when a transition's dependency window is bounded (Fibonacci only ever needs the last two values), the table can be collapsed to O(window) space instead of O(n), at the cost of losing cheap access to earlier rows"
+      },
+      {
+        "item": "Reconstructing the argmax path: storing, alongside each state's optimal value, which transition (which earlier state, which choice) achieved it, then walking that choice backward from the final state to recover an actual optimal solution, not just its value"
+      },
+      {
+        "item": "\"Guessing\": the general DP design move of enumerating a small (polynomial) number of candidates for an unknown piece of the solution (e.g. the last edge of a shortest path) and taking the best — turning a recursive formulation into an actual transition"
+      },
+      {
+        "item": "A memoized recursion can take infinite time or give a wrong answer if the subproblem dependency graph has a cycle (shortest paths with a negative cycle); DP's correctness depends on the dependency structure being acyclic, which evaluation order exploits"
+      },
+      {
+        "item": "DP is not a fixed algorithm but a design discipline applied per-problem: time complexity is (number of distinct subproblems) × (time per subproblem, i.e. per transition), the first general complexity argument the chapter's later topics all reuse"
+      },
+      {
+        "item": "The term \"dynamic programming\" itself has nothing to do with programming in the software sense or with mathematical optimization's broader meaning of \"programming\" (linear programming) — Bellman chose the name for bureaucratic reasons unrelated to the technique's content, a fact worth knowing so the name is never mistaken for a description of the method"
+      },
+      {
+        "item": "Space-reduction via rolling arrays is not free: it typically destroys cheap reconstruction of the optimal path/choice sequence (the rolled-away rows are exactly what a traceback would need), so a topic choosing to roll a table must say explicitly whether it still needs reconstruction"
+      }
+    ]
+  },
+  "gapReview": { "date": "", "by": "", "open": [] }
+}
