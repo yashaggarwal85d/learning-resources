@@ -291,7 +291,10 @@ export function CoinChangeTwoWays({ t }: StepCtx) {
         <line x1={275} y1={204} x2={325} y2={204} stroke={C.cherryText} strokeWidth={1.6} />
       </g>
       <T x={300} y={260} s={13} f={C.taupe} a="middle" o={wrongP}>
-        coin outer, amount inner — or it counts sequences, not combinations
+        coin outer, amount inner —
+      </T>
+      <T x={300} y={280} s={13} f={C.taupe} a="middle" o={wrongP}>
+        or it counts sequences, not combinations
       </T>
     </Svg>
   );
@@ -313,7 +316,7 @@ export function Recap({ t }: StepCtx) {
   ];
   const opac = [l1, l2, l3, l4];
   return (
-    <Svg label="0/1, unbounded, bounded, coin change — one table, four questions" h={320}>
+    <Svg label="0/1, unbounded, bounded, coin change — one table, four questions" h={360}>
       {rows.map(([k, v], i) => (
         <g key={k} opacity={opac[i]}>
           <T x={80} y={55 + i * 55} s={14} f={C.caramel} w={600}>
@@ -324,19 +327,19 @@ export function Recap({ t }: StepCtx) {
           </T>
         </g>
       ))}
-      <T x={480} y={60} s={12} f={C.taupe} a="middle" o={poly}>
+      <T x={300} y={275} s={12} f={C.taupe} a="middle" o={poly}>
         polynomial in the capacity's value,
       </T>
-      <T x={480} y={78} s={12} f={C.taupe} a="middle" o={poly}>
+      <T x={300} y={295} s={12} f={C.taupe} a="middle" o={poly}>
         not its bit length
       </T>
       <g opacity={preview}>
-        {Array.from({ length: 2 }).map((_, r) =>
-          Array.from({ length: 5 }).map((_, c) => <rect key={`${r}-${c}`} x={440 + c * 20} y={230 + r * 20} width={16} height={16} fill="none" stroke={C.mocha} strokeWidth={1} />),
-        )}
-        <T x={480} y={210} s={11} f={C.taupe} a="middle">
+        <T x={300} y={325} s={11} f={C.taupe} a="middle">
           next: two sequences, not one
         </T>
+        {Array.from({ length: 4 }).map((_, c) => (
+          <rect key={c} x={276 + c * 20} y={335} width={14} height={14} fill="none" stroke={C.mocha} strokeWidth={1} />
+        ))}
       </g>
     </Svg>
   );
