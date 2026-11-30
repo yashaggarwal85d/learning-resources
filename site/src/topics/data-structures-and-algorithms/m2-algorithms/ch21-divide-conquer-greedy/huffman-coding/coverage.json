@@ -1,7 +1,102 @@
 {
   "topic": "dsa.huffman-coding",
-  "syllabus": [],
-  "sources": [],
+  "syllabus": [
+    {
+      "clause": "optimal prefix codes by repeated merging of the two lightest trees",
+      "at": [
+        { "step": "Eight symbols, a fixed three-bit code costing 300 bits — and a greedy rule that always merges the two lightest pieces first, costing 220." },
+        { "step": "Merge the two lightest trees, feed the merged weight back in, and repeat until one tree remains — seven merges for eight symbols." },
+        { "step": "Reading the tree back out: A's one merge away from the root gets a 1-bit code; H, buried in six merges, gets 6 bits — 220 bits total, 80 under the fixed code." },
+        { "step": "Any optimal prefix-free tree is full — every node has zero or two children — which forces two leaves to share the deepest level." },
+        { "step": "The two least-frequent symbols have some optimal tree where they're siblings: swap one into a deepest slot, and the swap can only help." },
+        { "step": "Collapsing the two least-frequent symbols into one combined symbol and solving that smaller problem gives a tree whose cost is exactly the original optimum, minus their combined frequency." }
+      ]
+    },
+    {
+      "clause": "canonical Huffman codes as used in DEFLATE and zstd literals",
+      "at": [
+        { "step": "DEFLATE doesn't transmit the tree: the eight lengths 1, 2, 4, 4, 4, 5, 6, 6 are enough to rebuild the whole code, assigned shortest-length-first, consecutively, in symbol order." },
+        { "deep": "Into the internals" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Sariel Har-Peled, UIUC CS 573 (Fall 2014), Lecture notes, Chapter 22: \"Compression, Information and Entropy – Huffman's coding\"",
+      "items": [
+        {
+          "item": "Prefix-free code defined; Morse code as the standard counterexample of a prefix code that is not prefix-free",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "The construction algorithm in prose (merge two least-frequent nodes, feed weight back, repeat), attributed to David Huffman (1952)",
+          "at": [{ "step": "Merge the two lightest trees, feed the merged weight back in, and repeat until one tree remains — seven merges for eight symbols." }]
+        },
+        {
+          "item": "Lemma 22.2.1 (an optimal prefix-free tree is full) and its proof",
+          "at": [{ "step": "Any optimal prefix-free tree is full — every node has zero or two children — which forces two leaves to share the deepest level." }]
+        },
+        {
+          "item": "Lemma 22.2.2 and its exchange-argument proof (the two globally least-frequent symbols have some optimal tree in which they are siblings)",
+          "at": [{ "step": "The two least-frequent symbols have some optimal tree where they're siblings: swap one into a deepest slot, and the swap can only help." }]
+        },
+        {
+          "item": "Theorem 22.2.3 and its inductive optimality proof (merging the two least-frequent symbols and recursing preserves optimality)",
+          "at": [{ "step": "Collapsing the two least-frequent symbols into one combined symbol and solving that smaller problem gives a tree whose cost is exactly the original optimum, minus their combined frequency." }]
+        },
+        {
+          "item": "The real \"A Tale of Two Cities\" compression numbers (779,940 raw bytes; 439,688 Huffman-coded; gzip 301,295; bzip2 220,156)",
+          "at": [{ "deep": "In production" }]
+        },
+        {
+          "item": "Lemma 22.2.4, the entropy connection (when every p_i is an exact power of 1/2, Huffman code length equals l_i exactly)",
+          "at": [{ "deep": "The frontier" }]
+        }
+      ]
+    },
+    {
+      "source": "RFC 1951 — DEFLATE Compressed Data Format Specification version 1.3",
+      "items": [
+        {
+          "item": "Prefix coding defined via a binary tree; decoding walks the tree bit by bit",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "DEFLATE's canonical-code constraint (same-length codes lexicographically consecutive in symbol order; shorter codes precede longer codes) and why it means a code is fully specified by its lengths alone",
+          "at": [{ "step": "DEFLATE doesn't transmit the tree: the eight lengths 1, 2, 4, 4, 4, 5, 6, 6 are enough to rebuild the whole code, assigned shortest-length-first, consecutively, in symbol order." }]
+        },
+        {
+          "item": "The three-step canonical-code-assignment algorithm (count codes per length, find each length's starting code, assign consecutive codes within a length), with a worked 8-symbol example",
+          "at": [{ "step": "DEFLATE doesn't transmit the tree: the eight lengths 1, 2, 4, 4, 4, 5, 6, 6 are enough to rebuild the whole code, assigned shortest-length-first, consecutively, in symbol order." }]
+        },
+        {
+          "item": "DEFLATE's own maximum-code-length constraint and block-format details beyond the canonical-code algorithm (BFINAL, BTYPE, block headers)",
+          "at": [{ "out": "Block-format bit layout is a DEFLATE implementation detail, not part of the Huffman-coding or canonical-code idea this topic teaches; left to anyone reading the RFC directly for an actual decoder." }]
+        }
+      ]
+    },
+    {
+      "source": "RFC 8878 — Zstandard Compression Format",
+      "items": [
+        {
+          "item": "The same optimal-prefix-code goal restated for Zstandard's literals alphabet, with an explicit 11-bit maximum code length",
+          "at": [{ "deep": "The frontier" }]
+        },
+        {
+          "item": "Zstandard's per-symbol Weight in place of a direct code length (Weight = 0 means unused; larger weight means a shorter code, via Number_of_Bits = Max_Number_of_Bits + 1 - Weight)",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "The last symbol's weight is never transmitted — it is implied by completing the weight total to the next power of two",
+          "at": [{ "deep": "Into the internals" }]
+        },
+        {
+          "item": "Huffman-coded streams are read backward from the end of the bitstream, with a final-bit flag marking where real data stops",
+          "at": [{ "out": "Bitstream-direction mechanics are a zstd decoder implementation detail, not part of the canonical-code idea itself; not needed to show why lengths-only transmission works." }]
+        }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-11-30",
@@ -12,23 +107,23 @@
       },
       {
         "item": "The construction algorithm: repeatedly take the two lowest-frequency trees, merge them under a new root weighted by their sum, and feed the merged tree back into the pool; stop when one tree remains — due to David Huffman (1952)",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "Merge the two lightest trees, feed the merged weight back in, and repeat until one tree remains — seven merges for eight symbols." }]
       },
       {
         "item": "An optimal prefix-free code's tree is always full: every internal node has exactly 0 or 2 children, which forces at least two leaves to share the tree's maximum depth",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "Any optimal prefix-free tree is full — every node has zero or two children — which forces two leaves to share the deepest level." }]
       },
       {
         "item": "The exchange-argument proof that the two globally least-frequent symbols have some optimal tree where they are siblings: swap a least-frequent symbol into a deepest-sibling slot, show the swap cannot increase cost, and conclude by optimality in both directions that the swapped frequencies must be equal",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "The two least-frequent symbols have some optimal tree where they're siblings: swap one into a deepest slot, and the swap can only help." }]
       },
       {
         "item": "The full optimality theorem, by induction: merging the two least-frequent symbols into one combined symbol and recursing preserves the cost difference exactly, so Huffman's greedy merge order builds a globally optimal tree, not just a locally safe first choice",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "Collapsing the two least-frequent symbols into one combined symbol and solving that smaller problem gives a tree whose cost is exactly the original optimum, minus their combined frequency." }]
       },
       {
         "item": "Huffman's merge-tree construction is an exchange argument, not an instance of matroid-greedy: the sets being built (partial merge forests) do not form a matroid's independent-set family, so the previous topic's single theorem does not cover this algorithm — it needs its own, separate optimality proof",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "Last topic, one theorem certified every matroid-shaped greedy rule at once. Does merging the two lightest pieces first fit that same theorem?" }]
       },
       {
         "item": "Running time: a binary heap keyed by weight turns each merge into one extract-min pair plus one insert, giving O(n log n) for n symbols, with the heap itself taking O(n) to build",
@@ -44,11 +139,11 @@
       },
       {
         "item": "Canonical Huffman codes (as used in DEFLATE, RFC 1951 §3.2.2): requiring codes of a given length to be lexicographically consecutive, in symbol order, with shorter codes preceding longer ones, means the whole code is determined by its sequence of code lengths alone — no explicit tree has to travel with the compressed data",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "DEFLATE doesn't transmit the tree: the eight lengths 1, 2, 4, 4, 4, 5, 6, 6 are enough to rebuild the whole code, assigned shortest-length-first, consecutively, in symbol order." }]
       },
       {
         "item": "The canonical-code assignment algorithm (count codes per length, compute each length's starting code from a running total, then assign consecutive codes within a length) and its worked example",
-        "at": [{ "deep": "Into the internals" }]
+        "at": [{ "step": "DEFLATE doesn't transmit the tree: the eight lengths 1, 2, 4, 4, 4, 5, 6, 6 are enough to rebuild the whole code, assigned shortest-length-first, consecutively, in symbol order." }]
       },
       {
         "item": "Zstandard's variant of the same canonical-code idea (RFC 8878 §4.2.1/§4.2.1.3): a per-symbol Weight stands in for a code length (0 means unused; a larger weight means a shorter code), and the last symbol's weight is never transmitted — it is implied by completing the weight total to the next power of two",
@@ -61,7 +156,7 @@
     ]
   },
   "gapReview": {
-    "date": "",
+    "date": "2026-11-30",
     "by": "self-review",
     "open": []
   }
