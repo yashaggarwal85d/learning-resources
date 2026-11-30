@@ -1,0 +1,481 @@
+{
+ "topic": "dsa.scan-resistant-policies-lfu",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1426ec898795fcbb",
+   "takes": [
+    "69afc0266b30994d721b",
+    "970fad1d86e9b901f3fb",
+    "b56fcbce5f576967f0e9"
+   ],
+   "duration": 29.488,
+   "lines": [
+    {
+     "text": "Last time, a measurement came back worse than expected: a single oversized pass through the cache wiped out everything that had been genuinely popular right before it.",
+     "start": 0.15,
+     "end": 12.566
+    },
+    {
+     "text": "The reason was structural, not a tuning mistake. Both policies only ever asked one question: how long ago was this touched?",
+     "start": 13.386,
+     "end": 23.47
+    },
+    {
+     "text": "So the obvious next move is to give the cache a second question to ask.",
+     "start": 24.42,
+     "end": 29.138
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So the obvious next move is to give the cache a second question to ask.",
+     "said": "cache",
+     "heard": "cachet"
+    }
+   ]
+  },
+  "02": {
+   "hash": "813a81f1c02030f9",
+   "takes": [
+    "b87d86069c92939ee2e8",
+    "cf839498804e981e621d"
+   ],
+   "duration": 20.253,
+   "lines": [
+    {
+     "text": "Here is the simplest second question: not when was this touched, but how many times.",
+     "start": 0.15,
+     "end": 6.492
+    },
+    {
+     "text": "Under that rule, a handful of entries touched once during a big one-time pass simply cannot outscore something that gets touched constantly. The popular stuff just wins on points.",
+     "start": 7.312,
+     "end": 19.903
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "0b198d38bbb4c0d5",
+   "takes": [
+    "502da215c67b5bd3d566",
+    "2a6c06df83c454d7586a",
+    "c3486517fb76699253fa"
+   ],
+   "duration": 24.746,
+   "lines": [
+    {
+     "text": "But notice what this new rule never does on its own: it never subtracts.",
+     "start": 0.15,
+     "end": 6.167
+    },
+    {
+     "text": "A tally only goes up when something gets used, and nothing here ever brings an old tally back down by itself.",
+     "start": 6.987,
+     "end": 14.667
+    },
+    {
+     "text": "So picture something that was genuinely in heavy rotation a while back, and hasn't been touched since. What happens to its standing?",
+     "start": 15.487,
+     "end": 24.396
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "33d8ea9bedfa239b",
+   "takes": [
+    "9b7f6bf2980e2dc53947",
+    "aa70a94ebe861cf06b9e"
+   ],
+   "duration": 16.148,
+   "lines": [
+    {
+     "text": "It keeps winning, forever, on the strength of activity that stopped a long time ago.",
+     "start": 0.15,
+     "end": 6.465
+    },
+    {
+     "text": "A tally with no way to fade out just locks in whatever was popular first, rather than reflecting what's actually popular now.",
+     "start": 6.885,
+     "end": 15.798
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.0,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "11f55ba8c91cf74f",
+   "takes": [
+    "dd43f8c8db9c47dedf0d",
+    "5cb4a88ff531efd7e11a",
+    "18ec8090e7ada5d29f0e"
+   ],
+   "duration": 38.686,
+   "lines": [
+    {
+     "text": "The fix is almost embarrassingly simple: every so often, shrink every tally a little. Let old activity fade instead of staying locked in forever.",
+     "start": 0.15,
+     "end": 12.714
+    },
+    {
+     "text": "One real system does this cheaply: instead of an exact tally, it keeps a tiny counter that climbs more and more slowly for each key the higher it already is, and lets that counter fade on its own clock.",
+     "start": 13.534,
+     "end": 28.334
+    },
+    {
+     "text": "That's the whole fix: survive the big one-time pass by counting, and survive the passage of time by letting the count fade.",
+     "start": 29.154,
+     "end": 38.336
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "511cba8436d5f4ed",
+   "takes": [
+    "b3fcfe92ed79d2d62148",
+    "c8c8f09bc10c51407373",
+    "7e7d78b662b1dc118215"
+   ],
+   "duration": 31.491,
+   "lines": [
+    {
+     "text": "Here's a completely different second question: instead of counting anything, just remember who was recently turned away.",
+     "start": 0.15,
+     "end": 7.584
+    },
+    {
+     "text": "Give a brand new arrival a short, cheap holding spot rather than a real seat. If nothing ever asks for it again, it quietly falls out of even that.",
+     "start": 8.404,
+     "end": 17.915
+    },
+    {
+     "text": "But as it falls out, jot down its name on a separate, even smaller list. Ask for it again while that name is still written down, and only then does it earn a real seat.",
+     "start": 18.735,
+     "end": 31.141
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -2.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "55c796bccc8b0d65",
+   "takes": [
+    "5f04c84cdad7fbd5b4a6",
+    "02a385c359968620ef17"
+   ],
+   "duration": 11.857,
+   "lines": [
+    {
+     "text": "Think about what that separate list actually has to hold onto for each name on it.",
+     "start": 0.15,
+     "end": 5.791
+    },
+    {
+     "text": "Does writing someone's name down cost anywhere near as much as giving them a seat?",
+     "start": 6.611,
+     "end": 11.507
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Think about what that separate list actually has to hold onto for each name on it.",
+     "said": "onto",
+     "heard": "on to"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "60a695f0db0e54d1",
+   "takes": [
+    "e93286bfd9fcf3584f00",
+    "e22f5ba0843648f28245"
+   ],
+   "duration": 12.879,
+   "lines": [
+    {
+     "text": "Nowhere close \u2014 a name is a tiny fraction of the cost of an actual seat.",
+     "start": 0.15,
+     "end": 4.897
+    },
+    {
+     "text": "Answering 'was this here recently' never required keeping the thing itself around, only a label for it.",
+     "start": 5.317,
+     "end": 12.529
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.3,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "63ff054479b18860",
+   "takes": [
+    "8ffcc41c02f1cc3fd13d",
+    "ba2de600343144675cd6",
+    "6838a2ce5c535bf15cf6"
+   ],
+   "duration": 32.831,
+   "lines": [
+    {
+     "text": "Now send that huge one-time pass through this new setup. Every one of its items is, by definition, brand new to the cache.",
+     "start": 0.15,
+     "end": 9.132
+    },
+    {
+     "text": "So each one lands in the cheap holding spot, gets touched exactly once, and falls straight out into the name-only list without ever threatening a real seat.",
+     "start": 9.952,
+     "end": 20.719
+    },
+    {
+     "text": "Measure the genuinely popular stuff's standing right after that pass finishes, and compare it to a run where no such pass happened at all \u2014 the two numbers barely differ.",
+     "start": 21.539,
+     "end": 32.481
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Measure the genuinely popular stuff's standing right after that pass finishes, and compare it to a run where no such pass happened at all \u2014 the two numbers barely differ.",
+     "said": "stuffs",
+     "heard": "stuff"
+    }
+   ]
+  },
+  "08": {
+   "hash": "093049fe3b36329c",
+   "takes": [
+    "b311479e5f1e155423de",
+    "0f1f901588f57129ef18",
+    "23b6c63a11a30a52906b"
+   ],
+   "duration": 18.321,
+   "lines": [
+    {
+     "text": "Now suppose one of those written-down names gets asked for again while it's still on the list.",
+     "start": 0.15,
+     "end": 6.009
+    },
+    {
+     "text": "That's not just a lucky coincidence. It's information about the system's own setup.",
+     "start": 6.829,
+     "end": 12.073
+    },
+    {
+     "text": "What does a hit on a name that was already written down actually tell you?",
+     "start": 12.893,
+     "end": 17.971
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.7,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "237fedeed17c9588",
+   "takes": [
+    "a876cd814356da9541c0",
+    "6db5e140558f27a4696c"
+   ],
+   "duration": 14.595,
+   "lines": [
+    {
+     "text": "It says the list that name just left was sized too small to have kept it around.",
+     "start": 0.15,
+     "end": 6.299
+    },
+    {
+     "text": "If that list had been given a little more room, this would have been a real hit instead of a write-down-and-recall.",
+     "start": 6.719,
+     "end": 14.245
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -2.3,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "8fb0cd77120e9756",
+   "takes": [
+    "e87db07685e3f6739e9f",
+    "8f491f5e556b4cdeaf01",
+    "899e9cef7d7d543e8bc9"
+   ],
+   "duration": 31.886,
+   "lines": [
+    {
+     "text": "Follow one short sequence closely. An entry gets bumped out of its usual spot, and its name lands on that spot's own write-down list.",
+     "start": 0.15,
+     "end": 10.271
+    },
+    {
+     "text": "The very next time someone asks for it, two things happen at once: it gets a real seat again, and the target size for its old spot grows, just slightly, all on its own.",
+     "start": 11.091,
+     "end": 23.109
+    },
+    {
+     "text": "Nobody set that number by hand, and nothing anywhere in this scheme is counting how many times anything has been touched.",
+     "start": 23.929,
+     "end": 31.536
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.029411764705882353,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The very next time someone asks for it, two things happen at once: it gets a real seat again, and the target size for its old spot grows, just slightly, all on its own.",
+     "said": "seat",
+     "heard": "seed"
+    }
+   ]
+  },
+  "10": {
+   "hash": "543c231936fa7ce3",
+   "takes": [
+    "8ceadd191b5a516ae327",
+    "32f6512cc585f8bd3fd1",
+    "1196eaa5b4718465a2f8"
+   ],
+   "duration": 41.302,
+   "lines": [
+    {
+     "text": "Try a completely different measure of locality: not how long ago something was touched, but how many other distinct things were touched in between its last two uses.",
+     "start": 0.15,
+     "end": 12.247
+    },
+    {
+     "text": "Picture a loop: the same handful of entries, visited over and over, just slightly too many to all fit at once.",
+     "start": 13.067,
+     "end": 22.165
+    },
+    {
+     "text": "Every entry inside that loop has a small, fixed gap between its uses, no matter how slowly or quickly the loop itself runs. A rule built only on elapsed time would see something very different, and score every single one of them as stale.",
+     "start": 22.985,
+     "end": 40.952
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "946da7d18dbf112c",
+   "takes": [
+    "2e2a9bf768a2f36ef16c",
+    "09d529db2f2848f82533",
+    "0c711e65040032ff0582"
+   ],
+   "duration": 26.014,
+   "lines": [
+    {
+     "text": "Line all six approaches up side by side, measured right after the exact same oversized pass.",
+     "start": 0.15,
+     "end": 7.265
+    },
+    {
+     "text": "The two that only ever asked how long ago lose a real, noticeable chunk of their standing.",
+     "start": 8.085,
+     "end": 14.32
+    },
+    {
+     "text": "Every approach that added a second question \u2014 a tally, a name on a list, an adapting split, a distance \u2014 barely moves at all.",
+     "start": 15.14,
+     "end": 25.664
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "27f711cc9d09c5ff",
+   "takes": [
+    "177cd4ace884ac8fed77",
+    "54d404d1ca4670381349",
+    "3754015d9679a0233ec3"
+   ],
+   "duration": 26.491,
+   "lines": [
+    {
+     "text": "Step back and look at what each one actually bought itself, and what it spent to get there.",
+     "start": 0.15,
+     "end": 6.602
+    },
+    {
+     "text": "A tally and a fading clock. A name on a list. A split that tunes its own size. A measure of distance instead of time.",
+     "start": 7.422,
+     "end": 17.749
+    },
+    {
+     "text": "None of it is free, and the cheapest of all of them turned out to be a list that remembers nothing but a name.",
+     "start": 18.569,
+     "end": 26.141
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
