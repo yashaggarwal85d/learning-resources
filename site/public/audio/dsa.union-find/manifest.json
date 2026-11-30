@@ -1,0 +1,434 @@
+{
+ "topic": "dsa.union-find",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "6fd3ac24185e6e7e",
+   "takes": [
+    "71fa6dede65d94d8890a",
+    "b663cf03c9e51bea58c3",
+    "40a315272fb34533239c"
+   ],
+   "duration": 32.643,
+   "lines": [
+    {
+     "text": "Relabelling is the obvious fix here, and it is also the trap: touch every record in a cluster, and a big merge costs you the whole cluster's size.",
+     "start": 0.15,
+     "end": 11.219
+    },
+    {
+     "text": "Searching the graph again on every pair is no better. It is the same cost wearing a different name.",
+     "start": 11.639,
+     "end": 18.754
+    },
+    {
+     "text": "What we actually need is a question answered cheaply, over and over: are these two already one entity. Watch what happens when every record just points at the one before it.",
+     "start": 19.574,
+     "end": 32.293
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.03571428571428571,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Relabelling is the obvious fix here, and it is also the trap: touch every record in a cluster, and a big merge costs you the whole cluster's size.",
+     "said": "relabelling",
+     "heard": "relabeling"
+    }
+   ]
+  },
+  "02": {
+   "hash": "13cbc9a8b129c1c2",
+   "takes": [
+    "c021f9f64e8c540b38c8",
+    "5901d1c106d9c2ef1187",
+    "dc6018baa4ee36e2c252"
+   ],
+   "duration": 31.051,
+   "lines": [
+    {
+     "text": "Three names, nothing more yet. Make a singleton, find a set's leader, union two sets into one.",
+     "start": 0.15,
+     "end": 7.649
+    },
+    {
+     "text": "Notice what is missing on purpose: no pointer down to a child, anywhere. A root only ever points at itself.",
+     "start": 8.069,
+     "end": 16.925
+    },
+    {
+     "text": "That one choice is what makes find cheap to define. It says nothing yet about how far up that walk has to go, and that is exactly the question the next step asks.",
+     "start": 17.745,
+     "end": 30.701
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "961f261a67ea8b89",
+   "takes": [
+    "d78d02adf84aced32acd",
+    "711c281cdcc784403453"
+   ],
+   "duration": 13.482,
+   "lines": [
+    {
+     "text": "Here is the deal. You pick the order the merges happen in. I only get to pick the rule the structure follows.",
+     "start": 0.15,
+     "end": 7.205
+    },
+    {
+     "text": "With absolutely no rule at all, what is the worst you can possibly do to me.",
+     "start": 7.625,
+     "end": 13.132
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "c3c6555787c828fa",
+   "takes": [
+    "15c75aab35b3306e840a",
+    "b0b3d7f6df1d58eef6e2"
+   ],
+   "duration": 18.051,
+   "lines": [
+    {
+     "text": "Depth fifteen, and a find on that bottom record walks every one of the fifteen records above it.",
+     "start": 0.15,
+     "end": 6.415
+    },
+    {
+     "text": "A structure usually looking balanced is not the same claim as a structure that is guaranteed to be. Nothing here stops you from choosing the order that ruins it.",
+     "start": 6.835,
+     "end": 17.701
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "d723ddd969f62e21",
+   "takes": [
+    "60e4832dab3c20954f63",
+    "89f015a2a7317e39131c",
+    "15d89e76b993234f725e"
+   ],
+   "duration": 34.986,
+   "lines": [
+    {
+     "text": "Here is the one sentence that fixes everything: a tree only gets taller by being joined to one at least as tall as itself.",
+     "start": 0.15,
+     "end": 10.382
+    },
+    {
+     "text": "Follow that sentence forward. To reach rank r, a tree first had to swallow a tree of rank r minus one, which first had to swallow one of rank r minus two, and so on, doubling at every step.",
+     "start": 10.802,
+     "end": 25.369
+    },
+    {
+     "text": "There are only so many records to go around, so the doubling runs out fast. That is the whole proof, not a hand wave.",
+     "start": 26.189,
+     "end": 34.636
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "6d9645dc092abaea",
+   "takes": [
+    "347a85a9ee15b04845ab",
+    "1e3ca949f32d55bff69f",
+    "4266484057fc35d16a38"
+   ],
+   "duration": 33.912,
+   "lines": [
+    {
+     "text": "Rank already stopped the record you picked a moment ago from being a true worst case. But a real find can still walk a real path of that length, every single time it is called on that branch.",
+     "start": 0.15,
+     "end": 14.264
+    },
+    {
+     "text": "Compression changes what happens after the walk, not the walk itself: everyone it just visited gets relinked straight to the root it found.",
+     "start": 14.684,
+     "end": 23.65
+    },
+    {
+     "text": "The next person asking about any of those same records pays almost nothing. The first walk earns its keep for every walk that follows it.",
+     "start": 24.47,
+     "end": 33.562
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Compression changes what happens after the walk, not the walk itself: everyone it just visited gets relinked straight to the root it found.",
+     "said": "root",
+     "heard": "route"
+    }
+   ]
+  },
+  "06": {
+   "hash": "aed55b64c77eb852",
+   "takes": [
+    "01fb978204d1e7fd2bdc",
+    "15253ad168345a481a85",
+    "9679ad1d8cfd7b922299"
+   ],
+   "duration": 27.721,
+   "lines": [
+    {
+     "text": "Here is where people usually guess wrong in one of two directions.",
+     "start": 0.15,
+     "end": 4.652
+    },
+    {
+     "text": "One guess says it must be exactly constant now, because we fixed the problem. The other says it still depends on the order, because nothing is ever really free.",
+     "start": 5.072,
+     "end": 16.085
+    },
+    {
+     "text": "Both guesses are tempting, and both miss the same thing: averaged over many calls is not the same claim as true of every single call.",
+     "start": 16.905,
+     "end": 27.371
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 143,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "One guess says it must be exactly constant now, because we fixed the problem. The other says it still depends on the order, because nothing is ever really free.",
+     "said": "guess",
+     "heard": "guest"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "3b61956c2b82f283",
+   "takes": [
+    "7722e5763f44e82b0d4f",
+    "ca03e4a2ccb1c62ea5f2",
+    "288d23255822a172bb08"
+   ],
+   "duration": 25.397,
+   "lines": [
+    {
+     "text": "Bounded by a number under five, no matter how large your n ever gets, and no matter what order the caller chooses.",
+     "start": 0.15,
+     "end": 8.65
+    },
+    {
+     "text": "Exactly constant overreaches: one lone call through a long-untouched branch can still cost something like log n.",
+     "start": 9.07,
+     "end": 16.224
+    },
+    {
+     "text": "Depends on the order was true before rank existed. It stopped being true the moment rank bounded the height.",
+     "start": 16.644,
+     "end": 25.047
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.1,
+   "wpm": 139,
+   "wer": 0.16666666666666666,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Exactly constant overreaches: one lone call through a long-untouched branch can still cost something like log n.",
+     "said": "lone",
+     "heard": "loan"
+    },
+    {
+     "line": "Exactly constant overreaches: one lone call through a long-untouched branch can still cost something like log n.",
+     "said": "log n",
+     "heard": "login"
+    }
+   ]
+  },
+  "07": {
+   "hash": "84d777b1caf4811b",
+   "takes": [
+    "c3389a9f7356fc7d5876",
+    "fbcfdb4c1d628d4f1263",
+    "b974ea7f9ee04096480c"
+   ],
+   "duration": 43.133,
+   "lines": [
+    {
+     "text": "Alpha of n has a frightening name, inverse Ackermann, attached to a very unfrightening fact: on screen, for any n you could ever actually hold in a machine, that curve never gets past five.",
+     "start": 0.15,
+     "end": 15.507
+    },
+    {
+     "text": "Say the whole thing out loud so it stops sounding mysterious: big O of alpha of n, amortized, with rank and compression both doing their part.",
+     "start": 15.927,
+     "end": 27.133
+    },
+    {
+     "text": "And it has a partner fact worth knowing even without its proof: nobody is going to find a cleverer pointer structure that beats this by more than a constant factor. This is not a temporary record.",
+     "start": 27.953,
+     "end": 42.783
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "b6b5403689f94328",
+   "takes": [
+    "32f0632394752e16fdc0",
+    "0cfc73b197e2ab3978cb",
+    "19449963a892e7a46d46",
+    "9fccb8472b58e9adc9e1"
+   ],
+   "duration": 38.933,
+   "lines": [
+    {
+     "text": "Sort the same ten edges by weight, and ask one question before accepting each one: are its two ends already in the same set.",
+     "start": 0.15,
+     "end": 8.77
+    },
+    {
+     "text": "Read that exact same question a second way, and it tells you which component a vertex belongs to as the graph grows.",
+     "start": 9.19,
+     "end": 17.581
+    },
+    {
+     "text": "Read it a third way, on a match decision instead of an edge, and it clusters entities.",
+     "start": 18.001,
+     "end": 23.73
+    },
+    {
+     "text": "All three readings call the same two functions. None of them can later call a fourth function named split, because it was never written. That absence is the one thing this structure asks you to respect.",
+     "start": 24.55,
+     "end": 38.583
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "5ea060700dcee711",
+   "takes": [
+    "7bc92bee8d2472198a84",
+    "24e7388f108fd7d91284",
+    "089d8c773f505f769ad6"
+   ],
+   "duration": 21.795,
+   "lines": [
+    {
+     "text": "Three names. One sentence that bounds how tall any tree gets. One trick that makes the next visit to the same branch nearly free.",
+     "start": 0.15,
+     "end": 9.715
+    },
+    {
+     "text": "One number, under five forever, that turns the word amortized from a guess into something you can point at.",
+     "start": 10.135,
+     "end": 17.873
+    },
+    {
+     "text": "And one door that only ever swings one way.",
+     "start": 18.293,
+     "end": 21.445
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "9c8e16aba2d32f89",
+   "takes": [
+    "9864b547d941defbbeaa"
+   ],
+   "duration": 9.944,
+   "lines": [
+    {
+     "text": "The pipeline just told you two records it clustered together were never the same entity after all. Can you take that merge back.",
+     "start": 0.15,
+     "end": 9.594
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "93cf35c57db33d6d",
+   "takes": [
+    "d031c33ac31f44c8729c",
+    "f36b0d819056f24b0118",
+    "996b44d66bfd3185f1b2"
+   ],
+   "duration": 24.889,
+   "lines": [
+    {
+     "text": "No. A parent pointer only ever points toward a root, never away from one, and nothing in this structure was written to reverse that.",
+     "start": 0.15,
+     "end": 9.024
+    },
+    {
+     "text": "The real fix is not a function call, it is a rebuild: a fresh structure, built from the corrected pairs, from scratch.",
+     "start": 9.444,
+     "end": 18.556
+    },
+    {
+     "text": "That is the limit named two steps ago, showing up exactly where it was warned it would.",
+     "start": 18.976,
+     "end": 24.539
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
