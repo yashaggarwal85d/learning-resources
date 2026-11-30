@@ -1,0 +1,4 @@
+- **A binary tree**: a tree where every node has at most two children, usually called left and right. *Where you meet it:* a Huffman code is literally this topic's whole binary tree, read root to leaf.
+- **A leaf**: a node with no children. *Where you meet it:* every symbol of the alphabet sits at exactly one leaf of the tree this topic builds.
+- **Expected value**: a weighted average, each outcome's value times its frequency or probability, summed. *Where you meet it:* a Huffman tree's total cost is exactly this — each symbol's codeword length, weighted by how often that symbol occurs.
+- **A bit string**: a sequence of 0s and 1s. *Where you meet it:* every codeword this topic builds, reassigns, and compares is a bit string, read off a root-to-leaf path.

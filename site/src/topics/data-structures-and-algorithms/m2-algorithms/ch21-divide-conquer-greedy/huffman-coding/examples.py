@@ -158,6 +158,10 @@ if __name__ == "__main__":
         ("B", 30, 50),
         ("A", 50, 100),
     ]
+    assert words == {
+        "A": "0", "B": "10", "C": "1111", "D": "1110",
+        "E": "1100", "F": "11011", "G": "110101", "H": "110100",
+    }
 
     print(f"Huffman tree: {lengths}, total {huffman_bits} bits vs fixed {fixed_bits} bits "
           f"({fixed_bits - huffman_bits} bits, {round((fixed_bits - huffman_bits) / fixed_bits * 100, 1)}% smaller).")

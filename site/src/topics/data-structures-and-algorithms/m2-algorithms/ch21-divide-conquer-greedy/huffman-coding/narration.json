@@ -1,0 +1,69 @@
+{
+  "topic": "dsa.huffman-coding",
+  "steps": [
+    {
+      "lines": [
+        "A fixed code spends the same number of bits on every symbol, no matter how often it shows up.",
+        "Watch what happens when a rule instead keeps combining whichever two pieces are currently the lightest, and ask yourself why starting from the rarest symbols, not the most common ones, is the trick."
+      ]
+    },
+    {
+      "lines": [
+        "Before the answer lands, think back to the one proof that covered every matroid-shaped greedy rule at once, and ask whether it reaches this one too."
+      ],
+      "answer": [
+        "No. That proof was about growing a single independent set one piece at a time. Here, a whole forest of partial trees is shrinking by one merge at a time, so there is nothing playing the role of an independent set to check."
+      ]
+    },
+    {
+      "lines": [
+        "Watch which pair gets combined first, and which pair gets combined last.",
+        "The two rarest pieces merge immediately and spend the rest of the run buried under every later merge, while the single most common symbol only joins at the very end, one step from the top."
+      ]
+    },
+    {
+      "lines": [
+        "Reading a codeword back out is just walking from the top of the tree down to a symbol's own spot, one bit per step.",
+        "The symbol that merged last gets the shortest possible walk, and the symbols buried earliest get the longest, which is exactly why the total cost beats a fixed code that can't tell the difference."
+      ]
+    },
+    {
+      "lines": [
+        "Imagine a spot in the tree where one branch leads to nothing but a single path onward, never splitting.",
+        "That spot is pure waste: every symbol below it pays for a step that buys nothing, so the best possible tree never has one, and that forces its two deepest symbols to always come in a pair."
+      ]
+    },
+    {
+      "lines": [
+        "Take the rarest symbol and imagine trading its spot with whatever symbol already sits in one of those deepest, paired spots.",
+        "Since the thing it's trading with can only be at least as common, the trade never costs more, and a best possible tree was already as good as it could be, so this new arrangement has to be just as good."
+      ]
+    },
+    {
+      "lines": [
+        "Before the answer lands, think about what's left to show once the two rarest symbols are known to pair up safely."
+      ],
+      "answer": [
+        "Yes. Treat that pair as one new, combined symbol, solve the smaller version of the same problem the same way, and the cost lines up exactly. That's the whole algorithm, justified by induction, not just a lucky first step."
+      ]
+    },
+    {
+      "lines": [
+        "Watch the two rarest symbols fold into a single stand-in piece, and the smaller problem get solved as if that stand-in were just another symbol.",
+        "Unfolding the stand-in back into its two original symbols adds exactly one more step to each of their walks, so whatever made the smaller tree optimal carries straight through to the full one."
+      ]
+    },
+    {
+      "lines": [
+        "A real compressed file never ships the tree itself; it ships something much smaller.",
+        "Sort every symbol by how deep its walk goes, then hand out codewords in that same order, one after another, and the exact same tree can be rebuilt from nothing but that list of depths."
+      ]
+    },
+    {
+      "lines": [
+        "One simple habit, merge whatever's currently lightest, turns out to be provably the best possible choice, not just a reasonable-looking one.",
+        "That's the whole reason a seventy-year-old idea is still the thing quietly running every time a file gets zipped or a modern compressor reaches for its last stage."
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ The same length sequence, in symbol order (1, 2, 4, 4, 4, 5, 6, 6), reassigned a
 - **Explain:** a matroid's exchange property is about growing *one* independent set element by element. Here, the whole structure — a forest of partial trees — collapses by one merge at a time toward a single tree; there is no family of "independent" subsets to check axioms against. This greedy rule needs its own proof, from scratch, by exchange argument on trees, not from last topic's theorem.
 
 ### 3. BuildTree
-- **title (verbatim):** "Merge the two lightest trees, feed the merged weight back in, and repeat until one tree remains — seven merges for eight symbols."
+- **title (verbatim):** "Merge the two lightest trees, feed the weight back in, and repeat until one tree remains."
 - **fig:** `BuildTree`
 - **On screen:** the eight frequency bars from step 1, now as leaves in a pool; each merge beat pulls the two lightest nodes (bars or already-merged sub-trees) together under a new node labelled with their summed weight, and drops the result back into the pool.
 - **Moves:** seven merge beats in order — (H:1, G:2 → 3), (that 3, F:4 → 7), (E:5, that 7 → 12), (D:8, C:10 → 18), (that 12, that 18 → 30), (B:20, that 30 → 50), (A:50, that 50 → 100) — each one highlighting the two lightest weights in the pool at that moment.
@@ -64,7 +64,7 @@ The same length sequence, in symbol order (1, 2, 4, 4, 4, 5, 6, 6), reassigned a
 - **On screen:** an optimal tree with H and G not yet siblings; some other pair α, β sit at the tree's deepest, sibling slots instead. H swaps into α's slot (α moves to H's old, shallower slot); the depth change is marked on both.
 - **Moves:** the swap beat redraws the two edges trading places; a cost-delta readout shows `(f[α] − f[H]) × Δdepth`, which can't be negative since H is one of the two least-frequent symbols and α isn't, so f[α] ≥ f[H].
 - **Narrator's line of thought:** this is exactly last topic's exchange-argument *shape* — take an optimal solution, swap a piece in, show the cost can't get worse — but on a tree, not a matroid's independent sets. Since the swap can't raise cost and the tree was already optimal, it can't lower cost either, so the swapped tree is optimal too, and now the two least-frequent symbols are both at the deepest, sibling level.
-- **Takeaway:** "Swapping a least-frequent symbol into the deepest slot never raises cost — so an optimal tree with it there always exists."
+- **Takeaway:** "Swapping a least-frequent symbol into the deepest slot never raises cost, so some optimal tree has it there."
 
 ### 7. Predict (second, before the optimality proof lands)
 - **title (verbatim):** "If the two least-frequent symbols are always optimal as siblings, does repeating that trick — merge them, treat the pair as one new symbol, repeat — build an optimal tree overall?"
@@ -94,7 +94,7 @@ The same length sequence, in symbol order (1, 2, 4, 4, 4, 5, 6, 6), reassigned a
 - **Takeaway:** "Eight numbers, 1 through 6, are enough to rebuild the whole code — no tree ever has to be sent."
 
 ### 10. Recap
-- **title (verbatim):** "Merge the two lightest, prove it optimal by exchange and induction, then ship only the lengths — Huffman's 1952 algorithm, still running inside every zip file and inside zstd today."
+- **title (verbatim):** "Merge the two lightest, prove it optimal by exchange and induction, then ship only the lengths — Huffman's own algorithm, still running inside every zip file and inside zstd today."
 - **fig:** `Recap`
 - **On screen:** the three beats side by side one last time: the 220-vs-300 build (steps 3–4), the exchange-and-induction proof (steps 5–8), the canonical lengths-only code (step 9). One sentence under each.
 - **Narrator's line of thought:** three different kinds of result from one simple rule — a concrete number (220 against 300), a proof that it's never just "pretty good" but truly optimal, and a practical trick (lengths alone) that's why this 1952 algorithm is still what DEFLATE and zstd ship today. The handoff line, verbatim from CHAPTER.md, closes the step.
