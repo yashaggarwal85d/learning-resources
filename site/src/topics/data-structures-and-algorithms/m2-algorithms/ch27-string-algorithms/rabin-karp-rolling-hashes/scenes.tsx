@@ -37,10 +37,6 @@ function CharRow({ x, y, chars, color, show, s = 15 }: { x: number; y: number; c
   );
 }
 
-function cellX(i: number, x: number, n: number) {
-  return x - ((n - 1) * CELL_W) / 2 + i * CELL_W;
-}
-
 const TEXT = 'abracadabra';
 const S1 = 'babaaaa';
 const S2 = 'aaaaaba';
@@ -108,8 +104,7 @@ export function RollingUpdateTrace({ t }: StepCtx) {
   return (
     <Svg label="Sliding the window by one character updates the hash in O(1) — never a full recompute." h={320}>
       <g opacity={l}>
-        <CharRow x={cellX(0, 300, TEXT.length)} y={55} chars="abr" color={() => C.caramel} s={15} />
-        <CharRow x={cellX(1, 300, TEXT.length)} y={55} chars={TEXT.slice(3)} color={() => C.taupe} s={15} />
+        <CharRow x={300} y={55} chars={TEXT} color={(i) => (i < 3 ? C.caramel : C.taupe)} s={15} />
       </g>
       <Eq x={300} y={95} a="middle" o={l}>
         hash("abr") = 4
@@ -281,7 +276,7 @@ export function TwoDMatching({ t }: StepCtx) {
         row 1: hash("abc") rolled across — matches the pattern's first row
       </T>
       <T x={300} y={gy + 4 * cellH + 55} s={12} f={C.taupe} a="middle" o={colIn}>
-        the row-hash column then rolls down — matches the pattern's full shape
+        the row-hash column rolls down — matches the pattern's full shape
       </T>
       <T x={300} y={gy + 4 * cellH + 90} s={13} f={C.cherryText} a="middle" o={matchIn}>
         match at row 1, column 2 — confirmed by a direct check
@@ -309,7 +304,7 @@ export function Recap({ t }: StepCtx) {
         );
       })}
       <T x={300} y={255} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 2.4, 2.8))}>
-        next: a pattern that describes a whole language, not a literal string
+        next: a pattern that describes a language, not a literal string
       </T>
     </Svg>
   );
