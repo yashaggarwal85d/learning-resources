@@ -82,15 +82,15 @@ const reel: Reel = {
     },
     {
       title: "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks.",
-      body: <>Instead of a fixed 2x speed ratio, Brent's algorithm freezes one marker at the start of a doubling block while the other runs ahead — finding the same cycle length and start with fewer calls to "next."</>,
+      body: <>Instead of a fixed speed ratio, Brent's algorithm freezes one marker at the start of a doubling block while the other runs ahead — finding the same cycle length and start with fewer calls to "next."</>,
       duration: 5,
       fig: 'BrentVariant',
-      takeaway: "Same guarantee, fewer calls during the search — the 2x ratio was never the only way.",
+      takeaway: "Same guarantee, fewer calls during the search — the fixed ratio was never the only way.",
       Visual: S.BrentVariant,
     },
     {
       title: 'The same two markers, now hunting a middle instead of a cycle.',
-      body: <>No loop this time. The same slow+1/fast+2 shape finds a linked list's middle in a single pass — the second middle, by convention, when the list has an even length.</>,
+      body: <>No loop this time. The same one-step, two-step shape finds a linked list's middle in a single pass — the second middle, by convention, when the list has an even length.</>,
       duration: 4.5,
       fig: 'MiddleOfList',
       takeaway: 'No separate counting pass — when fast runs out of list, slow is already at the middle.',
