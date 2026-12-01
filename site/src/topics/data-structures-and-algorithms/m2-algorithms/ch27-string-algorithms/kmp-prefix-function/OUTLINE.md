@@ -12,10 +12,12 @@
 ### Step 1 — Hook
 **Title:** "A naive scan throws out everything it already learned after every mismatch."
 **fig:** `NaiveRestartHook`
-**Visual:** text "abababacax" and pattern "ababaca" aligned; a naive scan matches 5 characters ("ababa"), mismatches, then restarts the pattern from its very first character at the very next text position — re-comparing characters it has already confirmed match.
-**Moves:** `Draw` the first attempt's 5 green-lit matched cells, mismatch flash, then a naive restart one position over, visibly re-lighting overlapping cells a second time.
+**Visual:** text "aaaaaaab" and pattern "aaaab" aligned; a naive scan matches 4 characters ("aaaa"), mismatches (pattern wants 'b', text has 'a'), then restarts the pattern from its very first character at the very next text position — re-matching the same 4 characters again before mismatching a second time.
+**Moves:** `Draw` the first attempt's 4 green-lit matched cells, mismatch flash, then a naive restart one position over, visibly re-lighting the same 4 cells a second time.
 **Final frame:** a counter showing the naive scan has already re-compared 4 characters it didn't need to.
-**Caption:** the pattern "ababaca" already told you something about itself before the mismatch ever happened — the naive scan just isn't using it.
+**Caption:** the pattern "aaaab" already told you something about itself before the mismatch ever happened — the naive scan just isn't using it.
+
+*(Corrected from an earlier draft pair that didn't actually reproduce this number — see FACT-CHECK.md / examples.py's `naive_match_count`.)*
 
 ### Step 2 — Predict (within first 4 steps)
 **Title:** "After matching 'ababa' then failing, which text positions could the next match possibly start at?"
@@ -49,7 +51,7 @@
 **Visual:** step 3's same array [0,0,0,1,2,3,0] with each step's change annotated: +0,+0,+1,+1,+1 on the rises, a −3 drop at the end — visually confirming every rise is exactly +1 while the one drop is unrestricted.
 
 ### Step 5 — Takeaway: the search phase, text pointer never moves backward
-**Title:** "Search text 'abababacax' for pattern 'ababaca': one fallback skips the pattern pointer back by two."
+**Title:** "Search text 'abababaca' for pattern 'ababaca': one fallback skips the pattern pointer back by two."
 **fig:** `KmpSearchTrace`
 **Visual:** text and pattern aligned; the pattern pointer climbs 1,2,3,4,5 matching "ababa", mismatches at text position 5 ('b' vs pattern's 'c'), falls back using π[4]=3 directly to pattern position 3 (a jump of 2, not 1), resumes matching, and completes a full match starting at text position 2.
 **Moves:** `Reticle` tracking the pattern pointer's position across the whole trace; a visible fallback arrow jumping from position 5 to position 3 at the mismatch; final match highlighted in cherry.
@@ -107,7 +109,7 @@
 
 - `prefix_function_brute(s)`: the O(n³) definition-following implementation; cross-check against the O(n) version on the two source-worked examples ("abcabcd" → [0,0,0,1,2,3,0], "aabaaab" → [0,1,0,1,2,2,3]) and on random strings.
 - `prefix_function(s)`: the O(n) algorithm; assert it matches the brute-force version on every test string, and assert the increase-by-one property holds across every adjacent pair of its output.
-- `kmp_search(text, pattern)`: full search returning all match start positions; assert it finds the exact occurrence(s) a brute-force search finds, on both the step-5 worked example (text "abababacax", pattern "ababaca" → occurrence at index 2) and on random text/pattern pairs; assert it reproduces the step-5 fallback event (at text index 5, pattern pointer falls from 5 to 3).
+- `kmp_search(text, pattern)`: full search returning all match start positions; assert it finds the exact occurrence(s) a brute-force search finds, on both the step-5 worked example (text "abababaca", pattern "ababaca" → occurrence at index 2) and on random text/pattern pairs; assert it reproduces the step-5 fallback event (at text index 5, pattern pointer falls from 5 to 3).
 - Period/compression: assert `len("abcabcabc") - prefix_function("abcabcabc")[-1] == 3` and `9 % 3 == 0`; assert `len("abcabca") - prefix_function("abcabca")[-1] == 3` and `7 % 3 != 0` (no compression).
 - Cross-check `kmp_search` against Python's built-in substring search (`str.find` looped, or the `re` module) on a spread of random text/pattern pairs, confirming identical occurrence sets.
 

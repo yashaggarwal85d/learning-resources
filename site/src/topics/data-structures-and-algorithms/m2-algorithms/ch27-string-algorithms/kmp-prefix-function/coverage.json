@@ -1,50 +1,82 @@
 {
   "topic": "dsa.kmp-prefix-function",
-  "syllabus": [],
-  "sources": [],
+  "syllabus": [
+    {
+      "clause": "failure links that never move the text pointer backwards",
+      "at": [{ "step": "Search text 'abababaca' for pattern 'ababaca': one fallback skips the pattern pointer back by two." }]
+    },
+    {
+      "clause": "the prefix function as a reusable primitive (periods, borders)",
+      "at": [
+        { "step": "The prefix function: the longest prefix of the pattern that's also a suffix, at every position." },
+        { "step": "k = n − π[n−1]: 'abcabcabc' compresses to 'abc'; 'abcabca' doesn't compress at all." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "wiki-kmp.txt",
+      "items": [
+        { "item": "Historical attribution: Morris/Pratt 1970 technical report, joint Knuth-Morris-Pratt publication 1977, Matiyasevich's independent 1969 discovery (first linear-time string-matching algorithm).", "at": [{ "deep": "Into the internals" }] },
+        { "item": "On a mismatch, the text pointer stays put and only the pattern pointer rolls back.", "at": [{ "step": "Search text 'abababaca' for pattern 'ababaca': one fallback skips the pattern pointer back by two." }] },
+        { "item": "Overall complexity O(n + k): O(k) to build the table, O(n) to search.", "at": [{ "deep": "Into the internals" }] }
+      ]
+    },
+    {
+      "source": "cp-algorithms-prefix-function.txt",
+      "items": [
+        { "item": "Formal definition: π[i] is the longest proper prefix of s[0..i] that is also its suffix.", "at": [{ "step": "The prefix function: the longest prefix of the pattern that's also a suffix, at every position." }] },
+        { "item": "Worked examples: prefix function of 'abcabcd' is [0,0,0,1,2,3,0]; of 'aabaaab' is [0,1,0,1,2,2,3].", "at": [{ "step": "The prefix function: the longest prefix of the pattern that's also a suffix, at every position." }] },
+        { "item": "The prefix function can only increase by at most one.", "at": [{ "step": "Can the prefix function ever jump up by more than one from one position to the next?" }] },
+        { "item": "The O(n) algorithm: j = pi[j-1] fallback loop.", "at": [{ "step": "The prefix function: the longest prefix of the pattern that's also a suffix, at every position." }] },
+        { "item": "Shortest-period/compression: k = n - π[n-1], valid exactly when k divides n.", "at": [{ "step": "k = n − π[n−1]: 'abcabcabc' compresses to 'abc'; 'abcabca' doesn't compress at all." }] },
+        { "item": "Building an automaton according to the prefix function.", "at": [{ "deep": "Into the internals" }] }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
       {
         "item": "The prefix function π[i] is the length of the longest proper prefix of s[0..i] that is also a suffix of s[0..i], with π[0] = 0.",
-        "at": [{ "step": "TBD-prefix-def" }]
+        "at": [{ "step": "The prefix function: the longest prefix of the pattern that's also a suffix, at every position." }]
       },
       {
         "item": "The prefix function can increase by at most 1 from one position to the next — the lemma that makes the O(n) computation algorithm correct, not just fast in practice.",
-        "at": [{ "step": "TBD-increase-lemma" }]
+        "at": [{ "step": "Can the prefix function ever jump up by more than one from one position to the next?" }]
       },
       {
         "item": "The O(n) prefix-function algorithm: at position i, start from j = π[i-1], fall back via j = π[j-1] on each mismatch, and extend by one on a match — the same fallback step KMP's search phase reuses.",
-        "at": [{ "step": "TBD-prefix-algorithm" }]
+        "at": [{ "step": "The prefix function: the longest prefix of the pattern that's also a suffix, at every position." }]
       },
       {
         "item": "KMP's search phase never moves the text pointer backward on a mismatch — only the pattern pointer rolls back via the failure link — which bounds the search phase to O(n) total comparisons regardless of the pattern's structure.",
-        "at": [{ "step": "TBD-search-no-backtrack" }]
+        "at": [{ "step": "Search text 'abababaca' for pattern 'ababaca': one fallback skips the pattern pointer back by two." }]
       },
       {
         "item": "Overall KMP complexity is O(n + k): O(k) to build the prefix-function table for the pattern, O(n) to search the text once the table exists.",
-        "at": [{ "step": "TBD-complexity" }]
+        "at": [{ "deep": "Into the internals" }]
       },
       {
         "item": "A string's shortest period is k = n - π[n-1]; k is a valid whole-number-of-copies compression length exactly when k divides n, otherwise the string has no shorter periodic representation.",
-        "at": [{ "step": "TBD-period" }]
+        "at": [{ "step": "k = n − π[n−1]: 'abcabcabc' compresses to 'abc'; 'abcabca' doesn't compress at all." }]
       },
       {
         "item": "A border of a string is any proper prefix that is also a suffix of it; the prefix function records the longest border of each prefix of s. Border length and period length are complementary (period = string length - longest border), so the two syllabus terms describe the same underlying structure from two directions.",
-        "at": [{ "step": "TBD-border-period" }]
+        "at": [{ "step": "k = n − π[n−1]: 'abcabcabc' compresses to 'abc'; 'abcabca' doesn't compress at all." }]
       },
       {
         "item": "Historical attribution: Morris and Pratt's 1970 technical report, Knuth's independent discovery via automata theory weeks later, the joint 1977 publication, and Matiyasevich's independent 1969 two-dimensional-Turing-machine algorithm as the first linear-time string-matching algorithm.",
-        "at": [{ "deep": "TBD-internals" }]
+        "at": [{ "deep": "Into the internals" }]
       },
       {
         "item": "The same failure-link table doubles as a finite automaton (states are prefix-function values, transitions are driven by the next character), which is the mechanism behind applications beyond single-pattern search: counting how often each prefix recurs, or matching against a string defined by a recursive rule rather than stored explicitly.",
-        "at": [{ "deep": "TBD-internals" }]
+        "at": [{ "deep": "Into the internals" }]
       },
       {
         "item": "The O(n) bound on total pointer movement across a whole scan is an amortized argument in the same style as the potential method (Chapter 1): treat the pattern pointer's position as a potential that rises on every match and falls on every fallback, bounding the total fall by the total rise.",
-        "at": [{ "deep": "TBD-internals" }]
+        "at": [{ "step": "Every fallback is paid for by an earlier match — so the total work across the whole scan is O(n)." }]
       }
     ]
   },

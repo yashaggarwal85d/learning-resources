@@ -1,0 +1,55 @@
+{
+  "topic": "dsa.kmp-prefix-function",
+  "steps": [
+    {
+      "lines": [
+        "Four characters match, then a mismatch. The naive fix is to slide one position over and start the pattern again from its own beginning.",
+        "Watch what that restart actually re-checks. Those same four characters, compared all over again, only to fail in the same spot a second time."
+      ]
+    },
+    {
+      "lines": [
+        "That matched block, 'ababa', is a fixed string now — nothing about the text changes it. Ask yourself what determines where a new match could even begin inside it.",
+        "Not the text. The pattern's own shape. A new start is only possible where the pattern's own prefix happens to line up with a suffix of what you already confirmed."
+      ],
+      "answer": "The matched characters are themselves a string, and a new match inside them can only begin where a prefix of the pattern coincides with a suffix of what's already matched. The pattern's own structure decides where those spots are, not the text, and that's exactly the fact the prefix function records."
+    },
+    {
+      "lines": [
+        "Here's that fact, written down for every position in the pattern at once: at each point, how long is the longest prefix that also shows up as a suffix ending right there.",
+        "Notice this never once looks at any text. It's a property of the pattern, computed before any search even starts."
+      ]
+    },
+    {
+      "lines": [
+        "Look at how this array moves from one position to the next. Every rise you see is exactly one step. Ask yourself whether that's a coincidence, or something the definition forces.",
+        "It's forced. A jump of two or more would mean a longer match existed one position earlier than the array already claims was the longest — which can't be true. Drops carry no such limit at all."
+      ],
+      "answer": "It rises by at most one step at a time, though it can drop by any amount in a single step. A bigger rise would imply a longer match existed at the previous position too, contradicting that the array already recorded the longest one there. That asymmetry is exactly what makes computing the whole array in linear time possible."
+    },
+    {
+      "lines": [
+        "Now the actual search. The pointer climbs while characters match, then a mismatch hits. Instead of restarting at one, it falls straight back using the array from two steps ago.",
+        "That fall skips two positions, not one. And through the whole trace, notice the text pointer itself never once steps backward."
+      ]
+    },
+    {
+      "lines": [
+        "Subtract the array's final value from the string's length, and you get a number called the period. For one string here, that number divides the length evenly, and the string compresses into repeats of a shorter piece.",
+        "Do the same subtraction on the second string. Same number comes out, but it doesn't divide this string's length — so there's no compression at all, despite the identical arithmetic."
+      ]
+    },
+    {
+      "lines": [
+        "Plot that same pointer's value across the entire search as a single line. It climbs by exactly one on every match, and any fall can only spend climbs that already happened earlier.",
+        "That's the same style of bound you've already seen applied to a completely different structure — a potential that pays for its own drops."
+      ]
+    },
+    {
+      "lines": [
+        "One array ends up doing two jobs: it's a fact about the pattern on its own, and it's the exact mechanism the search phase leans on to never step backward through the text.",
+        "Next, the same search question gets answered a completely different way — not with structure, but with a number."
+      ]
+    }
+  ]
+}
