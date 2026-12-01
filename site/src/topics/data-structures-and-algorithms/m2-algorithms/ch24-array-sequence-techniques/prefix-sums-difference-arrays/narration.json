@@ -1,0 +1,76 @@
+{
+  "topic": "dsa.prefix-sums-difference-arrays",
+  "steps": [
+    {
+      "lines": [
+        "Five numbers, and several questions about ranges inside them.",
+        "The obvious way: for each question, add up that range's own numbers, start to finish, every single time.",
+        "That's the same stop-redoing-work problem from last time, except now the questions jump anywhere in the array instead of sliding past each other."
+      ]
+    },
+    {
+      "lines": [
+        "Suppose the running total up to every index is already computed, once, before any question is asked.",
+        "How fast can a question about any range be answered now?"
+      ],
+      "answer": "A single subtraction. The running total already holds everything added up to each point, so a range's sum is just the difference between two of those totals, no matter how far apart the two ends are."
+    },
+    {
+      "lines": [
+        "Build the running total once, left to right: each entry is the one before it, plus the next number.",
+        "Now a question about any range is answered by subtracting one stored total from another.",
+        "One pass up front replaces every future question with a single subtraction."
+      ]
+    },
+    {
+      "lines": [
+        "The same idea works in two dimensions. Each cell of a grid stores the total of everything above it and to its left.",
+        "Add the current cell, the total above, the total to the left, then subtract the corner, because that corner got counted twice.",
+        "Any rectangle's total now comes from four stored values, combined the same way."
+      ]
+    },
+    {
+      "lines": [
+        "Addition undoes itself with subtraction. The exclusive-or operation has no subtraction at all.",
+        "Can the same precompute-once trick still cancel out an overlap?"
+      ],
+      "answer": "Yes. Any value exclusive-ored with itself is zero, which is exactly the property subtraction relies on for addition. Apply the same running total, cancel the same overlap, and the trick carries over completely unchanged."
+    },
+    {
+      "lines": [
+        "Here it is in practice. Build the running exclusive-or left to right, exactly like before.",
+        "A range's exclusive-or still comes from two stored values, combined the same way a range sum was.",
+        "Same construction, same shape of question — only the operation underneath changed."
+      ]
+    },
+    {
+      "lines": [
+        "A harder question now: how many ranges in this array add up to exactly some target value?",
+        "Track the running total as before, but also keep a count of how many times each running total has shown up.",
+        "If a target shows up as the difference of two running totals, that's a valid range — and the count of times the earlier total appeared is exactly how many such ranges end here.",
+        "A sliding window needs the running total to only grow in one direction to know which side to shrink. Negative numbers take that guarantee away completely."
+      ]
+    },
+    {
+      "lines": [
+        "Now flip the problem around. Instead of answering questions about a fixed array, apply many changes to it.",
+        "Mark only where each change begins and where it ends, on a separate helper array, instead of touching every number in between.",
+        "One running-total pass at the very end turns every one of those marks into the final, fully updated array.",
+        "Each individual change costs almost nothing. The whole batch of them resolves in a single pass."
+      ]
+    },
+    {
+      "lines": [
+        "The same four marks, one dimension up, update an entire rectangle of a grid at once.",
+        "Mark the rectangle's four corners, then run the two-dimensional running-total pass across the whole grid.",
+        "Every cell inside that rectangle picks up the change exactly once."
+      ]
+    },
+    {
+      "lines": [
+        "One running total, computed once, answers four completely different questions. A range's sum. A range's exclusive-or. How many ranges hit an exact target. And a whole batch of changes, resolved at once.",
+        "Next time, the question changes again: not a fixed quantity about a range, but the best possible one hiding somewhere inside it."
+      ]
+    }
+  ]
+}
