@@ -162,6 +162,9 @@ if __name__ == "__main__":
     m, s = matrix_chain_dp(DIMS)
     n = len(DIMS) - 1
     assert matrix_chain_brute(DIMS) == m[1][n]
+    assert m[1][n] == 5000
+    assert s[1][n] == 2  # top-level split lands between the 2nd and 3rd matrix
+    assert build_parenthesization(s, 1, n, ["A", "B", "C", "D"]) == "((AB)(CD))"
 
     dims3 = [10, 30, 5, 60]
     m3, s3 = matrix_chain_dp(dims3)
@@ -186,6 +189,8 @@ if __name__ == "__main__":
     # --- Optimal BST: DP agrees with brute force ---
     FREQ = [4, 2, 6, 3]
     e, root = optimal_bst_dp(FREQ)
+    assert e[1][4] == 26
+    assert root[1][4] == 3  # the third key (frequency 6) is the whole tree's root
     assert e[1][len(FREQ)] == optimal_bst_brute(FREQ)
     for _ in range(30):
         k = random.randint(1, 6)
