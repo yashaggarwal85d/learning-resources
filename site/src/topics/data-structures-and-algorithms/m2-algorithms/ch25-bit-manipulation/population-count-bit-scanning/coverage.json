@@ -1,0 +1,60 @@
+{
+  "topic": "dsa.population-count-bit-scanning",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      {
+        "item": "POPCNT computes the population count — the number of set bits in a word — in one hardware instruction, instead of a per-bit loop.",
+        "at": [{ "step": "TBD-hook" }]
+      },
+      {
+        "item": "TZCNT and LZCNT count trailing and leading zero bits respectively, and (unlike the legacy BSF/BSR they derive from) give a defined result — the word's bit width — on a zero input.",
+        "at": [{ "step": "TBD-tzcnt-lzcnt" }]
+      },
+      {
+        "item": "ctz and ffs (POSIX find-first-set) differ only in bit numbering: ctz(x) = ffs(x) - 1 for nonzero x. ffs(x) = w - clz(x & -x) ties LZCNT directly to topic 87's x & -x isolate-lowest-set-bit trick.",
+        "at": [{ "step": "TBD-ffs-ctz-clz" }]
+      },
+      {
+        "item": "ffs(x) = pop(x ^ (x - 1)) and ffs(x) = popcount(x ^ ~-x): popcount and find-first-set are mutually expressible, which is why some ISAs (SPARC) offer one hardware primitive but not the other.",
+        "at": [{ "deep": "TBD-internals" }]
+      },
+      {
+        "item": "SWAR popcount counts every bit of a word in a small, fixed number of masked-add steps (doubling the group width each step: 2-bit sums, then 4-bit, then 8-bit, ...) — the step count depends only on the word's bit width, never on how many bits happen to be set.",
+        "at": [{ "step": "TBD-swar" }]
+      },
+      {
+        "item": "The Kernighan/Wegner x & (x - 1) loop (topic 87's clear-lowest-set-bit operation, applied repeatedly) counts set bits in exactly popcount(x) iterations — faster than SWAR only when x is sparse, since SWAR's cost is constant and this loop's cost scales with the count itself.",
+        "at": [{ "step": "TBD-kernighan" }]
+      },
+      {
+        "item": "Software falls back to SWAR (or the Kernighan loop) only when POPCNT/TZCNT/LZCNT aren't available or aren't used — compilers expose the hardware path through intrinsics (GCC __builtin_popcount, C++20 std::popcount) that use the instruction when present and an efficient library implementation otherwise.",
+        "at": [{ "step": "TBD-hardware-vs-software" }]
+      },
+      {
+        "item": "Hamming distance between two equal-length words is the population count of their XOR — a direct callback to topic 88's XOR-difference idea, and the reason popcount matters in cryptography and error-correcting codes.",
+        "at": [{ "deep": "TBD-internals" }]
+      },
+      {
+        "item": "A Swiss table's SIMD group compare produces a match result as a bitmask (one bit per lane); converting that bitmask into actual slot positions to probe needs exactly a trailing-zero-count loop (find the next set bit, clear it with x & (x-1), repeat) — the missing piece the already-live swiss-table topic's lane-index presentation skipped.",
+        "at": [{ "step": "TBD-swiss-table-tie-in" }]
+      },
+      {
+        "item": "Population count and bit-scan primitives sit underneath succinct rank/select data structures (counting/locating set bits in a large bit-vector in O(1) using precomputed small-block popcounts) — named as motivating context here; the structure itself is out of scope (its syllabus topic is marked skipped).",
+        "at": [{ "deep": "TBD-internals" }]
+      },
+      {
+        "item": "Not every ISA implements its advertised bit-manipulation instruction set in hardware at full speed: SPARC's POPC is frequently emulated by the OS, and early AMD implementations of BMI2's PDEP/PEXT ran in slow microcode — a 'the instruction exists' check is not the same as 'the instruction is fast'.",
+        "at": [{ "deep": "TBD-internals" }]
+      },
+      {
+        "item": "x86 preserves software compatibility across CPU generations by instruction-encoding reuse: LZCNT decodes as the legacy BSR and TZCNT decodes as the legacy BSF on CPUs that lack ABM/BMI1, so old binaries still run — just without the newer instructions' defined-on-zero guarantee.",
+        "at": [{ "deep": "TBD-internals" }]
+      }
+    ]
+  },
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
+}
