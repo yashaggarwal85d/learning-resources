@@ -1,0 +1,66 @@
+{
+  "topic": "dsa.kadane-s-maximum-subarray",
+  "steps": [
+    {
+      "lines": [
+        "An array, some of its numbers negative. The question: which contiguous run of it adds up to the most?",
+        "The obvious way checks every possible run, summing each one from nothing, no matter how many it already checked before.",
+        "That's exactly the kind of repeated work the last several topics in this chapter have all found a way to avoid."
+      ]
+    },
+    {
+      "lines": [
+        "Pick one position in the array. The best run ending exactly there — what does deciding it actually require?"
+      ],
+      "answer": "Just one number: the best run ending at the position right before it. Extend that run, or start fresh here — nothing earlier than that previous position can change which choice wins."
+    },
+    {
+      "lines": [
+        "Walk the array left to right, carrying one running value: the best run ending at the current position.",
+        "At each new number, two choices are compared: fold it onto the run that's already running, or let it start a brand new run by itself.",
+        "Whichever of those two is bigger becomes the new running value, and the best one seen anywhere along the way is the final answer."
+      ]
+    },
+    {
+      "lines": [
+        "Look at the one place in this array where folding onto the running run would have cost more than starting fresh.",
+        "A run whose total has turned negative can only pull down anything added after it — keeping it around never helps.",
+        "So the moment a running total goes negative, it's safe, in fact better, to simply let it go and start over."
+      ]
+    },
+    {
+      "lines": [
+        "Now let a run wrap around the end of the array and keep going from the start. Does the same extend or restart idea still work?"
+      ],
+      "answer": "Not directly. The part of the array a wrapped run skips over is itself an ordinary run, so maximizing the wrapped part means minimizing that skipped part instead. Doubling the array and running the same pass on it can report a run longer than the array itself."
+    },
+    {
+      "lines": [
+        "Run the same left to right trace twice: once tracking the largest ordinary run, once tracking the smallest.",
+        "The total of the whole array, minus that smallest run, is exactly the best a wrapped run can do.",
+        "If every number were negative, that subtraction would hand back a result no honest run could ever reach, so the ordinary answer is used instead."
+      ]
+    },
+    {
+      "lines": [
+        "Trade the line for a grid. Pick a range of rows, and add them together one column at a time.",
+        "That collapses the whole row range down to a single row of numbers, and the two dimensional question becomes the one dimensional question all over again.",
+        "Try every possible range of rows this way, and the best of all of them is the answer for the whole grid."
+      ]
+    },
+    {
+      "lines": [
+        "Every trace so far assumed the array holds still while it's being searched.",
+        "Once the array can change between questions, a single stored sum per node isn't enough anymore.",
+        "A segment tree node needs its total, its best prefix, its best suffix, and its best run, so two neighboring nodes can be merged correctly even when the best run straddles the boundary between them."
+      ]
+    },
+    {
+      "lines": [
+        "One running choice — extend, or start fresh — turns out to answer four different shapes of the same question.",
+        "Ordinary, wrapped around, spread across a grid, or living inside a structure that changes — the same idea underneath every one.",
+        "Next, the chapter's last topic trades this running choice for an assumption about the array's own values."
+      ]
+    }
+  ]
+}

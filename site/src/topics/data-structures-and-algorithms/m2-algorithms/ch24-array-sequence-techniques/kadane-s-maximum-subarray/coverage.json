@@ -1,40 +1,58 @@
 {
   "topic": "dsa.kadane-s-maximum-subarray",
   "syllabus": [
-    { "clause": "the DP view" },
-    { "clause": "circular and 2D variants" },
-    { "clause": "and segment-tree generalization for dynamic arrays" }
+    {
+      "clause": "the DP view",
+      "at": [
+        { "step": "The best subarray ending here needs just one thing from everything before it." },
+        { "step": "At each element, extend the running best or start fresh — whichever is larger." }
+      ]
+    },
+    {
+      "clause": "circular and 2D variants",
+      "at": [
+        { "step": "The array wraps end to start. Does the same running choice still work?" },
+        { "step": "Yes — the wrapped case reduces to total sum minus the smallest ordinary subarray." },
+        { "step": "Collapse a row range into one array of column sums, then run the same pass on that." }
+      ]
+    },
+    {
+      "clause": "and segment-tree generalization for dynamic arrays",
+      "at": [
+        { "step": "When the array itself changes between queries, a segment tree node keeps more than one sum." }
+      ]
+    }
   ],
   "sources": [
     {
       "source": "gfg-kadane",
       "items": [
-        { "item": "the maximum-sum contiguous subarray problem statement" },
-        { "item": "the worked instance arr = [2, 3, -8, 7, -1, 2, 3] -> 11, from [7, -1, 2, 3]" },
-        { "item": "the two-choice DP recurrence: maxEnding[i] = max(maxEnding[i-1] + arr[i], arr[i])" }
+        { "item": "the maximum-sum contiguous subarray problem statement", "at": [{ "step": "Finding the best subarray by checking every one, summed again from scratch each time." }] },
+        { "item": "the worked instance arr = [2, 3, -8, 7, -1, 2, 3] -> 11, from [7, -1, 2, 3]", "at": [{ "step": "At each element, extend the running best or start fresh — whichever is larger." }] },
+        { "item": "the two-choice DP recurrence: maxEnding[i] = max(maxEnding[i-1] + arr[i], arr[i])", "at": [{ "step": "At each element, extend the running best or start fresh — whichever is larger." }] }
       ]
     },
     {
       "source": "cpalgo-max-avg",
       "items": [
-        { "item": "Kadane's attribution: Jay Kadane, 1984" },
-        { "item": "the reset-to-zero formulation and its correctness argument" },
-        { "item": "the 2D generalization: collapse each row-range pair to a 1D array of column sums, run the 1D algorithm on it" }
+        { "item": "Kadane's attribution: Jay Kadane, 1984", "at": [{ "deep": "The restart argument, precisely" }] },
+        { "item": "the reset-to-zero formulation and its correctness argument", "at": [{ "step": "A run that has gone net-negative can only drag down whatever follows it." }] },
+        { "item": "the 2D generalization: collapse each row-range pair to a 1D array of column sums, run the 1D algorithm on it", "at": [{ "step": "Collapse a row range into one array of column sums, then run the same pass on that." }] }
       ]
     },
     {
       "source": "gfg-circular",
       "items": [
-        { "item": "the worked instance arr = [8, -8, 9, -9, 10, -11, 12] -> 22" },
-        { "item": "the reduction formula: circular max = total sum - minimum subarray sum" },
-        { "item": "the all-negative edge case: minimum subarray sum equals total sum, fall back to the ordinary maximum" }
+        { "item": "the worked instance arr = [8, -8, 9, -9, 10, -11, 12] -> 22", "at": [{ "step": "Yes — the wrapped case reduces to total sum minus the smallest ordinary subarray." }] },
+        { "item": "the reduction formula: circular max = total sum - minimum subarray sum", "at": [{ "step": "The array wraps end to start. Does the same running choice still work?" }] },
+        { "item": "the all-negative edge case: minimum subarray sum equals total sum, fall back to the ordinary maximum", "at": [{ "step": "Yes — the wrapped case reduces to total sum minus the smallest ordinary subarray." }] }
       ]
     },
     {
       "source": "gfg-2d-kadane",
       "items": [
-        { "item": "the worked 4x5 instance, maximum submatrix sum 29" },
-        { "item": "the 2D problem stated as an extension of the 1D maximum-subarray problem" }
+        { "item": "the worked 4x5 instance, maximum submatrix sum 29", "at": [{ "step": "Collapse a row range into one array of column sums, then run the same pass on that." }] },
+        { "item": "the 2D problem stated as an extension of the 1D maximum-subarray problem", "at": [{ "step": "Collapse a row range into one array of column sums, then run the same pass on that." }] }
       ]
     }
   ],
@@ -42,17 +60,17 @@
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
-      { "item": "Kadane's recurrence is a 1D DP in Chapter 22's own vocabulary: the state is 'best subarray sum ending exactly at i', the transition is a two-way choice (extend or restart), and the answer is the max over all states rather than the final state alone", "at": [{ "step": "PLACEHOLDER: fix after reel.tsx step titles are final" }] },
+      { "item": "Kadane's recurrence is a 1D DP in Chapter 22's own vocabulary: the state is 'best subarray sum ending exactly at i', the transition is a two-way choice (extend or restart), and the answer is the max over all states rather than the final state alone", "at": [{ "step": "At each element, extend the running best or start fresh — whichever is larger." }] },
       { "item": "A plain running maximum (no reset) is a different, wrong algorithm from Kadane's: resetting to zero (or restarting at the current element) is exactly what lets the recurrence discard a prefix once it turns net-negative, since that prefix can only ever hurt any subarray it's prepended to", "at": [{ "deep": "The restart argument, precisely" }] },
-      { "item": "The circular variant's total-minus-minimum reduction works because a circular subarray's complement (the part NOT wrapped) is itself an ordinary, non-circular subarray — so maximizing the wrap-around sum is exactly minimizing that complement's sum", "at": [{ "step": "A circular array wraps the end back to the start. Does the same running choice still work?" }] },
-      { "item": "The all-negative edge case isn't a corner case bolted on afterward — it's forced by the reduction itself: if every element is negative, the 'minimum subarray' is the whole array, so total-minus-minimum collapses to exactly zero, which is never a valid subarray sum when every subarray must be non-empty and negative", "at": [{ "step": "If every number were negative, the formula would wrap the whole array away. The fix reuses the ordinary answer." }] },
-      { "item": "The 2D reduction's O(n^3) cost comes entirely from choosing a row range (O(n^2) pairs) times an O(n) Kadane's pass on the collapsed row — the 2D problem isn't a new algorithm, it's the same 1D algorithm run n^2 times", "at": [{ "step": "Collapse a range of rows into one column-sum array, and the 2D problem becomes the same 1D pass." }] },
-      { "item": "A segment tree answering the same query after updates must store more than a single sum per node: Chapter 8's own node needs the subtree's total sum, its best prefix sum, its best suffix sum, and its best subarray sum, so that merging two children can combine prefixes/suffixes that straddle the boundary", "at": [{ "deep": "When the array changes between queries" }] },
-      { "item": "Kadane's invariant is the chapter's first one that doesn't reference position at all (no 'two pointers', no 'window') — it's a single scalar carried forward, which is why it reads as a DP rather than a pointer technique even though it's still one linear pass", "at": [{ "deep": "Where this goes next" }] },
-      { "item": "Kadane's algorithm and the 1D prefix-sum range query (topic 84) solve different problems that look similar: prefix sums answer a query about a range chosen in advance, Kadane's searches over every possible range for the best one — the same running-total machinery, pointed at a search instead of a lookup", "at": [{ "deep": "Into the internals" }] },
-      { "item": "Reducing the max-subarray-with-length-constraints variant (at least k elements) to Kadane's plus a sliding window of size k on the prefix-sum array is a named, common extension not in this topic's scope but reachable from its own machinery", "at": [{ "out": "out of scope: a length-constrained variant, not named in the syllabus line" }] },
-      { "item": "An all-zero array is the boundary case between Kadane's two choices being equally good at every step (extending or restarting both give the same running value), which is why the algorithm's correctness doesn't depend on strict inequality anywhere in the recurrence", "at": [{ "deep": "In the lab" }] },
-      { "item": "Finding the *indices* of the maximum subarray (not just its sum) needs one extra piece of state — the start index of the current run — reset at exactly the same moment the running sum is reset, which is why the 'boundaries' version of the algorithm in cp-algorithms' own implementation tracks an extra position variable alongside the sum", "at": [{ "deep": "In the lab" }] }
+      { "item": "The circular variant's total-minus-minimum reduction works because a circular subarray's complement (the part NOT wrapped) is itself an ordinary, non-circular subarray — so maximizing the wrap-around sum is exactly minimizing that complement's sum", "at": [{ "step": "The array wraps end to start. Does the same running choice still work?" }] },
+      { "item": "The all-negative edge case isn't a corner case bolted on afterward — it's forced by the reduction itself: if every element is negative, the 'minimum subarray' is the whole array, so total-minus-minimum collapses to exactly zero, which is never a valid subarray sum when every subarray must be non-empty and negative", "at": [{ "step": "Yes — the wrapped case reduces to total sum minus the smallest ordinary subarray." }] },
+      { "item": "The 2D reduction's cost comes entirely from choosing a row range times an ordinary pass on the collapsed row — the 2D problem isn't a new algorithm, it's the same 1D algorithm run once for every row-range choice", "at": [{ "step": "Collapse a row range into one array of column sums, then run the same pass on that." }] },
+      { "item": "A segment tree answering the same query after updates must store more than a single sum per node: the subtree's total sum, its best prefix sum, its best suffix sum, and its best subarray sum, so that merging two children can combine prefixes/suffixes that straddle the boundary", "at": [{ "step": "When the array itself changes between queries, a segment tree node keeps more than one sum." }] },
+      { "item": "Kadane's invariant is the chapter's first one that doesn't reference position at all (no two pointers, no window) — it's a single scalar carried forward, which is why it reads as a DP rather than a pointer technique even though it's still one linear pass", "at": [{ "deep": "Where this goes next" }] },
+      { "item": "Kadane's algorithm and the 1D prefix-sum range query (the previous topic) solve different problems that look similar: prefix sums answer a query about a range chosen in advance, Kadane's searches over every possible range for the best one — the same running-total machinery, pointed at a search instead of a lookup", "at": [{ "deep": "Into the internals" }] },
+      { "item": "Reducing the max-subarray-with-length-constraints variant (at least k elements) to Kadane's plus a sliding window on the prefix-sum array is a named, common extension not in this topic's scope but reachable from its own machinery", "at": [{ "out": "out of scope: a length-constrained variant, not named in the syllabus line" }] },
+      { "item": "An all-zero array is the boundary case between Kadane's two choices being equally good at every step, which is why the algorithm's correctness doesn't depend on strict inequality anywhere in the recurrence", "at": [{ "deep": "In the lab" }] },
+      { "item": "Finding the indices of the maximum subarray, not just its sum, needs one extra piece of state — the start index of the current run — reset at exactly the same moment the running sum is reset", "at": [{ "deep": "In the lab" }] }
     ]
   },
   "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
