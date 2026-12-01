@@ -1,0 +1,55 @@
+{
+  "topic": "dsa.xor-tricks-gray-codes",
+  "steps": [
+    {
+      "lines": [
+        "Most of these values have a partner somewhere in the row. One doesn't.",
+        "Fold the whole row together with XOR, one value at a time, and see what's left once every partner has cancelled out."
+      ]
+    },
+    {
+      "lines": [
+        "Before the fold finishes, ask yourself what has to be true about an operation for this to work no matter what order the values arrive in.",
+        "Addition also touches every value. So do the other two bitwise operators you already know. Only one of the four actually erases a repeated value."
+      ],
+      "answer": "XOR is the one operation where a value combined with itself vanishes to zero. Addition doubles a repeat instead of cancelling it, and AND or OR just hand a repeated value back unchanged."
+    },
+    {
+      "lines": [
+        "Here's why order never matters. Two facts do all the work: a value XORed with itself is zero, and a value XORed with zero is itself.",
+        "Because XOR doesn't care which pair you combine first or in what order, every matched pair finds each other eventually and cancels — however the list happens to be shuffled."
+      ]
+    },
+    {
+      "lines": [
+        "Three lines, two variables, no third place to park a value in between.",
+        "Each line XORs one variable against the other and stores the result right back where it was. Run all three, and the values have traded places."
+      ]
+    },
+    {
+      "lines": [
+        "Same three lines. But this time x and y aren't two variables — they're two names for the exact same memory.",
+        "What comes out the other side?"
+      ],
+      "answer": "The first line computes that single cell XORed with itself, which is zero — and overwrites the only copy of the value with it, before the next two lines even run."
+    },
+    {
+      "lines": [
+        "Watch the damage happen. The very first XOR already replaces the value with zero.",
+        "Everything after that is just zero XORed with itself, twice. There was never a second chance to recover what was there."
+      ]
+    },
+    {
+      "lines": [
+        "A completely different use for the same idea: building a sequence where every step changes exactly one bit.",
+        "Take a shorter list, mirror it, and prefix the original half with zero, the mirrored half with one. That's the whole construction — and one shift-and-XOR computes it directly, no mirroring required."
+      ]
+    },
+    {
+      "lines": [
+        "One fact about XOR, pointed in three directions. Cancel a pair, no matter the order. Trade two values — unless they're the same cell. Step through every possible pattern one bit at a time.",
+        "Next, a question that isn't about which bit changed, but about how many bits are set in the first place."
+      ]
+    }
+  ]
+}

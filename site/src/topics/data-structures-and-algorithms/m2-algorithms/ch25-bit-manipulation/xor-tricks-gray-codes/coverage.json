@@ -3,42 +3,137 @@
   "syllabus": [
     {
       "clause": "single-number problems",
-      "at": [{ "step": "Fold a list with XOR and the pairs vanish." }, { "step": "x^x=0 and x^0=x are the whole mechanism — any fold order cancels the same pairs." }]
+      "at": [
+        {
+          "step": "Fold a list with XOR and the pairs vanish."
+        },
+        {
+          "step": "x^x=0 and x^0=x are the whole mechanism \u2014 any fold order cancels the same pairs."
+        }
+      ]
     },
     {
       "clause": "XOR swap and its aliasing trap",
-      "at": [{ "step": "The same three lines, but x and y are the same memory location." }, { "step": "Same storage location: the first XOR zeroes it, and the swap erases the value instead of leaving it unchanged." }]
+      "at": [
+        {
+          "step": "The same three lines, but x and y are the same memory location."
+        },
+        {
+          "step": "Same storage location: the first XOR zeroes it, and the swap erases the value instead of leaving it unchanged."
+        }
+      ]
     },
     {
       "clause": "Gray codes and their single-bit transitions",
-      "at": [{ "step": "Reflect, prefix with 0 then 1, concatenate — and g = b ^ (b>>1) is that same rule written as one formula." }]
+      "at": [
+        {
+          "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+        }
+      ]
     }
   ],
   "sources": [
     {
-      "source": "Wikipedia — XOR swap algorithm",
+      "source": "Wikipedia \u2014 XOR swap algorithm",
       "items": [
-        { "item": "The three-line XOR-swap pseudocode and its correctness proof via the L1-L4 XOR properties", "at": [{ "step": "The XOR swap, traced on two distinct cells." }] },
-        { "item": "The aliasing failure: same storage location zeroes both values", "at": [{ "step": "Same storage location: the first XOR zeroes it, and the swap erases the value instead of leaving it unchanged." }] },
-        { "item": "A guarded C implementation as the practical fix", "at": [{ "deep": "Into the internals" }] },
-        { "item": "Why the trick is a novelty in practice on modern hardware", "at": [{ "deep": "Into the internals" }] }
+        {
+          "item": "The three-line XOR-swap pseudocode and its correctness proof via the L1-L4 XOR properties",
+          "at": [
+            {
+              "step": "The XOR swap, traced on two distinct cells."
+            }
+          ]
+        },
+        {
+          "item": "The aliasing failure: same storage location zeroes both values",
+          "at": [
+            {
+              "step": "Same storage location: the first XOR zeroes it, and the swap erases the value instead of leaving it unchanged."
+            }
+          ]
+        },
+        {
+          "item": "A guarded C implementation as the practical fix",
+          "at": [
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        },
+        {
+          "item": "Why the trick is a novelty in practice on modern hardware",
+          "at": [
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        }
       ]
     },
     {
-      "source": "Wikipedia — Gray code",
+      "source": "Wikipedia \u2014 Gray code",
       "items": [
-        { "item": "The defining property: adjacent values, including the wraparound, differ in exactly one bit", "at": [{ "step": "Building a Gray code, by reflect-and-prefix." }] },
-        { "item": "The recursive reflect-and-prefix construction, worked n=2 to n=3", "at": [{ "step": "Building a Gray code, by reflect-and-prefix." }] },
-        { "item": "The closed-form binary-to-Gray formula and its equivalence to reflect-and-prefix", "at": [{ "step": "Reflect, prefix with 0 then 1, concatenate — and g = b ^ (b>>1) is that same rule written as one formula." }] },
-        { "item": "The real-world motivation: rotary position encoders", "at": [{ "deep": "In production" }] }
+        {
+          "item": "The defining property: adjacent values, including the wraparound, differ in exactly one bit",
+          "at": [
+            {
+              "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+            }
+          ]
+        },
+        {
+          "item": "The recursive reflect-and-prefix construction, worked n=2 to n=3",
+          "at": [
+            {
+              "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+            }
+          ]
+        },
+        {
+          "item": "The closed-form binary-to-Gray formula and its equivalence to reflect-and-prefix",
+          "at": [
+            {
+              "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+            }
+          ]
+        },
+        {
+          "item": "The real-world motivation: rotary position encoders",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        }
       ]
     },
     {
-      "source": "GeeksforGeeks — Unique Number I",
+      "source": "GeeksforGeeks \u2014 Unique Number I",
       "items": [
-        { "item": "The problem statement and a worked example instance", "at": [{ "step": "Fold a list with XOR and the pairs vanish." }] },
-        { "item": "The expected O(n) time, O(1) space XOR approach, contrasted against naive and hash-map approaches", "at": [{ "step": "x^x=0 and x^0=x are the whole mechanism — any fold order cancels the same pairs." }] },
-        { "item": "The working C++ implementation folding the whole array with XOR", "at": [{ "deep": "In the lab" }] }
+        {
+          "item": "The problem statement and a worked example instance",
+          "at": [
+            {
+              "step": "Fold a list with XOR and the pairs vanish."
+            }
+          ]
+        },
+        {
+          "item": "The expected O(n) time, O(1) space XOR approach, contrasted against naive and hash-map approaches",
+          "at": [
+            {
+              "step": "x^x=0 and x^0=x are the whole mechanism \u2014 any fold order cancels the same pairs."
+            }
+          ]
+        },
+        {
+          "item": "The working C++ implementation folding the whole array with XOR",
+          "at": [
+            {
+              "deep": "In the lab"
+            }
+          ]
+        }
       ]
     }
   ],
@@ -46,18 +141,99 @@
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
-      { "item": "XOR is its own inverse: x ^ x == 0 and x ^ 0 == x — the single algebraic fact every trick in this topic exploits.", "at": [{ "step": "x^x=0 and x^0=x are the whole mechanism — any fold order cancels the same pairs." }] },
-      { "item": "The single-number trick: XOR-folding a list where every value appears exactly twice except one isolates that one value, in O(n) time and O(1) extra space.", "at": [{ "step": "Fold a list with XOR and the pairs vanish." }] },
-      { "item": "The fold order never matters, because XOR is commutative and associative — every paired value still cancels no matter what order the list is visited in.", "at": [{ "step": "x^x=0 and x^0=x are the whole mechanism — any fold order cancels the same pairs." }] },
-      { "item": "The XOR swap: three sequential XOR assignments exchange two variables' values without a temporary variable.", "at": [{ "step": "The XOR swap, traced on two distinct cells." }] },
-      { "item": "The XOR swap's aliasing trap: when both operands are the same storage location, the first XOR zeroes it and it stays zero, destroying the value instead of leaving it unchanged.", "at": [{ "step": "Same storage location: the first XOR zeroes it, and the swap erases the value instead of leaving it unchanged." }] },
-      { "item": "The practical fix for aliasing: a guard clause before attempting the swap.", "at": [{ "deep": "Into the internals" }] },
-      { "item": "Why the XOR swap is mostly a novelty on real hardware: register-move latency and the sequential dependency chain.", "at": [{ "deep": "Into the internals" }] },
-      { "item": "A Gray code's defining property: every two adjacent codewords, including the wraparound, differ in exactly one bit.", "at": [{ "step": "Building a Gray code, by reflect-and-prefix." }] },
-      { "item": "The binary-reflected Gray code's recursive reflect-and-prefix construction.", "at": [{ "step": "Building a Gray code, by reflect-and-prefix." }] },
-      { "item": "The closed-form binary-to-Gray conversion, g = b ^ (b >> 1), and its equivalence to reflect-and-prefix.", "at": [{ "step": "Reflect, prefix with 0 then 1, concatenate — and g = b ^ (b>>1) is that same rule written as one formula." }] },
-      { "item": "The real-world motivation for Gray codes: rotary position encoders bounding transition error to one step.", "at": [{ "deep": "In production" }] }
+      {
+        "item": "XOR is its own inverse: x ^ x == 0 and x ^ 0 == x \u2014 the single algebraic fact every trick in this topic exploits.",
+        "at": [
+          {
+            "step": "x^x=0 and x^0=x are the whole mechanism \u2014 any fold order cancels the same pairs."
+          }
+        ]
+      },
+      {
+        "item": "The single-number trick: XOR-folding a list where every value appears exactly twice except one isolates that one value, in O(n) time and O(1) extra space.",
+        "at": [
+          {
+            "step": "Fold a list with XOR and the pairs vanish."
+          }
+        ]
+      },
+      {
+        "item": "The fold order never matters, because XOR is commutative and associative \u2014 every paired value still cancels no matter what order the list is visited in.",
+        "at": [
+          {
+            "step": "x^x=0 and x^0=x are the whole mechanism \u2014 any fold order cancels the same pairs."
+          }
+        ]
+      },
+      {
+        "item": "The XOR swap: three sequential XOR assignments exchange two variables' values without a temporary variable.",
+        "at": [
+          {
+            "step": "The XOR swap, traced on two distinct cells."
+          }
+        ]
+      },
+      {
+        "item": "The XOR swap's aliasing trap: when both operands are the same storage location, the first XOR zeroes it and it stays zero, destroying the value instead of leaving it unchanged.",
+        "at": [
+          {
+            "step": "Same storage location: the first XOR zeroes it, and the swap erases the value instead of leaving it unchanged."
+          }
+        ]
+      },
+      {
+        "item": "The practical fix for aliasing: a guard clause before attempting the swap.",
+        "at": [
+          {
+            "deep": "Into the internals"
+          }
+        ]
+      },
+      {
+        "item": "Why the XOR swap is mostly a novelty on real hardware: register-move latency and the sequential dependency chain.",
+        "at": [
+          {
+            "deep": "Into the internals"
+          }
+        ]
+      },
+      {
+        "item": "A Gray code's defining property: every two adjacent codewords, including the wraparound, differ in exactly one bit.",
+        "at": [
+          {
+            "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+          }
+        ]
+      },
+      {
+        "item": "The binary-reflected Gray code's recursive reflect-and-prefix construction.",
+        "at": [
+          {
+            "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+          }
+        ]
+      },
+      {
+        "item": "The closed-form binary-to-Gray conversion, g = b ^ (b >> 1), and its equivalence to reflect-and-prefix.",
+        "at": [
+          {
+            "step": "Reflect, prefix with 0 then 1, concatenate \u2014 that builds a Gray code."
+          }
+        ]
+      },
+      {
+        "item": "The real-world motivation for Gray codes: rotary position encoders bounding transition error to one step.",
+        "at": [
+          {
+            "deep": "In production"
+          }
+        ]
+      }
     ]
   },
-  "gapReview": { "date": "", "by": "", "open": [] }
+  "gapReview": {
+    "date": "2026-12-01",
+    "by": "self-review",
+    "open": []
+  }
 }
