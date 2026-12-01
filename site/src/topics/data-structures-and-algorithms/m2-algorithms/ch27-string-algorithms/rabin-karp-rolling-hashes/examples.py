@@ -134,10 +134,20 @@ def brute_grid_search(text_grid: list[str], pattern_grid: list[str]) -> list[tup
 
 # --- step 1: the naive scan re-reads all 3 characters at every one-step shift ---
 assert naive_match_count_reads(11, 3) == 27  # text "abracadabra" (11 chars), window 3: 9 windows * 3 reads
+optimal_reads = 3 + (9 - 1) * 1  # one full window, then one new character per further shift
+assert optimal_reads == 11
 
-# --- step 3: the source's own worked rolling example ---
+# --- step 3: the source's own worked rolling example, with every intermediate number ---
 assert poly_hash("abr", 256, 101) == 4
 assert poly_hash("bra", 256, 101) == 30
+base_pow = pow(256, 3 - 1, 101)
+assert base_pow == 88  # 256^2 mod 101, the leading term's weight
+after_subtract = (4 - ord("a") * base_pow) % 101
+assert after_subtract == 53  # drop "abr"'s leading 'a' contribution
+after_multiply = (after_subtract * 256) % 101
+assert after_multiply == 34  # shift everything up one place
+after_add = (after_multiply + ord("a")) % 101
+assert after_add == 30  # add "bra"'s new trailing 'a' -- matches hash("bra") exactly
 assert roll_hash(4, "a", "a", 3, 256, 101) == 30  # roll "abr" -> "bra": drop leading 'a', add trailing 'a'
 
 # --- step 4: collision probability scaling ---
@@ -154,7 +164,13 @@ assert s1 != s2
 assert poly_hash(s1, 31, 97) == poly_hash(s2, 31, 97)
 assert poly_hash(s1, 31, 89) != poly_hash(s2, 31, 89)  # an independently-chosen second modulus doesn't share it
 
-# --- step 6: multi-pattern search ---
+# --- step 6: multi-pattern search, a fixed worked example ---
+mp_text = "abracadabra"
+mp_patterns = ["abra", "cada"]
+mp_found = multi_pattern_search(mp_text, mp_patterns)
+assert mp_found == [(0, "abra"), (4, "cada"), (7, "abra")]
+assert mp_found == brute_multi_pattern_search(mp_text, mp_patterns)
+
 random.seed(90)
 for _ in range(200):
     text = "".join(random.choice("abc") for _ in range(random.randint(5, 20)))
@@ -166,7 +182,13 @@ for _ in range(200):
     want = sorted(brute_multi_pattern_search(text, patterns))
     assert got == want
 
-# --- step 7: 2D matching ---
+# --- step 7: 2D matching, a fixed worked example ---
+grid_text = ["xxxxxx", "xxabcx", "xxbcdx", "xxxxxx"]
+grid_pattern = ["abc", "bcd"]
+grid_found = grid_search(grid_text, grid_pattern)
+assert grid_found == [(1, 2)]
+assert grid_found == brute_grid_search(grid_text, grid_pattern)
+
 random.seed(91)
 for _ in range(50):
     th, tw = random.randint(3, 6), random.randint(3, 6)

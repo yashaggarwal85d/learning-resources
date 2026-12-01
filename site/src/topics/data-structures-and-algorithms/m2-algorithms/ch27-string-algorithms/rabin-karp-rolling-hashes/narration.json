@@ -1,0 +1,55 @@
+{
+  "topic": "dsa.rabin-karp-rolling-hashes",
+  "steps": [
+    {
+      "lines": [
+        "The window only moved by one character. Watch what the naive hash does about that.",
+        "It re-reads all three characters again, including the two it just finished reading a moment ago."
+      ]
+    },
+    {
+      "lines": [
+        "Two different strings just produced the exact same hash number. Before you decide what that means, ask yourself what a hash actually promises.",
+        "A hash maps many strings down onto far fewer numbers. Two different strings landing on the same one isn't a bug — it's close to guaranteed to happen eventually."
+      ],
+      "answer": "A hash match is a candidate, never a verdict. These two strings share a hash, but the very first character already tells them apart — which is exactly why the algorithm always runs that direct check before it ever reports a match."
+    },
+    {
+      "lines": [
+        "Here's the actual arithmetic, from a real published example. Drop the contribution the old leading character made, shift what's left up by one place, and add in the new trailing character.",
+        "Every number on screen came from that formula alone — nobody went back and re-read the letters that fell off the front."
+      ]
+    },
+    {
+      "lines": [
+        "One comparison, one chance in a billion of a collision. That sounds safe. Now do that same comparison a million times and ask what changes.",
+        "Nothing about any single comparison changed. What changed is how many chances you gave it to go wrong."
+      ],
+      "answer": "About one in a thousand, not one in a billion anymore. The formula scales roughly with how many comparisons you make, not with some fixed safety margin — a million comparisons is a million chances, and a modulus being prime only slows that climb, it doesn't stop it."
+    },
+    {
+      "lines": [
+        "Someone who already knows your hash's base and modulus doesn't need luck to find a collision — they can go looking for one, the way this search just did.",
+        "Watch what happens to that exact same pair under a second, independently chosen modulus. One hash agreeing is not two hashes agreeing."
+      ]
+    },
+    {
+      "lines": [
+        "Three patterns. One pass over the text. The scan doesn't know or care which pattern it might be about to find.",
+        "That's the whole saving — you paid for the text once, not once per pattern."
+      ]
+    },
+    {
+      "lines": [
+        "A grid pattern needs two dimensions matched, not one. So roll a hash across first, the exact same way as before.",
+        "Then take that entire row of results and roll a second hash down through it. Nothing new got invented — the same trick just ran twice."
+      ]
+    },
+    {
+      "lines": [
+        "One rolling number stood in for a string the whole time, updated for the cost of a single character at every step.",
+        "Next, the question changes completely: not finding one string, but finding anything that fits a whole pattern language."
+      ]
+    }
+  ]
+}

@@ -1,50 +1,88 @@
 {
   "topic": "dsa.rabin-karp-rolling-hashes",
-  "syllabus": [],
-  "sources": [],
+  "syllabus": [
+    {
+      "clause": "polynomial rolling hashes",
+      "at": [{ "step": "Sliding the window by one character updates the hash in O(1) — never a full recompute." }]
+    },
+    {
+      "clause": "collision probability with a random base modulo a prime",
+      "at": [{ "step": "One comparison collides about 1 in a billion times. How about a million comparisons?" }]
+    },
+    {
+      "clause": "multi-pattern and 2D matching",
+      "at": [
+        { "step": "Hash every pattern into a set once. One pass over the text checks against all of them." },
+        { "step": "Roll a hash across each row. Then roll a second hash down the column of row-hashes." }
+      ]
+    },
+    {
+      "clause": "double hashing against adversarial inputs",
+      "at": [{ "step": "An attacker who knows your hash's base and modulus can build strings that collide on purpose." }]
+    }
+  ],
+  "sources": [
+    {
+      "source": "cp-algorithms-string-hashing.txt",
+      "items": [
+        { "item": "The polynomial rolling hash's definition and the role of base p and modulus m; p should be prime and roughly alphabet-sized.", "at": [{ "step": "Sliding the window by one character updates the hash in O(1) — never a full recompute." }] },
+        { "item": "Collision probability ≈1/m for one comparison, and its scaling with the number of comparisons made.", "at": [{ "step": "One comparison collides about 1 in a billion times. How about a million comparisons?" }] },
+        { "item": "Double hashing: two independent hashes (different p and/or m), compared as a pair.", "at": [{ "step": "An attacker who knows your hash's base and modulus can build strings that collide on purpose." }] }
+      ]
+    },
+    {
+      "source": "wiki-rabin-karp.txt",
+      "items": [
+        { "item": "The rolling hash as an O(1)-per-position filter; a hash match earns a direct comparison, never a verdict.", "at": [{ "step": "If a window's hash equals the pattern's hash, does that prove the text matches?" }] },
+        { "item": "The rolling update's own worked numeric example (hash(\"abr\")=4 rolling to hash(\"bra\")=30, base 256, mod 101).", "at": [{ "step": "Sliding the window by one character updates the hash in O(1) — never a full recompute." }] },
+        { "item": "Multi-pattern search: hash every pattern into a set once, one text pass, O(n+km).", "at": [{ "step": "Hash every pattern into a set once. One pass over the text checks against all of them." }] },
+        { "item": "Worst-case O(mn), average-case O(n).", "at": [{ "deep": "Into the internals" }] }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
       {
         "item": "A polynomial rolling hash represents a string as a polynomial evaluated at a base p modulo a prime m: hash(s) = sum(s[i] * p^i) mod m, with p roughly the alphabet size.",
-        "at": [{ "step": "TBD-poly-hash" }]
+        "at": [{ "step": "Sliding the window by one character updates the hash in O(1) — never a full recompute." }]
       },
       {
         "item": "The rolling update: sliding the window by one character updates the hash in O(1) by removing the old leading term's contribution, multiplying, and adding the new trailing term — never recomputing from scratch.",
-        "at": [{ "step": "TBD-rolling-update" }]
+        "at": [{ "step": "Sliding the window by one character updates the hash in O(1) — never a full recompute." }]
       },
       {
         "item": "A hash match is not proof of a string match (two different strings can collide); Rabin-Karp always verifies a hash match with a direct character comparison before reporting it.",
-        "at": [{ "step": "TBD-verify" }]
+        "at": [{ "step": "If a window's hash equals the pattern's hash, does that prove the text matches?" }]
       },
       {
         "item": "The collision probability for one comparison is approximately 1/m, and grows with the number of comparisons made: comparing against k different strings pushes the chance of at least one collision toward 1 as k grows, even though each individual comparison's collision chance stays tiny.",
-        "at": [{ "step": "TBD-collision-bound" }]
+        "at": [{ "step": "One comparison collides about 1 in a billion times. How about a million comparisons?" }]
       },
       {
         "item": "Double hashing (two independent hashes with different bases and/or moduli, both required to match) multiplies the two hashes' individual collision probabilities together, closing the gap a single fixed hash leaves open to an adversary who knows its parameters.",
-        "at": [{ "step": "TBD-double-hash" }]
+        "at": [{ "step": "An attacker who knows your hash's base and modulus can build strings that collide on purpose." }]
       },
       {
         "item": "Multi-pattern search: hashing every pattern into a set once, then a single pass over the text checking each window's rolling hash against that set, costs O(n + km) instead of O((n+m)k) for repeating a single-pattern search k times.",
-        "at": [{ "step": "TBD-multi-pattern" }]
+        "at": [{ "step": "Hash every pattern into a set once. One pass over the text checks against all of them." }]
       },
       {
         "item": "2D matching extends the same rolling-hash mechanism in two passes: roll a hash across each row first, then roll a second hash down the resulting column of row-hashes — the same O(1)-update idea applied in each of two dimensions in turn.",
-        "at": [{ "deep": "TBD-internals" }]
+        "at": [{ "step": "Roll a hash across each row. Then roll a second hash down the column of row-hashes." }]
       },
       {
         "item": "A fixed, publicly known hash function (fixed p and m) is unsafe against an adversarial input: an attacker who knows the parameters can construct strings that all collide on purpose, the same threat model as HashDoS (Chapter 3) applied to a rolling hash's window instead of a hash table's bucket function.",
-        "at": [{ "step": "TBD-adversarial" }]
+        "at": [{ "step": "An attacker who knows your hash's base and modulus can build strings that collide on purpose." }]
       },
       {
         "item": "Rabin-Karp's worst-case time is O(mn) (every window happens to collide, forcing a full comparison each time), but its expected/average time is O(n + m) when the hash function is well-chosen, since then collisions are rare.",
-        "at": [{ "deep": "TBD-internals" }]
+        "at": [{ "deep": "Into the internals" }]
       },
       {
         "item": "A practical real-world use of hashing-based matching with controlled false-positive rates: detecting near-duplicate or plagiarized text by fingerprinting substrings, tolerant of minor differences like case and punctuation when the hashing is applied after normalization.",
-        "at": [{ "deep": "TBD-production" }]
+        "at": [{ "deep": "In production" }]
       }
     ]
   },
