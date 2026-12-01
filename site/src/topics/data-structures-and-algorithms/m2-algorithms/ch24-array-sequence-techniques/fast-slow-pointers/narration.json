@@ -1,0 +1,71 @@
+{
+  "topic": "dsa.fast-slow-pointers",
+  "steps": [
+    {
+      "lines": [
+        "Six nodes, each pointing to the next one in line. Watch the last one.",
+        "It doesn't point off the end. It points back into the middle of the list, forming a loop.",
+        "A hash set of every node you've visited would catch this instantly, but it costs memory proportional to the whole list.",
+        "The question for the rest of this topic: can two markers find the same loop, spending no extra memory at all?"
+      ]
+    },
+    {
+      "lines": [
+        "Two markers, both starting at the very first node. One moves one step at a time. The other moves two steps at a time, every tick.",
+        "Will they ever land on the same node, at the same moment?"
+      ],
+      "answer": "Yes, they must. The gap between them grows by exactly one every step, and once both markers are inside a loop of some fixed length, that growing gap is forced to land back on zero. There is no way for the faster marker to permanently dodge the slower one."
+    },
+    {
+      "lines": [
+        "Watch the full walk. Slow takes one step, fast takes two, over and over.",
+        "After four steps, they land on the same node.",
+        "Notice something important: that meeting point is not where the loop actually begins. It just happens to be wherever the arithmetic landed them."
+      ]
+    },
+    {
+      "lines": [
+        "The two markers just met, inside the loop. Now take one of them and send it all the way back to the first node.",
+        "Move both markers one step at a time from here.",
+        "Where will they meet this time?"
+      ],
+      "answer": "At the node where the loop actually begins. The distance from the start of the list to that node, and the distance the other marker still has to travel to lap back around to it, are tied together by the exact same arithmetic that forced the first meeting. Walking both forward one step at a time lands them on the loop's entrance together."
+    },
+    {
+      "lines": [
+        "Reset, and walk. Two more steps, and both markers are standing on the same node.",
+        "That node is the actual start of the loop.",
+        "The same growing-gap argument that forced the first meeting is exactly what forces this one, onto exactly the right spot."
+      ]
+    },
+    {
+      "lines": [
+        "There's another way to find the same answer, discovered by Richard Brent. Instead of a fixed speed difference, one marker sits still at the start of a block while the other runs ahead for that block's length, then the block doubles.",
+        "On the very same list, this approach finds the identical loop length and the identical entrance, using fewer total calls to move forward.",
+        "Brent's own paper from nineteen eighty reports that, on average, this approach runs around thirty six percent faster than the fixed-ratio version, and speeds up a related factoring algorithm by around twenty four percent."
+      ]
+    },
+    {
+      "lines": [
+        "Same two markers, same one step and two step rule, but now there's no loop at all.",
+        "When the fast marker runs off the end of the list, the slow marker is standing exactly in the middle.",
+        "No separate pass to count how long the list is first. One pass does the whole job."
+      ]
+    },
+    {
+      "lines": [
+        "Here's the surprising part. An ordinary array can be treated as a linked list too.",
+        "Read each value as an instruction: go to the slot named by this number.",
+        "Since there are more slots filled than there are destinations to choose from, at least two of them must point to the same place, and that shared destination is the one duplicate value.",
+        "Run the exact same two-marker algorithm, and it finds that duplicate without sorting the array, without a hash set, and without changing a single value in it."
+      ]
+    },
+    {
+      "lines": [
+        "One idea, four different payoffs. Detect whether a loop exists. Find exactly where it begins. Find the middle of an ordinary list. Find the one duplicate hiding in an array.",
+        "Every one of them comes from the same forced collision between a marker moving at one speed and a marker moving at another.",
+        "Next time, the two markers stop moving at a fixed speed difference altogether. Instead, they bound a window that grows and shrinks."
+      ]
+    }
+  ]
+}
