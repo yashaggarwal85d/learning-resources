@@ -1,0 +1,53 @@
+{
+  "topic": "dsa.interval-dp-matrix-chain",
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      {
+        "item": "The interval-DP state shape: a table indexed by an interval [i,j] of the input (not a single position, and not a pair of positions into two different sequences), filled in order of increasing interval length so every sub-interval a transition needs is already settled.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Matrix chain multiplication: because matrix multiplication is associative, every parenthesization of a chain of matrices computes the same product, but the scalar-multiplication count can differ by orders of magnitude between parenthesizations.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The matrix-chain recurrence: m[i,j], the minimum cost to multiply A_i..A_j, is the minimum over every split point k of m[i,k] + m[k+1,j] + (cost of combining the two results) — the canonical interval-DP transition.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Why the naive top-down recursion on this recurrence is exponential without memoization: the same sub-chain is reached by many different splits, and memoization (or, equivalently, filling the table by increasing interval length) collapses that to O(n^2) subproblems.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The optimal-BST problem: given access frequencies for successful and unsuccessful searches over n keys, find the BST shape that minimizes expected search cost.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The optimal-BST recurrence is the exact same interval-DP shape as matrix-chain: a table E[i,j] over the interval of keys between i and j, with the choice of root playing the role matrix-chain's split point plays — same algorithmic pattern, different cost function.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Both problems' naive interval-DP costs O(n^3) time (O(n^2) intervals, each doing an O(n) scan over split points) — this is the baseline Knuth's speedup improves on, not the interval-DP idea itself.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Knuth's monotonicity property: the optimal split point opt(i,j) is non-decreasing in both ways a range DP's two ends can move — opt(i,j-1) <= opt(i,j) <= opt(i+1,j) — which lets the inner search for each (i,j) be restricted to the range [opt(i,j-1), opt(i+1,j)] instead of the full [i,j-1].",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Why that monotonicity collapses the total work to O(n^2): the total length of all these restricted inner-search ranges across every (i,j), summed via a telescoping argument, is itself only O(n^2), not O(n^3).",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The quadrangle inequality on the cost function (C(a,c) + C(b,d) <= C(a,d) + C(b,c) for a<=b<=c<=d) is a sufficient condition that guarantees the monotonicity property holds — it's a property to check on the specific cost function, not something assumed for free.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Knuth's speedup was originally developed for exactly the optimal-BST problem (not matrix-chain), which is why this topic demonstrates it on optimal BST rather than matrix-chain, even though both share the same underlying interval-DP shape.",
+        "at": [{"out": "planning"}]
+      }
+    ]
+  }
+}
