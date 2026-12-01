@@ -1,0 +1,26 @@
+{
+  "topic": "dsa.cyclic-sort-place-index",
+  "syllabus": [
+    { "clause": "PLACEHOLDER", "at": [{ "step": "PLACEHOLDER" }] }
+  ],
+  "sources": [
+    { "source": "PLACEHOLDER", "items": [{ "item": "PLACEHOLDER", "at": [{ "step": "PLACEHOLDER" }] }] }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      { "item": "The cyclic-sort invariant is exactly 'value v belongs at index v-1' for a 1..n range, and the algorithm is correct because at least one element lands in its final home on every swap performed — it never swaps two elements that are both already home, which is what bounds the total number of swaps by n rather than making the pass look falsely quadratic", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "The precise swap condition is arr[i] != arr[arr[i] - 1], not arr[i] != i + 1 — comparing against the value already sitting in the target slot, not against the position itself, since a value equal to i+1 that just hasn't been placed yet still needs a swap, and a value that's already a correct duplicate at i must not loop forever re-swapping itself", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "After a cyclic-sort pass, a single final scan where arr[i] != i + 1 reveals both a missing value (i + 1) and a duplicate value (arr[i]) at the same index simultaneously, because a duplicate always displaces some other value's home slot, leaving exactly one gap and one repeat per actual duplicate", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "Sign-marking is a swap-free alternative for the same class of problem: treat each value as an index, negate the value stored there on first visit, and a value already negative when visited again identifies a repeat — it trades the swap-based placement for a one-pass, one-bit-per-slot marking scheme, at the cost of requiring the array to tolerate negative values during the scan", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "Sign-marking's own precondition (array size n+1 holding values from 1 to n) exists so index 0 is never itself a value that needs to be pointed at, which would make the negated-zero case ambiguous (since -0 == 0) — the technique silently breaks without a value range that keeps 0 out of the pointed-to set", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "Modular encoding is needed, rather than sign-marking, exactly when a problem needs to recover more than a single bit per slot — e.g. both the original value and how many times it was seen — because sign-marking only ever answers 'seen before or not', while encoding a count into the same slot via division and remainder recovers an arbitrary small integer alongside the original value", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "The modular-encoding construction (derived, not independently sourced — see FACT-CHECK.md): incrementing arr[v % n] by n for each value v produces a slot where arr[i] % n recovers the original value at i and arr[i] // n recovers how many times value i was encountered, with no ambiguity, provided every value is first shifted into the range [0, n-1] — the classic 1..n formulation needs that shift because a value equal to n sitting in its own home slot otherwise corrupts its own count under modulus n", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "All three techniques (cyclic sort, sign-marking, modular encoding) share the same enabling precondition the chapter opens on: the value range matches the array's own length, which is what makes 'value as index' meaningful in the first place — none of them generalizes to an array whose values aren't bounded by n", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "Cyclic sort's in-place swapping is a direct descendant of topic 81's in-place partition: both repeatedly swap an element into a position decided by a property of its value (a pivot comparison there, a home index here) and both terminate because every swap makes permanent, irreversible progress toward a fully-settled array", "at": [{ "step": "PLACEHOLDER" }] },
+      { "item": "A cyclic-sort pass costs O(n) time and O(1) extra space despite its while-loop-inside-a-for-loop shape, because the inner swap loop's total iterations across the whole outer pass are bounded by n (one per element ever placed home), not by n^2 — the same amortized-cost argument used for topic 81's partition, applied to a different invariant", "at": [{ "step": "PLACEHOLDER" }] }
+    ]
+  },
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
+}
