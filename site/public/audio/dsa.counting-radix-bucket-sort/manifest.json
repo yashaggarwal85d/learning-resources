@@ -1,0 +1,420 @@
+{
+ "topic": "dsa.counting-radix-bucket-sort",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "2725b57fe94b36f5",
+   "takes": [
+    "8d1969221195e04c052a",
+    "3541a97c1d3906db2185"
+   ],
+   "duration": 25.858,
+   "lines": [
+    {
+     "text": "Heapsort, merge sort, quicksort and timsort all pay for comparing two whole keys, even when most of a key never needs reading.",
+     "start": 0.15,
+     "end": 11.498
+    },
+    {
+     "text": "A database sorting ten million rows by country and then birth year calls a comparator that loops over both columns, on every single one of roughly two hundred million comparisons.",
+     "start": 11.918,
+     "end": 25.508
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 121,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Heapsort, merge sort, quicksort and timsort all pay for comparing two whole keys, even when most of a key never needs reading.",
+     "said": "merge sort",
+     "heard": "mergesort"
+    }
+   ]
+  },
+  "02": {
+   "hash": "a750207ddc32594a",
+   "takes": [
+    "1c441aff300098bb93bc",
+    "715da7213b4d1477d598"
+   ],
+   "duration": 10.535,
+   "lines": [
+    {
+     "text": "Split a thirty two bit key into eight bit digits.",
+     "start": 0.15,
+     "end": 4.252
+    },
+    {
+     "text": "Exactly how many separate passes over the data does that actually take?",
+     "start": 4.972,
+     "end": 10.185
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "cc862906fe6122d6",
+   "takes": [
+    "d4a2705944ba7f7a9b1c"
+   ],
+   "duration": 13.12,
+   "lines": [
+    {
+     "text": "Four. Thirty two divided by eight is four, fixed, no matter what the keys look like. A comparison sort goes about twenty levels deep instead, at a million keys.",
+     "start": 0.15,
+     "end": 12.77
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "aac48d636851d6d0",
+   "takes": [
+    "0e943f4f59b923b1c82a",
+    "048fe1f9538a1aa0eff4"
+   ],
+   "duration": 20.642,
+   "lines": [
+    {
+     "text": "Counting sort starts by counting how many keys have each value, then turns those counts into starting positions with a running total.",
+     "start": 0.15,
+     "end": 8.437
+    },
+    {
+     "text": "The scatter step walks the input left to right, so keys that tie on value keep whatever order they arrived in. That one property is what the next few algorithms build on.",
+     "start": 8.857,
+     "end": 20.292
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "d9776297678543a5",
+   "takes": [
+    "3100f9ebce37aa26acd6",
+    "5daa9e4e99a348d22f25"
+   ],
+   "duration": 20.273,
+   "lines": [
+    {
+     "text": "Least significant digit radix sort runs counting sort once per digit, starting from the last digit and working toward the first.",
+     "start": 0.15,
+     "end": 8.8
+    },
+    {
+     "text": "Each individual pass is stable, and that is the entire proof that the composed result ends up fully sorted, not just sorted within one digit.",
+     "start": 9.22,
+     "end": 19.923
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "714be76957243e69",
+   "takes": [
+    "25f8632236a87a158a45",
+    "ef21aae9d77bbfebc1bc"
+   ],
+   "duration": 20.256,
+   "lines": [
+    {
+     "text": "Most significant digit radix sort goes the other way: split by the first digit into buckets, then recurse into each bucket on the next digit.",
+     "start": 0.15,
+     "end": 9.469
+    },
+    {
+     "text": "Once a bucket gets small, recursing further costs more than it saves, so the algorithm hands that bucket to a plain insertion sort instead.",
+     "start": 9.889,
+     "end": 19.906
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.0,
+   "wpm": 145,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Most significant digit radix sort goes the other way: split by the first digit into buckets, then recurse into each bucket on the next digit.",
+     "said": "radix",
+     "heard": "radic"
+    }
+   ]
+  },
+  "06": {
+   "hash": "8a9dfbeb917513c1",
+   "takes": [
+    "53bf5252072ebec6717b",
+    "f7e7446a996aeada6c5b"
+   ],
+   "duration": 20.376,
+   "lines": [
+    {
+     "text": "Doing most significant digit radix sort without a second array means permuting the same array in place.",
+     "start": 0.15,
+     "end": 7.025
+    },
+    {
+     "text": "Each out of place key gets swapped straight into its own bucket, displacing whatever key was already sitting there, and that displaced key keeps the chain going until a cycle closes.",
+     "start": 7.445,
+     "end": 20.026
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Doing most significant digit radix sort without a second array means permuting the same array in place.",
+     "said": "radix",
+     "heard": "radex"
+    }
+   ]
+  },
+  "07": {
+   "hash": "84d0189dacc0899b",
+   "takes": [
+    "342706ccb7d30d76c97a",
+    "53d80e5dbb3775adbe89"
+   ],
+   "duration": 18.797,
+   "lines": [
+    {
+     "text": "Watch closely what happens to two separate keys that land in the very same bucket.",
+     "start": 0.15,
+     "end": 6.137
+    },
+    {
+     "text": "They go in one order and come out the other way around. Nothing about following a permutation's cycles has any reason to respect which key arrived first.",
+     "start": 6.557,
+     "end": 18.448
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "They go in one order and come out the other way around. Nothing about following a permutation's cycles has any reason to respect which key arrived first.",
+     "said": "permutations",
+     "heard": "permutation"
+    }
+   ]
+  },
+  "08": {
+   "hash": "e00ecc77717510d1",
+   "takes": [
+    "f30b920d24862d00e414",
+    "05f038fcaa2f4e3df521"
+   ],
+   "duration": 23.606,
+   "lines": [
+    {
+     "text": "A database wants to sort by several columns at once without a slow, branching comparator, so it converts each row into one fixed length string of bytes.",
+     "start": 0.15,
+     "end": 11.888
+    },
+    {
+     "text": "A column sorted in reverse gets every one of its bits flipped. A signed number gets its sign bit flipped, so negative values land before positive ones in byte order.",
+     "start": 12.308,
+     "end": 23.256
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "cef2079ecb77d886",
+   "takes": [
+    "89bad29f8e1d2079be50",
+    "cc569feec71a8bed7d68"
+   ],
+   "duration": 20.457,
+   "lines": [
+    {
+     "text": "The same encoding that makes comparing two rows cheap turns out to make comparing them unnecessary in the first place.",
+     "start": 0.15,
+     "end": 7.671
+    },
+    {
+     "text": "Flip a float's sign bit, and if it was already negative, flip every other bit too. Do that, and the bit pattern now sorts exactly the way the number does.",
+     "start": 8.091,
+     "end": 20.107
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "305c7fdca64f8700",
+   "takes": [
+    "b1b98321222118421ee5",
+    "5bee94c6be737b03f2f0"
+   ],
+   "duration": 8.947,
+   "lines": [
+    {
+     "text": "Reading digits instead of comparing keys sounds like it should always win.",
+     "start": 0.15,
+     "end": 5.353
+    },
+    {
+     "text": "Does it ever lose to a comparison sort?",
+     "start": 6.073,
+     "end": 8.597
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.4,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "39e1fe7af4201739",
+   "takes": [
+    "b3d05bd58f1d39ca1e23"
+   ],
+   "duration": 15.412,
+   "lines": [
+    {
+     "text": "Yes. Once a key gets long enough, or the digit counting array stops fitting comfortably in cache, the comparison sort can come out ahead. This is a real escape from one model, not a universal rule.",
+     "start": 0.15,
+     "end": 15.062
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "4dd7132c54859ce0",
+   "takes": [
+    "e2c8232760b7f42e065c",
+    "f2ac63609e4e38013d30"
+   ],
+   "duration": 23.505,
+   "lines": [
+    {
+     "text": "On fifty thousand random keys, radix sort's total key moves land well under a comparison sort's total comparisons on the exact same input.",
+     "start": 0.15,
+     "end": 10.621
+    },
+    {
+     "text": "Radix sort also never adapts to existing order the way timsort does: a fully sorted array still costs every pass, in full, every time.",
+     "start": 11.041,
+     "end": 23.155
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Radix sort also never adapts to existing order the way timsort does: a fully sorted array still costs every pass, in full, every time.",
+     "said": "radix",
+     "heard": "radeks"
+    },
+    {
+     "line": "Radix sort also never adapts to existing order the way timsort does: a fully sorted array still costs every pass, in full, every time.",
+     "said": "timsort",
+     "heard": "tims sort"
+    }
+   ]
+  },
+  "12": {
+   "hash": "e7bd5da0d907a141",
+   "takes": [
+    "5ee004621f07d5c296c1",
+    "c1904e9bbf9889d4e51a"
+   ],
+   "duration": 22.256,
+   "lines": [
+    {
+     "text": "Bucket sort spreads keys drawn evenly across a range into that many buckets, then finishes each bucket with insertion sort.",
+     "start": 0.15,
+     "end": 9.305
+    },
+    {
+     "text": "Give it keys that are not actually spread evenly, and almost everything piles into one bucket, and the whole promise collapses to whatever that one bucket's own inner sort costs.",
+     "start": 9.725,
+     "end": 21.906
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "6c79f846d8ae44a8",
+   "takes": [
+    "bfe55d122266b2e7648b",
+    "d1ac3cfab0cb90312aeb"
+   ],
+   "duration": 19.75,
+   "lines": [
+    {
+     "text": "Every sort this chapter has built, up to this point, has paid for comparing keys as whole values. Reading one digit at a time is a door none of them can walk through.",
+     "start": 0.15,
+     "end": 12.55
+    },
+    {
+     "text": "Every one of them has also assumed the data fits in memory, and a lot of real data does not.",
+     "start": 12.97,
+     "end": 19.4
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
