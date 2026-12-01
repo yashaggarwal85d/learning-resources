@@ -89,7 +89,7 @@ export function NaiveRestartHook({ t }: StepCtx) {
         />
       </g>
       <T x={300} y={235} s={12} f={C.taupe} a="middle" o={restartMismatchIn}>
-        restarted one position over — re-matches the same 4 characters, then mismatches again
+        restarted one position over — the same 4 characters, mismatched again
       </T>
       <T x={300} y={270} s={13} f={C.cherryText} a="middle" o={counterIn}>
         4 characters re-compared for nothing
@@ -110,10 +110,10 @@ export function WhereCanRestartPredict({ t }: StepCtx) {
       <g opacity={l}>
         <CharRow x={300} y={75} chars="ababa" s={16} color={(i) => (i < 3 ? C.caramel : i >= 2 ? C.cinnamon : C.crema)} />
       </g>
-      <T x={cellX(0, 300, 5) + CELL_W} y={115} s={11} f={C.caramel} a="middle" o={overlapIn}>
+      <T x={cellX(0, 300, 5)} y={115} s={10} f={C.caramel} a="middle" o={overlapIn}>
         prefix "aba"
       </T>
-      <T x={cellX(4, 300, 5) - CELL_W} y={115} s={11} f={C.cinnamon} a="middle" o={overlapIn}>
+      <T x={cellX(4, 300, 5)} y={115} s={10} f={C.cinnamon} a="middle" o={overlapIn}>
         suffix "aba"
       </T>
       <T x={300} y={165} s={13} f={C.crema} a="middle" o={overlapIn}>
@@ -146,10 +146,10 @@ export function PrefixFunctionTrace({ t }: StepCtx) {
         ))}
       </g>
       <T x={300} y={165} s={12} f={C.taupe} a="middle" o={patIn}>
-        π[i]: longest prefix of the pattern that's also a suffix ending at i
+        π[i]: longest prefix that's also a suffix ending at i
       </T>
       <T x={300} y={225} s={13} f={C.crema} a="middle" o={captionIn}>
-        π[i] is a fact about the pattern alone — it never looks at the text
+        a fact about the pattern alone — it never looks at the text
       </T>
     </Svg>
   );
@@ -260,7 +260,7 @@ export function BorderPeriodCompression({ t }: StepCtx) {
 // 7 · AmortizedPointerBudget. The pattern pointer's value over the whole search, as a line.
 export function AmortizedPointerBudget({ t }: StepCtx) {
   const l = easeOut(seg(t, 0.1, 0.6));
-  const pts = KMP_J_TRACE.map((j, i) => ({ x: 100 + i * 44, y: 230 - j * 22 }));
+  const pts: [number, number][] = KMP_J_TRACE.map((j, i) => [100 + i * 44, 230 - j * 22]);
   return (
     <Svg label="Every fallback is paid for by an earlier match — total work across the scan is O(n)" h={300}>
       <g opacity={l}>
@@ -270,10 +270,10 @@ export function AmortizedPointerBudget({ t }: StepCtx) {
         pattern pointer j over the 10 text positions
       </T>
       <T x={300} y={260} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 3.2, 3.6))}>
-        rises by 1 per match, falls only where an earlier rise paid for it
+        rises on matches, falls only where credit was already banked
       </T>
       <T x={300} y={285} s={12} f={C.taupe} a="middle" o={easeOut(seg(t, 3.2, 3.6))}>
-        same style of argument as the potential method (Chapter 1)
+        the same argument style as the potential method (Chapter 1)
       </T>
     </Svg>
   );
@@ -283,7 +283,7 @@ export function AmortizedPointerBudget({ t }: StepCtx) {
 export function Recap({ t }: StepCtx) {
   const cards = [
     { label: 'the prefix function: a fact about the pattern alone', y: 70 },
-    { label: 'the search phase: text pointer forward only, pattern pointer falls back', y: 125 },
+    { label: 'the search phase: only the pattern pointer falls back', y: 125 },
     { label: 'borders and periods: the same array, read two ways', y: 180 },
   ];
   return (
@@ -297,7 +297,7 @@ export function Recap({ t }: StepCtx) {
         );
       })}
       <T x={300} y={240} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 2.2, 2.6))}>
-        next: the same search, answered by a number instead of a structure
+        next: the same search, answered by a number instead
       </T>
     </Svg>
   );
