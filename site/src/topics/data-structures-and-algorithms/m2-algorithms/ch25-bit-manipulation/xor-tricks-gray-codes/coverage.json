@@ -1,0 +1,23 @@
+{
+  "topic": "dsa.xor-tricks-gray-codes",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      { "item": "XOR is its own inverse: x ^ x == 0 and x ^ 0 == x — the single algebraic fact every trick in this topic exploits.", "at": [] },
+      { "item": "The single-number trick: XOR-folding a list where every value appears exactly twice except one isolates that one value, in O(n) time and O(1) extra space.", "at": [] },
+      { "item": "The fold order never matters, because XOR is commutative and associative — every paired value still cancels no matter what order the list is visited in.", "at": [] },
+      { "item": "The XOR swap: three sequential XOR assignments exchange two variables' values without a temporary variable.", "at": [] },
+      { "item": "The XOR swap's aliasing trap: when both operands are the same storage location, the first XOR zeroes it and it stays zero, destroying the value instead of leaving it unchanged.", "at": [] },
+      { "item": "The practical fix for aliasing: a guard clause (if the two addresses/indices are equal, return early) before attempting the swap.", "at": [] },
+      { "item": "Why the XOR swap is mostly a novelty on real hardware: modern CPUs eliminate register-move latency and the three XORs form a strictly sequential dependency chain that blocks instruction-level parallelism, so a temporary variable is usually at least as fast.", "at": [] },
+      { "item": "A Gray code's defining property: every two adjacent codewords in the sequence, including the wraparound from the last codeword back to the first, differ in exactly one bit.", "at": [] },
+      { "item": "The binary-reflected Gray code's recursive reflect-and-prefix construction: take the (n-1)-bit list, reflect it, prefix the original half with 0 and the reflected half with 1.", "at": [] },
+      { "item": "The closed-form binary-to-Gray conversion, g = b ^ (b >> 1), and why it's the same operation as the reflect-and-prefix construction stated bitwise.", "at": [] },
+      { "item": "The real-world motivation for Gray codes: a rotary position encoder that changed more than one bit at a time could report a wildly wrong position during the transition; a Gray code bounds the error to one step.", "at": [] }
+    ]
+  },
+  "gapReview": { "date": "", "by": "", "open": [] }
+}
