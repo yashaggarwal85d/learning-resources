@@ -44,7 +44,10 @@
       ]
     }
   ],
-  "expert": [
+  "expert": {
+  "by": "self-review",
+  "date": "2026-12-01",
+  "items": [
     { "item": "A fixed-size window's per-slide cost is O(1) amortized because the incoming/outgoing update reuses the previous window's sum instead of resumming", "at": [{ "step": "A window of fixed size slides across an array, one element in, one element out, each step." }] },
     { "item": "A variable-size window's invariant must be monotonic in window size (violating it only gets worse as the window grows) for the shrink-only-from-the-left strategy to be correct", "at": [{ "deep": "The monotonicity argument, precisely" }] },
     { "item": "Total pointer movement across the whole array is bounded by 2n for a variable window, giving O(n) even though the window's size trace is not monotonic", "at": [{ "step": "Every slide, every shrink, every grow: the pointers only ever move forward." }] },
@@ -57,6 +60,7 @@
     { "item": "Streaming variants of the sliding window (data arriving continuously, bounded memory, a window defined by time rather than index) need a different structure once the window itself must shrink incrementally in O(1) per evicted item without rescanning — covered later as a skipped topic (exponential histograms)", "at": [{ "topic": "Sliding-window streams", "quote": "exponential histograms (Datar, Gionis, Indyk & Motwani, 2002) for counts over the last W items, and why windows cost a log factor", "domain": "data-structures-and-algorithms" }] },
     { "item": "A fixed window's sum update (subtract outgoing, add incoming) only works for invertible aggregates (sum, count, XOR); max/min are not invertible, which is exactly why the monotonic deque exists for window maxima instead of a naive update", "at": [{ "step": "The window's running maximum reuses a structure this chapter didn't have to invent." }] },
     { "item": "The brute-force O(n^2) (or O(n*k)) baseline for either window type repeats work because consecutive windows overlap in all but one element — the sliding window's whole benefit is reusing that overlap, not a different algorithmic idea", "at": [{ "deep": "In the lab" }] }
-  ],
+  ]
+  },
   "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
 }

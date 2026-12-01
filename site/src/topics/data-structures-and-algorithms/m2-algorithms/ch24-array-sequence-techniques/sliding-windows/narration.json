@@ -1,0 +1,73 @@
+{
+  "topic": "dsa.sliding-windows",
+  "steps": [
+    {
+      "lines": [
+        "Five numbers. We want the biggest sum of any three in a row.",
+        "The obvious way: pick a starting point, add up its three numbers, write down the total, then move on and add up the next three from scratch.",
+        "Every one of those windows shares two of its three numbers with the window right before it. Adding all three again throws that overlap away."
+      ]
+    },
+    {
+      "lines": [
+        "Sliding the window forward by one drops exactly one number off the left and picks up exactly one new number on the right.",
+        "Everything else inside the window hasn't changed at all.",
+        "So how much work should one slide actually cost?"
+      ],
+      "answer": "Constant work. Take the old sum, subtract the number that just left, add the number that just arrived. Nothing else in the window needs to be touched."
+    },
+    {
+      "lines": [
+        "Here's the full trace. Start by adding up the first three numbers once: six.",
+        "Slide right. Subtract the five that left, add the zero that arrived. The new sum is one.",
+        "Slide again. Subtract the two that left, add the three that arrived. The new sum is two.",
+        "Across all three windows, six was the biggest, and we never recomputed a sum from its raw numbers more than once."
+      ]
+    },
+    {
+      "lines": [
+        "Now a harder version. The string is e, c, e, b, a, and we're only allowed two distinct letters in our window at a time.",
+        "E, c, e uses two distinct letters, and it's valid. Add the b, and now there are three distinct letters. That's too many.",
+        "Nothing told us in advance how long a valid window would be. The window has to find its own size as it goes."
+      ]
+    },
+    {
+      "lines": [
+        "The window just grew to three distinct characters, one too many.",
+        "Which side should move to fix it?"
+      ],
+      "answer": "The left side. The violation only ever came from adding a new character on the right. The only way to remove a character without undoing that addition is to drop characters off the left, one at a time, until the count is back under the limit."
+    },
+    {
+      "lines": [
+        "Watch both pointers now.",
+        "The moment the distinct count climbs past two, left jumps forward on its own, dropping characters until the count is back to two.",
+        "The longest valid window turns out to be e, c, e: length three. And notice — once left moves forward, it never has to move back."
+      ]
+    },
+    {
+      "lines": [
+        "Plot where left and right are standing after every step.",
+        "Both lines only ever go up. Neither one ever comes back down.",
+        "Every index gets added to the window exactly once, by right, and removed at most once, by left.",
+        "Add those two totals together, and you can never exceed twice the length of the string.",
+        "That's the whole argument for linear time, even though left can take several steps in a single move."
+      ]
+    },
+    {
+      "lines": [
+        "One more kind of window: instead of a sum, you want the maximum.",
+        "A sum can be updated by subtracting the old number and adding the new one. A maximum can't — if the number you just dropped was the maximum, subtracting it tells you nothing about what the next-biggest number in the window actually is.",
+        "That's exactly the gap the monotonic deque from earlier in the course was built to close, and it slots in here without any changes at all."
+      ]
+    },
+    {
+      "lines": [
+        "Two different problems, two different pieces of state. A fixed window carries a single running sum, updated in constant time on every slide.",
+        "A variable window carries a count of what's inside it, and a rule that only ever shrinks from the left.",
+        "And when the thing you need isn't a sum or a count but a maximum, you don't invent anything new — you reach for the structure this chapter already gave you.",
+        "Next time, instead of one sliding window answering one question, we'll spend a single pass up front to answer many different questions at once."
+      ]
+    }
+  ]
+}
