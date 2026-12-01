@@ -1,0 +1,85 @@
+{
+  "topic": "dsa.longest-increasing-subsequence",
+  "steps": [
+    {
+      "lines": [
+        "Ten values, and a question: find the longest run that keeps going up.",
+        "The obvious instinct is to check pairs — does this one beat that one, does that one beat the next.",
+        "Watch how fast that instinct gets out of hand.",
+        "Every pair checked adds another line, and the lines pile up long before you've even looked at them all.",
+        "Correct, and completely impractical. There has to be a faster way to ask the same question."
+      ]
+    },
+    {
+      "lines": [
+        "Before any mechanism — just guess.",
+        "Same ten values. What's the longest increasing run hiding in there?",
+        "Three, four, five, or six."
+      ],
+      "answer": "Five. Three and four stop too early, at the first short run that's easy to spot by eye. Six doesn't exist here — there's no run of six values that keeps climbing. Five is right, and more than one choice of five values reaches it."
+    },
+    {
+      "lines": [
+        "Here's a faster way to ask the same question — as a card game.",
+        "Deal the values in, one at a time, in their original order.",
+        "Each card goes on the leftmost pile whose top card it can still beat.",
+        "If no pile will take it, that card starts a brand new pile of its own.",
+        "Watch the piles grow — and count them when the dealing stops.",
+        "Five piles. That's not a coincidence — the number of piles is the answer."
+      ]
+    },
+    {
+      "lines": [
+        "Pull just the top cards out, and look at them as their own row.",
+        "Here's the fact that makes this whole approach work: that row never stops being sorted, left to right.",
+        "And every time a new card arrives, it changes at most one spot in that row — never two, never zero if it changes anything at all.",
+        "Why does that have to be true? Because a card can only beat piles further right than the one it actually lands on — by definition of leftmost.",
+        "A row that's always sorted, and only ever changes in one place. That's a very specific kind of structure — and it's exactly the kind binary search loves."
+      ]
+    },
+    {
+      "lines": [
+        "So don't scan for the right pile. Search for it.",
+        "This card is seven. The sorted row in front of it tops out at five.",
+        "One comparison says seven beats nothing here — every pile's top is already smaller.",
+        "So there's no leftmost pile to land on. Start a new one.",
+        "That's a search over a sorted row, the same discipline from binary search on monotonic predicates — now doing the heavy lifting for every single card."
+      ]
+    },
+    {
+      "lines": [
+        "Here are the five final top cards, sitting in a row, already increasing left to right.",
+        "Tempting thought: maybe that's just the answer. Read it off and you're done.",
+        "Is it?"
+      ],
+      "answer": "No. Each of those five cards was the most recent one to land on its pile — but cards that land on the same pile at different times never have to agree with each other. The five top cards are a patchwork, not one chain. The real longest run here uses different values entirely."
+    },
+    {
+      "lines": [
+        "So the piles alone aren't enough — they only count how long the answer is.",
+        "Here's what actually recovers it: remember, for every card, which pile it landed on.",
+        "Now walk backward through the original order. Find the last card that landed on the highest pile. Then the last one before it on the pile just below. And so on, all the way down.",
+        "Why does that chain always work? Because a card can only land one pile above wherever the pile below it was sitting at that exact moment — so each step backward is a forced, valid predecessor, never a guess.",
+        "Follow that walk here, and the patchwork resolves into one real climbing run."
+      ]
+    },
+    {
+      "lines": [
+        "Remember the two files from a few topics back — one function moved, one added, and a diff that kept crossing itself?",
+        "The fix there was to anchor on lines that show up exactly once on each side, in an order that never crosses.",
+        "Watch what that actually asks for: given where each anchor sits in the other file, find the longest run of those positions that keeps climbing.",
+        "That's not a new problem. That's this card game, played on line positions instead of array values.",
+        "Same algorithm, same guarantee — just handed a different kind of card to deal."
+      ]
+    },
+    {
+      "lines": [
+        "One array, four techniques stacked on top of each other.",
+        "Track the longest run ending at each position, and it costs you a scan per card.",
+        "Track the smallest ending value of each run length instead, and the row stays sorted — so a search replaces that scan.",
+        "Remember where each card landed, and a backward walk hands back the actual run, not just its length.",
+        "Next time: a dynamic program whose state isn't one position at all, but a whole stretch of the array at once."
+      ]
+    }
+  ]
+}

@@ -187,7 +187,8 @@
 ## Concept ledger
 - `introduces`: `longest-increasing-subsequence`, `patience-piles`
 - `uses`: `dp-state-transition` (dsa.dp-state-design), `argmax-reconstruction`
-  (dsa.dp-state-design), `binary-search-invariants-boundaries` (Chapter 16),
+  (dsa.dp-state-design), `binary-search` (dsa.binary-search-invariants-boundaries, Chapter 16 —
+  the concept id the registry actually introduces it under, not the topic's own id),
   `patience-diff-anchoring` (dsa.diff-algorithms-myers-patience — the chapter plan's own
   `CHAPTER.md` names this `patience-diff`, but that topic shipped the concept under the id
   `patience-diff-anchoring`; using the topic's real shipped id here. See that topic's own
