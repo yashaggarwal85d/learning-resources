@@ -1,0 +1,391 @@
+{
+ "topic": "dsa.external-merge-sort",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "55f662061f6d87a9",
+   "takes": [
+    "62a2d370e1f78c04f27a",
+    "4fd04275b2b113c6a75b"
+   ],
+   "duration": 21.348,
+   "lines": [
+    {
+     "text": "Every sort this chapter has built so far assumes the whole file fits in memory at once, and a file ten times larger than memory breaks that assumption completely.",
+     "start": 0.15,
+     "end": 10.106
+    },
+    {
+     "text": "Sorting it still costs surprisingly little: with memory for thousands of buffers, a handful of runs merge into one sorted file in a single pass over the disk.",
+     "start": 10.526,
+     "end": 20.998
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "f867f53077db8fe0",
+   "takes": [
+    "d224db9ac099b5d83bb7",
+    "3d558f247da531e5b199"
+   ],
+   "duration": 7.88,
+   "lines": [
+    {
+     "text": "Cut the memory in half, but keep the file exactly the same size.",
+     "start": 0.15,
+     "end": 4.255
+    },
+    {
+     "text": "Does the number of merge passes double?",
+     "start": 4.975,
+     "end": 7.53
+    }
+   ],
+   "lufs": -16.7,
+   "true_peak": -3.5,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "508d48f31b28ffc1",
+   "takes": [
+    "51fea96fe34d8e76fdde"
+   ],
+   "duration": 12.474,
+   "lines": [
+    {
+     "text": "Usually not at all. The pass count is a logarithm in the ratio of memory to block size, not a straight line in memory, so it only climbs once that ratio crosses a real threshold.",
+     "start": 0.15,
+     "end": 12.124
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.9,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "1ba9b9ff9df4a48e",
+   "takes": [
+    "e70c0e4bdd13a35cc14c",
+    "52d604c1e8588088e4ae"
+   ],
+   "duration": 24.632,
+   "lines": [
+    {
+     "text": "The simple way to make sorted runs out of an unsorted file: read as much as fits in memory, sort that block with any in-memory sort from earlier in this chapter, write it out, and repeat.",
+     "start": 0.15,
+     "end": 14.236
+    },
+    {
+     "text": "A million keys at a tight memory limit come out as exactly as many runs as the file is multiples of that limit.",
+     "start": 14.656,
+     "end": 24.282
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "77df6ddbde1798ce",
+   "takes": [
+    "7c070e8efa38c88d8585",
+    "961dfbf366d654faabb1"
+   ],
+   "duration": 21.544,
+   "lines": [
+    {
+     "text": "Replacement selection, the technique Knuth nicknamed the snowplow, keeps a heap's worth of items in memory instead of a plain sorted block.",
+     "start": 0.15,
+     "end": 9.08
+    },
+    {
+     "text": "It keeps outputting the smallest key that is not smaller than the last key it already wrote, and holds back anything too small for the current run until the next one starts.",
+     "start": 9.5,
+     "end": 21.194
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.7,
+   "wpm": 150,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Replacement selection, the technique Knuth nicknamed the snowplow, keeps a heap's worth of items in memory instead of a plain sorted block.",
+     "said": "sorted",
+     "heard": "sordid"
+    }
+   ]
+  },
+  "05": {
+   "hash": "0dd7db45a34c4aea",
+   "takes": [
+    "d1ca5418ede7cfc396a6",
+    "261285b81914eb93723f"
+   ],
+   "duration": 27.356,
+   "lines": [
+    {
+     "text": "On random input, that held-back trick lets a single run grow to almost twice the size of memory on average, so replacement selection roughly halves how many runs the file breaks into.",
+     "start": 0.15,
+     "end": 13.901
+    },
+    {
+     "text": "Sorted input never triggers a hold-back at all, so the whole file becomes one run. Reverse-sorted input holds back every single key, so it does no better than the simple method.",
+     "start": 14.321,
+     "end": 27.006
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "59c90a0f78b879bd",
+   "takes": [
+    "22acc43dc904cc471105",
+    "1ace0bfbc92520436858"
+   ],
+   "duration": 23.224,
+   "lines": [
+    {
+     "text": "Merging comes next, and merging many runs at once needs a way to find the smallest of several next-keys without comparing every pair.",
+     "start": 0.15,
+     "end": 9.584
+    },
+    {
+     "text": "A loser tree, already built in an earlier chapter, answers that in about the logarithm of the number of runs, comparisons per output item, not the full count of runs itself.",
+     "start": 10.004,
+     "end": 22.874
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "f4cc188278c01f6c",
+   "takes": [
+    "338863d513f17dca146e",
+    "3fe0b8866df8606c3d39"
+   ],
+   "duration": 23.362,
+   "lines": [
+    {
+     "text": "How many runs can be merged at once is limited by buffers, one for each run being read plus one for the output, and all of them have to fit in memory together.",
+     "start": 0.15,
+     "end": 11.562
+    },
+    {
+     "text": "A database working entirely in memory skips this limit by merging only two runs at a time instead, since it never has to pay for disk seeks per run in the first place.",
+     "start": 11.982,
+     "end": 23.012
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 170,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "430d1eca9f0cf972",
+   "takes": [
+    "e42ab30f2f00e45644e6",
+    "b47b8bfe4f2f3848c282"
+   ],
+   "duration": 26.375,
+   "lines": [
+    {
+     "text": "On the chapter's own running example, a handful of runs easily fit inside one merge's fan-in limit, so a single merge pass finishes the whole file.",
+     "start": 0.15,
+     "end": 11.224
+    },
+    {
+     "text": "Counted block by block, the total cost comes out to about four times what one plain scan of the file would cost: one scan to write the runs, one more to merge them.",
+     "start": 11.644,
+     "end": 26.025
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "f88823b4cea83792",
+   "takes": [
+    "a389fb922aaa925e652f",
+    "088eef882ffb11dc9624"
+   ],
+   "duration": 24.134,
+   "lines": [
+    {
+     "text": "Taking the same sixteen runs and trying three different fan-ins side by side makes the pattern concrete: a small fan-in needs several merge passes, and a large one finishes in a single pass.",
+     "start": 0.15,
+     "end": 13.107
+    },
+    {
+     "text": "The exact same formula produces every one of those pass counts, whether the fan-in is small, middling, or large enough to merge everything at once.",
+     "start": 13.527,
+     "end": 23.785
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "bfd9446ee480d2ec",
+   "takes": [
+    "25b6e21bc7886a14a638",
+    "ba2f935099b1b9118e33"
+   ],
+   "duration": 15.539,
+   "lines": [
+    {
+     "text": "Picture memory being cut in half again and again, six times over, while the file size and the block size both stay exactly fixed.",
+     "start": 0.15,
+     "end": 11.469
+    },
+    {
+     "text": "How often does the merge-pass count actually change?",
+     "start": 12.189,
+     "end": 15.189
+    }
+   ],
+   "lufs": -16.9,
+   "true_peak": -2.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "dcf0cb9f557a2575",
+   "takes": [
+    "0197a022748caef9bc7f"
+   ],
+   "duration": 12.994,
+   "lines": [
+    {
+     "text": "Only once, near the end. The run count and the fan-in both shrink together as memory shrinks, and the pass count only climbs when the run count finally crosses the fan-in's own threshold.",
+     "start": 0.15,
+     "end": 12.644
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "6f0c24cf0d953465",
+   "takes": [
+    "81131c57303665027c2b",
+    "d97fd41762c0c8616b99"
+   ],
+   "duration": 22.768,
+   "lines": [
+    {
+     "text": "Computed step by step, the table shows the pass count holding perfectly steady for most of those halvings, then jumping by exactly one once the threshold is finally crossed.",
+     "start": 0.15,
+     "end": 12.425
+    },
+    {
+     "text": "That is the whole lesson in one picture: the pass count behaves like a logarithm, not like a straight line falling as memory falls.",
+     "start": 12.845,
+     "end": 22.418
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "538953d34cde3795",
+   "takes": [
+    "21f3d882aa4a64df98af",
+    "15bd65077fac322ebe69"
+   ],
+   "duration": 30.137,
+   "lines": [
+    {
+     "text": "This exact mechanism, not a cousin of it, runs inside real systems for real reasons: a database's own sort operator, a sort-merge join, and a spilling aggregation all generate runs and merge them this same way.",
+     "start": 0.15,
+     "end": 19.738
+    },
+    {
+     "text": "A log-structured storage engine's own background compaction runs the identical kind of merge, just compacting sorted files instead of sorting one from scratch.",
+     "start": 20.158,
+     "end": 29.787
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "009f65bf3c5207ef",
+   "takes": [
+    "3cc3c134c0759334a833",
+    "9093ca551f9ab65f3a46"
+   ],
+   "duration": 20.384,
+   "lines": [
+    {
+     "text": "Paying for a handful of passes over a disk turns out to be worth it, because of what a sorted file buys afterward: finding one key among a million takes only a few steps once the keys are in order, and a full scan if they are not.",
+     "start": 0.15,
+     "end": 15.3
+    },
+    {
+     "text": "That search is binary search, and it is next.",
+     "start": 15.72,
+     "end": 20.034
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
