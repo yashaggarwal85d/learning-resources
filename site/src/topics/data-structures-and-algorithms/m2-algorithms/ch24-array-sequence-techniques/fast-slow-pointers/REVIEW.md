@@ -81,6 +81,48 @@ stated the 36%/24% figures as flat facts without the "on average" qualifier that
 `narration.json` already carries "Brent's own paper from nineteen eighty reports that, on
 average..." — confirmed correct on this read, no further edit needed.
 
+## Checks and looks review, self-review, 2026-12-01
+
+`npm run build`, `node scripts/check-all.mjs --skip narration,reels --topic fast-slow-pointers`
+(locked/docs/sources/build all pass; `links` fails only on ~100 pre-existing title mismatches in
+unrelated DE/Rust/DSA topics, none involving this one — confirmed by reading the full failure
+list), and `node scripts/check-all.mjs --only build --topic fast-slow-pointers` all green.
+
+Two rounds of fixes before the reel smoke test (`PREVIEW_HELD=1 node tests/reels.mjs
+http://127.0.0.1:4321/learning-resources/ fast-slow-pointers`) passed:
+
+1. **Digit-check**: `reel.tsx` originally wrote "a fixed 2x speed ratio" and "slow+1/fast+2
+   shape" — a bare ratio/compound-digit token the checker doesn't treat as pinned by an
+   `examples.py` assertion. Reworded to "a fixed speed ratio" and "one-step, two-step shape."
+2. **Text overlaps, round 1** (desktop + phone): the shared `Pointer` helper's "fast" marker was
+   placed at `y = NODE_Y - 34`, which put its label exactly on top of the node row's own digit
+   text (`y = NODE_Y - 34 + 34 = NODE_Y`). Fixed by moving every "fast" marker to `y = NODE_Y -
+   70` (list scenes) or `y = 30` (the index-box scene, box `y = 100`), giving its label ~40px of
+   clearance above the row. The `BrentVariant` step's two bar labels ("Floyd: 20 calls" / "Brent:
+   15 calls") were only 140 units apart center-to-center, too close for their own text width at
+   phone scale — widened to 280 units apart and split each into two shorter lines.
+3. **Phone-only swipe failure**: "swipe from the caption on step 3 went to 3" — step 3
+   (`FloydPhase1`) carried a `takeaway` field, which (per prior project memory: a takeaway can
+   squeeze the phone Visual pane via flexbox reflow and break the caption swipe test) interfered
+   with the touch-gesture test. Fixed by removing the reel-level `takeaway` from step 3 (its
+   on-screen SVG caption making the same point was left in place); four takeaways remain (steps
+   5, 6, 7, 8), still past the minimum of three.
+4. **Looks review finding, fixed**: on phone, the `BrentVariant` step's top caption ("both find
+   lam=4, mu=2 on the same list") was visually covered by the Floyd bar — the bar's rect spanned
+   `y=20` to `140` while the caption sat at `y=50`, inside the bar. Fixed by shrinking the bar
+   scale (`SCALE` 6 → 4) and moving the caption to `y=30`, giving 50px of clearance above the
+   now-shorter bars. Re-ran the reel test after each fix; final run passed desktop and phone with
+   zero findings.
+
+Screenshots reviewed in `site/test-results/{desktop,phone}-fast-slow-pointers-0{1..9}.png`
+against `DESIGN.md`'s looks-review checklist: every step moves and lands on a frame that teaches
+on its own (the loop reveal, the two phase traces, the Brent bar comparison, the two middle-of-
+list instances side by side, the array-as-graph crossing arrows, the four-card recap); colour is
+used only where it means something (cinnamon for the fast marker and the loop-back arrow, cherry
+for the revealed cycle-entrance/duplicate node, caramel reserved for the slow marker and the
+thing to look at); captions match their pictures; nothing is crowded, clipped, or under the
+13-unit font floor on either device size.
+
 ## Coverage review record
 
 `coverage.json` → `gapReview`: `{ "date": "2026-12-01", "by": "self-review", "open": [] }` —

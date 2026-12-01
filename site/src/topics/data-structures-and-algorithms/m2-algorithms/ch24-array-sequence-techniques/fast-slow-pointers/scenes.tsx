@@ -126,7 +126,7 @@ export function PredictMeeting({ t }: StepCtx) {
         opacity={l}
       />
       <Pointer x={nodeX(0)} y={NODE_Y} label="slow" color={C.caramel} o={l} />
-      <Pointer x={nodeX(0)} y={NODE_Y - 34} label="fast" color={C.cinnamon} o={l} />
+      <Pointer x={nodeX(0)} y={NODE_Y - 70} label="fast" color={C.cinnamon} o={l} />
       <T x={300} y={230} s={13} f={C.taupe} a="middle" o={l}>
         slow moves 1 step, fast moves 2, every tick
       </T>
@@ -172,7 +172,7 @@ export function FloydPhase1({ t }: StepCtx) {
         opacity={boxesIn}
       />
       <Pointer x={nodeX(cur.slow - 1)} y={NODE_Y} label="slow" color={C.caramel} />
-      <Pointer x={nodeX(cur.fast - 1)} y={NODE_Y - 34} label="fast" color={C.cinnamon} />
+      <Pointer x={nodeX(cur.fast - 1)} y={NODE_Y - 70} label="fast" color={C.cinnamon} />
       <T x={300} y={230} s={13} f={C.crema} a="middle">
         {met ? `met at node ${cur.slow}, step ${stepIdx + 1}` : `step ${stepIdx + 1}: slow=${cur.slow}, fast=${cur.fast}`}
       </T>
@@ -247,7 +247,7 @@ export function FloydPhase2({ t }: StepCtx) {
         opacity={boxesIn}
       />
       <Pointer x={nodeX(cur.slow - 1)} y={NODE_Y} label="slow" color={C.caramel} />
-      <Pointer x={nodeX(cur.fast - 1)} y={NODE_Y - 34} label="fast" color={C.cinnamon} />
+      <Pointer x={nodeX(cur.fast - 1)} y={NODE_Y - 70} label="fast" color={C.cinnamon} />
       <T x={300} y={230} s={13} f={C.crema} a="middle">
         {met ? `both meet at node ${cur.slow} — the cycle's start` : `step ${stepIdx + 1}: slow=${cur.slow}, fast=${cur.fast}`}
       </T>
@@ -266,29 +266,35 @@ export function BrentVariant({ t }: StepCtx) {
   const brentBarIn = easeOut(seg(t, 1.8, 2.6));
   const same = easeOut(seg(t, 2.8, 3.2));
   const surprising = easeOut(seg(t, 3.4, 4.0));
-  const BAR_Y = 140;
-  const SCALE = 6;
+  const BAR_Y = 160;
+  const SCALE = 4;
   return (
     <Svg label="Same cycle, two rhythms: Floyd's fixed ratio vs Brent's doubling blocks" h={320}>
-      <T x={300} y={50} s={13} f={C.latte} a="middle" o={l}>
+      <T x={300} y={30} s={13} f={C.latte} a="middle" o={l}>
         both find lam=4, mu=2 on the same list
       </T>
       <g opacity={floydBarIn}>
-        <rect x={200} y={BAR_Y - 20 * SCALE} width={40} height={20 * SCALE} fill={C.cocoa} stroke={C.taupe} strokeWidth={1.4} />
-        <T x={220} y={BAR_Y + 20} s={13} f={C.crema} a="middle">
-          Floyd: 20 calls
+        <rect x={140} y={BAR_Y - 20 * SCALE} width={40} height={20 * SCALE} fill={C.cocoa} stroke={C.taupe} strokeWidth={1.4} />
+        <T x={160} y={BAR_Y + 20} s={13} f={C.crema} a="middle">
+          Floyd
+        </T>
+        <T x={160} y={BAR_Y + 40} s={13} f={C.crema} a="middle">
+          20 calls
         </T>
       </g>
       <g opacity={brentBarIn}>
-        <rect x={340} y={BAR_Y - 15 * SCALE} width={40} height={15 * SCALE} fill={C.cocoa} stroke={C.caramel} strokeWidth={1.4} />
-        <T x={360} y={BAR_Y + 20} s={13} f={C.crema} a="middle">
-          Brent: 15 calls
+        <rect x={420} y={BAR_Y - 15 * SCALE} width={40} height={15 * SCALE} fill={C.cocoa} stroke={C.caramel} strokeWidth={1.4} />
+        <T x={440} y={BAR_Y + 20} s={13} f={C.crema} a="middle">
+          Brent
+        </T>
+        <T x={440} y={BAR_Y + 40} s={13} f={C.crema} a="middle">
+          15 calls
         </T>
       </g>
-      <T x={300} y={BAR_Y + 50} s={13} f={C.taupe} a="middle" o={same}>
+      <T x={300} y={BAR_Y + 70} s={13} f={C.taupe} a="middle" o={same}>
         one instance — fewer calls here, not a proof
       </T>
-      <T x={300} y={BAR_Y + 80} s={13} f={C.crema} a="middle" o={surprising}>
+      <T x={300} y={BAR_Y + 100} s={13} f={C.crema} a="middle" o={surprising}>
         Brent's own paper: ~36% fewer steps on average
       </T>
     </Svg>
@@ -377,8 +383,8 @@ export function ImplicitLinkedList({ t }: StepCtx) {
           <line key={i} x1={dupX(i)} y1={116} x2={dupX(v)} y2={168} stroke={i === 3 || i === 4 ? C.cinnamon : C.taupe} strokeWidth={1.4} />
         ))}
       </g>
-      <Pointer x={dupX(p2Started ? p2.slow : p1.slow)} y={p2Started ? 100 : 100} label="slow" color={C.caramel} />
-      <Pointer x={dupX(p2Started ? p2.fast : p1.fast)} y={60} label="fast" color={C.cinnamon} />
+      <Pointer x={dupX(p2Started ? p2.slow : p1.slow)} y={100} label="slow" color={C.caramel} />
+      <Pointer x={dupX(p2Started ? p2.fast : p1.fast)} y={30} label="fast" color={C.cinnamon} />
       <T x={300} y={220} s={13} f={C.crema} a="middle">
         {met ? `both meet at index 2 — duplicate = 2` : p2Started ? `phase 2, step ${p2Idx + 1}: slow=${cur.slow}, fast=${cur.fast}` : `phase 1, step ${p1Idx + 1}: slow=${cur.slow}, fast=${cur.fast}`}
       </T>

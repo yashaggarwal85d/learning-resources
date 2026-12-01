@@ -46,7 +46,6 @@ const reel: Reel = {
       body: <>The full trace: four steps, and the two markers land together — but not at the cycle's start.</>,
       duration: 5,
       fig: 'FloydPhase1',
-      takeaway: "The meeting point can be anywhere inside the cycle — almost never the start.",
       Visual: S.FloydPhase1,
     },
     {
