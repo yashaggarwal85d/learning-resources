@@ -1,0 +1,52 @@
+{
+  "topic": "dsa.kmp-prefix-function",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      {
+        "item": "The prefix function π[i] is the length of the longest proper prefix of s[0..i] that is also a suffix of s[0..i], with π[0] = 0.",
+        "at": [{ "step": "TBD-prefix-def" }]
+      },
+      {
+        "item": "The prefix function can increase by at most 1 from one position to the next — the lemma that makes the O(n) computation algorithm correct, not just fast in practice.",
+        "at": [{ "step": "TBD-increase-lemma" }]
+      },
+      {
+        "item": "The O(n) prefix-function algorithm: at position i, start from j = π[i-1], fall back via j = π[j-1] on each mismatch, and extend by one on a match — the same fallback step KMP's search phase reuses.",
+        "at": [{ "step": "TBD-prefix-algorithm" }]
+      },
+      {
+        "item": "KMP's search phase never moves the text pointer backward on a mismatch — only the pattern pointer rolls back via the failure link — which bounds the search phase to O(n) total comparisons regardless of the pattern's structure.",
+        "at": [{ "step": "TBD-search-no-backtrack" }]
+      },
+      {
+        "item": "Overall KMP complexity is O(n + k): O(k) to build the prefix-function table for the pattern, O(n) to search the text once the table exists.",
+        "at": [{ "step": "TBD-complexity" }]
+      },
+      {
+        "item": "A string's shortest period is k = n - π[n-1]; k is a valid whole-number-of-copies compression length exactly when k divides n, otherwise the string has no shorter periodic representation.",
+        "at": [{ "step": "TBD-period" }]
+      },
+      {
+        "item": "A border of a string is any proper prefix that is also a suffix of it; the prefix function records the longest border of each prefix of s. Border length and period length are complementary (period = string length - longest border), so the two syllabus terms describe the same underlying structure from two directions.",
+        "at": [{ "step": "TBD-border-period" }]
+      },
+      {
+        "item": "Historical attribution: Morris and Pratt's 1970 technical report, Knuth's independent discovery via automata theory weeks later, the joint 1977 publication, and Matiyasevich's independent 1969 two-dimensional-Turing-machine algorithm as the first linear-time string-matching algorithm.",
+        "at": [{ "deep": "TBD-internals" }]
+      },
+      {
+        "item": "The same failure-link table doubles as a finite automaton (states are prefix-function values, transitions are driven by the next character), which is the mechanism behind applications beyond single-pattern search: counting how often each prefix recurs, or matching against a string defined by a recursive rule rather than stored explicitly.",
+        "at": [{ "deep": "TBD-internals" }]
+      },
+      {
+        "item": "The O(n) bound on total pointer movement across a whole scan is an amortized argument in the same style as the potential method (Chapter 1): treat the pattern pointer's position as a potential that rises on every match and falls on every fallback, bounding the total fall by the total rise.",
+        "at": [{ "deep": "TBD-internals" }]
+      }
+    ]
+  },
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
+}
