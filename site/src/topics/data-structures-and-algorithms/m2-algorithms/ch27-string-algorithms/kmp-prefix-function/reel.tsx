@@ -3,8 +3,8 @@ import * as S from './scenes';
 
 // Every traced instance reused exactly from examples.py, hand-verified by direct execution: the
 // naive-restart hook on text "aaaaaaab" / pattern "aaaab" (4, 4, 4 re-matched, then 5 on the full
-// match); the prefix function of "abcabcd" (-> [0,0,0,1,2,3,0]) and its increase-by-one deltas
-// ([0,0,1,1,1,-3]); the search of text "abababaca" for pattern "ababaca" (one occurrence at
+// match); the prefix function of "abcabcd" (-> [0, 0, 0, 1, 2, 3, 0]) and its increase-by-one
+// deltas ([0, 0, 1, 1, 1, -3]); the search of text "abababaca" for pattern "ababaca" (one occurrence at
 // index 2, one fallback event at text index 5 taking the pointer from 5 to 3); the
 // period/compression contrast between "abcabcabc" (k=3, compresses) and "abcabca" (k=3, doesn't).
 
@@ -43,7 +43,7 @@ const reel: Reel = {
     },
     {
       title: "The prefix function: the longest prefix of the pattern that's also a suffix, at every position.",
-      body: <>Pattern "abcabcd", traced position by position: each cell's π value is the longest proper prefix that's also a suffix ending there. The array comes out [0,0,0,1,2,3,0].</>,
+      body: <>Pattern "abcabcd", traced position by position: each cell's π value is the longest proper prefix that's also a suffix ending there. The array comes out [0, 0, 0, 1, 2, 3, 0].</>,
       duration: 4.2,
       fig: 'PrefixFunctionTrace',
       Visual: S.PrefixFunctionTrace,
@@ -53,7 +53,7 @@ const reel: Reel = {
       body: <>The same array, with each step's change annotated: every rise is exactly +1, while the one drop falls by 3 in a single step.</>,
       duration: 2.5,
       fig: 'IncreaseLemmaPredict',
-      takeaway: 'The prefix function can only rise by one step at a time — that’s what makes computing it in O(n) possible.',
+      takeaway: 'The prefix function rises by one step at a time, never more — the O(n) algorithm depends on it.',
       predict: {
         options: [
           { label: 'Yes — it can jump by any amount if the pattern happens to repeat' },
@@ -85,7 +85,7 @@ const reel: Reel = {
       body: <>Both strings give k = 3 from the same subtraction. 3 divides 9, so "abcabcabc" compresses. 3 does not divide 7, so "abcabca" doesn't compress at all.</>,
       duration: 4,
       fig: 'BorderPeriodCompression',
-      takeaway: 'The prefix function’s last value gives a string’s shortest period in one subtraction — but only a period that divides the length means the string actually compresses.',
+      takeaway: 'The last π value gives the shortest period — it compresses only when that period divides the length.',
       Visual: S.BorderPeriodCompression,
     },
     {

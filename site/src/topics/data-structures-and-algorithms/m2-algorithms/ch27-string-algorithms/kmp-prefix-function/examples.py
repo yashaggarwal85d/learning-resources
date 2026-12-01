@@ -105,7 +105,9 @@ assert (5, 5, 3) in events  # at text index 5, pattern pointer falls from 5 to 3
 assert occurrences == brute_search(text, pat)
 
 # --- step 6: shortest period / compression, positive and negative cases ---
+assert len("abcabcabc") == 9 and prefix_function("abcabcabc")[-1] == 6
 assert shortest_period("abcabcabc") == (3, True)
+assert len("abcabca") == 7 and prefix_function("abcabca")[-1] == 4
 assert shortest_period("abcabca") == (3, False)
 
 # --- broad randomized cross-checks ---
