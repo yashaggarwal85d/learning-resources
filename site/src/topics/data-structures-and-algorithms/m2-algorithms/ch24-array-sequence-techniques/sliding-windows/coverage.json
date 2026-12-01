@@ -1,0 +1,62 @@
+{
+  "topic": "dsa.sliding-windows",
+  "syllabus": [
+    {
+      "clause": "fixed and variable windows with an incremental invariant (counts, distinct elements)",
+      "at": [
+        { "step": "A window of fixed size slides across an array, one element in, one element out, each step." },
+        { "step": "No formula tells you the size in advance. The window has to grow and shrink on its own." },
+        { "step": "Track a frequency count instead of a sum, and the same two pointers bound a window of distinct characters." }
+      ]
+    },
+    {
+      "clause": "window maxima via the monotonic deque (Ch.2)",
+      "at": [
+        { "step": "The window's running maximum reuses a structure this chapter didn't have to invent." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/window-sliding-technique/",
+      "items": [
+        { "item": "Fixed-size window definition and the k-element max-subarray-sum example (arr=[5,2,-1,0,3], k=3 -> 6)", "at": [{ "step": "A window of fixed size slides across an array, one element in, one element out, each step." }] },
+        { "item": "Naive O(n*k) nested-loop baseline and why it recomputes redundant work", "at": [{ "step": "A window of fixed size slides across an array, one element in, one element out, each step." }] },
+        { "item": "O(n) expected approach: subtract the outgoing element, add the incoming one", "at": [{ "step": "A window of fixed size slides across an array, one element in, one element out, each step." }] },
+        { "item": "The named distinction between fixed-size and variable-size sliding windows, with the expand-right/shrink-left mechanism", "at": [{ "step": "No formula tells you the size in advance. The window has to grow and shrink on its own." }] },
+        { "item": "O(n^2) vs O(n) complexity claim for sliding-window problems in general", "at": [{ "deep": "In the lab" }] }
+      ]
+    },
+    {
+      "url": "https://algomaster.io/learn/dsa/longest-substring-with-at-most-k-distinct-characters",
+      "items": [
+        { "item": "Problem statement and the eceba/k=2 -> ece worked instance", "at": [{ "step": "Track a frequency count instead of a sum, and the same two pointers bound a window of distinct characters." }] },
+        { "item": "Brute-force O(n^2) baseline and why it rescans from every start", "at": [{ "deep": "In the lab" }] },
+        { "item": "Optimal two-pointer window: expand right, shrink left while the invariant is violated, track the max length throughout", "at": [{ "step": "No formula tells you the size in advance. The window has to grow and shrink on its own." }] },
+        { "item": "Correctness argument: the at-most-k-distinct constraint is monotonic, so left never needs to move backward", "at": [{ "step": "No formula tells you the size in advance. The window has to grow and shrink on its own." }] },
+        { "item": "Total pointer movement bounded by 2n, giving O(n) overall, and O(k) space", "at": [{ "step": "Every slide, every shrink, every grow: the pointers only ever move forward." }] }
+      ]
+    },
+    {
+      "url": "https://activities.tjhsst.edu/sct/lectures/1920/2020_2_21_Monotonic_Queues.pdf",
+      "items": [
+        { "item": "Sliding-window maximum via a monotonic deque, reused from dsa.monotonic-stacks-queues (nums=[1,3,-1,-3,5,3,6,7], k=3 -> [3,3,5,5,6,7])", "at": [{ "step": "The window's running maximum reuses a structure this chapter didn't have to invent." }] }
+      ]
+    }
+  ],
+  "expert": [
+    { "item": "A fixed-size window's per-slide cost is O(1) amortized because the incoming/outgoing update reuses the previous window's sum instead of resumming", "at": [{ "step": "A window of fixed size slides across an array, one element in, one element out, each step." }] },
+    { "item": "A variable-size window's invariant must be monotonic in window size (violating it only gets worse as the window grows) for the shrink-only-from-the-left strategy to be correct", "at": [{ "deep": "The monotonicity argument, precisely" }] },
+    { "item": "Total pointer movement across the whole array is bounded by 2n for a variable window, giving O(n) even though the window's size trace is not monotonic", "at": [{ "step": "Every slide, every shrink, every grow: the pointers only ever move forward." }] },
+    { "item": "A fixed-size window is a special case of amortized-cost reasoning: each element is added once and removed once, exactly like the monotonic deque's own amortized argument", "at": [{ "step": "The window's running maximum reuses a structure this chapter didn't have to invent." }] },
+    { "item": "The window-maximum problem needs more than a running max/min update because elements can leave from the window's stale end before ever being the maximum — a plain running max can't 'forget' an expired champion", "at": [{ "step": "The window's running maximum reuses a structure this chapter didn't have to invent." }] },
+    { "item": "Sliding window is a special case of the general two-pointers-same-direction family (Ch.24's earlier topic): both pointers only advance, but a window additionally tracks an aggregate over the span between them", "at": [{ "deep": "Where this goes next" }] },
+    { "item": "A frequency-count invariant (distinct-character count) generalizes the single running sum used for the fixed-size case — the window's state is a small hash map, not a scalar", "at": [{ "step": "Track a frequency count instead of a sum, and the same two pointers bound a window of distinct characters." }] },
+    { "item": "When k is large enough that no window can ever violate the invariant (e.g. k >= the alphabet size), the variable window degenerates to the whole array in a single pass", "at": [{ "deep": "In the lab" }] },
+    { "item": "A hash map that deletes a key when its count reaches zero keeps the map's size exactly equal to the window's distinct-element count, which is what the invariant check compares against k", "at": [{ "step": "Track a frequency count instead of a sum, and the same two pointers bound a window of distinct characters." }] },
+    { "item": "Streaming variants of the sliding window (data arriving continuously, bounded memory, a window defined by time rather than index) need a different structure once the window itself must shrink incrementally in O(1) per evicted item without rescanning — covered later as a skipped topic (exponential histograms)", "at": [{ "topic": "Sliding-window streams", "quote": "exponential histograms (Datar, Gionis, Indyk & Motwani, 2002) for counts over the last W items, and why windows cost a log factor", "domain": "data-structures-and-algorithms" }] },
+    { "item": "A fixed window's sum update (subtract outgoing, add incoming) only works for invertible aggregates (sum, count, XOR); max/min are not invertible, which is exactly why the monotonic deque exists for window maxima instead of a naive update", "at": [{ "step": "The window's running maximum reuses a structure this chapter didn't have to invent." }] },
+    { "item": "The brute-force O(n^2) (or O(n*k)) baseline for either window type repeats work because consecutive windows overlap in all but one element — the sliding window's whole benefit is reusing that overlap, not a different algorithmic idea", "at": [{ "deep": "In the lab" }] }
+  ],
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
+}
