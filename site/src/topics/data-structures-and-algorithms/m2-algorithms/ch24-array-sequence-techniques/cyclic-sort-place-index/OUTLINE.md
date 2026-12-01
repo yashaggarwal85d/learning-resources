@@ -69,9 +69,11 @@
 ### Step 5 — The precise swap condition
 - **fig:** `SwapConditionCompare`
 - **Visual idea:** side by side, the wrong condition (`arr[i] != i + 1`) and the right one
-  (`arr[i] != arr[arr[i] - 1]`), run on an array with a duplicate sitting exactly at its own home
-  index; the wrong condition stalls (never swaps, misses the duplicate), the right one still swaps
-  correctly elsewhere and the final scan still catches it.
+  (`arr[i] != arr[arr[i] - 1]`), run on `[2, 1, 2]` (n=3; value 2 duplicated, one copy already
+  sitting at its own home index 1): the wrong condition loops forever at index 2 — it keeps
+  "swapping" value 2 with itself since `a[2] != 3` never clears — while the right condition sees
+  `a[2] == a[1]` immediately, takes one correct step, and finishes (verified in examples.py: wrong
+  condition still hasn't terminated after 10n iterations, right condition finishes in 1 swap).
 - **On screen:** two mini-traces stacked, same input, different condition highlighted red/green at
   the moment they diverge.
 - **takeaway:** "Compare against what's already there, not against where you are."
