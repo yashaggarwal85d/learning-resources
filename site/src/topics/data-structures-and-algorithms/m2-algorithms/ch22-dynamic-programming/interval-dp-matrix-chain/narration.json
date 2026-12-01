@@ -1,0 +1,80 @@
+{
+  "topic": "dsa.interval-dp-matrix-chain",
+  "steps": [
+    {
+      "lines": [
+        "Three matrices. Multiply them in a different order, and you get the same answer — matrix multiplication doesn't care which pair you combine first.",
+        "But the cost of getting there is a different story.",
+        "Combine the first two matrices first, then bring in the third, and it costs four thousand five hundred operations.",
+        "Combine the last two first instead, and the exact same final answer costs twenty-seven thousand.",
+        "Same product, six times the work. So which order is cheapest, and how do you find it without just trying every one?"
+      ]
+    },
+    {
+      "lines": [
+        "Four matrices this time. Somewhere between them is the cheapest place to make the first cut.",
+        "Where would you split this chain?"
+      ],
+      "answer": "Between the second and third matrix. Every split gives a valid product — that's just associativity — but only one of them is cheapest, and the table is about to show you which."
+    },
+    {
+      "lines": [
+        "Here's the table that answers it: one cell for every interval of the chain, not one cell per position.",
+        "Cell i, j holds the cheapest cost to multiply everything from matrix i through matrix j.",
+        "Fill the shortest intervals first — single matrices cost nothing — then pairs, then triples, then the whole chain.",
+        "By the time you reach a longer interval, every shorter piece it could split into is already sitting in the table, waiting.",
+        "Watch the final cell: it tries splitting after the first matrix, after the second, after the third, and keeps whichever is cheapest.",
+        "Splitting after the second matrix wins, at five thousand — beating both of the other two splits by a wide margin."
+      ]
+    },
+    {
+      "lines": [
+        "The table only gives you a number. To get the actual parenthesization back, you need one more piece: which split won, at every cell.",
+        "Start at the whole chain, read off its winning split, and you get two smaller chains.",
+        "Read off each of those smaller chains' own winning splits, and keep going until every piece is a single matrix.",
+        "That's the same reconstruction idea from two topics ago — a recorded choice, walked backward — just walked over a tree shape instead of a straight line."
+      ]
+    },
+    {
+      "lines": [
+        "Now watch the same exact table shape solve a completely different-looking problem.",
+        "Four keys, each with its own search frequency. Build a search tree that makes the expensive-to-reach keys cheap to reach.",
+        "The cell for an interval of keys still asks the same kind of question — just not where to split a chain, but which key to make the root.",
+        "And instead of a multiplication count, what two halves add up to is total access weight.",
+        "Same evaluation order, same shape, a different meaning riding on top of it."
+      ]
+    },
+    {
+      "lines": [
+        "Four keys. One of them has to be the root of the whole tree.",
+        "Which one minimizes the expected cost of searching?"
+      ],
+      "answer": "The third key, the one accessed most often. On this particular set of frequencies the heaviest key wins the root — but that's a fact about this table, not a rule you can always apply. A lighter key with heavy neighbors on both sides can win the root somewhere else. The table decides, not a shortcut."
+    },
+    {
+      "lines": [
+        "Before the speed-up, be honest about what this table already costs.",
+        "There are roughly n squared intervals to fill.",
+        "Each one scans up to n candidate splits or roots before it can settle on the best one.",
+        "n squared cells, times n work apiece, is n cubed overall — already a huge improvement over trying every parenthesization, but not the end of the story."
+      ]
+    },
+    {
+      "lines": [
+        "Here's the fact Knuth proved: the winning split point can only move one way as the interval's two ends move.",
+        "The winning split for a slightly shorter interval on the left is never past the winning split for the whole interval, which is never past the winning split for a slightly longer interval on the right.",
+        "So instead of scanning the whole row of candidates, scan only the narrow window between those two already-known splits.",
+        "Watch the counters: on a chain of sixty elements, the full scan checks almost thirty-six thousand split points.",
+        "The narrowed scan checks about thirty-six hundred — a tenth of the work, landing on exactly the same table.",
+        "That's the saving named for it: Knuth's optimization, n cubed brought down to n squared."
+      ]
+    },
+    {
+      "lines": [
+        "One table, filled the same way every time, carried two different problems: matrix-chain order and optimal search trees.",
+        "And one proven property about how the winning choice moves turned a cubic cost quadratic.",
+        "Next time, the table itself stops being an option. Place eight queens, or fill in a Sudoku grid, and no two partial boards look alike — there's nothing worth remembering, only choices worth trying, and pruning, as little as you can get away with."
+      ]
+    }
+  ]
+}

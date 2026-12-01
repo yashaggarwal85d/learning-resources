@@ -165,6 +165,11 @@ if __name__ == "__main__":
     assert m[1][n] == 5000
     assert s[1][n] == 2  # top-level split lands between the 2nd and 3rd matrix
     assert build_parenthesization(s, 1, n, ["A", "B", "C", "D"]) == "((AB)(CD))"
+    # Every split point m[1][4] actually compares, to show the winning one isn't the only option:
+    # k=1 costs 0 + 4500 + 3000 = 7500; k=2 costs 1500 + 3000 + 500 = 5000 (winning); k=3 costs
+    # 4500 + 0 + 6000 = 10500.
+    split_costs = {k: m[1][k] + m[k + 1][4] + DIMS[0] * DIMS[k] * DIMS[4] for k in range(1, 4)}
+    assert split_costs == {1: 7500, 2: 5000, 3: 10500}
 
     dims3 = [10, 30, 5, 60]
     m3, s3 = matrix_chain_dp(dims3)
@@ -209,12 +214,16 @@ if __name__ == "__main__":
     for i in range(1, len(w) + 1):
         for j in range(i, len(w) + 1):
             assert naive_dp[i][j] == knuth_dp[i][j], (i, j)
+    assert naive_splits == 10
+    assert knuth_splits == 12
 
     # On a bigger instance, the gap grows roughly linearly (O(n^2) vs O(n^3)):
     big_w = [random.randint(1, 50) for _ in range(60)]
     big_cost = quadrangle_cost(big_w)
     _, _, big_naive_splits = naive_range_dp_with_opt(big_cost, len(big_w))
     _, _, big_knuth_splits = knuth_range_dp(big_cost, len(big_w))
+    assert big_naive_splits == 35990
+    assert big_knuth_splits == 3598
     assert big_knuth_splits < big_naive_splits // 10
 
     print("All assertions passed.")
