@@ -1,0 +1,46 @@
+# REVIEW — dsa.population-count-bit-scanning
+
+## Content review, self-review, 2026-12-01
+
+Read topic 88's reel and Deep dive, then this topic's files in order (reel.tsx/scenes.tsx, narration.json, post-notes.md, pre-notes.md, prerequisites.mdx, registry entry, coverage.json, SOURCES.md, FACT-CHECK.md), then the next-chapter syllabus line (Chapter 27, `dsa.kmp-prefix-function`).
+
+**Flow.** The bridge text in reel step 1's body and registry's `bridge` field both quote topic 88's recap line ("not which bit, but how many bits, and where the first one is") verbatim, so the handoff reads as continuous. `swiss-table` is used (not introduced) per CHAPTER.md; pre-notes.md and prerequisites.mdx both name it only as "a group compare's result is a list of matched lane indices," without re-teaching control bytes or the h1/h2 split — checked against the live `dsa.simd-group-probing-tables` topic's own scenes.tsx to confirm this topic's hook doesn't contradict that topic's presentation (a lane-index list vs. this topic's single mask integer are the same underlying result, shown two different ways for two different teaching purposes).
+
+**Pre-notes.** Four bullets, each a prerequisite the reel assumes rather than teaches: `x & -x` isolate (topic 87), `x & (x-1)` clear (topic 87), word width `w`, and the Swiss-table match-mask shape. None of them re-explain something this topic's own reel steps teach from scratch.
+
+**Gap hunt.** Checked coverage.json's three syllabus clauses against the reel: "hardware POPCNT/TZCNT/LZCNT" is covered by steps 2 and 6; "SWAR popcount" by step 3; "their role in rank/select and Swiss-table matching" by post-notes' Rank/select section (named, out of scope per CHAPTER.md) and reel step 7 (the Swiss-table tie-in). All 11 expert-list items and all 18 source-content items are mapped to a step, a Deep dive heading, or explicitly marked `out` with a reason (the two `out` items are the Hamming-weight naming footnote and the raw POPCNT/LZCNT byte-encoding, neither load-bearing for what the reel teaches). No open item in `gapReview`.
+
+**Expert reader.** The two cross-identities in wiki-hamming-weight.txt and wiki-find-first-set.txt (`ffs(x) = pop(x ^ (x-1))` and `ffs(x) = popcount(x ^ ~-x)`) are placed in post-notes' Internals section rather than the reel, since the reel's own derivation path (step 5's `w - clz(x & -x)`) is the one CHAPTER.md's outcomes ask for and a second, different derivation in the reel itself would dilute rather than reinforce it — the alternate identities are kept as a cross-reference instead. The `popcount64b`/`popcount64c` faster SWAR variants are likewise Deep-dive-only: the reel traces `popcount64a` because its masked-add structure is the one whose fold count is visually countable, which is the step's actual teaching point.
+
+**Engagement.** Hook (step 1) poses an unresolved integer rather than re-explaining Swiss tables. Two predicts, both within the first half: step 2 (POPCNT vs. TZCNT/LZCNT) and step 4 (SWAR vs. Kernighan loop). Three takeaways (steps 4, 5, 6) — none on step 3, the reel test's structural "from" step (QUALITY.md #64/#59, the same pattern already confirmed on topics 87 and 88 this chapter). The surprising number: SWAR's fold count never changes (always 3 for an 8-bit word) while the Kernighan loop's iteration count swings from 0 to the word's full width depending on which bits happen to be set. Recap (step 8) closes by naming all three primitives and pointing back to topic 87's `x & -x` as the thread underneath them.
+
+**Narration teaches.** `node scripts/narration-teaches.mjs` run against this topic's narration.json: no flag raised. Each step's narration poses the question behind the picture (e.g. step 1: "that number does not, by itself, tell you which three — hold onto that question") rather than describing the drawing's layout, and both predict steps' `answer` entries explain the underlying reasoning rather than restating the correct option's label.
+
+No findings required a fix; the topic matched its plan.
+
+## Checks and looks review, self-review, 2026-12-01
+
+**Checks run, in order:**
+- `node scripts/sources.mjs check <folder>`: 28 quote(s) found word for word, 0 problems.
+- `python3 -I examples.py`: all assertions passed (SWAR popcount, Kernighan loop, ctz/clz/ffs, the `ffs_from_isolate` derivation, the two sources' own worked numeric examples, the zero-word sentinel, and the mask-to-slots round trip, cross-checked against Python's `int.bit_count()` over 5,000 random 32-bit words plus the zero/all-ones/single-bit edge cases).
+- `npm run build`: failed twice, both fixed and reverified:
+  1. "reel.tsx shows 28, which examples.py doesn't compute or assert" — step 5's displayed `clz(8, 32) = 28` wasn't itself asserted (only the final `ffs` result was); added a direct assertion of `step5_isolated == 8` and `step5_clz == 28` to examples.py.
+  2. Step 5's takeaway was 24 words (limit 20) — shortened from "Isolate the lowest set bit, count the zeros above it, subtract from the width — that's find-first-set built from a trick you already own." to "Isolate the lowest set bit, count zeros above it, subtract from the width — that's find-first-set." Build passed clean after both fixes (556 pages).
+- `node scripts/check-all.mjs --skip reels,links,narration --topic population-count-bit-scanning`: passed (exit 0).
+- `node scripts/check-all.mjs --only links,narration --topic population-count-bit-scanning`: the `links` and `narration` checks are whole-site, not topic-scoped; the failures reported (link title mismatches across unrelated DE/Rust/DSA topics, one narration mishearing-limit failure on `dsa.progress-guarantees-linearizability`, and "narration not generated" warnings for every held topic including this one, since it's queued in `renarration.json`) are pre-existing and don't name this topic's own 3 sourced links or its own content.
+- `node scripts/check-all.mjs --only reels --topic population-count-bit-scanning`: failed once, fixed, passed on reverification.
+  - First run: "step 1: text 'a number can encode a whole row of lanes' runs outside the drawing" and "step 3: text '3 folds for 8 bits, every time — the wid' runs outside the drawing" (both desktop and phone). Fixed by shortening both captions (step 1: "one number can hide many lanes — reading them back isn't free"; step 3: "3 folds for 8 bits, every time — width decides the count").
+  - Second run: "Reel smoke test passed: 1 live reel(s) at desktop and phone sizes." `test:editor` failed with "a save did not open a new GitHub issue" — the known, pre-existing cloud-sandbox limitation (documented in team memory, reproduces identically against any unmodified live topic, confirmed again on topics 87 and 88 this chapter).
+
+**Looks review:** opened every screenshot in `site/test-results/{desktop,phone}-population-count-bit-scanning-0{1..8}*.png` (including the two predict-answer `-q` frames) and read each against DESIGN.md's looks-review checks.
+
+- Step 1 (`MatchMaskHook`): 8 lane cells light up in sync with the assembling mask value; final frame leaves the mask value sitting alone as an open question. No crowding at either size; all 8 cells render distinctly on phone width.
+- Step 2 (`TzcntLzcntPredict`), answer frame: the correct option (B) and the wrong options render with the kit's standard predict-card treatment; the "leading →" / "← trailing" labels sit clear of the mask row at both sizes.
+- Step 3 (`SwarPopcountTrace`): the four fold rows (8 cells → 4 → 2 → 1) read as a visible cascade, final answer (5) in cherry; this is the step found to have an overflowing caption on first review, fixed and reverified.
+- Step 4 (`KernighanVsSwarPredict`): first review found the two Unicode-glyph tick rows (`▮`/`▯`) rendering as tofu/fallback boxes in both the desktop screenshot and a saved phone screenshot from before the fix — not a smoke-test failure (the test checks text overlap and clipping, not glyph support) but a real looks defect by DESIGN.md's bar. Replaced with a new `Ticks` SVG-rect helper; the regenerated screenshot after the reel-test rerun shows 5 clean filled/outline squares for SWAR and 2 for the loop, matching the step's own numbers.
+- Step 5 (`FfsFromIsolate`): the three-box derivation (`x` → `x & -x = 8` → `clz(8,32) = 28`) plus the final `Eq` line reads as one continuous derivation at both sizes; no crowding despite 4 stacked elements, because the scene keeps `Svg h` at 300 (within the established 260–360 safe range) rather than growing the canvas to fit more content.
+- Step 6 (`WorkedCtzClzFfs`): the schematic word-bar-plus-dot representation (rather than drawing all 32 individual bit cells, which would not fit legibly at phone width) reads clearly; the second, all-zero bar makes the "defined sentinel" point without needing new visual vocabulary.
+- Step 7 (`MaskToSlots`): reuses step 1's exact mask layout so the "back to the hook" framing is visually literal, not just stated; final frame shows the mask fully cleared with the recovered position list matching the original lit cells one-for-one.
+- Step 8 (`Recap`): three labelled lines plus the topic-87 callback; matches the house recap pattern used in topics 87 and 88.
+
+No further looks findings after the two fixes above; the reel test and the visual review were both reverified clean.
