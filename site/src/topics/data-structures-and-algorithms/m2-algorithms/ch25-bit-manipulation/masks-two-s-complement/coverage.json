@@ -1,25 +1,74 @@
 {
   "topic": "dsa.masks-two-s-complement",
   "syllabus": [
-    { "clause": "PLACEHOLDER", "at": [{ "step": "PLACEHOLDER" }] }
+    {
+      "clause": "set/clear/toggle/test",
+      "at": [
+        { "step": "Four single-bit tricks, one shifted mask and one operator each." }
+      ]
+    },
+    {
+      "clause": "power-of-two checks",
+      "at": [
+        { "step": "Subtracting one flips the lowest set bit and everything below it." },
+        { "step": "Clearing a single bit to zero — what does that actually test?" }
+      ]
+    },
+    {
+      "clause": "isolating the lowest set bit with x & −x",
+      "at": [
+        { "step": "Negation's own carry chain turns that clear into an isolate." }
+      ]
+    },
+    {
+      "clause": "sign extension and shifts",
+      "at": [
+        { "step": "Arithmetic shift repeats the sign bit; logical shift always fills with zero." },
+        { "step": "Widening a value repeats that same sign bit leftward instead." }
+      ]
+    }
   ],
   "sources": [
-    { "source": "PLACEHOLDER", "items": [{ "item": "PLACEHOLDER", "at": [{ "step": "PLACEHOLDER" }] }] }
+    {
+      "source": "gfg-bit-tricks",
+      "items": [
+        { "item": "the four single-bit operations (turn on/off, test, toggle the kth bit), each a shifted mask with one operator", "at": [{ "step": "Four single-bit tricks, one shifted mask and one operator each." }] },
+        { "item": "x & (x-1) clears the lowest set bit; x & ~(x-1) extracts it, with the worked instance x = 10101010", "at": [{ "step": "Subtracting one flips the lowest set bit and everything below it." }] },
+        { "item": "the power-of-two check x && !(x & (x-1)), with the worked instance x = 16", "at": [{ "step": "Clearing a single bit to zero — what does that actually test?" }] },
+        { "item": "arithmetic right shift fills the vacated high bit with the sign bit", "at": [{ "step": "Arithmetic shift repeats the sign bit; logical shift always fills with zero." }] }
+      ]
+    },
+    {
+      "source": "wiki-twos-complement",
+      "items": [
+        { "item": "two's-complement negation as invert-then-add-one", "at": [{ "step": "Negation's own carry chain turns that clear into an isolate." }] },
+        { "item": "the one stated exception: the most negative representable value is its own two's complement", "at": [{ "deep": "Into the internals" }] },
+        { "item": "the worked sign-extension table, -42 widened from 7 bits to 8 bits", "at": [{ "step": "Widening a value repeats that same sign bit leftward instead." }] }
+      ]
+    },
+    {
+      "source": "wiki-arithmetic-shift",
+      "items": [
+        { "item": "the precise MSB-fill definition of arithmetic right shift, and the always-zero-fill definition of logical right shift", "at": [{ "step": "Arithmetic shift repeats the sign bit; logical shift always fills with zero." }] },
+        { "item": "arithmetic right shift equals division by two only for non-negative numbers; negative numbers round toward negative infinity", "at": [{ "deep": "Into the internals" }] },
+        { "item": "the language-level fact that C/C++'s >> operator's behavior depends on the operand's signedness, not the value", "at": [{ "deep": "In production" }] }
+      ]
+    }
   ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
-      { "item": "The four single-bit operations (turn on, turn off, test, toggle the kth bit) are each a single shifted mask (1 << k) combined with one logical operator (OR, AND-with-complement, AND, XOR respectively) — none needs a loop or a conditional, which is the whole point of doing it at the bit level", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "x & (x-1) clears the lowest set bit because subtracting 1 flips every bit from the lowest set bit downward (the lowest set bit becomes 0, everything below it becomes 1), so ANDing with the original x keeps only the bits that were 1 in both — which excludes the lowest set bit exactly", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "The power-of-two check x && !(x & (x-1)) works because a power of two has exactly one set bit, so x & (x-1) (which clears the lowest set bit) clears that single bit and leaves zero — any other positive value has at least one more set bit left over after clearing its lowest one", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "x & -x isolates the lowest set bit via two's-complement negation: -x is computed as ~x + 1, so every bit below the original lowest set bit (all 0 in x, all 1 in ~x) gets turned into a carry chain by the +1 that flips them all back to 0 in -x, while the lowest set bit itself (0 in ~x) becomes 1 in -x and every bit above it stays the complement of x — ANDing x with -x then leaves only the one bit that was 1 in both, the lowest set bit", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "The two's-complement negation procedure (invert every bit, then add one, ignoring overflow) has exactly one stated exception: the most negative representable value is its own two's complement, since there is no positive counterpart in the same bit width to represent its negation", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "Arithmetic right shift and logical right shift differ in exactly one respect: what fills the vacated high bit — arithmetic shift replicates the sign bit (so a negative number stays negative after shifting), logical shift always fills with zero (so the same bit pattern treated as unsigned would be corrupted by sign replication)", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "Arithmetic right shift is equivalent to division by a power of two only for non-negative numbers; for negative numbers it rounds toward negative infinity rather than toward zero, which is a genuine behavioral difference from ordinary integer division, not just an implementation detail", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "In C and C++, the >> operator's behavior (arithmetic vs logical) is determined entirely by whether its left operand's type is signed or unsigned, not by anything about the specific value being shifted — the same bit pattern shifts differently depending only on its declared type", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "Sign extension and arithmetic right-shift's sign-bit-fill rule are the same underlying idea applied in two different situations: sign extension widens a value into more bits by repeating the sign bit leftward; arithmetic right shift fills newly-vacated high bits with that same sign bit as the value narrows rightward — both exist to preserve the represented sign and magnitude correctly", "at": [{ "step": "PLACEHOLDER" }] },
-      { "item": "Every trick in this topic is restricted to a single fixed-width machine word (this chapter's own framing, inherited from word-ram) — none of set/clear/toggle/test, x & (x-1), x & -x, or the shift rules generalizes to an arbitrary-precision integer without first splitting it into fixed-width words and handling carries between them explicitly", "at": [{ "step": "PLACEHOLDER" }] }
+      { "item": "The four single-bit operations (turn on, turn off, test, toggle the kth bit) are each a single shifted mask (1 << k) combined with one logical operator (OR, AND-with-complement, AND, XOR respectively) — none needs a loop or a conditional, which is the whole point of doing it at the bit level", "at": [{ "step": "Four single-bit tricks, one shifted mask and one operator each." }] },
+      { "item": "x & (x-1) clears the lowest set bit because subtracting 1 flips every bit from the lowest set bit downward (the lowest set bit becomes 0, everything below it becomes 1), so ANDing with the original x keeps only the bits that were 1 in both — which excludes the lowest set bit exactly", "at": [{ "step": "Subtracting one flips the lowest set bit and everything below it." }] },
+      { "item": "The power-of-two check x && !(x & (x-1)) works because a power of two has exactly one set bit, so x & (x-1) (which clears the lowest set bit) clears that single bit and leaves zero — any other positive value has at least one more set bit left over after clearing its lowest one", "at": [{ "step": "Clearing a single bit to zero — what does that actually test?" }] },
+      { "item": "x & -x isolates the lowest set bit via two's-complement negation: -x is computed as ~x + 1, so every bit below the original lowest set bit (all 0 in x, all 1 in ~x) gets turned into a carry chain by the +1 that flips them all back to 0 in -x, while the lowest set bit itself (0 in ~x) becomes 1 in -x and every bit above it stays the complement of x — ANDing x with -x then leaves only the one bit that was 1 in both, the lowest set bit", "at": [{ "step": "Negation's own carry chain turns that clear into an isolate." }] },
+      { "item": "The two's-complement negation procedure (invert every bit, then add one, ignoring overflow) has exactly one stated exception: the most negative representable value is its own two's complement, since there is no positive counterpart in the same bit width to represent its negation", "at": [{ "deep": "Into the internals" }] },
+      { "item": "Arithmetic right shift and logical right shift differ in exactly one respect: what fills the vacated high bit — arithmetic shift replicates the sign bit (so a negative number stays negative after shifting), logical shift always fills with zero (so the same bit pattern treated as unsigned would be corrupted by sign replication)", "at": [{ "step": "Arithmetic shift repeats the sign bit; logical shift always fills with zero." }] },
+      { "item": "Arithmetic right shift is equivalent to division by a power of two only for non-negative numbers; for negative numbers it rounds toward negative infinity rather than toward zero, which is a genuine behavioral difference from ordinary integer division, not just an implementation detail", "at": [{ "deep": "Into the internals" }] },
+      { "item": "In C and C++, the >> operator's behavior (arithmetic vs logical) is determined entirely by whether its left operand's type is signed or unsigned, not by anything about the specific value being shifted — the same bit pattern shifts differently depending only on its declared type", "at": [{ "deep": "In production" }] },
+      { "item": "Sign extension and arithmetic right-shift's sign-bit-fill rule are the same underlying idea applied in two different situations: sign extension widens a value into more bits by repeating the sign bit leftward; arithmetic right shift fills newly-vacated high bits with that same sign bit as the value narrows rightward — both exist to preserve the represented sign and magnitude correctly", "at": [{ "step": "Widening a value repeats that same sign bit leftward instead." }] },
+      { "item": "Every trick in this topic is restricted to a single fixed-width machine word (this chapter's own framing, inherited from word-ram) — none of set/clear/toggle/test, x & (x-1), x & -x, or the shift rules generalizes to an arbitrary-precision integer without first splitting it into fixed-width words and handling carries between them explicitly", "at": [{ "step": "One shifted mask, a carry chain, and a sign bit that must survive." }] }
     ]
   },
   "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
