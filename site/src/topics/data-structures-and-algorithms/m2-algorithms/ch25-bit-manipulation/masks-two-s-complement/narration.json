@@ -1,0 +1,51 @@
+{
+  "topic": "dsa.masks-two-s-complement",
+  "steps": [
+    {
+      "lines": [
+        "One word. One bit position inside it.",
+        "Set that bit, clear it, toggle it, ask whether it's set — four different operations, but every single one is built the same way: shift a one into place, then apply one logical operator."
+      ]
+    },
+    {
+      "lines": [
+        "Subtract one from this value. Watch what happens below its lowest set bit.",
+        "Every bit below it flips to one, and the lowest set bit itself flips to zero.",
+        "AND that against the original value, and only the bits they disagree on survive — which is exactly the lowest set bit, and nothing else."
+      ]
+    },
+    {
+      "lines": [
+        "You've just seen what clears the lowest set bit. Now ask a different question: what does it mean when that clearing leaves nothing behind at all?"
+      ],
+      "answer": "It means exactly one bit was set to begin with — a power of two. Any other value still has a bit left over once its lowest one is cleared."
+    },
+    {
+      "lines": [
+        "Negation doesn't just flip a sign. It inverts every bit, then adds one.",
+        "That addition carries through every bit below the original lowest set bit, flipping each one back to where it started.",
+        "AND the negated value against the original, and only one bit survives — the lowest set bit, isolated rather than cleared."
+      ]
+    },
+    {
+      "lines": [
+        "Shift this negative value right, two different ways.",
+        "One way copies the sign bit into the space that opens up, so the value stays negative.",
+        "The other way always fills that space with zero — and the exact same bits suddenly mean something completely different."
+      ]
+    },
+    {
+      "lines": [
+        "Now run the same rule in the other direction: not shrinking a value, but widening it.",
+        "The bits being added on the left copy that same sign bit, so the value's sign survives the widening exactly the way it survived the shift."
+      ]
+    },
+    {
+      "lines": [
+        "Four tricks, two ingredients. A mask built by shifting a one into place, and the carries that two's complement arithmetic produces.",
+        "Every one of them stays inside a single fixed-width word.",
+        "Next, a property that doesn't care how many bits are set at all — only how many times each one has been touched."
+      ]
+    }
+  ]
+}
