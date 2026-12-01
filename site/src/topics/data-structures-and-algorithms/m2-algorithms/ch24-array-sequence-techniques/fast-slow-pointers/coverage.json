@@ -1,0 +1,57 @@
+{
+  "topic": "dsa.fast-slow-pointers",
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      {
+        "item": "A fast pointer moving two steps for every one step of a slow pointer, both starting at the same place, must eventually meet inside a cycle if one exists, because the gap between them grows by exactly 1 each step and wraps modulo the cycle length.",
+        "at": { "step": "placeholder-1" }
+      },
+      {
+        "item": "If the two pointers never meet before the fast pointer (or fast.next) hits null, the list has no cycle.",
+        "at": { "step": "placeholder-2" }
+      },
+      {
+        "item": "After the pointers meet inside the cycle, resetting one pointer to the head and advancing both one step at a time makes them meet again exactly at the cycle's start node.",
+        "at": { "step": "placeholder-3" }
+      },
+      {
+        "item": "The cycle-start proof rests on a distance equation: slowDist = a + xL + b, fastDist = a + yL + b, fastDist = 2*slowDist, solved to a = (y-2x)L - b, meaning the tail length a is congruent to -b modulo the cycle length L.",
+        "at": { "step": "placeholder-4" }
+      },
+      {
+        "item": "Brent's algorithm uses a different principle than Floyd's fixed 2x speed ratio: it searches successive powers of two, holding the tortoise fixed at the start of each power-of-two block while the hare runs ahead, and resets the tortoise to the hare's position whenever the block's length (a power of two) is reached.",
+        "at": { "step": "placeholder-5" }
+      },
+      {
+        "item": "Brent's algorithm finds the correct cycle length directly in its main phase, without a separate reset-and-rescan stage, and needs only one evaluation of the step function per iteration instead of three.",
+        "at": { "step": "placeholder-6" }
+      },
+      {
+        "item": "Brent, in his own 1980 paper, claims his cycle-finding algorithm is about 36% faster than Floyd's on average, and that it speeds up Pollard's rho factorization algorithm by about 24%.",
+        "at": { "step": "placeholder-7" }
+      },
+      {
+        "item": "The same slow/fast shape, used for a different purpose, finds the middle of a linked list in one pass with no separate length-counting pass: when the fast pointer (moving 2 steps per iteration) reaches the end, the slow pointer (moving 1 step per iteration) is exactly at the middle.",
+        "at": { "step": "placeholder-8" }
+      },
+      {
+        "item": "For an even-length list the fast/slow middle-finding technique naturally lands on the second of the two middle nodes, because slow ends at 0-based index floor(n/2).",
+        "at": { "step": "placeholder-9" }
+      },
+      {
+        "item": "An array whose n+1 values are all in the range [1, n] can be read as an implicit linked list via the function f(i) = nums[i]; by the pigeonhole principle at least two indices must point to the same value, which forces the chain starting at index 0 to enter a cycle whose entry point is the duplicate value.",
+        "at": { "step": "placeholder-10" }
+      },
+      {
+        "item": "Running Floyd's two-phase algorithm on that implicit linked list (phase 1: slow = nums[slow], fast = nums[nums[fast]] until they meet; phase 2: reset one pointer to index 0, advance both by nums[x] until they meet) finds the duplicate number in O(n) time and O(1) extra space, without sorting or modifying the array, unlike the O(n log n) binary-search-on-value-range alternative.",
+        "at": { "step": "placeholder-11" }
+      },
+      {
+        "item": "Pollard's rho algorithm (Chapter 26) is the named forward application that motivated Brent's variant in the first place: it treats a pseudorandom sequence modulo N as the implicit cycle, and a faster cycle-finder directly speeds up factorization.",
+        "at": { "step": "placeholder-12" }
+      }
+    ]
+  }
+}
