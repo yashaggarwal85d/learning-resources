@@ -1,57 +1,240 @@
 {
   "topic": "dsa.longest-increasing-subsequence",
+  "syllabus": [
+    {
+      "clause": "O(n log n) via patience piles and binary search",
+      "at": [
+        {
+          "step": "Deal each card onto the leftmost pile it can beat — the number of piles is the answer."
+        },
+        {
+          "step": "tails[] always stays sorted, and each new card can only change one entry in it."
+        },
+        {
+          "step": "Finding the right pile is binary search over a row that's already sorted."
+        }
+      ]
+    },
+    {
+      "clause": "reconstruction",
+      "at": [
+        {
+          "step": "The piles alone give only the length — a predecessor walk recovers the actual subsequence."
+        }
+      ]
+    },
+    {
+      "clause": "LIS as the core of patience diff",
+      "at": [
+        {
+          "step": "Patience diff's anchor step is this algorithm, run on matched-line positions instead of array values."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Longest increasing subsequence (cp-algorithms.com)",
+      "items": [
+        {
+          "item": "The O(n²) warm-up DP named, then set aside as the slower baseline the reformulation improves on.",
+          "at": [
+            {
+              "step": "One problem, four techniques: DP by position, DP by value, binary search, and a predecessor walk."
+            }
+          ]
+        },
+        {
+          "item": "d[l] redefined by value (the smallest tail of any increasing subsequence of length l found so far), not by position — a totally different DP state than the O(n²) version.",
+          "at": [
+            {
+              "step": "tails[] always stays sorted, and each new card can only change one entry in it."
+            }
+          ]
+        },
+        {
+          "item": "The key structural facts that license binary search: d[] stays sorted at every step, and each new element updates at most one position in it.",
+          "at": [
+            {
+              "step": "tails[] always stays sorted, and each new card can only change one entry in it."
+            }
+          ]
+        },
+        {
+          "item": "The O(n log n) algorithm itself: binary-search for that one position per element, giving a logarithmic update per element.",
+          "at": [
+            {
+              "step": "Finding the right pile is binary search over a row that's already sorted."
+            }
+          ]
+        },
+        {
+          "item": "The memory-efficient reconstruction technique: a single auxiliary array p[i] recording, as a by-product of each element's own binary search, the position in d[] it landed on, then walking backward picking p[i] = L-1, L-2, ..., 0 to recover one actual subsequence.",
+          "at": [
+            {
+              "step": "The piles alone give only the length — a predecessor walk recovers the actual subsequence."
+            }
+          ]
+        },
+        {
+          "item": "The explicit correctness argument for why picking decreasing p[i] values backward always yields valid, strictly increasing predecessors.",
+          "at": [
+            {
+              "step": "The piles alone give only the length — a predecessor walk recovers the actual subsequence."
+            },
+            {
+              "deep": "internals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Longest increasing subsequence (Wikipedia)",
+      "items": [
+        {
+          "item": "The stated O(n log n) headline bound, cited to Aldous & Diaconis and Robinson-Schensted/Young-tableau theory — confirming the same complexity class independently of the cp-algorithms derivation.",
+          "at": [
+            {
+              "step": "One problem, four techniques: DP by position, DP by value, binary search, and a predecessor walk."
+            },
+            {
+              "deep": "frontier"
+            }
+          ]
+        },
+        {
+          "item": "The M[l]/P[k] index-based algorithm variant and its own proof sketch for why the M-indexed sequence stays increasing — an independent variant of the same algorithm, not the one this topic builds in examples.py.",
+          "at": [
+            {
+              "out": "confirms the same O(n log n) result via a different index-based variant (M[l]/P[k] by position rather than tails[] by value); useful as independent cross-check, not built as this topic's own algorithm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Patience Diff Advantages (Bram Cohen, 2010)",
+      "items": [
+        {
+          "item": "Patience diff's anchor step reduces to an ordering algorithm on matched-line positions — confirming, from patience diff's own original source, that this exact algorithm is the one patience diff leans on.",
+          "at": [
+            {
+              "step": "Patience diff's anchor step is this algorithm, run on matched-line positions instead of array values."
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
       {
         "item": "The O(n^2) warm-up DP: define length[i] as the longest increasing subsequence ending exactly at position i, with length[i] = 1 + max(length[j]) over all j < i with a[j] < a[i] (or 1 if none), answer = max over all i.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "One problem, four techniques: DP by position, DP by value, binary search, and a predecessor walk."
+          }
+        ]
       },
       {
         "item": "The O(n log n) reformulation redefines the DP array by VALUE, not by position: tails[l] is the smallest possible tail value of any increasing subsequence of length l seen so far — a totally different state than the O(n^2) version.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "tails[] always stays sorted, and each new card can only change one entry in it."
+          }
+        ]
       },
       {
         "item": "The key structural invariant that licenses binary search: tails[] is always sorted, and each new element updates at most one position in it (the leftmost position whose value it is less than).",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "tails[] always stays sorted, and each new card can only change one entry in it."
+          }
+        ]
       },
       {
         "item": "The patience-sorting metaphor: tails[] is literally the row of top cards of patience/solitaire piles — place each new card on the leftmost pile whose top it can beat, and the number of piles at the end is the LIS length.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "Deal each card onto the leftmost pile it can beat — the number of piles is the answer."
+          }
+        ]
       },
       {
         "item": "Finding the correct pile (position in tails[]) is itself a binary-search-on-answer problem, directly reusing the monotonic-predicate discipline from Chapter 16: the predicate 'can this element extend a subsequence ending with tail <= x' is monotonic in the pile index.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "Finding the right pile is binary search over a row that's already sorted."
+          }
+        ]
       },
       {
         "item": "tails[] alone only gives the LENGTH, never a valid LIS by itself (its values are a patchwork from different subsequences, not one coherent sequence) — reconstruction needs separate bookkeeping.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "Do these five top cards, read left to right, already form a valid increasing subsequence?"
+          }
+        ]
       },
       {
         "item": "The reconstruction technique: record, as a by-product of each element's own binary search, the pile position p[i] it landed on; walk the array backward picking the last element with p[i] = L-1, then L-2, ..., down to 0, which is guaranteed to produce a strictly increasing, valid subsequence.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "The piles alone give only the length — a predecessor walk recovers the actual subsequence."
+          }
+        ]
       },
       {
         "item": "Why the backward walk is guaranteed correct: if a[j] landed on pile l+1, it must be because tails[l] < a[j] at that moment, and tails[l] was set by some earlier a[i] with p[i] = l — so a[i] < a[j] is forced, not coincidental.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "The piles alone give only the length — a predecessor walk recovers the actual subsequence."
+          },
+          {
+            "deep": "internals"
+          }
+        ]
       },
       {
         "item": "LIS reduces to LCS (LIS of S equals LCS of S and sorted(S)) in general, but that reduction is itself O(n^2)-ish and is not how the O(n log n) algorithm actually works — the patience-pile method is a direct, separate algorithm, not an application of the LCS machinery from topics 76-77.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "out": "background distinction confirmed in research but not built into the reel, which goes straight to the patience-pile algorithm"
+          }
+        ]
       },
       {
         "item": "Patience diff's own anchor step (topic 77) needs exactly this: given the positions in file B of each uniquely-matched line, taken in file A's order, the longest run of those positions that is increasing is the largest set of anchors that can be matched without crossing — literally an LIS instance on matched-line positions.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "Patience diff's anchor step is this algorithm, run on matched-line positions instead of array values."
+          }
+        ]
       },
       {
         "item": "The O(n log n) bound is tight for comparison-based approaches to this exact formulation (each of the n elements does one O(log n) binary search) — distinguishing it from the unrelated, slower O(n log log n) bound that applies only to the special case of permutations of 1..n (not claimed or used by this topic).",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "deep": "frontier"
+          }
+        ]
       },
       {
         "item": "A clean worked numeric example (from a real source, not invented): the sequence 8,3,4,6,5,2,0,7,9,1 and its evolving tails[] array at every prefix, useful for a hand-traceable demo distinct from the patience diff running example.",
-        "at": [{"out": "planning"}]
+        "at": [
+          {
+            "step": "tails[] always stays sorted, and each new card can only change one entry in it."
+          }
+        ]
       }
     ]
+  },
+  "gapReview": {
+    "date": "2026-12-01",
+    "by": "self-review",
+    "open": []
   }
 }
