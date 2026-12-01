@@ -139,7 +139,8 @@ const PRE_2D = [
   [15, 33, 54, 78],
   [28, 60, 96, 136],
 ];
-const cellX = (j: number) => 220 + j * 52;
+const matX = (j: number) => 90 + j * 50;
+const preX = (j: number) => 350 + j * 50;
 const cellY = (i: number) => 60 + i * 44;
 
 // 4 · PrefixSum2D. The matrix building its prefix-sum table, then a submatrix query.
@@ -155,7 +156,7 @@ export function PrefixSum2D({ t }: StepCtx) {
     <Svg label="prefix[i][j] = arr[i][j] + top + left - top-left: any rectangle's sum in O(1)" h={360}>
       <g opacity={matIn}>
         {MAT_2D.map((row, i) =>
-          row.map((v, j) => <Box key={`${i}-${j}`} x={cellX(j) - 230} y={cellY(i)} label={String(v)} s={12} />)
+          row.map((v, j) => <Box key={`${i}-${j}`} x={matX(j)} y={cellY(i)} label={String(v)} s={12} />)
         )}
       </g>
       {PRE_2D.map((row, i) =>
@@ -166,7 +167,7 @@ export function PrefixSum2D({ t }: StepCtx) {
           return (
             <Box
               key={`p${i}-${j}`}
-              x={cellX(j) + 30}
+              x={preX(j)}
               y={cellY(i)}
               label={built ? String(v) : '?'}
               s={12}
@@ -176,10 +177,10 @@ export function PrefixSum2D({ t }: StepCtx) {
           );
         })
       )}
-      <T x={160} y={260} s={12} f={C.taupe} a="middle">
+      <T x={165} y={260} s={12} f={C.taupe} a="middle">
         matrix
       </T>
-      <T x={440} y={260} s={12} f={C.taupe} a="middle">
+      <T x={425} y={260} s={12} f={C.taupe} a="middle">
         prefix sums
       </T>
       <T x={300} y={300} s={13} f={C.crema} a="middle" o={queryIn}>
@@ -344,7 +345,7 @@ export function DifferenceArray2D({ t }: StepCtx) {
   const resolve = easeOut(seg(t, 1.6, 2.8));
   return (
     <Svg label="The same four corners, one dimension up: a rectangle update in O(1)" h={320}>
-      <g opacity={gridIn}>
+      <g opacity={gridIn * (1 - resolve)}>
         {Array.from({ length: GRID_SIZE }).map((_, i) =>
           Array.from({ length: GRID_SIZE }).map((_, j) => <Box key={`${i}-${j}`} x={gridX(j)} y={gridY(i)} label="0" s={13} />)
         )}
@@ -364,7 +365,7 @@ export function DifferenceArray2D({ t }: StepCtx) {
         </T>
       </g>
       {resolve > 0 && (
-        <g>
+        <g opacity={resolve}>
           {FINAL_2D.map((row, i) =>
             row.map((v, j) => <Box key={`r${i}-${j}`} x={gridX(j)} y={gridY(i)} label={String(v)} s={13} stroke={v === 1 ? C.cherryText : C.taupe} fill={v === 1 ? C.panel : C.cocoa} />)
           )}
@@ -396,7 +397,7 @@ export function Recap({ t }: StepCtx) {
         );
       })}
       <T x={300} y={250} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 2.4, 2.8))}>
-        one running total, four jobs — next: the best subarray, not just its sum
+        one running total, four jobs — next: the best subarray
       </T>
     </Svg>
   );

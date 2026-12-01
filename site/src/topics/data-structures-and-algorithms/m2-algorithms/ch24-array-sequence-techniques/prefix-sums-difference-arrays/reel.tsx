@@ -46,7 +46,6 @@ const reel: Reel = {
       body: <>One pass builds the running total. From then on, a range sum is the difference of two stored values — nothing is re-added.</>,
       duration: 4.5,
       fig: 'PrefixSum1D',
-      takeaway: 'One pass replaces every future range-sum query with a single subtraction.',
       Visual: S.PrefixSum1D,
     },
     {
