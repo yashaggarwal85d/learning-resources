@@ -44,7 +44,6 @@ const reel: Reel = {
       body: <>Trace the fold in binary: every paired value meets its match somewhere in the running total and cancels, in whatever order the list happens to be in.</>,
       duration: 4.5,
       fig: 'SingleNumberFold',
-      takeaway: 'x^x=0 and x^0=x are the whole mechanism — any fold order cancels the same pairs.',
       Visual: S.SingleNumberFold,
     },
     {
@@ -52,6 +51,7 @@ const reel: Reel = {
       body: <>Three XOR assignments, no third cell: X := X^Y, then Y := X^Y, then X := X^Y, and the two values have changed places.</>,
       duration: 4,
       fig: 'XorSwapTrace',
+      takeaway: 'Three XOR assignments, no third cell — each line composes the same two values a different way.',
       Visual: S.XorSwapTrace,
     },
     {

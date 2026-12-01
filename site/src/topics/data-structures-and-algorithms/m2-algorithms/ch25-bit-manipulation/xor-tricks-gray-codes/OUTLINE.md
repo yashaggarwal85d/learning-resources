@@ -123,7 +123,9 @@
   topic.
 - **Surprising number / fact:** the aliasing trap (step 5-6) — an algorithm with no reads-after-
   writes concern still corrupts data, which is the counter-intuitive part.
-- **Takeaways:** steps 3, 6, 7 — three, meeting the full-topic minimum.
+- **Takeaways:** steps 4, 6, 7 — three, meeting the full-topic minimum. (Moved off step 3, the
+  reel test's "from" step for its swipe check, per QUALITY.md #64/#59: a `takeaway` on that step
+  fails the phone swipe test even though the content itself is fine.)
 - **Recap:** step 8, pulling all three techniques into the shared XOR-fact framing.
 
 ## Post-notes headings

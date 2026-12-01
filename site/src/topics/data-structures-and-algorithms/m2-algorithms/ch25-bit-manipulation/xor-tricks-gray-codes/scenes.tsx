@@ -30,12 +30,13 @@ function Box({ x, y, label, stroke = C.taupe, fill = C.cocoa, textColor = C.crem
   );
 }
 
-// A fixed-width bit cell, for drawing codewords.
-function Bit({ x, y, b, hi = false, cin = false, s = 14 }: { x: number; y: number; b: string; hi?: boolean; cin?: boolean; s?: number }) {
+// A fixed-width bit cell, for drawing codewords. `w` is both the cell's own width and the
+// spacing a caller should use between adjacent cells, so cells never overlap.
+function Bit({ x, y, b, w = 20, hi = false, cin = false, s = 13 }: { x: number; y: number; b: string; w?: number; hi?: boolean; cin?: boolean; s?: number }) {
   return (
     <g>
-      <rect x={x - 13} y={y - 15} width={26} height={30} rx={4} fill={C.cocoa} stroke={cin ? C.cinnamon : hi ? C.caramel : C.taupe} strokeWidth={hi || cin ? 2 : 1.2} />
-      <T x={x} y={y + 5} s={s} f={cin ? C.cinnamon : hi ? C.caramel : C.crema} a="middle">
+      <rect x={x - w / 2 + 1} y={y - 13} width={w - 2} height={26} rx={3} fill={C.cocoa} stroke={cin ? C.cinnamon : hi ? C.caramel : C.taupe} strokeWidth={hi || cin ? 2 : 1.2} />
+      <T x={x} y={y + 4} s={s} f={cin ? C.cinnamon : hi ? C.caramel : C.crema} a="middle">
         {b}
       </T>
     </g>
@@ -197,6 +198,19 @@ function codeX(i: number, n: number, spacing: number) {
   return 300 - ((n - 1) * spacing) / 2 + i * spacing;
 }
 
+// Draws one codeword (a string of bits) centered at (x, y), each bit cell `w` units wide.
+function Codeword({ code, x, y, w, s = 12, cin = false, hiAt = -1 }: { code: string; x: number; y: number; w: number; s?: number; cin?: boolean; hiAt?: number }) {
+  const bits = code.split('');
+  const startX = x - ((bits.length - 1) * w) / 2;
+  return (
+    <>
+      {bits.map((b, j) => (
+        <Bit key={j} x={startX + j * w} y={y} b={b} w={w} s={s} cin={cin} hi={j === hiAt} />
+      ))}
+    </>
+  );
+}
+
 // 7 · GrayReflectBuild. Reflect the 2-bit list, prefix 0/1, concatenate into the 3-bit list.
 export function GrayReflectBuild({ t }: StepCtx) {
   const baseIn = easeOut(seg(t, 0.1, 0.6));
@@ -204,57 +218,52 @@ export function GrayReflectBuild({ t }: StepCtx) {
   const prefixIn = easeOut(seg(t, 2.2, 2.8));
   const finalIn = easeOut(seg(t, 3.2, 3.8));
   const formulaIn = easeOut(seg(t, 4.0, 4.4));
+  const row1 = GRAY3.slice(0, 4);
+  const row2 = GRAY3.slice(4, 8);
   return (
-    <Svg label="Reflect the 2-bit list, prefix with 0 then 1, concatenate into the 3-bit Gray code" h={340}>
+    <Svg label="Reflect the 2-bit list, prefix with 0 then 1, concatenate into the 3-bit Gray code" h={360}>
       <g opacity={baseIn}>
-        <T x={300} y={30} s={12} f={C.taupe} a="middle">
+        <T x={300} y={25} s={13} f={C.taupe} a="middle">
           2-bit list
         </T>
         {GRAY2.map((code, i) => (
-          <g key={`b${i}`}>
-            {code.split('').map((b, j) => (
-              <Bit key={j} x={codeX(i, 4, 60) - 9 + j * 13} y={55} b={b} s={11} />
-            ))}
-          </g>
+          <Codeword key={`b${i}`} code={code} x={codeX(i, 4, 110)} y={50} w={24} s={13} />
         ))}
       </g>
       <g opacity={reflectIn}>
-        <T x={300} y={95} s={12} f={C.cinnamon} a="middle">
+        <T x={300} y={90} s={13} f={C.cinnamon} a="middle">
           reflected
         </T>
         {[...GRAY2].reverse().map((code, i) => (
-          <g key={`r${i}`}>
-            {code.split('').map((b, j) => (
-              <Bit key={j} x={codeX(i, 4, 60) - 9 + j * 13} y={120} b={b} s={11} cin />
-            ))}
-          </g>
+          <Codeword key={`r${i}`} code={code} x={codeX(i, 4, 110)} y={115} w={24} s={13} cin />
         ))}
       </g>
       <g opacity={prefixIn}>
-        <T x={300} y={160} s={12} f={C.taupe} a="middle">
+        <T x={300} y={150} s={13} f={C.taupe} a="middle">
           prefix 0 on the original half, 1 on the reflected half
         </T>
       </g>
       <g opacity={finalIn}>
-        <T x={300} y={200} s={12} f={C.crema} a="middle">
+        <T x={300} y={185} s={13} f={C.crema} a="middle">
           3-bit list (concatenated)
         </T>
-        {GRAY3.map((code, i) => {
-          const next = GRAY3[(i + 1) % GRAY3.length];
+        {row1.map((code, i) => {
+          const idx = i;
+          const next = GRAY3[(idx + 1) % GRAY3.length];
           const diffBit = code.split('').findIndex((b, j) => b !== next[j]);
-          return (
-            <g key={`f${i}`}>
-              {code.split('').map((b, j) => (
-                <Bit key={j} x={codeX(i, 8, 64) - 13 + j * 13} y={225} b={b} s={11} hi={j === diffBit} />
-              ))}
-            </g>
-          );
+          return <Codeword key={`f1-${i}`} code={code} x={codeX(i, 4, 140)} y={215} w={22} s={13} hiAt={diffBit} />;
+        })}
+        {row2.map((code, i) => {
+          const idx = i + 4;
+          const next = GRAY3[(idx + 1) % GRAY3.length];
+          const diffBit = code.split('').findIndex((b, j) => b !== next[j]);
+          return <Codeword key={`f2-${i}`} code={code} x={codeX(i, 4, 140)} y={255} w={22} s={13} hiAt={diffBit} />;
         })}
       </g>
-      <T x={300} y={270} s={13} f={C.cherryText} a="middle" o={finalIn}>
+      <T x={300} y={300} s={13} f={C.cherryText} a="middle" o={finalIn}>
         every neighbor, including the wraparound, differs in exactly one bit
       </T>
-      <T x={300} y={305} s={13} f={C.crema} a="middle" o={formulaIn}>
+      <T x={300} y={335} s={14} f={C.crema} a="middle" o={formulaIn}>
         the same rule, one formula: g = b ^ (b{'>>'}1)
       </T>
     </Svg>
