@@ -56,11 +56,12 @@ function boxEdge(p1: Pt, p2: Pt, w1: number, w2: number): [Pt, Pt] {
 }
 
 // --- Grid helpers for the interval table (shared by FillTheTable and OptimalBST) ---
-const CELL = 58;
-const GRID_X0 = 150;
-const GRID_Y0 = 60;
-const cellCx = (col: number) => GRID_X0 + col * CELL + CELL / 2;
-const cellCy = (row: number) => GRID_Y0 + row * CELL + CELL / 2;
+const CELL_W = 66;
+const CELL_H = 42;
+const GRID_X0 = 135;
+const GRID_Y0 = 55;
+const cellCx = (col: number) => GRID_X0 + col * CELL_W + CELL_W / 2;
+const cellCy = (row: number) => GRID_Y0 + row * CELL_H + CELL_H / 2;
 // row index r = length-1 (0 for singletons, up to 3 for the full chain), col index c = i-1.
 
 // 1 · OpeningProblem. Topic 73's own closing question, restated: the three Wikipedia matrices,
@@ -161,7 +162,7 @@ const mCol = (i: number) => i - 1; // 0..3
 // scan zoomed in, comparing k=1 (rejected), k=2 (winning), k=3 (rejected).
 export function FillTheTable({ t }: StepCtx) {
   return (
-    <Svg label="The table is indexed by interval, filled shortest-interval first" h={420}>
+    <Svg label="The table is indexed by interval, filled shortest-interval first" h={320}>
       <T x={300} y={25} s={12} f={C.taupe} a="middle">
         evaluation order: length 1, then 2, then 3, then 4
       </T>
@@ -175,20 +176,20 @@ export function FillTheTable({ t }: StepCtx) {
         return (
           <g key={`${i}-${j}`}>
             <rect
-              x={cellCx(col) - CELL / 2 + 3}
-              y={cellCy(row) - CELL / 2 + 3}
-              width={CELL - 6}
-              height={CELL - 6}
+              x={cellCx(col) - CELL_W / 2 + 3}
+              y={cellCy(row) - CELL_H / 2 + 3}
+              width={CELL_W - 6}
+              height={CELL_H - 6}
               rx={5}
               fill={C.cocoa}
               stroke={isFinal && zoom > 0.3 ? C.caramel : C.mocha}
               strokeWidth={isFinal && zoom > 0.3 ? 1.8 : 0.9}
               opacity={filled}
             />
-            <T x={cellCx(col)} y={cellCy(row) - 8} s={11} f={C.taupe} a="middle" o={filled}>
-              [{i},{j}]
+            <T x={cellCx(col)} y={cellCy(row) - 7} s={12} f={C.taupe} a="middle" o={filled}>
+              {i},{j}
             </T>
-            <T x={cellCx(col)} y={cellCy(row) + 12} s={14} f={C.crema} a="middle" o={filled}>
+            <T x={cellCx(col)} y={cellCy(row) + 11} s={13} f={C.crema} a="middle" o={filled}>
               {val}
             </T>
             {row >= 1 &&
@@ -198,8 +199,8 @@ export function FillTheTable({ t }: StepCtx) {
                 const show = isFinal ? zoom : filled;
                 return (
                   <g opacity={show}>
-                    <Draw pts={boxEdge([cellCx(col), cellCy(row)], leftPt, CELL - 10, CELL - 10)} t={t} from={fillAt} to={fillAt + 0.1} stroke={C.caramel} w={1.3} />
-                    <Draw pts={boxEdge([cellCx(col), cellCy(row)], rightPt, CELL - 10, CELL - 10)} t={t} from={fillAt} to={fillAt + 0.1} stroke={C.caramel} w={1.3} />
+                    <Draw pts={boxEdge([cellCx(col), cellCy(row)], leftPt, CELL_W - 10, CELL_W - 10)} t={t} from={fillAt} to={fillAt + 0.1} stroke={C.caramel} w={1.3} />
+                    <Draw pts={boxEdge([cellCx(col), cellCy(row)], rightPt, CELL_W - 10, CELL_W - 10)} t={t} from={fillAt} to={fillAt + 0.1} stroke={C.caramel} w={1.3} />
                   </g>
                 );
               })()}
@@ -207,14 +208,14 @@ export function FillTheTable({ t }: StepCtx) {
         );
       })}
       <g opacity={easeOut(seg(t, 2.3, 2.7))}>
-        <T x={300} y={cellCy(3) + 50} s={13} f={C.cinnamon} a="middle">
-          k=1: 0 + 4,500 + 3,000 = 7,500 (rejected)
+        <T x={300} y={cellCy(3) + 42} s={12} f={C.cinnamon} a="middle">
+          k=1: 7,500
         </T>
-        <T x={300} y={cellCy(3) + 70} s={13} f={C.caramel} a="middle">
-          k=2: 1,500 + 3,000 + 500 = 5,000 (winning)
+        <T x={300} y={cellCy(3) + 62} s={12} f={C.caramel} a="middle">
+          k=2: 5,000 (winning)
         </T>
-        <T x={300} y={cellCy(3) + 90} s={13} f={C.cinnamon} a="middle">
-          k=3: 4,500 + 0 + 6,000 = 10,500 (rejected)
+        <T x={300} y={cellCy(3) + 82} s={12} f={C.cinnamon} a="middle">
+          k=3: 10,500
         </T>
       </g>
     </Svg>
@@ -275,15 +276,18 @@ const E_TABLE: { i: number; j: number; val: number; r: number }[] = [
 export function OptimalBST({ t }: StepCtx) {
   const keys = easeOut(seg(t, 0.05, 0.4));
   return (
-    <Svg label="The same interval table, now choosing a root instead of a split point" h={380}>
+    <Svg label="The same interval table, now choosing a root instead of a split point" h={320}>
       <g opacity={keys}>
         {[4, 2, 6, 3].map((f, idx) => (
-          <T key={idx} x={cellCx(idx)} y={25} s={12} f={C.latte} a="middle">
-            key {idx + 1}: freq {f}
+          <T key={idx} x={cellCx(idx)} y={25} s={11} f={C.latte} a="middle">
+            k{idx + 1}
           </T>
         ))}
       </g>
-      {E_TABLE.map(({ i, j, val, r }) => {
+      <T x={300} y={42} s={11} f={C.taupe} a="middle" o={keys}>
+        frequencies: 4, 2, 6, 3
+      </T>
+      {E_TABLE.map(({ i, j, val }) => {
         const row = mRow(i, j);
         const col = mCol(i);
         const fillAt = 0.3 + row * 0.5;
@@ -293,27 +297,27 @@ export function OptimalBST({ t }: StepCtx) {
         return (
           <g key={`${i}-${j}`}>
             <rect
-              x={cellCx(col) - CELL / 2 + 3}
-              y={cellCy(row) - CELL / 2 + 3}
-              width={CELL - 6}
-              height={CELL - 6}
+              x={cellCx(col) - CELL_W / 2 + 3}
+              y={cellCy(row) - CELL_H / 2 + 3}
+              width={CELL_W - 6}
+              height={CELL_H - 6}
               rx={5}
               fill={C.cocoa}
               stroke={isFinal && zoom > 0.3 ? C.caramel : C.mocha}
               strokeWidth={isFinal && zoom > 0.3 ? 1.8 : 0.9}
               opacity={filled}
             />
-            <T x={cellCx(col)} y={cellCy(row) - 8} s={11} f={C.taupe} a="middle" o={filled}>
-              E[{i},{j}]
+            <T x={cellCx(col)} y={cellCy(row) - 7} s={12} f={C.taupe} a="middle" o={filled}>
+              {i},{j}
             </T>
-            <T x={cellCx(col)} y={cellCy(row) + 12} s={14} f={C.crema} a="middle" o={filled}>
+            <T x={cellCx(col)} y={cellCy(row) + 11} s={13} f={C.crema} a="middle" o={filled}>
               {val}
             </T>
           </g>
         );
       })}
-      <T x={300} y={cellCy(3) + 55} s={14} f={C.caramel} a="middle" o={easeOut(seg(t, 2.3, 2.7))}>
-        root of the whole tree: key 3 (frequency 6)
+      <T x={300} y={cellCy(3) + 42} s={13} f={C.caramel} a="middle" o={easeOut(seg(t, 2.3, 2.7))}>
+        root of the whole tree: key 3
       </T>
     </Svg>
   );
@@ -345,7 +349,7 @@ export function PredictBSTRoot({ t }: StepCtx) {
 export function NaiveCost({ t }: StepCtx) {
   const grid = easeOut(seg(t, 0.1, 0.9));
   return (
-    <Svg label="Every interval scans every split point: intervals squared, times a linear scan" h={380}>
+    <Svg label="Every interval scans every split point: intervals squared, times a linear scan" h={320}>
       <g opacity={grid}>
         {M_TABLE.map(({ i, j }) => {
           const row = mRow(i, j);
@@ -354,13 +358,13 @@ export function NaiveCost({ t }: StepCtx) {
           const sweep = easeOut(seg(t, sweepAt, sweepAt + 0.3));
           return (
             <g key={`${i}-${j}`}>
-              <rect x={cellCx(col) - CELL / 2 + 3} y={cellCy(row) - CELL / 2 + 3} width={CELL - 6} height={CELL - 6} rx={5} fill={C.cocoa} stroke={C.mocha} strokeWidth={0.9} />
-              <rect x={cellCx(col) - CELL / 2 + 5} y={cellCy(row) - 4} width={(CELL - 10) * sweep} height={8} fill={C.caramel} opacity={0.6} />
+              <rect x={cellCx(col) - CELL_W / 2 + 3} y={cellCy(row) - CELL_H / 2 + 3} width={CELL_W - 6} height={CELL_H - 6} rx={5} fill={C.cocoa} stroke={C.mocha} strokeWidth={0.9} />
+              <rect x={cellCx(col) - CELL_W / 2 + 5} y={cellCy(row) - 4} width={(CELL_W - 10) * sweep} height={8} fill={C.caramel} opacity={0.6} />
             </g>
           );
         })}
       </g>
-      <T x={300} y={cellCy(3) + 55} s={14} f={C.crema} a="middle" o={easeOut(seg(t, 2.6, 3.0))}>
+      <T x={300} y={cellCy(3) + 42} s={14} f={C.crema} a="middle" o={easeOut(seg(t, 2.6, 3.0))}>
         n^2 intervals x O(n) each = O(n^3) total
       </T>
     </Svg>
@@ -412,23 +416,23 @@ export function KnuthSpeedup({ t }: StepCtx) {
 // 9 · Recap. Four-card strip: interval DP's shape, matrix chain, optimal BST, Knuth's speedup.
 export function Recap({ t }: StepCtx) {
   const cards = [
-    { label: 'interval DP: table over [i,j], shortest first', x: 90 },
-    { label: 'matrix chain: split point', x: 240 },
-    { label: 'optimal BST: root choice', x: 390 },
-    { label: "Knuth's speedup: O(n^3) -> O(n^2)", x: 540 },
+    { label: 'interval DP: shortest first', x: 170, y: 70 },
+    { label: 'matrix chain: split point', x: 430, y: 70 },
+    { label: 'optimal BST: root choice', x: 170, y: 150 },
+    { label: "Knuth's speedup: n^3 to n^2", x: 430, y: 150 },
   ];
   return (
-    <Svg label="Four cards: interval DP's shape, matrix chain, optimal BST, Knuth's speedup" h={240}>
+    <Svg label="Four cards: interval DP's shape, matrix chain, optimal BST, Knuth's speedup" h={260}>
       {cards.map((c, i) => {
         const op = easeOut(seg(t, 0.2 + i * 0.5, 0.6 + i * 0.5));
         return (
           <g key={c.label} opacity={op}>
-            <Box x={c.x} y={100} label={c.label} s={11} />
+            <Box x={c.x} y={c.y} label={c.label} s={12} />
           </g>
         );
       })}
-      <T x={300} y={180} s={14} f={C.crema} a="middle" o={easeOut(seg(t, 2.4, 2.8))}>
-        one table shape, two problems — next: backtracking with pruning
+      <T x={300} y={220} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 2.4, 2.8))}>
+        one table shape, two problems — next: backtracking
       </T>
     </Svg>
   );
