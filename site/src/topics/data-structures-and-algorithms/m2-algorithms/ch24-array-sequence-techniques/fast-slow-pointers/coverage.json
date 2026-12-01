@@ -1,57 +1,128 @@
 {
   "topic": "dsa.fast-slow-pointers",
+  "syllabus": [
+    {
+      "clause": "Floyd's tortoise-and-hare cycle detection and cycle start",
+      "at": [
+        { "step": "A slow marker and a fast marker both start at node 1. Will they ever land on the same node together?" },
+        { "step": "The slow marker takes one step, the fast one takes two, until they land on the same node." },
+        { "step": "Reset one marker to node 1. Move both one step at a time. Where will they meet now?" },
+        { "step": "Reset, then walk together: both markers land on the cycle's entrance at the same time." }
+      ]
+    },
+    {
+      "clause": "Brent's variant",
+      "at": [
+        { "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }
+      ]
+    },
+    {
+      "clause": "middle-of-list",
+      "at": [
+        { "step": "The same two markers, now hunting a middle instead of a cycle." }
+      ]
+    },
+    {
+      "clause": "the same idea in Pollard's rho (Ch.26) and duplicate-number detection",
+      "at": [
+        { "step": "An array can be its own linked list, and the same two markers find its one duplicate value." },
+        { "topic": "Miller–Rabin and Pollard's rho", "quote": "Pollard's rho factorization via cycle detection", "domain": "data-structures-and-algorithms" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Tortoise and Hare Algorithm (Linked List cycle detection) (cp-algorithms)",
+      "items": [
+        { "item": "The two-pointer presence-of-cycle check: slow +1, fast +2, both starting at head, meeting indicates a cycle.", "at": [{ "step": "A slow marker and a fast marker both start at node 1. Will they ever land on the same node together?" }, { "step": "The slow marker takes one step, the fast one takes two, until they land on the same node." }] },
+        { "item": "The second-phase cycle-start trick: reset one pointer to the head, move both one step at a time, meet at the cycle's entrance.", "at": [{ "step": "Reset one marker to node 1. Move both one step at a time. Where will they meet now?" }, { "step": "Reset, then walk together: both markers land on the cycle's entrance at the same time." }] },
+        { "item": "The full distance-equation proof of why phase two lands on the entrance (a = (y-2x)L - b).", "at": [{ "deep": "internals" }] },
+        { "item": "The listed related problems this exact machinery solves, including Find the Duplicate Number.", "at": [{ "step": "An array can be its own linked list, and the same two markers find its one duplicate value." }] }
+      ]
+    },
+    {
+      "source": "An improved Monte Carlo factorization algorithm (R. P. Brent, 1980)",
+      "items": [
+        { "item": "Brent's own claimed speedup: about 36% faster than Floyd's on average, applied to Pollard's rho for about a 24% faster factorization.", "at": [{ "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }] }
+      ]
+    },
+    {
+      "source": "Cycle detection (Wikipedia, § Brent's algorithm)",
+      "items": [
+        { "item": "The mechanism: searching successive powers of two instead of a fixed speed ratio, finding λ directly and using one function evaluation per step in the main phase.", "at": [{ "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }] },
+        { "item": "The full Python reference implementation of Brent's algorithm.", "at": [{ "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }] }
+      ]
+    },
+    {
+      "source": "876. Middle of the Linked List - In-Depth Explanation (algo.monster)",
+      "items": [
+        { "item": "The problem statement and its even/odd-length convention: return the second middle for an even-length list.", "at": [{ "step": "The same two markers, now hunting a middle instead of a cycle." }] },
+        { "item": "The two canonical worked examples (1-2-3-4-5 -> 3; 1-2-3-4-5-6 -> 4), reused verbatim.", "at": [{ "step": "The same two markers, now hunting a middle instead of a cycle." }] },
+        { "item": "Why it works: fast moving twice as fast means slow has covered exactly half the distance when fast reaches the end.", "at": [{ "step": "The same two markers, now hunting a middle instead of a cycle." }] }
+      ]
+    },
+    {
+      "source": "Find the Duplicate Number | DSA | AlgoMaster.io",
+      "items": [
+        { "item": "The implicit-linked-list framing: each value nums[i] as a pointer to another index, forced into a cycle by the pigeonhole principle.", "at": [{ "step": "An array can be its own linked list, and the same two markers find its one duplicate value." }] },
+        { "item": "The two-phase algorithm applied to that implicit list, and why the cycle's entry point is exactly the duplicate value.", "at": [{ "step": "An array can be its own linked list, and the same two markers find its one duplicate value." }] },
+        { "item": "The O(n log n) binary-search-on-value-range alternative, named as the baseline Floyd's approach improves on.", "at": [{ "deep": "internals" }] }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
       {
         "item": "A fast pointer moving two steps for every one step of a slow pointer, both starting at the same place, must eventually meet inside a cycle if one exists, because the gap between them grows by exactly 1 each step and wraps modulo the cycle length.",
-        "at": { "step": "placeholder-1" }
+        "at": [{ "step": "A slow marker and a fast marker both start at node 1. Will they ever land on the same node together?" }]
       },
       {
         "item": "If the two pointers never meet before the fast pointer (or fast.next) hits null, the list has no cycle.",
-        "at": { "step": "placeholder-2" }
+        "at": [{ "step": "A linked list with a loop, and no second pass or extra memory allowed." }]
       },
       {
         "item": "After the pointers meet inside the cycle, resetting one pointer to the head and advancing both one step at a time makes them meet again exactly at the cycle's start node.",
-        "at": { "step": "placeholder-3" }
+        "at": [{ "step": "Reset one marker to node 1. Move both one step at a time. Where will they meet now?" }, { "step": "Reset, then walk together: both markers land on the cycle's entrance at the same time." }]
       },
       {
         "item": "The cycle-start proof rests on a distance equation: slowDist = a + xL + b, fastDist = a + yL + b, fastDist = 2*slowDist, solved to a = (y-2x)L - b, meaning the tail length a is congruent to -b modulo the cycle length L.",
-        "at": { "step": "placeholder-4" }
+        "at": [{ "deep": "internals" }]
       },
       {
         "item": "Brent's algorithm uses a different principle than Floyd's fixed 2x speed ratio: it searches successive powers of two, holding the tortoise fixed at the start of each power-of-two block while the hare runs ahead, and resets the tortoise to the hare's position whenever the block's length (a power of two) is reached.",
-        "at": { "step": "placeholder-5" }
+        "at": [{ "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }]
       },
       {
-        "item": "Brent's algorithm finds the correct cycle length directly in its main phase, without a separate reset-and-rescan stage, and needs only one evaluation of the step function per iteration instead of three.",
-        "at": { "step": "placeholder-6" }
+        "item": "Brent's algorithm finds the correct cycle length directly in its main phase, without a separate reset-and-rescan stage, and uses one function evaluation per step during that phase, versus three per iteration for Floyd's.",
+        "at": [{ "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }]
       },
       {
         "item": "Brent, in his own 1980 paper, claims his cycle-finding algorithm is about 36% faster than Floyd's on average, and that it speeds up Pollard's rho factorization algorithm by about 24%.",
-        "at": { "step": "placeholder-7" }
+        "at": [{ "step": "Brent's variant finds the same answer with a different rhythm: hold, then leap in doubling blocks." }]
       },
       {
         "item": "The same slow/fast shape, used for a different purpose, finds the middle of a linked list in one pass with no separate length-counting pass: when the fast pointer (moving 2 steps per iteration) reaches the end, the slow pointer (moving 1 step per iteration) is exactly at the middle.",
-        "at": { "step": "placeholder-8" }
+        "at": [{ "step": "The same two markers, now hunting a middle instead of a cycle." }]
       },
       {
         "item": "For an even-length list the fast/slow middle-finding technique naturally lands on the second of the two middle nodes, because slow ends at 0-based index floor(n/2).",
-        "at": { "step": "placeholder-9" }
+        "at": [{ "step": "The same two markers, now hunting a middle instead of a cycle." }]
       },
       {
         "item": "An array whose n+1 values are all in the range [1, n] can be read as an implicit linked list via the function f(i) = nums[i]; by the pigeonhole principle at least two indices must point to the same value, which forces the chain starting at index 0 to enter a cycle whose entry point is the duplicate value.",
-        "at": { "step": "placeholder-10" }
+        "at": [{ "step": "An array can be its own linked list, and the same two markers find its one duplicate value." }]
       },
       {
-        "item": "Running Floyd's two-phase algorithm on that implicit linked list (phase 1: slow = nums[slow], fast = nums[nums[fast]] until they meet; phase 2: reset one pointer to index 0, advance both by nums[x] until they meet) finds the duplicate number in O(n) time and O(1) extra space, without sorting or modifying the array, unlike the O(n log n) binary-search-on-value-range alternative.",
-        "at": { "step": "placeholder-11" }
+        "item": "Running Floyd's two-phase algorithm on that implicit linked list finds the duplicate number in O(n) time and O(1) extra space, without sorting or modifying the array, unlike the O(n log n) binary-search-on-value-range alternative.",
+        "at": [{ "step": "An array can be its own linked list, and the same two markers find its one duplicate value." }]
       },
       {
-        "item": "Pollard's rho algorithm (Chapter 26) is the named forward application that motivated Brent's variant in the first place: it treats a pseudorandom sequence modulo N as the implicit cycle, and a faster cycle-finder directly speeds up factorization.",
-        "at": { "step": "placeholder-12" }
+        "item": "Pollard's rho algorithm is the named forward application that motivated Brent's variant in the first place: it treats a pseudorandom sequence modulo N as the implicit cycle, and a faster cycle-finder directly speeds up factorization.",
+        "at": [{ "topic": "Miller–Rabin and Pollard's rho", "quote": "Pollard's rho factorization via cycle detection", "domain": "data-structures-and-algorithms" }]
       }
     ]
-  }
+  },
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
 }
