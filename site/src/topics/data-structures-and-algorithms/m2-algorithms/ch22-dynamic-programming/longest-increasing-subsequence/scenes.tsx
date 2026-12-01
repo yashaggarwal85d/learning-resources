@@ -111,7 +111,7 @@ export function OpeningProblem({ t }: StepCtx) {
         );
       })}
       <T x={300} y={280} s={13} f={C.crema} a="middle" o={label}>
-        is there a longest increasing run hiding in here, without checking every pair?
+        a faster way, without checking every pair?
       </T>
     </Svg>
   );
@@ -146,13 +146,9 @@ const DEAL_BEAT = 0.42;
 
 // 3 · PatiencePiles. Cards deal one at a time onto a row of piles; five piles at the end.
 export function PatiencePiles({ t }: StepCtx) {
-  const rule = easeOut(seg(t, 0.05, 0.4));
   const answer = easeOut(seg(t, 5.2, 5.6));
   return (
     <Svg label="Deal each card onto the leftmost pile it can beat — five piles form" h={320}>
-      <T x={300} y={20} s={13} f={C.latte} a="middle" o={rule}>
-        leftmost pile whose top card it can beat — else start a new pile
-      </T>
       {VALUES.map((v, i) => {
         const from = DEAL_START + i * DEAL_BEAT;
         const to = from + DEAL_BEAT * 0.85;
@@ -224,7 +220,7 @@ export function SortedInvariant({ t }: StepCtx) {
         );
       })}
       <T x={300} y={200} s={13} f={C.crema} a="middle" o={label}>
-        tails[] always stays sorted, and each new card changes only one entry
+        always sorted — one entry changes at a time
       </T>
     </Svg>
   );
@@ -278,10 +274,10 @@ export function PredictPilesGiveSequence({ t }: StepCtx) {
         ))}
       </g>
       <T x={300} y={150} s={13} f={C.taupe} a="middle" o={l}>
-        read left to right: 0, 1, 5, 7, 9 — already increasing —
+        already increasing, left to right —
       </T>
       <T x={300} y={172} s={13} f={C.crema} a="middle" o={l}>
-        is this already a valid increasing subsequence of the original array?
+        is this a valid increasing subsequence?
       </T>
     </Svg>
   );
@@ -329,7 +325,7 @@ export function Reconstruction({ t }: StepCtx) {
         );
       })}
       <T x={300} y={200} s={13} f={C.crema} a="middle" o={easeOut(seg(t, walkStart, walkStart + 0.4))}>
-        walk backward: the last card at pile 4, then pile 3, pile 2, pile 1, pile 0
+        walk backward: pile 4, then 3, 2, 1, 0
       </T>
       <T x={300} y={280} s={14} f={C.caramel} a="middle" o={finalOp}>
         3, 4, 5, 7, 9 — the real longest increasing subsequence
@@ -339,8 +335,7 @@ export function Reconstruction({ t }: StepCtx) {
 }
 
 // 8 · PatienceDiffBridge. The diff-algorithms topic's foo/bar/extra anchors, solved as an LIS on positions.
-const ANCHOR_IA = [0, 1, 3, 4]; // positions in SNIPPET_A, in order
-const ANCHOR_IB = [6, 7, 3, 4]; // matching positions in SNIPPET_B
+const ANCHOR_IB = [6, 7, 3, 4]; // matching positions in SNIPPET_B, in file-A order
 const ANCHOR_LABEL = ['foo(x):', 'return x+1', 'bar(y):', 'return y+2'];
 const CHOSEN = [0, 1]; // indices into ANCHOR_* chosen as the increasing chain (foo's pair)
 
@@ -348,18 +343,20 @@ export function PatienceDiffBridge({ t }: StepCtx) {
   const dotsOp = easeOut(seg(t, 0.1, 0.5));
   const chainOp = easeOut(seg(t, 1.0, 1.6));
   const closeOp = easeOut(seg(t, 2.2, 2.6));
-  const X0 = 110;
-  const DX = 110;
-  const Y = 120;
+  const ROW_Y0 = 65;
+  const ROW_DY = 42;
+  const NAME_X = 130;
+  const POS_X = 420;
   return (
-    <Svg label="The diff-algorithms topic's once-only anchors, solved as an LIS on their matched-line positions" h={260}>
-      <T x={300} y={30} s={13} f={C.latte} a="middle">
-        once-only lines, by position in file A, with their matched position in file B
+    <Svg label="The diff-algorithms topic's once-only anchors, solved as an LIS on their matched-line positions" h={300}>
+      <T x={300} y={25} s={12} f={C.latte} a="middle">
+        once-only lines, and where each lands in file B
       </T>
       <g opacity={dotsOp}>
-        {ANCHOR_IA.map((ia, i) => (
+        {ANCHOR_LABEL.map((name, i) => (
           <g key={i}>
-            <Box x={X0 + i * DX} y={Y} label={`${ANCHOR_LABEL[i]} → ${ANCHOR_IB[i]}`} s={11} />
+            <Box x={NAME_X} y={ROW_Y0 + i * ROW_DY} label={name} s={12} />
+            <Box x={POS_X} y={ROW_Y0 + i * ROW_DY} label={String(ANCHOR_IB[i])} s={13} />
           </g>
         ))}
       </g>
@@ -369,7 +366,7 @@ export function PatienceDiffBridge({ t }: StepCtx) {
         return (
           <Draw
             key={k}
-            pts={boxEdge([X0 + prev * DX, Y], [X0 + i * DX, Y], boxWidth('x', 11), boxWidth('x', 11))}
+            pts={boxEdge([POS_X, ROW_Y0 + prev * ROW_DY], [POS_X, ROW_Y0 + i * ROW_DY], boxWidth('x', 13), boxWidth('x', 13))}
             t={t}
             from={1.0}
             to={1.5}
@@ -378,11 +375,11 @@ export function PatienceDiffBridge({ t }: StepCtx) {
           />
         );
       })}
-      <T x={300} y={170} s={13} f={C.caramel} a="middle" o={chainOp}>
-        foo's two lines: positions 6 then 7 — increasing, so they can anchor together
+      <T x={300} y={230} s={13} f={C.caramel} a="middle" o={chainOp}>
+        foo's lines: six then seven — an increasing anchor chain
       </T>
-      <T x={300} y={220} s={13} f={C.crema} a="middle" o={closeOp}>
-        this is the same algorithm, run on matched-line positions instead of array values
+      <T x={300} y={270} s={12} f={C.crema} a="middle" o={closeOp}>
+        the same algorithm, on line positions
       </T>
     </Svg>
   );

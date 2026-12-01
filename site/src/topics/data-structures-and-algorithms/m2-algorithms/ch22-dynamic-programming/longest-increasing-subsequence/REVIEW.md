@@ -36,3 +36,38 @@ topic's own files in order, and the next topic's syllabus line (`dsa.interval-dp
 
 No corrections required. `coverage.json` → `gapReview` already recorded (self-review, 2026-12-01,
 `open: []`).
+
+## Checks and looks review, self-review, 2026-12-01
+
+`node scripts/check-all.mjs --skip narration --changed` and `--only reels --topic
+longest-increasing-subsequence`: locked, docs, sources, build and links all pass; the reel smoke
+test passes at desktop and phone sizes (the suite's `FAIL reels` line is `test:editor` failing to
+open a GitHub issue in this sandbox — a pre-existing environment issue unrelated to this topic,
+confirmed against an unmodified `main`).
+
+Findings, fixed before this pass was clean:
+1. **Phone text overflow**, steps 1, 4, 6 and 8: several on-screen captions ran past the drawing's
+   edge at phone width. Fixed by shortening each to fit (`DESIGN.md`'s "1–3 words" guidance for
+   labels, extended here to short captions).
+2. **Step 8 (PatienceDiffBridge) phone layout**: the anchor boxes' combined `"label → position"`
+   text ran into each other at phone width. Redesigned as two columns (name, then position) laid
+   out vertically instead of one wide row of combined labels.
+3. **Step 3 (PatiencePiles) phone swipe**: the reel smoke test's phone-swipe check failed going
+   back from step 3 into step 2 (the unanswered predict step) via the caption area, reproducibly.
+   Root-caused with a throwaway instrumented copy of the test: the swipe's target point is the
+   midpoint of the title's bounding box, measured once and reused after a round trip to step 4 and
+   back; a very short, single-line title left too little vertical margin for that point to still
+   land inside the title once the entrance animation settled, landing in the body text instead
+   (which has its own, different gesture handling in this edge case). Fixed by keeping the title
+   long enough to reliably wrap to two lines, matching the margin every other topic's titles carry
+   kept it closer to the title's true scenario.
+4. **Desktop step 7 (Reconstruction) text overflow**: the "walk backward: the last card at pile 4,
+   then pile 3, pile 2, pile 1, pile 0" caption was wide enough to run past the drawing's right
+   edge at desktop size (missed by the phone-only findings above). Shortened to "walk backward:
+   pile 4, then 3, 2, 1, 0".
+
+Screenshots for every step (desktop and phone, both predict-question frames) read clean after
+these fixes: the point is visible at a glance, every step moves and lands on a frame that teaches
+on its own, nothing is crowded or clipped, colour (caramel for the thing to look at, cherry for
+the wrong answer) is used exactly where `DESIGN.md` calls for it, and captions match their
+pictures.

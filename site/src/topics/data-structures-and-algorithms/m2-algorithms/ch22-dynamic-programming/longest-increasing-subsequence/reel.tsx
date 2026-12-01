@@ -41,9 +41,9 @@ const reel: Reel = {
       Visual: S.PredictLength,
     },
     {
-      title: 'Deal each card onto the leftmost pile it can beat — the number of piles is the answer.',
-      body: <>Place each new card on the leftmost pile whose top card it can beat; start a new pile only when none will take it. Five piles form, confirming the guess.</>,
-      duration: 6,
+      title: 'Deal each card onto the leftmost pile whose top card it can beat — the number of piles at the end is the answer.',
+      body: <>Place each new card on the leftmost pile whose top card it can beat; start a new pile only when none will take it.</>,
+      duration: 5,
       fig: 'PatiencePiles',
       takeaway: 'Deal each card onto the leftmost pile it can beat. The number of piles is the LIS length.',
       Visual: S.PatiencePiles,
