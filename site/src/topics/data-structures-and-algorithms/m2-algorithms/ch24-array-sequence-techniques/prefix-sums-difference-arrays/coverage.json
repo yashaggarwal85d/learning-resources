@@ -1,0 +1,94 @@
+{
+  "topic": "dsa.prefix-sums-difference-arrays",
+  "syllabus": [
+    {
+      "clause": "1D and 2D prefix sums",
+      "at": [
+        { "step": "Build the running total once: PRE[i] = PRE[i-1] + ARR[i]. Each range sum is now one subtraction." },
+        { "step": "The same idea in two dimensions: one running total per cell answers any rectangle's sum." }
+      ]
+    },
+    {
+      "clause": "prefix XOR",
+      "at": [
+        { "step": "Prefix XOR works the same way: build it once, cancel the overlap on each query." }
+      ]
+    },
+    {
+      "clause": "subarray-sum-equals-k with a hash map",
+      "at": [
+        { "step": "Negative numbers break the sliding window. A hash map of prefix sums counts every subarray summing to k instead." }
+      ]
+    },
+    {
+      "clause": "difference arrays for batched range updates",
+      "at": [
+        { "step": "A difference array runs prefix sums in reverse: mark where a change starts and stops, not the full range." },
+        { "step": "The same four-corner trick, one dimension up, updates a whole rectangle in constant time." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/precomputation-technique-on-arrays/",
+      "items": [
+        { "item": "1D prefix-array definition and the worked instance ARR=[4,2,1,-1,3] -> PRE=[4,6,7,6,9]", "at": [{ "step": "Build the running total once: PRE[i] = PRE[i-1] + ARR[i]. Each range sum is now one subtraction." }] },
+        { "item": "O(N*Q) brute-force baseline replaced by O(1)-per-query after O(N) precomputation", "at": [{ "step": "Fifty range-sum queries on the same array, answered by re-summing from scratch every time." }] },
+        { "item": "2D generalization statement and its inclusion-exclusion submatrix formula", "at": [{ "step": "The same idea in two dimensions: one running total per cell answers any rectangle's sum." }] }
+      ]
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/prefix-sum-2d-array/",
+      "items": [
+        { "item": "The worked 4x4 matrix instance and its full prefix-sum matrix", "at": [{ "step": "The same idea in two dimensions: one running total per cell answers any rectangle's sum." }] },
+        { "item": "Cell-construction formula (current + top + left - top-left) and the submatrix query formula with the out-of-range-is-0 convention", "at": [{ "step": "The same idea in two dimensions: one running total per cell answers any rectangle's sum." }] }
+      ]
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/number-subarrays-sum-exactly-equal-k/",
+      "items": [
+        { "item": "Worked instance arr=[10,2,-2,-20,10], k=-10 -> 3 subarrays", "at": [{ "step": "Negative numbers break the sliding window. A hash map of prefix sums counts every subarray summing to k instead." }] },
+        { "item": "Hash-map-of-prefix-sum-frequencies algorithm, O(n) time/space", "at": [{ "step": "Negative numbers break the sliding window. A hash map of prefix sums counts every subarray summing to k instead." }] }
+      ]
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/difference-array-range-update-query-o1/",
+      "items": [
+        { "item": "O(k*n) brute-force baseline for k range updates", "at": [{ "step": "A difference array runs prefix sums in reverse: mark where a change starts and stops, not the full range." }] },
+        { "item": "Two-point update rule and the final prefix-sum reconstruction pass, worked instance arr=[1,2,3,4,5] opr=[[1,3,10],[2,4,-5]] -> [1,12,8,9,0]", "at": [{ "step": "A difference array runs prefix sums in reverse: mark where a change starts and stops, not the full range." }] }
+      ]
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/two-dimensional-difference-array/",
+      "items": [
+        { "item": "2D difference array stated explicitly as an extension of the 1D one", "at": [{ "step": "The same four-corner trick, one dimension up, updates a whole rectangle in constant time." }] },
+        { "item": "Four-corner update rule and O(1)-per-update / O(n*m)-reconstruction complexity", "at": [{ "step": "The same four-corner trick, one dimension up, updates a whole rectangle in constant time." }] }
+      ]
+    },
+    {
+      "url": "https://www.geeksforgeeks.org/dsa/prefix-xor-array/",
+      "items": [
+        { "item": "Prefix-XOR definition and the worked instance arr=[1,2,1,2,5] -> prefixXor=[1,3,2,0,5]", "at": [{ "step": "Prefix XOR works the same way: build it once, cancel the overlap on each query." }] }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      { "item": "The prefix-sum trick generalizes to any operation with an identity element and a two-sided inverse (sum with subtraction, XOR with itself), not just addition specifically", "at": [{ "deep": "The self-inverse argument, precisely" }] },
+      { "item": "A hash map seeded with {0: 1} before the scan begins correctly counts subarrays that start at index 0, since a prefix sum equal to k at index i means currSum - k = 0 must already be recorded", "at": [{ "deep": "In the lab" }] },
+      { "item": "The difference array is the inverse operation of the prefix sum: where a prefix sum turns point values into a running total, a difference array turns range updates into point marks that a prefix-sum pass then expands back out", "at": [{ "step": "A difference array runs prefix sums in reverse: mark where a change starts and stops, not the full range." }] },
+      { "item": "A 2D prefix sum's inclusion-exclusion formula generalizes the same over-subtraction-correction idea used in simpler two-set inclusion-exclusion counting, not a new combinatorial idea specific to matrices", "at": [{ "step": "The same idea in two dimensions: one running total per cell answers any rectangle's sum." }] },
+      { "item": "Prefix sums and difference arrays only help when the array is static between batches of queries or updates; once queries and updates must interleave, a Fenwick tree or segment tree (both already covered) is needed instead", "at": [{ "topic": "Fenwick trees", "quote": "lowest-set-bit indexing for prefix sums with point updates in O(log n)", "domain": "data-structures-and-algorithms" }] },
+      { "item": "The subarray-sum-equals-k technique relies on the prefix sum being well-defined and unique per index, not on any ordering property of the values themselves, which is exactly why it tolerates negative numbers where a sliding window cannot", "at": [{ "step": "Negative numbers break the sliding window. A hash map of prefix sums counts every subarray summing to k instead." }] },
+      { "item": "A parallel (multi-core) computation of a prefix sum is a nontrivial algorithm in its own right (a scan), not simply a parallel loop, because each output depends on all earlier inputs", "at": [{ "topic": "Parallel prefix sum (scan)", "quote": "Hillis–Steele vs Blelloch's work-efficient up-sweep/down-sweep", "domain": "data-structures-and-algorithms" }] },
+      { "item": "A 2D difference array's four-corner update only works because 2D prefix summation is separable (row-wise then column-wise), the same separability that makes the 2D prefix-sum construction formula itself correct", "at": [{ "step": "The same four-corner trick, one dimension up, updates a whole rectangle in constant time." }] },
+      { "item": "Range-sum queries answered via prefix sums require O(n) extra space for the prefix array itself, trading space for the O(1) query time; an in-place variant that overwrites the original array is possible when the raw values are no longer needed", "at": [{ "deep": "In the lab" }] },
+      { "item": "The subarray-sum-equals-k hash-map technique counts subarrays, but finding one specific valid subarray (rather than counting all of them) needs the map to store the first index at which each prefix sum occurred, not just a frequency count", "at": [{ "deep": "In the lab" }] },
+      { "item": "Difference arrays and prefix sums are dual operations applied in sequence in real systems: a batch of range updates is accumulated as a difference array during a write phase, then resolved into a queryable prefix-summed structure during a read phase, trading write-time cost for read-time cost", "at": [{ "deep": "In production" }] },
+      { "item": "The self-inverse property that makes prefix XOR work (a XOR a = 0) is the same property that makes XOR linked lists and XOR-based swap tricks work elsewhere, not a coincidence specific to range queries", "at": [{ "deep": "The self-inverse argument, precisely" }] }
+    ]
+  },
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
+}
