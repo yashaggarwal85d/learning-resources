@@ -152,7 +152,7 @@ assert roll_hash(4, "a", "a", 3, 256, 101) == 30  # roll "abr" -> "bra": drop le
 
 # --- step 4: collision probability scaling ---
 p1 = collision_probability(10**9 + 9, 1)
-p1e6 = collision_probability(10**9 + 9, 10**6)
+p1e6 = collision_probability(10**9 + 9, 1_000_000)
 p1e12 = collision_probability(10**9 + 9, 10**12)
 assert 0.9e-9 < p1 < 1.1e-9
 assert 0.9e-3 < p1e6 < 1.1e-3
