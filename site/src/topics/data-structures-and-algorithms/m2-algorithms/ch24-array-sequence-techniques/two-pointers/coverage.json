@@ -1,37 +1,119 @@
 {
-  "syllabus": [],
-  "sources": [],
+  "topic": "dsa.two-pointers",
+  "syllabus": [
+    {
+      "clause": "opposite-end scans on sorted data (pair sums,",
+      "at": [
+        { "step": "The sum is too big. Which pointer should move?" },
+        { "step": "Moving the pointer on the wrong side of the target rules out every pair it could still form, not just one." }
+      ]
+    },
+    {
+      "clause": "container problems)",
+      "at": [
+        { "step": "The same two ends, now hunting a maximum instead of a match." },
+        { "step": "The left wall is shorter. Which pointer should move, to possibly find a bigger container?" }
+      ]
+    },
+    {
+      "clause": "same-direction partitioning and in-place deduplication",
+      "at": [
+        { "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." },
+        { "step": "Every skipped step was forced by sortedness; there was never a choice to make differently." }
+      ]
+    },
+    {
+      "clause": "the invariant each pointer maintains",
+      "at": [
+        { "step": "Moving the pointer on the wrong side of the target rules out every pair it could still form, not just one." },
+        { "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." },
+        { "deep": "Why the opposite-ends proof doesn't transfer to the container problem for free" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Two Pointers Technique (GeeksforGeeks)",
+      "items": [
+        { "item": "The opposite-ends pattern: left = 0, right = n - 1, moving the pointer on the smaller-sum side.", "at": [{ "step": "Checking every pair of a sorted array took ten comparisons; two pointers can beat that" }, { "step": "Moving the pointer on the wrong side of the target rules out every pair it could still form, not just one." }] },
+        { "item": "The case-split correctness proof: incrementing left is safe because every pair it would have formed with elements after the current right was already ruled out when right last moved.", "at": [{ "step": "Moving the pointer on the wrong side of the target rules out every pair it could still form, not just one." }] },
+        { "item": "Complexity: O(n) time, O(1) space, versus the O(n^2) nested-loop baseline it quotes first.", "at": [{ "step": "Checking every pair of a sorted array took ten comparisons; two pointers can beat that" }] },
+        { "item": "The slow/fast-pointer variant, named as the tool for cycle detection and the middle of a linked list.", "at": [{ "topic": "Fast and slow pointers", "quote": "Floyd's tortoise-and-hare cycle detection", "domain": "data-structures-and-algorithms" }] }
+      ]
+    },
+    {
+      "source": "Simple Proof To The Container With Most Water Problem (Lei Mao's Log Book)",
+      "items": [
+        { "item": "The problem statement and canonical example: height array [1,8,6,2,5,4,8,3,7] -> max area 49.", "at": [{ "step": "The same two ends, now hunting a maximum instead of a match." }] },
+        { "item": "The greedy rule: always move the pointer on the shorter wall, since it caps every area it could form.", "at": [{ "step": "The left wall is shorter. Which pointer should move, to possibly find a bigger container?" }] },
+        { "item": "The full elimination proof, by induction on which side is shorter at each step, that every discarded pair's area is bounded by an already-measured one, accounting for all n(n-1)/2 pairs.", "at": [{ "deep": "Why the opposite-ends proof doesn't transfer to the container problem for free" }] }
+      ]
+    },
+    {
+      "source": "11. Container With Most Water (doocs/leetcode solution README)",
+      "items": [
+        { "item": "The exact LeetCode problem wording, used only to confirm the framing.", "at": [{ "step": "The same two ends, now hunting a maximum instead of a match." }] },
+        { "item": "The informal restatement of the \"move the shorter wall\" rule, confirming Lei Mao's formal proof from a second, independent source.", "at": [{ "step": "The left wall is shorter. Which pointer should move, to possibly find a bigger container?" }] }
+      ]
+    },
+    {
+      "source": "26. Remove Duplicates from Sorted Array - In-Depth Explanation (algo.monster)",
+      "items": [
+        { "item": "The in-place, same-direction dedup problem statement and a canonical example ([0,0,1,1,1,2,2,3,3,4] -> first 5 slots [0,1,2,3,4], returns 5).", "at": [{ "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." }] },
+        { "item": "Why it works: the array being sorted is what makes duplicates always adjacent.", "at": [{ "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." }] },
+        { "item": "The read/write two-speed pointer pattern itself and its O(n) time / O(1) space cost.", "at": [{ "step": "Every skipped step was forced by sortedness; there was never a choice to make differently." }] }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-01",
     "items": [
       {
-        "item": "The opposite-ends invariant on sorted data: starting one pointer at each end and moving the one on the wrong side of the target discards every candidate pair that pointer could have formed with the far side, not just the one pair just checked."
+        "item": "The opposite-ends invariant on sorted data: starting one pointer at each end and moving the one on the wrong side of the target discards every candidate pair that pointer could have formed with the far side, not just the one pair just checked.",
+        "at": [{ "step": "Moving the pointer on the wrong side of the target rules out every pair it could still form, not just one." }]
       },
       {
-        "item": "The case-split correctness proof for opposite-ends search: incrementing the left pointer is safe because the right pointer only ever moved past a value once every pair it could form with the current left was already ruled out."
+        "item": "The case-split correctness proof for opposite-ends search: incrementing the left pointer is safe because the right pointer only ever moved past a value once every pair it could form with the current left was already ruled out.",
+        "at": [{ "step": "Moving the pointer on the wrong side of the target rules out every pair it could still form, not just one." }]
       },
       {
-        "item": "Container-with-most-water as the same opposite-ends shape under a different objective (max of a product, not a target sum), with its own greedy rule (always move the shorter wall) and its own correctness proof (an elimination argument accounting for every pair, not just an intuition)."
+        "item": "The naive brute-force baseline this technique replaces: checking every pair of an n-element array costs O(n^2) time, C(n,2) comparisons.",
+        "at": [{ "step": "Checking every pair of a sorted array took ten comparisons; two pointers can beat that" }]
       },
       {
-        "item": "The same-direction (read/write) pointer shape for in-place partition and deduplication: a different invariant from opposite-ends (what has already been written, not a running sum versus a target), correct specifically because the input is sorted, so duplicates are adjacent."
+        "item": "Container-with-most-water as the same opposite-ends shape under a different objective (max of a product, not a target sum), with its own greedy rule (always move the shorter wall) and its own correctness proof (an elimination argument accounting for every pair, not just an intuition).",
+        "at": [{ "step": "The same two ends, now hunting a maximum instead of a match." }, { "step": "The left wall is shorter. Which pointer should move, to possibly find a bigger container?" }]
       },
       {
-        "item": "Two pointers turns an O(n^2) brute-force scan over all pairs into a single O(n) pass, with O(1) extra space, in both shapes above."
+        "item": "The same-direction (read/write) pointer shape for in-place partition and deduplication: a different invariant from opposite-ends (what has already been written, not a running sum versus a target), correct specifically because the input is sorted, so duplicates are adjacent.",
+        "at": [{ "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." }]
+      },
+      {
+        "item": "Two pointers turns an O(n^2) brute-force scan over all pairs into a single O(n) pass, with O(1) extra space, in both shapes above.",
+        "at": [{ "step": "Checking every pair of a sorted array took ten comparisons; two pointers can beat that" }, { "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." }]
       },
       {
         "item": "The technique generalizes to fixing one or more outer indices and running a two-pointer scan inside (3Sum, 4Sum) — the same opposite-ends invariant nested one level deeper.",
-        "at": [{ "deep": "At the frontier" }]
+        "at": [{ "step": "Fix one index, two-pointer the rest, and the same invariant finds a zero-sum triple." }, { "deep": "At the frontier" }]
+      },
+      {
+        "item": "Why the same-direction dedup pass only works because the array is sorted: an unsorted array's duplicates need not be adjacent, so a single trailing write pointer could not detect them from one pass alone.",
+        "at": [{ "step": "A read pointer and a trailing write pointer compact duplicates in one pass, because the array is sorted." }]
+      },
+      {
+        "item": "The two correctness proofs (opposite-ends target-sum vs. opposite-ends maximum) are structurally different arguments that happen to produce near-identical code, not the same proof reused.",
+        "at": [{ "deep": "Why the opposite-ends proof doesn't transfer to the container problem for free" }]
       },
       {
         "item": "Two pointers moving at different speeds (slow/fast) is a distinct variant of the same idea, used for cycle detection and finding a linked list's middle — declared forward, not built here.",
-        "at": [{ "topic": "dsa.fast-slow-pointers", "domain": "data-structures-and-algorithms" }]
+        "at": [{ "topic": "Fast and slow pointers", "quote": "Floyd's tortoise-and-hare cycle detection", "domain": "data-structures-and-algorithms" }]
       },
       {
         "item": "A window bounded by two pointers that grows and shrinks together (rather than moving toward each other or at fixed relative speed) is a further distinct variant — declared forward, not built here.",
-        "at": [{ "topic": "dsa.sliding-windows", "domain": "data-structures-and-algorithms" }]
+        "at": [{ "topic": "Sliding windows", "quote": "fixed and variable windows", "domain": "data-structures-and-algorithms" }]
       }
     ]
-  }
+  },
+  "gapReview": { "date": "2026-12-01", "by": "self-review", "open": [] }
 }

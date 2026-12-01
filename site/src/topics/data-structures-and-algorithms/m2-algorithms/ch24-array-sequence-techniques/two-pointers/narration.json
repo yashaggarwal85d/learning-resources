@@ -1,0 +1,72 @@
+{
+  "topic": "dsa.two-pointers",
+  "steps": [
+    {
+      "lines": [
+        "A sorted array, and a target sum. The obvious program checks every pair, one at a time, until it finds one that matches.",
+        "For five elements, that's ten checks. Most of them are wasted the moment you see one side is way too small or way too large.",
+        "Two markers, starting at the two ends and moving toward each other under the right rule, can find the same answer in far fewer steps."
+      ]
+    },
+    {
+      "lines": [
+        "The two end markers sum to negative one. The target is negative two.",
+        "You might think: move the marker holding the smaller number, since it looks like it's 'behind.' But behind in value isn't behind in what the sum needs.",
+        "Which marker should actually move?"
+      ],
+      "answer": "The right marker, moving left. The sum needs to get smaller to reach a smaller target, and only pulling the right marker inward can shrink it. Moving the left marker the other way would make the sum even bigger."
+    },
+    {
+      "lines": [
+        "Here's why that move is always safe, not just lucky. The sum is too big, so the right marker moves in.",
+        "That doesn't just rule out the one pair you just checked. It rules out every pair the right marker could still have formed with anything to its left.",
+        "One more comparison, and the two markers land on a pair that matches exactly.",
+        "Two comparisons, not ten — because every move eliminated a whole range of candidates at once, not just one."
+      ]
+    },
+    {
+      "lines": [
+        "Now the same two markers, on a completely different question. Nine walls of different heights, and you want the two that hold the most water between them.",
+        "This isn't matching a target anymore — it's hunting a maximum. The invariant from a moment ago doesn't just carry over; it has to be re-proven for this new goal.",
+        "The two markers still start at the ends and still converge — and they still find the best pair far faster than checking every one."
+      ]
+    },
+    {
+      "lines": [
+        "The left wall is shorter than the right. Moving the taller wall closer might feel like progress, since it's the bigger number.",
+        "But the shorter wall is what's capping the water level right now, no matter which wall it's paired with.",
+        "So which marker should move, to possibly find something better?"
+      ],
+      "answer": "The left marker, the shorter one. Moving the taller wall inward only shrinks the width while the short wall still caps the height — that move can never help. Only moving the shorter wall has a chance of finding a taller pairing."
+    },
+    {
+      "lines": [
+        "A different array, a different problem, and a genuinely different kind of two-pointer pair.",
+        "One marker reads ahead through the array. A second marker trails behind, writing — but it only moves forward when the reading marker finds a value it hasn't just seen.",
+        "This isn't converging from two ends anymore. The invariant here is about what's already been written, not about a running sum compared to a target.",
+        "It works specifically because the array is sorted — so every duplicate sits right next to the value it duplicates, with nothing else in between."
+      ]
+    },
+    {
+      "lines": [
+        "Walk the whole pass, step by step, and every single skip was forced.",
+        "The reading marker never found a surprise — every value it skipped had already shown up on the step right before it, because sorted order guarantees that.",
+        "There was never a choice to make differently here. The sortedness did all the work."
+      ]
+    },
+    {
+      "lines": [
+        "One more trick with the same idea underneath it. Pin one position in the array, then run the exact same converging-markers search on everything left over.",
+        "Now you're not just finding a pair — you're finding a triple that sums to zero, by turning the problem back into the first one you solved today.",
+        "The same invariant, nested one level deeper, inside an ordinary outer loop."
+      ]
+    },
+    {
+      "lines": [
+        "Four shapes, all built from the same two moving positions on an array. Converging from opposite ends. Hunting a maximum instead of a match. One marker trailing another, writing. And nesting the whole thing inside an outer loop.",
+        "Every one of them threw away a whole range of candidates at once, provably, not by guessing.",
+        "Next time, the two markers move at a fixed relation to each other on purpose — one twice as fast as the other."
+      ]
+    }
+  ]
+}
