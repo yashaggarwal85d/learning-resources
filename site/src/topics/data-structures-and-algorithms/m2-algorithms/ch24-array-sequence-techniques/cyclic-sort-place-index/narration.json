@@ -1,0 +1,65 @@
+{
+  "topic": "dsa.cyclic-sort-place-index",
+  "steps": [
+    {
+      "lines": [
+        "Seven boxes, the values one through seven, shuffled — except one value never shows up, and another shows up twice.",
+        "Find the gap and the repeat. Without a second array to check things off in."
+      ]
+    },
+    {
+      "lines": [
+        "Three ways to spend the budget here. Which one costs no extra time and no extra memory?"
+      ],
+      "answer": "Swapping each value toward its own slot. Sorting works but costs more time than it needs to. Hashing works but costs the exact extra memory this problem rules out. Every value here already names the slot it belongs in, so the array can act as its own hash set."
+    },
+    {
+      "lines": [
+        "Walk the array. At each index, check whether the value sitting there already matches the value at its own target slot.",
+        "If it doesn't, swap them. Keep swapping at this same index until it does, then move on.",
+        "Watch the values walk toward their own home cells, one swap at a time."
+      ]
+    },
+    {
+      "lines": [
+        "That inner loop looks like it could run forever at any one index. It can't.",
+        "Every single swap it performs seats some value permanently in its own home — that value is never touched again.",
+        "So the running tally of seated values only ever climbs. It never passes the length of the array, and neither does the total number of swaps."
+      ]
+    },
+    {
+      "lines": [
+        "Try comparing to position instead — swap until this slot holds the value its own index expects.",
+        "Give it an array where a duplicate already sits at its own home slot. That condition never clears. It just keeps swapping that value with itself, forever.",
+        "Compare to what the target slot already holds instead, and the same array settles in one swap."
+      ]
+    },
+    {
+      "lines": [
+        "After everything settles, exactly one slot won't hold the value its index expects. What does that one broken slot actually tell you?"
+      ],
+      "answer": "Two things, not one. The slot's own index names the value that should be there and isn't — that's the missing value. The value actually sitting in that slot couldn't be home twice, so it's the duplicate."
+    },
+    {
+      "lines": [
+        "A different trick, spending the same budget. No swapping this time.",
+        "Walk the array once. For every value, flip the sign of whatever sits at the slot that value points to.",
+        "Land on a slot that's already negative, and you've found a value you've seen before."
+      ]
+    },
+    {
+      "lines": [
+        "A sign only ever answers one question: seen, or not seen.",
+        "To recover how many times a value showed up, add the array's own length to a slot every time it's visited instead of just flipping a sign.",
+        "The remainder, after dividing by that length, hands back the original value. The quotient hands back how many times it was seen."
+      ]
+    },
+    {
+      "lines": [
+        "Three answers to one question: how much does a single slot need to carry?",
+        "Not having to move anything at all, needing just one bit, or needing a whole count — each extra bit of information cost a little more machinery to get back out.",
+        "That tradeoff doesn't end here. The next chapter asks the same question about something even smaller than a slot."
+      ]
+    }
+  ]
+}
