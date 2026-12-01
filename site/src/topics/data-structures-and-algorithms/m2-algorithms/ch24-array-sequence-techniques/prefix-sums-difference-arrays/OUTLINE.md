@@ -32,7 +32,7 @@
 
 ### Step 3 — "Build the running total once: PRE[i] = PRE[i-1] + ARR[i]. Each range sum is now one subtraction."
 - fig: `PrefixSum1D`
-- Visual: `ARR = [4, 2, 1, -1, 3]` building into `PRE = [4, 6, 7, 6, 9]` left to right; then a query [1,3] answered as `PRE[3] - PRE[0] = 6`.
+- Visual: `ARR = [4, 2, 1, -1, 3]` building into `PRE = [4, 6, 7, 6, 9]` left to right; then a query [1,3] answered as `PRE[3] - PRE[0] = 2`.
 - Takeaway: "One O(n) pass replaces every future range-sum query with a single subtraction."
 
 ### Step 4 — "The same idea in two dimensions: one running total per cell answers any rectangle's sum."
