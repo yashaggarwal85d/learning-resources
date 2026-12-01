@@ -1,0 +1,57 @@
+{
+  "topic": "dsa.longest-increasing-subsequence",
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-01",
+    "items": [
+      {
+        "item": "The O(n^2) warm-up DP: define length[i] as the longest increasing subsequence ending exactly at position i, with length[i] = 1 + max(length[j]) over all j < i with a[j] < a[i] (or 1 if none), answer = max over all i.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The O(n log n) reformulation redefines the DP array by VALUE, not by position: tails[l] is the smallest possible tail value of any increasing subsequence of length l seen so far — a totally different state than the O(n^2) version.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The key structural invariant that licenses binary search: tails[] is always sorted, and each new element updates at most one position in it (the leftmost position whose value it is less than).",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The patience-sorting metaphor: tails[] is literally the row of top cards of patience/solitaire piles — place each new card on the leftmost pile whose top it can beat, and the number of piles at the end is the LIS length.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Finding the correct pile (position in tails[]) is itself a binary-search-on-answer problem, directly reusing the monotonic-predicate discipline from Chapter 16: the predicate 'can this element extend a subsequence ending with tail <= x' is monotonic in the pile index.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "tails[] alone only gives the LENGTH, never a valid LIS by itself (its values are a patchwork from different subsequences, not one coherent sequence) — reconstruction needs separate bookkeeping.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The reconstruction technique: record, as a by-product of each element's own binary search, the pile position p[i] it landed on; walk the array backward picking the last element with p[i] = L-1, then L-2, ..., down to 0, which is guaranteed to produce a strictly increasing, valid subsequence.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Why the backward walk is guaranteed correct: if a[j] landed on pile l+1, it must be because tails[l] < a[j] at that moment, and tails[l] was set by some earlier a[i] with p[i] = l — so a[i] < a[j] is forced, not coincidental.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "LIS reduces to LCS (LIS of S equals LCS of S and sorted(S)) in general, but that reduction is itself O(n^2)-ish and is not how the O(n log n) algorithm actually works — the patience-pile method is a direct, separate algorithm, not an application of the LCS machinery from topics 76-77.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "Patience diff's own anchor step (topic 77) needs exactly this: given the positions in file B of each uniquely-matched line, taken in file A's order, the longest run of those positions that is increasing is the largest set of anchors that can be matched without crossing — literally an LIS instance on matched-line positions.",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "The O(n log n) bound is tight for comparison-based approaches to this exact formulation (each of the n elements does one O(log n) binary search) — distinguishing it from the unrelated, slower O(n log log n) bound that applies only to the special case of permutations of 1..n (not claimed or used by this topic).",
+        "at": [{"out": "planning"}]
+      },
+      {
+        "item": "A clean worked numeric example (from a real source, not invented): the sequence 8,3,4,6,5,2,0,7,9,1 and its evolving tails[] array at every prefix, useful for a hand-traceable demo distinct from the patience diff running example.",
+        "at": [{"out": "planning"}]
+      }
+    ]
+  }
+}
