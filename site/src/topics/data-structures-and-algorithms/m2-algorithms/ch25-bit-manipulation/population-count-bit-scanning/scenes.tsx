@@ -85,7 +85,7 @@ export function MatchMaskHook({ t }: StepCtx) {
         3 of 8 lanes matched — but which 3?
       </T>
       <T x={300} y={245} s={13} f={C.cherryText} a="middle" o={questionIn}>
-        a number can encode a whole row of lanes — reading positions back out isn't free
+        one number can hide many lanes — reading them back isn't free
       </T>
     </Svg>
   );
@@ -159,9 +159,21 @@ export function SwarPopcountTrace({ t }: StepCtx) {
         </g>
       ))}
       <T x={300} y={270} s={13} f={C.taupe} a="middle" o={captionIn}>
-        3 folds for 8 bits, every time — the width decides the fold count, not the bits
+        3 folds for 8 bits, every time — width decides the count
       </T>
     </Svg>
+  );
+}
+
+// A row of `n` small tick squares, `filled` of them lit.
+function Ticks({ x, y, n, filled, w, color }: { x: number; y: number; n: number; filled: number; w: number; color: string }) {
+  const startX = x - ((n - 1) * w) / 2;
+  return (
+    <>
+      {Array.from({ length: n }).map((_, i) => (
+        <rect key={i} x={startX + i * w - (w - 6) / 2} y={y - 10} width={w - 6} height={20} rx={3} fill={i < filled ? color : C.cocoa} stroke={i < filled ? color : C.taupe} strokeWidth={1.2} />
+      ))}
+    </>
   );
 }
 
@@ -169,27 +181,25 @@ export function SwarPopcountTrace({ t }: StepCtx) {
 export function KernighanVsSwarPredict({ t }: StepCtx) {
   const l = easeOut(seg(t, 0.1, 0.7));
   const raceProgress = seg(t, 1.0, 3.0);
-  const swarTicks = Math.min(3, Math.floor(raceProgress * 3 + 1));
+  const swarTicks = Math.min(5, Math.floor(raceProgress * 5 + 1));
   const loopTicks = Math.min(2, Math.floor(raceProgress * 2 + 1));
   return (
     <Svg label="SWAR's fold count is fixed by width. When does one-bit-at-a-time win instead?" h={300}>
       <T x={300} y={30} s={13} f={C.taupe} a="middle" o={l}>
         a 32-bit word with only 2 bits set
       </T>
-      <T x={180} y={80} s={13} f={C.crema} a="middle" o={l}>
+      <T x={180} y={75} s={13} f={C.crema} a="middle" o={l}>
         SWAR: fixed folds
       </T>
-      <T x={180} y={115} s={16} f={C.cinnamon} a="middle" o={l}>
-        {'▮'.repeat(swarTicks)}
-        {'▯'.repeat(5 - swarTicks)}
-      </T>
-      <T x={420} y={80} s={13} f={C.crema} a="middle" o={l}>
+      <g opacity={l}>
+        <Ticks x={180} y={110} n={5} filled={swarTicks} w={22} color={C.cinnamon} />
+      </g>
+      <T x={420} y={75} s={13} f={C.crema} a="middle" o={l}>
         x {'&'}= x-1 loop
       </T>
-      <T x={420} y={115} s={16} f={C.caramel} a="middle" o={l}>
-        {'▮'.repeat(loopTicks)}
-        {'▯'.repeat(2 - loopTicks)}
-      </T>
+      <g opacity={l}>
+        <Ticks x={420} y={110} n={2} filled={loopTicks} w={22} color={C.caramel} />
+      </g>
       <T x={300} y={175} s={13} f={C.crema} a="middle" o={l}>
         the loop clears one set bit per iteration — how many iterations here?
       </T>
