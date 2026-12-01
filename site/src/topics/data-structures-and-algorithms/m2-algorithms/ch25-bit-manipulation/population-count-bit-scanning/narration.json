@@ -1,0 +1,55 @@
+{
+  "topic": "dsa.population-count-bit-scanning",
+  "steps": [
+    {
+      "lines": [
+        "Eight lanes get compared all at once, and the result collapses into a single number.",
+        "That number tells you three lanes matched. It does not, by itself, tell you which three. Hold onto that question."
+      ]
+    },
+    {
+      "lines": [
+        "One instruction already answers how many bits are set. Ask yourself what's left to ask about a word, once you already know the count.",
+        "Position. Not how many, but where the nearest one actually sits, measured in from one end of the word."
+      ],
+      "answer": "Counting zeros is a different question from counting ones. Trailing counts in from the low end, leading counts in from the high end, and the same word gives two different answers depending on which direction you measure."
+    },
+    {
+      "lines": [
+        "Watch the width decide the pace here, not the bits. Pair up the bits, count each pair. Pair up those counts, count again. One more fold, and you're done.",
+        "Three folds for eight bits. Swap in a completely different eight-bit word, bits scattered however you like, and it still takes exactly three folds."
+      ]
+    },
+    {
+      "lines": [
+        "That fixed fold count is the whole point of the trick you just watched: the width sets the pace, never the bits.",
+        "But a fixed pace isn't always a win. Picture a thirty-two bit word with only two bits actually set, and compare it against the loop that clears one set bit per pass."
+      ],
+      "answer": "Clearing one bit at a time costs exactly one pass per bit that's actually set. Two bits set, two passes — done before the fixed folding scheme even finishes its first round. Flip that around to every bit set, and the one-at-a-time loop becomes the slow one instead."
+    },
+    {
+      "lines": [
+        "You already know how to pull the single lowest set bit out of a word and zero everything else. Do exactly that first.",
+        "Now count the zeros sitting above that one isolated bit, and subtract from the word's width. You've just located the lowest set bit without any new machinery — you built it from a trick you already had."
+      ]
+    },
+    {
+      "lines": [
+        "One word, the same word, answers three different questions with three different numbers: trailing zeros, leading zeros, and the one-based position.",
+        "Now empty the word out completely. A loop that mathematically shouldn't have an answer here still returns one on real hardware — the word's own width, on purpose, every time."
+      ]
+    },
+    {
+      "lines": [
+        "Back to the mask you started with. Find the lowest bit that's still set, write down where it was, clear it, and look again.",
+        "Three passes later you're holding the exact three lane numbers the very first mask was hiding."
+      ]
+    },
+    {
+      "lines": [
+        "Three jobs, one word: how many bits, where the nearest edge is, and where each one actually sits.",
+        "Every one of them, underneath, leans on the same single-bit isolation trick from the chapter's very first topic."
+      ]
+    }
+  ]
+}
