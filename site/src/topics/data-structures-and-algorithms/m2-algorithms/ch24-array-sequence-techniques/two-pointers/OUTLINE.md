@@ -73,7 +73,7 @@
 - On screen: the markers start at bar 1 and bar 9 (area `1 x 8 = 8`); the shorter wall (height 1)
   moves inward each step, the shaded rectangle's area recomputing and the running maximum ticking
   up each time a larger one is found.
-- Final frame: the winning pair (bar 2, height 8; bar 7, height 7) shaded in caramel, area `49`
+- Final frame: the winning pair (bar 2, height 8; bar 9, height 7) shaded in caramel, area `49`
   labeled, every other pair's rectangle faded in the background.
 - Caption point: nine bars, 36 possible pairs, and the two pointers found the best one — area 49 —
   after checking only 8.
