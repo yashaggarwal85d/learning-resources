@@ -44,7 +44,6 @@ const reel: Reel = {
       body: <>The full trace: three windows, each sum computed by reusing the one before it instead of adding from zero.</>,
       duration: 4,
       fig: 'FixedWindowTrace',
-      takeaway: "Reuse the previous window's sum — don't resum from scratch.",
       Visual: S.FixedWindowTrace,
     },
     {

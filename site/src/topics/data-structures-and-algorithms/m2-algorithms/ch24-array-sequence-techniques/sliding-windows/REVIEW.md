@@ -39,3 +39,22 @@ previous topic), then this topic's `reel.tsx`/`scenes.tsx`, `narration.json`, `p
    after both fixes — clean.
 
 All findings fixed. Recorded in `coverage.json` → `gapReview` (2026-12-01, self-review, `open: []`).
+
+## Checks and looks review, self-review, 2026-12-01
+
+`node scripts/check-all.mjs --skip narration --changed` initially failed `reels`: the phone swipe
+test on step 3 went to step 3 instead of advancing, the same known gotcha seen in other topics in
+this chapter (a reel-level `takeaway` on that step squeezes the phone Visual pane via flexbox
+reflow). Fixed by removing the `takeaway` field from step 3 entirely (its content was already shown
+as an in-SVG caption in `FixedWindowTrace`, so nothing was lost). Re-ran the reel test after the fix
+for just this topic and it passed cleanly at both sizes.
+
+Looks review: opened every screenshot in `site/test-results/` for both desktop and phone sizes
+(all 9 steps, plus the 2 predict-question frames). Checked specifically for the bug class found in
+`dsa.fast-slow-pointers` (a caption or label visually hidden behind a shape even when the automated
+text-overlap checker doesn't flag it) — none found here. The two overlapping window-span brackets
+on step 4 render correctly as an intentional comparison (valid "ece" window vs. invalid "eceb"
+window, both visible at once in different colors) and stay legible. Pointer labels ("left"/"right")
+have clear separation from the boxes they mark on every step that uses them. The pointer-movement
+plot (step 7) and the window-maximum two-row layout (step 8) both read clearly at phone width. No
+findings.
