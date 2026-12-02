@@ -1,0 +1,339 @@
+{
+ "topic": "de.dag-scheduling-stage-boundaries",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "cf3141c3a6c52609",
+   "takes": [
+    "c8fbfe38cbfce96e2b71",
+    "b9d09a49f97fb1cc6374",
+    "cff2088cadb444884fa1"
+   ],
+   "duration": 23.266,
+   "lines": [
+    {
+     "text": "Filter, then select, then filter again. Three separate operations, chained one after another.",
+     "start": 0.15,
+     "end": 8.062
+    },
+    {
+     "text": "Here's the question I actually want you sitting with. Does the scheduler run that as three stages, one per operation, or something else entirely?",
+     "start": 8.482,
+     "end": 17.74
+    },
+    {
+     "text": "Let's find out by actually running it, rather than guessing from the code alone.",
+     "start": 18.29,
+     "end": 22.916
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "176f1dffa68ec656",
+   "takes": [
+    "48d1f4f995de9e60869c",
+    "a627b5a0d99f35d04480",
+    "c00850c09854d0f83063"
+   ],
+   "duration": 24.674,
+   "lines": [
+    {
+     "text": "I ran exactly that chain against a real Spark session, four partitions, and checked its plan directly.",
+     "start": 0.15,
+     "end": 7.018
+    },
+    {
+     "text": "All three operations, filter, select, filter again, ran as one single stage.",
+     "start": 7.438,
+     "end": 14.637
+    },
+    {
+     "text": "And I searched that plan for any sign of a shuffle. There wasn't one. Nothing in this chain ever needed to move data between partitions.",
+     "start": 15.057,
+     "end": 24.324
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "109961bbab039f56",
+   "takes": [
+    "558dacdf9b25430fd278",
+    "08b6e72fc45e9ce86146",
+    "b578181fd3962eba55dd"
+   ],
+   "duration": 22.367,
+   "lines": [
+    {
+     "text": "Now commit to an answer before I give you mine.",
+     "start": 0.15,
+     "end": 3.421
+    },
+    {
+     "text": "Same source, same four partitions. Instead of filtering row by row, I group every row by a key I derive from it.",
+     "start": 3.841,
+     "end": 13.344
+    },
+    {
+     "text": "Does that still collapse into one stage the way filtering did, or does something fundamentally different happen the moment you group?",
+     "start": 13.764,
+     "end": 22.017
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.7,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "7f446944405adc3a",
+   "takes": [
+    "f1c2b621a299b8678624",
+    "40a4264dab2d504ba20f",
+    "e6931cc0b3e12d4ec854"
+   ],
+   "duration": 32.908,
+   "lines": [
+    {
+     "text": "It's tempting to say still one stage, because grouping feels like just another operation sitting in the same chain.",
+     "start": 0.15,
+     "end": 8.484
+    },
+    {
+     "text": "But a filter can answer instantly using only the one partition sitting in front of it. A group genuinely cannot.",
+     "start": 8.904,
+     "end": 17.51
+    },
+    {
+     "text": "Any row, from any one of the four partitions, might belong to the exact bucket it's trying to build. It has no choice but to wait for all of them, and that wait is precisely where a new stage gets cut.",
+     "start": 17.93,
+     "end": 32.558
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "4e5b6163066d9345",
+   "takes": [
+    "62ce0e3ecbe4c360cfbe",
+    "c966e83b2499c99ccb5e",
+    "c07a8b5e6bfc182fb88a"
+   ],
+   "duration": 18.378,
+   "lines": [
+    {
+     "text": "I measured it, and the change is immediate.",
+     "start": 0.15,
+     "end": 3.098
+    },
+    {
+     "text": "The identical data, grouped instead of filtered, doubles the stage count. One stage becomes two.",
+     "start": 3.518,
+     "end": 10.369
+    },
+    {
+     "text": "And this time, when I searched the plan, there it was. A real shuffle, right there in black and white.",
+     "start": 10.789,
+     "end": 18.028
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "3c9f6c8beb487bb5",
+   "takes": [
+    "3bde335b48ae49f89aec",
+    "dd51704d870d3f1bd93d",
+    "e82b7aa1841364e03957"
+   ],
+   "duration": 25.379,
+   "lines": [
+    {
+     "text": "It's worth being precise about exactly why that cut happens where it does.",
+     "start": 0.15,
+     "end": 4.777
+    },
+    {
+     "text": "A filter decides row by row. It only ever needs the one partition already sitting in front of it, so there's nothing to wait for.",
+     "start": 5.197,
+     "end": 13.591
+    },
+    {
+     "text": "A group can decide nothing until every single partition has had its rows redistributed by key. That redistribution is the shuffle, and the shuffle is the boundary.",
+     "start": 14.011,
+     "end": 25.029
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "980dfcd1c23095a8",
+   "takes": [
+    "41d0c83d023a2d8381f8",
+    "dfbbd668a6c5febc16d5",
+    "5c8c725d2e2c4d9b87b2"
+   ],
+   "duration": 17.538,
+   "lines": [
+    {
+     "text": "One more commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.687
+    },
+    {
+     "text": "Take that grouped result, and group it again, this time by a completely different derived key.",
+     "start": 3.107,
+     "end": 9.262
+    },
+    {
+     "text": "Does the stage count hold steady at two, since it's really the same kind of operation run twice, or does it climb again?",
+     "start": 9.682,
+     "end": 17.188
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "f4e76718ea7b3a7f",
+   "takes": [
+    "dc3430490c398aa54931",
+    "5d2c10bccbffcaeb5284",
+    "22e405610bbecbf5e65d"
+   ],
+   "duration": 28.541,
+   "lines": [
+    {
+     "text": "The reasoning that tempts you here is that it's the same operation as before, just repeated, so surely it's free the second time.",
+     "start": 0.15,
+     "end": 8.285
+    },
+    {
+     "text": "But nothing about the first shuffle's output makes the second group any easier.",
+     "start": 8.705,
+     "end": 13.404
+    },
+    {
+     "text": "It is its own completely independent wide dependency, needing every partition of the first result before it can answer. A new wait, and a new boundary, exactly like the first one.",
+     "start": 13.824,
+     "end": 28.191
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 141,
+   "wer": 0.03225806451612903,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It is its own completely independent wide dependency, needing every partition of the first result before it can answer. A new wait, and a new boundary, exactly like the first one.",
+     "said": "wait",
+     "heard": "weight"
+    }
+   ]
+  },
+  "07": {
+   "hash": "00dc1e26b7b7d5d6",
+   "takes": [
+    "072e5756391e3e8b7d3f",
+    "32fbe87e5d4601a50165",
+    "6eb51f2cdf1750a0087e"
+   ],
+   "duration": 20.117,
+   "lines": [
+    {
+     "text": "Measured, and it's exactly what that reasoning predicts.",
+     "start": 0.15,
+     "end": 4.479
+    },
+    {
+     "text": "Grouping the already-grouped result by a new key adds precisely one more stage on top of what you already had.",
+     "start": 4.899,
+     "end": 11.545
+    },
+    {
+     "text": "So each shuffle you chain earns its own separate cut. Nothing about running the second one lets it ride along on the first's.",
+     "start": 11.965,
+     "end": 19.767
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "30e1a6bb8843a2b3",
+   "takes": [
+    "5aa658a78ab9dbf74ce8",
+    "e71c069ee9e4d0bc3129",
+    "eb2d56fd7ef8c49d0c4b"
+   ],
+   "duration": 30.746,
+   "lines": [
+    {
+     "text": "So here's the rule, stated precisely instead of guessed at.",
+     "start": 0.15,
+     "end": 3.824
+    },
+    {
+     "text": "Narrow dependencies, a filter, a select, a plain map, pipeline together inside one stage, completely free.",
+     "start": 4.244,
+     "end": 14.198
+    },
+    {
+     "text": "A wide dependency, a group, a join, a repartition, cuts a brand new stage every single time, because that cut isn't arbitrary. It is the shuffle itself, made real.",
+     "start": 14.618,
+     "end": 30.396
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 107,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Narrow dependencies, a filter, a select, a plain map, pipeline together inside one stage, completely free.",
+     "said": "pipeline",
+     "heard": "pipelined"
+    }
+   ]
+  }
+ }
+}
