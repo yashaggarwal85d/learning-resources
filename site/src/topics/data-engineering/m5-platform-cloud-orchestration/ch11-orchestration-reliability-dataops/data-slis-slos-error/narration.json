@@ -24,7 +24,9 @@
         "So where should a freshness measurement actually be taken?",
         "At the pipeline's own finish line, or somewhere else entirely?"
       ],
-      "answer": "At the point a consumer actually reads the data -- a dashboard query, an API response -- not wherever the pipeline itself happens to finish writing."
+      "answer": [
+        "At the point a consumer actually reads the data -- a dashboard query, an API response -- not wherever the pipeline itself happens to finish writing."
+      ]
     },
     {
       "lines": [
@@ -42,7 +44,9 @@
         "Should they really be held to the exact same freshness target anyway?",
         "Or does the target itself need to depend on who's actually looking?"
       ],
-      "answer": "No, they shouldn't share one target. A table customers actually see earns a much tighter target than one used only for occasional internal digging."
+      "answer": [
+        "No, they shouldn't share one target. A table customers actually see earns a much tighter target than one used only for occasional internal digging."
+      ]
     },
     {
       "lines": [
@@ -77,7 +81,9 @@
         "The same downstream failure from the very start of this topic is injected partway through that month.",
         "Does the finish-time measurement ever catch on, even late -- or does it stay perfect the entire time?"
       ],
-      "answer": "It stays perfect the entire time, because the pipeline genuinely never missed its own schedule once. Only the read-point measurement saw the failure, and the sourced ticket-alert rule fired exactly when the real numbers said it should."
+      "answer": [
+        "It stays perfect the entire time, because the pipeline genuinely never missed its own schedule once. Only the read-point measurement saw the failure, and the sourced ticket-alert rule fired exactly when the real numbers said it should."
+      ]
     }
   ]
 }

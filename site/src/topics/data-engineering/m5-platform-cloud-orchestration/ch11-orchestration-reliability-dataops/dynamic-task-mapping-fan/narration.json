@@ -24,7 +24,9 @@
         "Does it quietly go ahead and process whatever fits, ignoring the rest, or does the entire run simply refuse to start?",
         "Take a moment and decide which one sounds more honest."
       ],
-      "answer": "It refuses outright. The orchestrator has no principled way to decide which files to drop and which to keep, so rather than guess, it fails the whole run loudly, right at the point where the list was handed off."
+      "answer": [
+        "It refuses outright. The orchestrator has no principled way to decide which files to drop and which to keep, so rather than guess, it fails the whole run loudly, right at the point where the list was handed off."
+      ]
     },
     {
       "lines": [
@@ -67,7 +69,9 @@
         "A task mapped over that empty list — does it fail, since it has no input to work with, or something else entirely?",
         "Think about which outcome actually matches what happened: nothing went wrong, there was just nothing to do."
       ],
-      "answer": "Neither failure nor forcing it to run once on nothing. No task instances get created at all, and the mapped task is simply marked skipped — the orchestrator's honest way of saying there was genuinely no work this time."
+      "answer": [
+        "Neither failure nor forcing it to run once on nothing. No task instances get created at all, and the mapped task is simply marked skipped — the orchestrator's honest way of saying there was genuinely no work this time."
+      ]
     },
     {
       "lines": [
@@ -76,7 +80,9 @@
         "Nothing about expand or partial says how many of those get to actually run together.",
         "Does the scheduler just let every one of them loose at once?"
       ],
-      "answer": "No, and it shouldn't. Left unbounded, thousands of task instances trying to run simultaneously would starve every other workflow sharing that same scheduler and database. Something else has to decide how many run together, which is exactly where this leads next."
+      "answer": [
+        "No, and it shouldn't. Left unbounded, thousands of task instances trying to run simultaneously would starve every other workflow sharing that same scheduler and database. Something else has to decide how many run together, which is exactly where this leads next."
+      ]
     }
   ]
 }

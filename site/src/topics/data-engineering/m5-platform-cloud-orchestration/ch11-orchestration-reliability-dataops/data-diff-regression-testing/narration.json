@@ -16,7 +16,9 @@
         "Does being exact mean a diff has to physically read every single row to get there?",
         "Or is there a way to stay exact without reading everything?"
       ],
-      "answer": "No, exactness doesn't require reading every row. A checksum computed over an entire range of rows is itself an exact comparison -- if it matches on both sides, nothing in that range changed, and it never had to be read row by row at all."
+      "answer": [
+        "No, exactness doesn't require reading every row. A checksum computed over an entire range of rows is itself an exact comparison -- if it matches on both sides, nothing in that range changed, and it never had to be read row by row at all."
+      ]
     },
     {
       "lines": [
@@ -42,7 +44,9 @@
         "That can land on a measurably different floating-point value, not just in theory but in an actual run.",
         "Does a diff that notices that difference have found a real regression worth reporting?"
       ],
-      "answer": "No, not automatically. Floating-point addition is not associative, so a harmless reordering inside a pipeline's own aggregation can shift the last few digits of a total with absolutely nothing having gone wrong."
+      "answer": [
+        "No, not automatically. Floating-point addition is not associative, so a harmless reordering inside a pipeline's own aggregation can shift the last few digits of a total with absolutely nothing having gone wrong."
+      ]
     },
     {
       "lines": [
@@ -86,7 +90,9 @@
         "Both strategies have to land on exactly the same set of changed rows for either one to be trustworthy at all.",
         "Does the full join-diff end up reading roughly the same number of rows as checksum bisection, or does one of them read dramatically fewer?"
       ],
-      "answer": "Bisection reads dramatically fewer rows. Both strategies find exactly the same changed rows, but the full join-diff reads the entire table every time, while bisection only ever reads the specific ranges whose checksum actually came back mismatched."
+      "answer": [
+        "Bisection reads dramatically fewer rows. Both strategies find exactly the same changed rows, but the full join-diff reads the entire table every time, while bisection only ever reads the specific ranges whose checksum actually came back mismatched."
+      ]
     }
   ]
 }

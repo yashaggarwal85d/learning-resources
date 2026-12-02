@@ -32,7 +32,9 @@
         "Does the orchestrator give that backfill some separate, protected allowance to work with, or does every one of those requests draw from the same budget production traffic is already competing for?",
         "Think about it before I answer."
       ],
-      "answer": "The same budget. Airflow controls how many of its own runs execute at once, but it has no idea what the task underneath is actually asking of — in this case — a database. Every request still lands on whatever that source can sustain, backfill or not."
+      "answer": [
+        "The same budget. Airflow controls how many of its own runs execute at once, but it has no idea what the task underneath is actually asking of — in this case — a database. Every request still lands on whatever that source can sustain, backfill or not."
+      ]
     },
     {
       "lines": [
@@ -74,7 +76,9 @@
         "Does that already-finished day get redone?",
         "Take a moment."
       ],
-      "answer": "No. The default behavior is explicit about this: if a run already exists for that date, nothing new gets created, no matter whether that run succeeded or failed. Redoing it would need a different setting, chosen on purpose."
+      "answer": [
+        "No. The default behavior is explicit about this: if a run already exists for that date, nothing new gets created, no matter whether that run succeeded or failed. Redoing it would need a different setting, chosen on purpose."
+      ]
     }
   ]
 }

@@ -16,7 +16,9 @@
         "Does that mean the table itself is safe?",
         "Or is there something a table needs that a bucket copy alone never actually provides?"
       ],
-      "answer": "No, the data alone isn't the table. A table is its data plus the metadata that locates and describes it, and a bucket copy only ever moves the first half of that."
+      "answer": [
+        "No, the data alone isn't the table. A table is its data plus the metadata that locates and describes it, and a bucket copy only ever moves the first half of that."
+      ]
     },
     {
       "lines": [
@@ -43,7 +45,9 @@
         "Does the key that encrypted them need to make that same trip?",
         "Or is ciphertext something that travels safely on its own, key or no key?"
       ],
-      "answer": "Yes, the key absolutely has to travel too. Ciphertext without its matching key is just noise, and a key that only ever existed in the failed region leaves every replicated byte permanently unreadable."
+      "answer": [
+        "Yes, the key absolutely has to travel too. Ciphertext without its matching key is just noise, and a key that only ever existed in the failed region leaves every replicated byte permanently unreadable."
+      ]
     },
     {
       "lines": [
@@ -87,7 +91,9 @@
         "A key that's scoped to just one region is handed a real piece of ciphertext to decrypt.",
         "Does it somehow manage to decrypt that ciphertext anyway, or does it fail exactly the way the claim predicts?"
       ],
-      "answer": "It fails exactly the way the claim predicts, with a real decryption error raised on real ciphertext. Only the key that's genuinely shared across both regions decrypts that same ciphertext without issue."
+      "answer": [
+        "It fails exactly the way the claim predicts, with a real decryption error raised on real ciphertext. Only the key that's genuinely shared across both regions decrypts that same ciphertext without issue."
+      ]
     }
   ]
 }

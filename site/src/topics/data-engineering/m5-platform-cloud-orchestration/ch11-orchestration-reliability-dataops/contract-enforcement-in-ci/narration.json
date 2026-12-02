@@ -16,7 +16,9 @@
         "Does that exact same guarantee also protect every team that actually reads what that pipeline produces?",
         "Or is protecting the publish itself a genuinely different problem from protecting the people downstream of it?"
       ],
-      "answer": "No, it's a different problem. A CI gate only enforces whatever its own tests happen to check. Nothing protects a downstream reader at all, unless something states, in a form a machine can actually check, exactly what the producer is promising them."
+      "answer": [
+        "No, it's a different problem. A CI gate only enforces whatever its own tests happen to check. Nothing protects a downstream reader at all, unless something states, in a form a machine can actually check, exactly what the producer is promising them."
+      ]
     },
     {
       "lines": [
@@ -42,7 +44,9 @@
         "Does that cover every single way this contract could end up genuinely violated in practice?",
         "Or is there a real kind of write that a pull-request-shaped gate could never see coming at all?"
       ],
-      "answer": "No, it doesn't cover every case. A write from an out-of-band job, run completely outside the normal pipeline, never goes through a pull request at all, so a CI gate never gets the chance to run against it in the first place."
+      "answer": [
+        "No, it doesn't cover every case. A write from an out-of-band job, run completely outside the normal pipeline, never goes through a pull request at all, so a CI gate never gets the chance to run against it in the first place."
+      ]
     },
     {
       "lines": [
@@ -77,7 +81,9 @@
         "Run both proposals through the exact same real classifier and the exact same real CI gate.",
         "Does the gate end up blocking both renames, or does only the one with no real path ever get blocked?"
       ],
-      "answer": "Only the one with no real migration path gets blocked. The straight rename is classified breaking with no path and stopped outright, while the expand-first rename names exactly what it deprecates, and the gate correctly lets it through."
+      "answer": [
+        "Only the one with no real migration path gets blocked. The straight rename is classified breaking with no path and stopped outright, while the expand-first rename names exactly what it deprecates, and the gate correctly lets it through."
+      ]
     }
   ]
 }

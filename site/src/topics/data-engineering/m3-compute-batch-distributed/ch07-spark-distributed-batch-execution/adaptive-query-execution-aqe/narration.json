@@ -20,7 +20,9 @@
         "The moment it does, Spark has a real number for how many rows came out.",
         "Does the join sitting above it, which hasn't run yet, get a second look with that number in hand?"
       ],
-      "answer": "It does. A shuffle boundary is the one moment every partition's real size exists before the next step runs, and Spark takes that moment to reconsider."
+      "answer": [
+        "It does. A shuffle boundary is the one moment every partition's real size exists before the next step runs, and Spark takes that moment to reconsider."
+      ]
     },
     {
       "lines": [
@@ -42,7 +44,9 @@
         "Nobody sized that number to the data; it's just a session-wide default somebody set once.",
         "If the real work barely needs a handful of partitions, does Spark still run two hundred separate tasks anyway?"
       ],
-      "answer": "No. The same reconsideration that can swap a join's strategy can also merge small partitions together once their real sizes are known."
+      "answer": [
+        "No. The same reconsideration that can swap a join's strategy can also merge small partitions together once their real sizes are known."
+      ]
     },
     {
       "lines": [

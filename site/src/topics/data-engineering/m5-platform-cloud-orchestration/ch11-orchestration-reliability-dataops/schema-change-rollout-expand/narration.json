@@ -16,7 +16,9 @@
         "Would timing alone be enough to make a single-deploy rename safe?",
         "Or does the danger here have nothing to do with timing at all?"
       ],
-      "answer": "No, timing alone doesn't fix it. A renamed field still disappears out from under every consumer that's still reading it by its old name, no matter what hour the deploy happens to land in."
+      "answer": [
+        "No, timing alone doesn't fix it. A renamed field still disappears out from under every consumer that's still reading it by its old name, no matter what hour the deploy happens to land in."
+      ]
     },
     {
       "lines": [
@@ -42,7 +44,9 @@
         "Does that mean contracting immediately afterward is just as safe as waiting for migrate to actually finish?",
         "Or is there still something migrate alone is responsible for proving?"
       ],
-      "answer": "No, it's not just as safe. Passing expand's compatibility check only proves the schema change itself is fine -- it says nothing about whether every single consumer has actually finished switching over to the new field yet."
+      "answer": [
+        "No, it's not just as safe. Passing expand's compatibility check only proves the schema change itself is fine -- it says nothing about whether every single consumer has actually finished switching over to the new field yet."
+      ]
     },
     {
       "lines": [
@@ -77,7 +81,9 @@
         "One consumer is deliberately left behind on purpose, still reading the field by its old name.",
         "Does nothing happen to that consumer, or does something concrete and specific go wrong for it?"
       ],
-      "answer": "Something concrete goes wrong for it specifically. That one laggard consumer raises a genuine error reaching for the renamed field, while every other consumer, already migrated, keeps working without any issue at all."
+      "answer": [
+        "Something concrete goes wrong for it specifically. That one laggard consumer raises a genuine error reaching for the renamed field, while every other consumer, already migrated, keeps working without any issue at all."
+      ]
     }
   ]
 }

@@ -16,7 +16,9 @@
         "Is testing absolutely everything the only way to be safe about one small, specific change?",
         "Or is there a smaller set of models that's just as safe to test?"
       ],
-      "answer": "No, a full rebuild isn't the only safe option. Everything a change could possibly reach is exactly the changed model plus everything downstream of it -- nothing sitting outside that set could have been affected at all."
+      "answer": [
+        "No, a full rebuild isn't the only safe option. Everything a change could possibly reach is exactly the changed model plus everything downstream of it -- nothing sitting outside that set could have been affected at all."
+      ]
     },
     {
       "lines": [
@@ -42,7 +44,9 @@
         "Does an unchanged model-level contract mean nothing underneath it could possibly have broken?",
         "Or can something real break while the surface of the contract stays exactly the same?"
       ],
-      "answer": "No, an unchanged contract doesn't mean nothing broke. A single column being renamed or having its type changed is still breaking, for any consumer reading that exact column, even while the model around it looks completely untouched."
+      "answer": [
+        "No, an unchanged contract doesn't mean nothing broke. A single column being renamed or having its type changed is still breaking, for any consumer reading that exact column, even while the model around it looks completely untouched."
+      ]
     },
     {
       "lines": [
@@ -85,7 +89,9 @@
         "Run a full rebuild against that single change, and separately run state:modified plus defer against the identical change.",
         "Does the state-aware build end up building roughly the same number of models as the full rebuild, or does it genuinely build fewer?"
       ],
-      "answer": "It genuinely builds fewer models. The state-aware build selects only the changed model and whatever sits downstream of it, correctly skipping every model the change could not possibly have reached."
+      "answer": [
+        "It genuinely builds fewer models. The state-aware build selects only the changed model and whatever sits downstream of it, correctly skipping every model the change could not possibly have reached."
+      ]
     }
   ]
 }
