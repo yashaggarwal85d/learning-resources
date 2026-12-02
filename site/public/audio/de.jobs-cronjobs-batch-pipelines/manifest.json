@@ -1,0 +1,447 @@
+{
+ "topic": "de.jobs-cronjobs-batch-pipelines",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "65d77e4fbc1f8064",
+   "takes": [
+    "b53d3c6b43929bc8e569",
+    "c6fd497b9053fb978cb8",
+    "5eb8d4adb269b87ed209"
+   ],
+   "duration": 21.426,
+   "lines": [
+    {
+     "text": "Picture a batch run split into many identical slices, almost all of them healthy.",
+     "start": 0.15,
+     "end": 5.971
+    },
+    {
+     "text": "One slice happens to carry a record that breaks its worker every single time it's tried.",
+     "start": 6.391,
+     "end": 12.66
+    },
+    {
+     "text": "With one shared allowance for failures across the whole run, that one broken slice is enough to take every other slice down with it.",
+     "start": 13.48,
+     "end": 21.076
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.5,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2e3accb9d759cb48",
+   "takes": [
+    "73ce243af946b6b3724d",
+    "1e82c04dbe94c3e58fd5"
+   ],
+   "duration": 17.053,
+   "lines": [
+    {
+     "text": "What would let that one broken slice fail on its own, without dragging the healthy ones down, and what does the run report once it's over?",
+     "start": 0.15,
+     "end": 9.097
+    },
+    {
+     "text": "Does giving each slice its own failure allowance change whether the run itself still counts as having failed?",
+     "start": 10.047,
+     "end": 16.703
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d739331f69eeeeea",
+   "takes": [
+    "a5e74d3006983a519fb0",
+    "5953e05bab157467f3f8"
+   ],
+   "duration": 23.14,
+   "lines": [
+    {
+     "text": "Giving each slice its own failure allowance does exactly that: the broken one keeps retrying and eventually gets marked failed on its own, while every healthy slice finishes untouched.",
+     "start": 0.15,
+     "end": 12.702
+    },
+    {
+     "text": "But the overall run still reports itself as failed, even though nearly everything in it succeeded \u2014 one marked failure is enough.",
+     "start": 13.122,
+     "end": 22.79
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "54a6c7f21b65959c",
+   "takes": [
+    "1d29b9fad5c6a5777ad1",
+    "a6f639345a45909d1807"
+   ],
+   "duration": 21.704,
+   "lines": [
+    {
+     "text": "Each worker in a run like this is told its own position in the line, by the control plane itself, through more than one channel at once.",
+     "start": 0.15,
+     "end": 10.046
+    },
+    {
+     "text": "That position is the only coordination it needs: a worker holding position three always handles slice three. Nothing hands out work from a shared pile.",
+     "start": 10.466,
+     "end": 21.354
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "b216509578b98fb5",
+   "takes": [
+    "43a6c4ab0d85def48a2b",
+    "15f7ba383e4fc1943fae"
+   ],
+   "duration": 26.246,
+   "lines": [
+    {
+     "text": "Here's a detail easy to miss: the control plane can start a worker's replacement the moment the old one looks like it's on its way out, before that old one has actually finished dying.",
+     "start": 0.15,
+     "end": 13.1
+    },
+    {
+     "text": "For one short window, two workers can both believe they hold the same position \u2014 so whatever that position's work actually does has to tolerate being done more than once.",
+     "start": 13.82,
+     "end": 25.896
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "1f4e8903f9f1a066",
+   "takes": [
+    "ba5dfc495b8aea7445b4",
+    "b1d78306b38510a4a3fc"
+   ],
+   "duration": 19.692,
+   "lines": [
+    {
+     "text": "Give each slice its own failure allowance, and a broken slice retries on its own account and eventually gets marked as such, without ever pausing the slices around it.",
+     "start": 0.15,
+     "end": 12.191
+    },
+    {
+     "text": "Every slice still gets its turn to run; only the final count of who made it and who didn't changes.",
+     "start": 12.611,
+     "end": 19.342
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "c57c19f9d129c635",
+   "takes": [
+    "825368c7aa8771b4983a",
+    "e40bfe15d98f34d901fd"
+   ],
+   "duration": 17.58,
+   "lines": [
+    {
+     "text": "Left alone, every slice still runs even if most of them end up broken \u2014 the run simply reports more failures.",
+     "start": 0.15,
+     "end": 7.945
+    },
+    {
+     "text": "Put a ceiling on how many broken slices are tolerable, and crossing it stops the run early instead of letting the rest limp through.",
+     "start": 8.665,
+     "end": 17.23
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "77fd04b0dd0f51b8",
+   "takes": [
+    "f0dc1eeedc0ae6c8b644",
+    "e29346a4da645345cb49",
+    "e4dda8524ecf9a25d484"
+   ],
+   "duration": 27.994,
+   "lines": [
+    {
+     "text": "A failure can be read two different ways depending on what actually caused it, and a run can be told to treat each way differently.",
+     "start": 0.15,
+     "end": 8.567
+    },
+    {
+     "text": "A worker that exits because its own code hit a real bug can be told to stop the whole run immediately, no more retries.",
+     "start": 8.987,
+     "end": 17.322
+    },
+    {
+     "text": "A worker that's removed only because the machine underneath it needed to be cleared can be told the opposite: don't count that one against the budget at all.",
+     "start": 17.742,
+     "end": 27.644
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "201cc54021d50716",
+   "takes": [
+    "88929f626ad5c6596a55",
+    "bb6466836ea39d0ec1f2"
+   ],
+   "duration": 14.965,
+   "lines": [
+    {
+     "text": "A worker partway through its slice gets forced off its machine for maintenance, not because of anything it did wrong.",
+     "start": 0.15,
+     "end": 7.543
+    },
+    {
+     "text": "Does that removal eat into the same failure allowance every other kind of failure draws from?",
+     "start": 8.363,
+     "end": 14.615
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "ba2d3a3292e5afd3",
+   "takes": [
+    "40db54003a6cdd6edbc0",
+    "5b4ff6ebb037b9d57421"
+   ],
+   "duration": 15.933,
+   "lines": [
+    {
+     "text": "Only if the run was explicitly told to treat that particular kind of removal as exempt. Nothing in the system assumes it on its own.",
+     "start": 0.15,
+     "end": 8.846
+    },
+    {
+     "text": "Leave that rule unwritten, and a maintenance-driven removal counts exactly like any other failure.",
+     "start": 9.266,
+     "end": 15.583
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "ccf5f5edc552c509",
+   "takes": [
+    "8ebd8cdb69c5491f42c3",
+    "83c9725e134c89d6c81c",
+    "61745e9297ae8a306708"
+   ],
+   "duration": 24.916,
+   "lines": [
+    {
+     "text": "Not every run needs every slice to finish before it's genuinely done.",
+     "start": 0.15,
+     "end": 4.749
+    },
+    {
+     "text": "A run can instead be told which slice, or how many slices, succeeding is enough \u2014 and the moment that's true, it stops the rest and calls itself finished.",
+     "start": 5.169,
+     "end": 17.681
+    },
+    {
+     "text": "One slice's success can be the whole answer, with the other slices never needing to matter at all.",
+     "start": 18.401,
+     "end": 24.566
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "20892aa0bfc49705",
+   "takes": [
+    "98121daf2d41e86c0f13",
+    "bb71344ebc93eb5bfe15"
+   ],
+   "duration": 17.436,
+   "lines": [
+    {
+     "text": "A finished run can be set to clean itself up automatically after a short wait, pods and all, which is genuinely convenient.",
+     "start": 0.15,
+     "end": 8.034
+    },
+    {
+     "text": "It also means whatever those workers printed on their way out disappears with them, unless something copied it out first.",
+     "start": 8.755,
+     "end": 17.086
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "79cf3fb001429721",
+   "takes": [
+    "51cf1c5ed7cbb4803627",
+    "1fe7e6a0418c496ef9ee",
+    "39ca22f623b37386f437"
+   ],
+   "duration": 26.417,
+   "lines": [
+    {
+     "text": "A scheduled run is still going when its next scheduled start arrives, and there are only three ways that collision can be handled.",
+     "start": 0.15,
+     "end": 8.944
+    },
+    {
+     "text": "Let the new one start anyway, right alongside the old. Skip the new one entirely and wait. Or stop the old one outright to make room.",
+     "start": 9.364,
+     "end": 20.521
+    },
+    {
+     "text": "Same overlap, three completely different outcomes, chosen ahead of time.",
+     "start": 20.941,
+     "end": 26.067
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "b028abc5624b1c51",
+   "takes": [
+    "518b36869e3a3d0d207d",
+    "e207ac3a61f89872e465"
+   ],
+   "duration": 17.537,
+   "lines": [
+    {
+     "text": "A scheduler that's been offline for a while comes back to find it's missed a great many of its own scheduled starts.",
+     "start": 0.15,
+     "end": 7.236
+    },
+    {
+     "text": "Past a certain number of misses, it stops trying to catch every single one up and simply gives up on the backlog, logging that it did.",
+     "start": 7.956,
+     "end": 17.187
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.2,
+   "wpm": 164,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "5da4dc6428951284",
+   "takes": [
+    "06e23b0351d7d8e91342",
+    "1fc26303c14c6e758ee1"
+   ],
+   "duration": 24.878,
+   "lines": [
+    {
+     "text": "A schedule that reliably kicks off a run is not the same thing as a system that understands how those runs relate to each other.",
+     "start": 0.15,
+     "end": 8.479
+    },
+    {
+     "text": "It has no sense of one run depending on another, no notion of catching up a stretch of missed history, and nothing that strings failures across runs into an alert. That's a different layer entirely, built on top.",
+     "start": 8.899,
+     "end": 24.528
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "6397b9e329dd84c0",
+   "takes": [
+    "e52a93746bab276259e4",
+    "6b09a956dba3bc5a04d6"
+   ],
+   "duration": 17.35,
+   "lines": [
+    {
+     "text": "Giving a workload the right numbers still says nothing about when it's supposed to stop.",
+     "start": 0.15,
+     "end": 5.393
+    },
+    {
+     "text": "A nightly run isn't meant to live forever like a service; it has to finish, and be retried carefully when it doesn't \u2014 which is exactly what the next piece builds on top of.",
+     "start": 5.813,
+     "end": 17.0
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 166,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
