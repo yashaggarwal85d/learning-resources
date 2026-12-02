@@ -1,0 +1,499 @@
+{
+ "topic": "dsa.interval-merging-scheduling",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7d160885e31dae13",
+   "takes": [
+    "ede2007ef6aca043e5ca",
+    "bf6d11b3484efbfc180f",
+    "78dbce5eb56a6c23654d"
+   ],
+   "duration": 33.474,
+   "lines": [
+    {
+     "text": "A pattern you scanned for in a line of text was one dimensional in an obvious way. A booking, a lease or a session is also one dimensional, but it is a pair of numbers, a start and an end.",
+     "start": 0.15,
+     "end": 15.849
+    },
+    {
+     "text": "The question of which ones collide looks like it needs every pair checked.",
+     "start": 16.269,
+     "end": 21.193
+    },
+    {
+     "text": "It does not. Sort the endpoints once, and that quadratic question turns into a single walk. Everything in this topic is one version or another of that single idea.",
+     "start": 21.613,
+     "end": 33.124
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "30697e8a4391a950",
+   "takes": [
+    "ea5115fcd908bca26ee6",
+    "14541e18c3b090acde74"
+   ],
+   "duration": 24.344,
+   "lines": [
+    {
+     "text": "Four rules sound equally sensible for picking the most bookings. Start earliest. Take the shortest one. Avoid the one that fights with the most others. Finish earliest.",
+     "start": 0.15,
+     "end": 13.105
+    },
+    {
+     "text": "Only one of these four is safe on every input, and the other three can each be made to fail. Which one survives?",
+     "start": 13.825,
+     "end": 23.994
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "9b7f89f3b1c33449",
+   "takes": [
+    "191043493a3da1ee9501"
+   ],
+   "duration": 20.887,
+   "lines": [
+    {
+     "text": "Finishing earliest. Starting earliest can pick one long booking that blocks everything after it. Shortest first can still land exactly where it blocks something more valuable. A rule that is safe needs a proof, not just a winning example, and that proof is next.",
+     "start": 0.15,
+     "end": 20.537
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "de546c09e002a189",
+   "takes": [
+    "a835bae33b566a916c3c"
+   ],
+   "duration": 16.536,
+   "lines": [
+    {
+     "text": "Here is why starting earliest fails. The very first booking it takes is a long one, and once that room is committed, every booking that overlaps it is gone, even if four of them together would have filled the day better.",
+     "start": 0.15,
+     "end": 16.186
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "b3544c20cb89327e",
+   "takes": [
+    "fbe1106bcd00d393236c"
+   ],
+   "duration": 13.367,
+   "lines": [
+    {
+     "text": "Taking the shortest booking first sounds like it wastes the least room, but a short booking can still sit in exactly the wrong place, blocking two longer bookings that would have fit together perfectly well.",
+     "start": 0.15,
+     "end": 13.017
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "1116caf13ee16615",
+   "takes": [
+    "859e68e7a772fd8d4afe",
+    "06aff02ffeaa41911c79",
+    "be8f2fd2731df46c39f8"
+   ],
+   "duration": 37.662,
+   "lines": [
+    {
+     "text": "Finishing earliest survives both of the traps that just caught the other rules. It also survives a third one, a rule that avoids whichever booking conflicts with the most others.",
+     "start": 0.15,
+     "end": 11.927
+    },
+    {
+     "text": "That rule, counted once before anything is picked, can still lose to finishing earliest on a smaller set built just to catch it.",
+     "start": 12.347,
+     "end": 21.512
+    },
+    {
+     "text": "The pattern across every losing rule is the same. Each one can be beaten by some input, built specifically to beat it. A rule that is actually safe needs an argument that covers every input at once.",
+     "start": 21.932,
+     "end": 37.312
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "42c8ab1e7b5232bf",
+   "takes": [
+    "0d450cc0712a477d4d23",
+    "a7d18e726f70bf71869f"
+   ],
+   "duration": 39.012,
+   "lines": [
+    {
+     "text": "Here is that argument. Take any optimal schedule and look at its very first booking. Swap it for the one finishing earliest instead. The earliest-finishing booking, by definition, ends no later, so nothing scheduled after it can suddenly start colliding with it.",
+     "start": 0.15,
+     "end": 17.954
+    },
+    {
+     "text": "Repeat that same swap down the rest of the list, one booking at a time, and the optimal schedule turns into the greedy one without ever losing a single booking along the way. That is the whole proof, and it works for any input, not just the one on screen.",
+     "start": 18.374,
+     "end": 38.662
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "434e1a0c1bff4213",
+   "takes": [
+    "346f201702e3e76df469",
+    "e64366e56c9e75bc0f44"
+   ],
+   "duration": 34.066,
+   "lines": [
+    {
+     "text": "Merging works differently from picking a subset. Sort every interval by its start, then walk through them once. If the next one begins before the current merged interval ends, stretch the current one to cover it. Otherwise, close it off and start a fresh one.",
+     "start": 0.15,
+     "end": 17.495
+    },
+    {
+     "text": "The reason this single pass is enough, and not a guess that happens to work, is that everything to the left of where the walk currently stands can never change again. Nothing later in the sorted order can reach backward and affect it.",
+     "start": 17.915,
+     "end": 33.716
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "5e9c7b37b3465679",
+   "takes": [
+    "dd3cc49b95b49e705fd5",
+    "a2a98c783e49c6680639"
+   ],
+   "duration": 32.371,
+   "lines": [
+    {
+     "text": "Dropping one more interval into an already-merged list does not need to redo the whole pass. Find the first merged interval that ends after the new one begins, swallow everything it overlaps, and splice the result back in.",
+     "start": 0.15,
+     "end": 14.83
+    },
+    {
+     "text": "Finding that place by a binary search is fast, logarithmic in the number of intervals, but do not mistake that for the whole cost. The array still has to make room for the change, and shifting everything after it still takes time proportional to how many intervals there are.",
+     "start": 15.25,
+     "end": 32.021
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "b983ff74bc6ce660",
+   "takes": [
+    "7c1681efbb418020f802",
+    "6487fac95ba2f243d2ec"
+   ],
+   "duration": 27.733,
+   "lines": [
+    {
+     "text": "A real stream processor runs this exact merge continuously. Every record that arrives starts its own tiny window, and whenever two windows end up closer together than a configured gap, they merge into one, live, as the stream keeps flowing.",
+     "start": 0.15,
+     "end": 18.601
+    },
+    {
+     "text": "Nothing about that mechanism is new. It is the same sorted walk from a few steps ago, just running forever instead of once.",
+     "start": 19.021,
+     "end": 27.383
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Nothing about that mechanism is new. It is the same sorted walk from a few steps ago, just running forever instead of once.",
+     "said": "sorted",
+     "heard": "sordid"
+    }
+   ]
+  },
+  "10": {
+   "hash": "0d35217049680b23",
+   "takes": [
+    "12fc252b1fc73f6491d4",
+    "f7325621530dbb4f46a3"
+   ],
+   "duration": 25.724,
+   "lines": [
+    {
+     "text": "Switch questions entirely. Forget picking a subset. Suppose every booking must be honored, and ask instead how many rooms that requires, so that no two bookings sharing a room ever overlap.",
+     "start": 0.15,
+     "end": 14.003
+    },
+    {
+     "text": "Somewhere during the day, some number of bookings are open at the exact same moment. How many rooms does that busiest moment force you to have?",
+     "start": 14.723,
+     "end": 25.374
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.7,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "ae264f20382cc180",
+   "takes": [
+    "08055010538ef5c3a1b9"
+   ],
+   "duration": 18.01,
+   "lines": [
+    {
+     "text": "Three. At the busiest moment, three bookings are open simultaneously, and no schedule, however clever, can serve that moment with fewer than three rooms. What is worth checking next is whether three rooms are also enough, not just necessary.",
+     "start": 0.15,
+     "end": 17.66
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "8d290ab19a4b58ca",
+   "takes": [
+    "6f7008011a9454529710",
+    "a5da3f5cfb4b1e2d142c",
+    "2e818fa4c7758a6a631e"
+   ],
+   "duration": 47.048,
+   "lines": [
+    {
+     "text": "Sort the bookings by start time, and keep a small structure that always gives you the earliest end time among the rooms currently in use. Whenever a new booking's start is at or after that earliest end time, reuse that room. Otherwise, open a new one.",
+     "start": 0.15,
+     "end": 21.171
+    },
+    {
+     "text": "Three rooms turns out to be exactly enough, and here is why that is not a coincidence. The only moment a new room ever opens is when every room already in use is still genuinely busy.",
+     "start": 21.591,
+     "end": 36.244
+    },
+    {
+     "text": "That moment is itself proof that at least that many bookings are open at once. The algorithm never opens a room it didn't have to.",
+     "start": 36.664,
+     "end": 46.698
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.021739130434782608,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Sort the bookings by start time, and keep a small structure that always gives you the earliest end time among the rooms currently in use. Whenever a new booking's start is at or after that earliest end time, reuse that room. Otherwise, open a new one.",
+     "said": "bookings",
+     "heard": "booking"
+    }
+   ]
+  },
+  "12": {
+   "hash": "c6b8aa0c71d96cff",
+   "takes": [
+    "beb2a6646152de112bcb",
+    "6b8975564d133d481402",
+    "ba26402d042a45bfaa05"
+   ],
+   "duration": 36.99,
+   "lines": [
+    {
+     "text": "There is a second, plainer way to reach the exact same number. Turn every start into a plus one and every end into a minus one, sort all of those marks together, and walk through them once, keeping a running total.",
+     "start": 0.15,
+     "end": 16.44
+    },
+    {
+     "text": "The highest point that running total ever reaches is the same three, reached without any structure at all beyond a sort.",
+     "start": 16.86,
+     "end": 24.505
+    },
+    {
+     "text": "Keeping only what is open right now, and nothing about its history, is a method that goes much further than this one count, and it is exactly where this topic is heading next.",
+     "start": 24.925,
+     "end": 36.64
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "ed41cf409fff6bd9",
+   "takes": [
+    "b0d19f4bfe6c2e432cab",
+    "f093594c15eeed0266df"
+   ],
+   "duration": 20.899,
+   "lines": [
+    {
+     "text": "Up to now, every rule comparison has gone the same way: finishing earliest always wins. Suppose each booking is no longer worth the same amount. Some matter far more than others.",
+     "start": 0.15,
+     "end": 12.463
+    },
+    {
+     "text": "Does finishing earliest still produce the most valuable schedule once value, not just a count of bookings, is the goal?",
+     "start": 13.183,
+     "end": 20.549
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13a": {
+   "hash": "6c681ebd6b45024c",
+   "takes": [
+    "70a329de3e46a74db3a7"
+   ],
+   "duration": 21.348,
+   "lines": [
+    {
+     "text": "No. A different, smaller set of bookings is worth more overall, even though it keeps fewer or different bookings than the rule that was safe for counting alone. Counting bookings and valuing them turn out to be two different problems, and only one of today's methods survives the switch.",
+     "start": 0.15,
+     "end": 20.998
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "8db9c71ea042b292",
+   "takes": [
+    "4bbfdf4c8bfde980f86d",
+    "450880e31f075907b4cc",
+    "c1ac44b990385554b580",
+    "a4492bf0d4e82b6866c8"
+   ],
+   "duration": 47.487,
+   "lines": [
+    {
+     "text": "The schedule that finishing earliest produces is worth a modest total. A table filled in, one booking at a time in finish order, considers two choices at every step.",
+     "start": 0.15,
+     "end": 12.703
+    },
+    {
+     "text": "Skip this booking and keep whatever the table already found, or take it and add its value to the best total available before it started.",
+     "start": 13.123,
+     "end": 22.542
+    },
+    {
+     "text": "That table reaches a strictly larger total than the earliest-finishing schedule ever could, using a different set of bookings entirely.",
+     "start": 22.962,
+     "end": 32.324
+    },
+    {
+     "text": "Finding which earlier booking is still compatible, at every step, is itself answered by the same binary search from a few steps back, now searching finish times instead of merged intervals.",
+     "start": 32.744,
+     "end": 47.137
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "15": {
+   "hash": "d105a8aa18d88f34",
+   "takes": [
+    "d9b08f4f5451c61da29d",
+    "9b933d38191612459b59",
+    "786256182bf795fb4794"
+   ],
+   "duration": 42.203,
+   "lines": [
+    {
+     "text": "Four different problems, four different-looking algorithms, and underneath every one of them, the same single idea. Sort the endpoints once, then walk them, keeping track only of what is open right now: a running count, a heap of end times, or a table built in sorted order.",
+     "start": 0.15,
+     "end": 20.467
+    },
+    {
+     "text": "That is not a trick that happens to work for intervals specifically. It is a method with a name of its own, and it reaches much further than anything counted today.",
+     "start": 20.887,
+     "end": 31.212
+    },
+    {
+     "text": "The shape of a skyline, the area covered by overlapping rectangles, every crossing among a thousand line segments. The sweep line, coming next.",
+     "start": 31.632,
+     "end": 41.853
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
