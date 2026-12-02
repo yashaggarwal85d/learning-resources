@@ -1,0 +1,287 @@
+{
+ "topic": "dsa.dp-state-design",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "652ff66f27032338",
+   "takes": [
+    "d80c452ca59d6b16449d",
+    "60e1c87efc08fa4006f9"
+   ],
+   "duration": 16.022,
+   "lines": [
+    {
+     "text": "Eight houses, one simple rule at each: skip it, or take it and skip the one right before it.",
+     "start": 0.15,
+     "end": 6.817
+    },
+    {
+     "text": "Watch the recursion tree grow underneath, and notice the same house's question getting asked more than once before the tree is done.",
+     "start": 7.237,
+     "end": 15.672
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2e41f86336d8bb42",
+   "takes": [
+    "c9067791397bf94d0bd1"
+   ],
+   "duration": 8.271,
+   "lines": [
+    {
+     "text": "Before you answer, look at which branches of that tree are asking the exact same question twice.",
+     "start": 0.15,
+     "end": 7.921
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c8427dbd3d856234",
+   "takes": [
+    "76ed1ac1333153017d02"
+   ],
+   "duration": 14.099,
+   "lines": [
+    {
+     "text": "Yes. However many times the tree re-asks a house's question, there are only as many distinct questions as there are houses. Cache each one the first time, and the rest of the tree's work disappears.",
+     "start": 0.15,
+     "end": 13.749
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 153,
+   "wer": 0.027777777777777776,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Yes. However many times the tree re-asks a house's question, there are only as many distinct questions as there are houses. Cache each one the first time, and the rest of the tree's work disappears.",
+     "said": "cache",
+     "heard": "cash"
+    }
+   ]
+  },
+  "03": {
+   "hash": "82ef09be2e8c588a",
+   "takes": [
+    "13793d26529845461312",
+    "129abf79adf89cb88156",
+    "ea386464b65b13d99c66"
+   ],
+   "duration": 28.81,
+   "lines": [
+    {
+     "text": "Name the state first: which house are we deciding right now.",
+     "start": 0.15,
+     "end": 4.202
+    },
+    {
+     "text": "Then the transition: the best total from here is either the best total without this house, or this house's value plus the best total from two houses back.",
+     "start": 4.622,
+     "end": 15.744
+    },
+    {
+     "text": "That second half is the whole discipline. An optimal total is only ever built from other optimal totals, never from a choice that was already second best.",
+     "start": 16.164,
+     "end": 28.46
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "05102eea838490a0",
+   "takes": [
+    "cf9492d5036cf1153996",
+    "ebc35cb38e1162c480d6"
+   ],
+   "duration": 15.031,
+   "lines": [
+    {
+     "text": "Fill the table left to right, one house at a time.",
+     "start": 0.15,
+     "end": 3.83
+    },
+    {
+     "text": "Every cell only ever looks at the one or two cells already sitting behind it, so by the time a cell needs an answer, that answer is already there.",
+     "start": 4.25,
+     "end": 14.681
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "02de0fe37ac245f9",
+   "takes": [
+    "b0ff14838136d77f8849",
+    "f7f6bac50cffb852a9f2",
+    "b6e83282a6c4f067eef8"
+   ],
+   "duration": 22.612,
+   "lines": [
+    {
+     "text": "Here is the same recurrence, read two different ways.",
+     "start": 0.15,
+     "end": 3.968
+    },
+    {
+     "text": "On the left, recursion that checks a cache before it does any work. On the right, the same table, just filled forward instead of asked for backward.",
+     "start": 4.388,
+     "end": 14.004
+    },
+    {
+     "text": "Forward filling never touches the call stack at all, but it does need the whole order decided before the first cell is written.",
+     "start": 14.424,
+     "end": 22.262
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "f8539b70acbc6ff6",
+   "takes": [
+    "c9d9b8afb89475f9541d",
+    "962906a8902be01ab63e"
+   ],
+   "duration": 18.064,
+   "lines": [
+    {
+     "text": "Look again at which cells each new cell actually reads. Always the one right behind it, and the one behind that.",
+     "start": 0.15,
+     "end": 8.749
+    },
+    {
+     "text": "Nothing further back than two cells is ever touched again, so nothing further back than two cells needs to still exist.",
+     "start": 9.169,
+     "end": 17.714
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "34d8db01654bfb39",
+   "takes": [
+    "f9b80c015cf2aba8238f"
+   ],
+   "duration": 9.378,
+   "lines": [
+    {
+     "text": "The running total still comes out right with only two cells alive. Before you answer, ask what got thrown away to make that true.",
+     "start": 0.15,
+     "end": 9.028
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07a": {
+   "hash": "dbb7508c8ac1d906",
+   "takes": [
+    "c9a064b3e3b89e6b947e"
+   ],
+   "duration": 11.185,
+   "lines": [
+    {
+     "text": "No. The decision at a later house depended on a specific earlier cell's value, and that cell is gone. The total survived; the trail that produced it did not.",
+     "start": 0.15,
+     "end": 10.835
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "1df904229a48fc26",
+   "takes": [
+    "6d6481547928ea31cf03",
+    "e37eb3c793314f0fe812"
+   ],
+   "duration": 17.533,
+   "lines": [
+    {
+     "text": "Keep the whole table instead, and walk backward from the final house.",
+     "start": 0.15,
+     "end": 6.305
+    },
+    {
+     "text": "At each step, ask which choice actually produced that cell's value, follow that choice back, and the exact set of houses falls out on its own.",
+     "start": 6.725,
+     "end": 17.183
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "fd9e3c7eaaec4688",
+   "takes": [
+    "15146e199c4ef50501ae",
+    "34234c037bf8c2518801"
+   ],
+   "duration": 22.94,
+   "lines": [
+    {
+     "text": "Four decisions, asked of every table this chapter builds from here: what counts as a state, how its answer reads off smaller states, where the recursion stops, and what order keeps all of that already true.",
+     "start": 0.15,
+     "end": 16.912
+    },
+    {
+     "text": "The next table answers a question this course already watched a greedy rule lose.",
+     "start": 17.332,
+     "end": 22.59
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
