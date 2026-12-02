@@ -1,0 +1,441 @@
+{
+ "topic": "de.catalyst-unresolved-physical-plan",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e2d8b79bbc39a594",
+   "takes": [
+    "dde62e2dc8f84e4f403c",
+    "4f5582d38690e5647896",
+    "85c0a63f35fa8367bbe8"
+   ],
+   "duration": 24.034,
+   "lines": [
+    {
+     "text": "Write a query once. Underneath, Spark is quietly carrying around four completely different versions of it before a single task ever runs.",
+     "start": 0.15,
+     "end": 10.065
+    },
+    {
+     "text": "So here's the real question. What actually changes, from the very first version to the very last one it executes?",
+     "start": 10.485,
+     "end": 18.961
+    },
+    {
+     "text": "Let's pull all four apart and look, rather than take it on faith.",
+     "start": 19.511,
+     "end": 23.684
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "b833dee0c8ba7033",
+   "takes": [
+    "171f75f8427b92714f0f",
+    "bb6bcce8584479db75b4",
+    "8a023caf732b63899494"
+   ],
+   "duration": 25.35,
+   "lines": [
+    {
+     "text": "I pulled the first two versions directly from a real session.",
+     "start": 0.15,
+     "end": 3.83
+    },
+    {
+     "text": "The parsed plan marks every single node with a leading tick mark. That tick is Catalyst's own way of saying, out loud, this hasn't been checked against anything yet.",
+     "start": 4.25,
+     "end": 15.975
+    },
+    {
+     "text": "Analysis is exactly that check. It resolves every name against the catalog, and the moment it does, that tick mark is gone for good.",
+     "start": 16.395,
+     "end": 25.0
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "4c050b3a651b9a5c",
+   "takes": [
+    "7a418a52ba0a893df706",
+    "bd9a77ff7e5f9495d8bd",
+    "7dbf196978b67f301e95"
+   ],
+   "duration": 25.503,
+   "lines": [
+    {
+     "text": "Here's a real commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.701
+    },
+    {
+     "text": "The query I wrote selects two columns, then filters on one of them, in that order. Does the optimizer actually run it in the order I wrote it, or does it quietly move things around first?",
+     "start": 3.121,
+     "end": 17.873
+    },
+    {
+     "text": "Think about what the optimizer actually cares about here, not what looks natural to a person reading the code.",
+     "start": 18.423,
+     "end": 25.153
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "f28bd16e03b130ea",
+   "takes": [
+    "b3acfb8439c4b646e789",
+    "c54ff554a74200e8ad6f",
+    "5b458f55058d0e62a4ac"
+   ],
+   "duration": 26.476,
+   "lines": [
+    {
+     "text": "It's tempting to assume the optimizer respects the order you wrote, since that's usually the convention.",
+     "start": 0.15,
+     "end": 6.123
+    },
+    {
+     "text": "But Catalyst has a specific rule for exactly this: push the filter down, as close to the raw scan as it can get, so fewer rows ever reach anything downstream.",
+     "start": 6.543,
+     "end": 17.94
+    },
+    {
+     "text": "The order on the page was never a plan. It was just one way to write a query that means something else underneath.",
+     "start": 18.36,
+     "end": 26.126
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 156,
+   "wer": 0.03333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But Catalyst has a specific rule for exactly this: push the filter down, as close to the raw scan as it can get, so fewer rows ever reach anything downstream.",
+     "said": "rule",
+     "heard": "role"
+    }
+   ]
+  },
+  "04": {
+   "hash": "554f92d1cbe1c7d2",
+   "takes": [
+    "1e69b6fcbc76593f0e12",
+    "74f7308054f8f42a5643",
+    "f061957af805980a8b49"
+   ],
+   "duration": 17.234,
+   "lines": [
+    {
+     "text": "Measured, and the prediction holds exactly.",
+     "start": 0.15,
+     "end": 3.047
+    },
+    {
+     "text": "The analyzed plan keeps the filter sitting on top, precisely as written.",
+     "start": 3.467,
+     "end": 8.419
+    },
+    {
+     "text": "The optimized plan puts the select on top instead, with the filter pushed down below it, right next to the scan.",
+     "start": 8.839,
+     "end": 16.884
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "dc44d1832841be45",
+   "takes": [
+    "249e9bd2cc13152537ee",
+    "6f224bd419068f92d7cb",
+    "94a23c2a9d7968252ae6"
+   ],
+   "duration": 24.166,
+   "lines": [
+    {
+     "text": "Same optimization pass, a completely different trick worth knowing.",
+     "start": 0.15,
+     "end": 5.085
+    },
+    {
+     "text": "Write a literal one plus two anywhere in an expression, and the optimizer doesn't wait until runtime to add them.",
+     "start": 5.505,
+     "end": 13.725
+    },
+    {
+     "text": "It folds that addition into a plain three while it's still planning, so no task anywhere ever actually computes one plus two.",
+     "start": 14.145,
+     "end": 23.816
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It folds that addition into a plain three while it's still planning, so no task anywhere ever actually computes one plus two.",
+     "said": "plain",
+     "heard": "plane"
+    }
+   ]
+  },
+  "06": {
+   "hash": "db99bb0a0a9b01c7",
+   "takes": [
+    "2abbf7bb4818046b3ae9",
+    "301f3056f133bb9902b9",
+    "807897c29b5bd376ede4"
+   ],
+   "duration": 27.124,
+   "lines": [
+    {
+     "text": "One more commitment, and this one has real teeth.",
+     "start": 0.15,
+     "end": 3.377
+    },
+    {
+     "text": "Picture a genuinely lopsided join: one side with six figures of rows, the other with barely a handful. Every single wide operation measured in this chapter so far has shuffled. Does this one too?",
+     "start": 3.797,
+     "end": 19.954
+    },
+    {
+     "text": "Resist pattern-matching on everything you've seen so far in this chapter. This case is different on purpose.",
+     "start": 20.504,
+     "end": 26.774
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.4,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "7eeb0cd75355301c",
+   "takes": [
+    "07b9a0d4c10f2655c6b1",
+    "b3b55ae16bc0fae81818",
+    "0bb81904073f211b612f"
+   ],
+   "duration": 29.444,
+   "lines": [
+    {
+     "text": "The obvious pull is to say yes, a join is a wide dependency, and every wide dependency so far has shuffled.",
+     "start": 0.15,
+     "end": 8.822
+    },
+    {
+     "text": "But below a certain size, copying the tiny side to every single task, once, is dramatically cheaper than shuffling the huge side across the network at all.",
+     "start": 9.242,
+     "end": 20.038
+    },
+    {
+     "text": "The planner picks whichever strategy actually costs less. It doesn't apply the same rule just because every earlier example happened to.",
+     "start": 20.458,
+     "end": 29.094
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "7f07cac32f04e213",
+   "takes": [
+    "386ae940ac5891944946",
+    "127285f80b7695f396a6",
+    "9d21f1c00937fca4e2d2"
+   ],
+   "duration": 18.052,
+   "lines": [
+    {
+     "text": "Measured: the physical plan picks a broadcast hash join.",
+     "start": 0.15,
+     "end": 5.019
+    },
+    {
+     "text": "The tiny side gets copied out to every task that needs it.",
+     "start": 5.439,
+     "end": 9.879
+    },
+    {
+     "text": "And the huge side just gets read straight off disk. No shuffle Exchange touches it anywhere in this plan.",
+     "start": 10.299,
+     "end": 17.702
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "3e549110b121a996",
+   "takes": [
+    "e6ae5c908187e10985b1",
+    "cab3c7eaf6281be92954",
+    "861a2c8e2c1b530dfcb2"
+   ],
+   "duration": 26.559,
+   "lines": [
+    {
+     "text": "Last commitment, and it's the cleanest test of whether this choice is actually a choice.",
+     "start": 0.15,
+     "end": 5.562
+    },
+    {
+     "text": "Same two tables, same join, same exact shape, but I disable broadcasting by hand this time. Does the chosen strategy change, or does Spark find some other way around the shuffle?",
+     "start": 5.982,
+     "end": 20.459
+    },
+    {
+     "text": "If broadcasting was really the only shortcut here, taking it away should hurt.",
+     "start": 21.009,
+     "end": 26.209
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "648b5ae5db9aa54e",
+   "takes": [
+    "21a7d9878910f1b03093",
+    "09410911c4273ced18d8",
+    "ff1f9b20bd5b1855cff5"
+   ],
+   "duration": 24.714,
+   "lines": [
+    {
+     "text": "It's easy to assume there's some other trick lying around, since the data itself hasn't changed at all.",
+     "start": 0.15,
+     "end": 6.819
+    },
+    {
+     "text": "But there isn't one. Once broadcasting is off the table, both sides genuinely have to be redistributed by key before they can be matched up.",
+     "start": 7.239,
+     "end": 17.783
+    },
+    {
+     "text": "Taking away the one shortcut should force the expensive path, and that's exactly the test.",
+     "start": 18.203,
+     "end": 24.364
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "b9365658b256a38b",
+   "takes": [
+    "aefa66f37b82e258ebc8",
+    "7a2c8d140f15380156d1",
+    "07d8754740928d131f18"
+   ],
+   "duration": 20.226,
+   "lines": [
+    {
+     "text": "Measured, and it's exactly that forced fallback.",
+     "start": 0.15,
+     "end": 3.82
+    },
+    {
+     "text": "With broadcasting disabled, the identical join plans as a sort merge join instead.",
+     "start": 4.24,
+     "end": 9.789
+    },
+    {
+     "text": "And a real shuffle Exchange shows up on both sides now, in exactly the two places there was nothing at all a moment ago.",
+     "start": 10.209,
+     "end": 19.876
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "ec9857a55197619f",
+   "takes": [
+    "7c0602f2ed4737d414de",
+    "82e84dd5c15520bc908d",
+    "7d8ae42ce627289a184d"
+   ],
+   "duration": 42.534,
+   "lines": [
+    {
+     "text": "So here's the full pipeline, named precisely.",
+     "start": 0.15,
+     "end": 3.894
+    },
+    {
+     "text": "Parse extracts an unresolved plan. Analysis resolves it against the catalog. Optimization applies rules like pushdown and folding. Physical planning picks a strategy by cost, the way this join just proved.",
+     "start": 4.314,
+     "end": 21.022
+    },
+    {
+     "text": "Every one of those four stages is a real plan you can read yourself, with explain formatted. And one more lever sits past all of this: once real table statistics exist from analyze table, the planner can reorder joins by cost too, not just pick a join's own strategy.",
+     "start": 21.442,
+     "end": 42.184
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 123,
+   "wer": 0.04081632653061224,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Every one of those four stages is a real plan you can read yourself, with explain formatted. And one more lever sits past all of this: once real table statistics exist from analyze table, the planner can reorder joins by cost too, not just pick a join's own strategy.",
+     "said": "joins own",
+     "heard": "join zone"
+    }
+   ]
+  }
+ }
+}
