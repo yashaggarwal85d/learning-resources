@@ -1,0 +1,405 @@
+{
+ "topic": "dsa.consistent-hashing-inside-sharded",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "adb810ae177385ae",
+   "takes": [
+    "e1a02860976373721f64",
+    "81798ebede2d279f42c5"
+   ],
+   "duration": 27.422,
+   "lines": [
+    {
+     "text": "Three systems all answer the same question, which machine should hold this key, and they land on three different rules. Before anything else, notice that none of those rules mention how busy any machine already is.",
+     "start": 0.15,
+     "end": 14.47
+    },
+    {
+     "text": "Hold that thought, because the predict question is really asking whether spreading one machine's presence across many points on a ring changes anything about a single, specific key.",
+     "start": 14.89,
+     "end": 27.072
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.6,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "01a": {
+   "hash": "0f73865f083d0e67",
+   "takes": [
+    "c62ae2a7d585d32ed792",
+    "cada49763dd05875f563"
+   ],
+   "duration": 31.863,
+   "lines": [
+    {
+     "text": "No. However many points a machine owns, one particular key still lands on exactly one of them. Giving every machine far more points moves where the boundaries sit between machines, not where that one key's own point sits.",
+     "start": 0.15,
+     "end": 19.472
+    },
+    {
+     "text": "Balance across many ordinary keys and protection for one hot key turn out to be two completely different problems, solved by two completely different mechanisms.",
+     "start": 19.892,
+     "end": 31.513
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "0ffcbc84e6849a4a",
+   "takes": [
+    "85c3d1b72e8003633636"
+   ],
+   "duration": 16.015,
+   "lines": [
+    {
+     "text": "Before comparing anything, name what is actually being compared. Three real systems, three real engineering choices, for one single question: who owns this piece of data right now.",
+     "start": 0.15,
+     "end": 15.665
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 105,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "4b0173536a69dead",
+   "takes": [
+    "08675af38f237caf268d",
+    "beb9c990e936ba202753"
+   ],
+   "duration": 24.694,
+   "lines": [
+    {
+     "text": "This system tells you its own name for what it is doing, right in its own documentation. When a source hands you the name directly, use it.",
+     "start": 0.15,
+     "end": 10.286
+    },
+    {
+     "text": "A single token per machine works until the cluster is small, at which point one unlucky placement can leave one machine doing far more than its share. Multiple tokens per machine is the fix, not a different mechanism.",
+     "start": 10.706,
+     "end": 24.344
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "898490857d8d5054",
+   "takes": [
+    "616a0a947ca16a14546d",
+    "1f61c1eb40b468c54219"
+   ],
+   "duration": 29.366,
+   "lines": [
+    {
+     "text": "Resist the pull to assume every sharded system is secretly a ring. This one explicitly is not. It is a fixed, finite set of labeled boxes, and ownership of whole boxes is what gets handed around.",
+     "start": 0.15,
+     "end": 17.096
+    },
+    {
+     "text": "Notice what a hash does here. It never searches for a neighbor on some imaginary circle. It just picks a box number directly, every time, the same way.",
+     "start": 17.516,
+     "end": 29.016
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "8d8178b49b93966a",
+   "takes": [
+    "180bb792e12445a7bace",
+    "1944d1d72909aad04569"
+   ],
+   "duration": 21.442,
+   "lines": [
+    {
+     "text": "This one has no stability story at all, and that is worth sitting with before moving on. Nothing here was built to survive the partition count changing.",
+     "start": 0.15,
+     "end": 12.412
+    },
+    {
+     "text": "A remainder operation is simple, cheap, and completely indifferent to whether the number it depends on ever changes underneath it.",
+     "start": 12.832,
+     "end": 21.091
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "e59631d74c331e5e",
+   "takes": [
+    "a1b84a033f08a4a35d88"
+   ],
+   "duration": 13.398,
+   "lines": [
+    {
+     "text": "Before the numbers, reason about what each scheme was actually designed to tolerate. Two of these three were built with growth in mind from day one. One was not built with that in mind at all.",
+     "start": 0.15,
+     "end": 13.048
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -3.0,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "b4216fe64f3680fb",
+   "takes": [
+    "19ecf758e1d53648189c",
+    "d4a9c60338915db1c4c7"
+   ],
+   "duration": 25.323,
+   "lines": [
+    {
+     "text": "Modulo hashing, by a wide margin. The ring and the slot table both land in the same small neighborhood, far below it, because both were designed for exactly this moment.",
+     "start": 0.15,
+     "end": 13.256
+    },
+    {
+     "text": "Being simple to compute and being stable under change turn out to be two separate virtues, and only two of these three schemes were ever asked to have both.",
+     "start": 13.676,
+     "end": 24.973
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "14b2785f2d4a890b",
+   "takes": [
+    "f3755b0538e3c25f3102"
+   ],
+   "duration": 15.595,
+   "lines": [
+    {
+     "text": "Look at how close these two numbers are to each other, and how far both sit from the third. That gap is not a coincidence. It is the entire difference between a scheme designed for change and one that was not.",
+     "start": 0.15,
+     "end": 15.245
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "efdd4ec58ea03efe",
+   "takes": [
+    "a82f9ce267b79182f1db",
+    "cf7f52178a02c48ff239"
+   ],
+   "duration": 26.831,
+   "lines": [
+    {
+     "text": "Both of these schemes end up moving a similarly small amount of data, but notice who decides what moves. One of them decides for itself, automatically, the moment a new machine shows up.",
+     "start": 0.15,
+     "end": 14.927
+    },
+    {
+     "text": "The other waits for a human or a tool to say which specific pieces move, and even then walks through two separate states before a piece is considered fully relocated.",
+     "start": 15.347,
+     "end": 26.481
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "8a55be8690fd3e4a",
+   "takes": [
+    "ecaf0340f345339bfaa9",
+    "7b74aef49fdefaef1e32"
+   ],
+   "duration": 26.505,
+   "lines": [
+    {
+     "text": "Every clever placement rule you have just seen solves the same narrow problem: spreading keys out evenly. None of them were ever asked to solve a different problem, which is what happens when traffic itself is uneven.",
+     "start": 0.15,
+     "end": 16.784
+    },
+    {
+     "text": "One key can still be unlucky enough to be popular, and popularity has nothing to do with where a hash function happens to put it.",
+     "start": 17.204,
+     "end": 26.155
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "82790afa312af8ab",
+   "takes": [
+    "8e625cf009b00e2c8171",
+    "8932d7dbedb0c0da1ce6"
+   ],
+   "duration": 25.653,
+   "lines": [
+    {
+     "text": "Test your own prediction honestly here. Giving every machine far more presence on the ring changes a great deal about ordinary, everyday keys.",
+     "start": 0.15,
+     "end": 10.712
+    },
+    {
+     "text": "But this one key never asked to be treated specially by the hash function, and it still is not. It hashes to one spot, today, and it will hash to that same spot no matter how many other spots exist.",
+     "start": 11.132,
+     "end": 25.303
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "9710bf88e10f19da",
+   "takes": [
+    "ed95ecda06554bd6c6a6",
+    "4a22de70c32651bfd35d"
+   ],
+   "duration": 23.111,
+   "lines": [
+    {
+     "text": "Here is the actual fix, and it is not a smarter hash at all. It is a rule that watches how much load a machine is already carrying before sending it anything more.",
+     "start": 0.15,
+     "end": 12.403
+    },
+    {
+     "text": "When a machine is already over its share, the system does not give up. It simply asks who would have been the next choice anyway, and tries that one instead.",
+     "start": 12.823,
+     "end": 22.761
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 164,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "65a502d0af2c1717",
+   "takes": [
+    "f17b07ac6bf1afe94b35",
+    "f0a6fb446e2d7e09737c"
+   ],
+   "duration": 22.749,
+   "lines": [
+    {
+     "text": "Compare these two bars directly. One of them is the same overloaded picture from before. The other is deliberately held down near a number someone chose on purpose.",
+     "start": 0.15,
+     "end": 12.066
+    },
+    {
+     "text": "That number is not found by the hash function. It is a limit a human set, precisely because the hash function alone was never going to notice.",
+     "start": 12.486,
+     "end": 22.399
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "19fda9ce54608ff7",
+   "takes": [
+    "13e7968dd310e082041f",
+    "56e74f5a098fc17ff442"
+   ],
+   "duration": 27.632,
+   "lines": [
+    {
+     "text": "Three different engineering teams solved placement three different ways, and all three quietly inherited the exact same weakness. That is worth remembering longer than any one of the three mechanisms.",
+     "start": 0.15,
+     "end": 15.407
+    },
+    {
+     "text": "The fix that actually worked was never about where keys go. It was about refusing to let any one destination take more than its fair share, no matter how it got chosen.",
+     "start": 15.827,
+     "end": 27.282
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "01c099a4b684c2e4",
+   "takes": [
+    "19ee82fd630ea201d529",
+    "2ad0675148fae2a123ac"
+   ],
+   "duration": 22.188,
+   "lines": [
+    {
+     "text": "Knowing exactly which machine holds something is only half of a much larger problem. The other half starts the moment you need an answer that depends on every machine at once.",
+     "start": 0.15,
+     "end": 12.001
+    },
+    {
+     "text": "That only works if whatever each machine computed on its own can be combined afterward, which is nowhere near guaranteed for every kind of structure.",
+     "start": 12.421,
+     "end": 21.838
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
