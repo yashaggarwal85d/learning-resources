@@ -1,0 +1,279 @@
+{
+ "topic": "dsa.kmp-prefix-function",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "a6eeb48fd0c37901",
+   "takes": [
+    "e090343524c7b27f0825",
+    "55e143932be757ddadb8"
+   ],
+   "duration": 21.157,
+   "lines": [
+    {
+     "text": "Four characters match, then a mismatch. The naive fix is to slide one position over and start the pattern again from its own beginning.",
+     "start": 0.15,
+     "end": 9.754
+    },
+    {
+     "text": "Watch what that restart actually re-checks. Those same four characters, compared all over again, only to fail in the same spot a second time.",
+     "start": 10.174,
+     "end": 20.807
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.08,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Watch what that restart actually re-checks. Those same four characters, compared all over again, only to fail in the same spot a second time.",
+     "said": "re checks",
+     "heard": "rechecks"
+    }
+   ]
+  },
+  "02": {
+   "hash": "35825a2b3bf5c87c",
+   "takes": [
+    "9420ace9a4b034a0097d",
+    "28f6b6df13fcb674522f"
+   ],
+   "duration": 24.559,
+   "lines": [
+    {
+     "text": "That matched block, 'ababa', is a fixed string now \u2014 nothing about the text changes it. Ask yourself what determines where a new match could even begin inside it.",
+     "start": 0.15,
+     "end": 12.15
+    },
+    {
+     "text": "Not the text. The pattern's own shape. A new start is only possible where the pattern's own prefix happens to line up with a suffix of what you already confirmed.",
+     "start": 12.57,
+     "end": 24.209
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "83b5d6ba190c0d39",
+   "takes": [
+    "b6ca0a00d7a19c168d69",
+    "120063ebdae5501c5731"
+   ],
+   "duration": 21.704,
+   "lines": [
+    {
+     "text": "The matched characters are themselves a string, and a new match inside them can only begin where a prefix of the pattern coincides with a suffix of what's already matched.",
+     "start": 0.15,
+     "end": 12.626
+    },
+    {
+     "text": "The pattern's own structure decides where those spots are, not the text, and that's exactly the fact the prefix function records.",
+     "start": 13.046,
+     "end": 21.354
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a5c6c492b3c57b31",
+   "takes": [
+    "30d3b81dcdbfe1b858bf",
+    "3a6d0d051d30698d191a"
+   ],
+   "duration": 22.94,
+   "lines": [
+    {
+     "text": "Here's that fact, written down for every position in the pattern at once: at each point, how long is the longest prefix that also shows up as a suffix ending right there.",
+     "start": 0.15,
+     "end": 13.339
+    },
+    {
+     "text": "Notice this never once looks at any text. It's a property of the pattern, computed before any search even starts.",
+     "start": 13.759,
+     "end": 22.59
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "39bd74c62acb12bf",
+   "takes": [
+    "602fe33646bcc1d053b6",
+    "214134dcdc8f236ea9bc"
+   ],
+   "duration": 26.224,
+   "lines": [
+    {
+     "text": "Look at how this array moves from one position to the next. Every rise you see is exactly one step. Ask yourself whether that's a coincidence, or something the definition forces.",
+     "start": 0.15,
+     "end": 12.731
+    },
+    {
+     "text": "It's forced. A jump of two or more would mean a longer match existed one position earlier than the array already claims was the longest \u2014 which can't be true. Drops carry no such limit at all.",
+     "start": 13.151,
+     "end": 25.874
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04a": {
+   "hash": "91e973a47fdd0f1a",
+   "takes": [
+    "6eed6e4c733bee194c1d",
+    "6dc43ca9aa72bc289bcc",
+    "45b7bd8ed4a26e4e65a6"
+   ],
+   "duration": 25.544,
+   "lines": [
+    {
+     "text": "It only ever rises by at most one single step at a time, though it can drop by any amount at all in just one step.",
+     "start": 0.15,
+     "end": 8.999
+    },
+    {
+     "text": "A bigger rise would imply a longer match existed at the previous position too, contradicting that the array already recorded the longest one there.",
+     "start": 9.419,
+     "end": 19.172
+    },
+    {
+     "text": "That asymmetry is exactly what makes computing the whole array in linear time possible.",
+     "start": 19.592,
+     "end": 25.194
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "666d7fa5cbfcc6f9",
+   "takes": [
+    "ecac767b2b680fdb4fb7",
+    "8d882717ab25cf3e7447"
+   ],
+   "duration": 25.813,
+   "lines": [
+    {
+     "text": "Now the actual search. The pointer climbs while characters match, then a mismatch hits. Instead of restarting at one, it falls straight back using the array from two steps ago.",
+     "start": 0.15,
+     "end": 15.159
+    },
+    {
+     "text": "That fall skips two positions, not one. And through the whole trace, notice the text pointer itself never once steps backward.",
+     "start": 15.579,
+     "end": 25.463
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "367cf3274b72c7e9",
+   "takes": [
+    "892c67993e8fd35e071d",
+    "eb8a33f60b48292b7045"
+   ],
+   "duration": 28.32,
+   "lines": [
+    {
+     "text": "Subtract the array's final value from the string's length, and you get a number called the period. For one string here, that number divides the length evenly, and the string compresses into repeats of a shorter piece.",
+     "start": 0.15,
+     "end": 14.969
+    },
+    {
+     "text": "Do the same subtraction on the second string. Same number comes out, but it doesn't divide this string's length \u2014 so there's no compression at all, despite the identical arithmetic.",
+     "start": 15.389,
+     "end": 27.97
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "48f6d5ac65d04ea7",
+   "takes": [
+    "c8ce7d5d04a29e9a130a",
+    "993219dbbb9f6dc25cc8"
+   ],
+   "duration": 22.073,
+   "lines": [
+    {
+     "text": "Plot that same pointer's value across the entire search as a single line. It climbs by exactly one on every match, and any fall can only spend climbs that already happened earlier.",
+     "start": 0.15,
+     "end": 12.346
+    },
+    {
+     "text": "That's the same style of bound you've already seen applied to a completely different structure \u2014 a potential that pays for its own drops.",
+     "start": 12.766,
+     "end": 21.724
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "56c0cda68f59cf1f",
+   "takes": [
+    "df8db77c3148617703d7",
+    "4d31ed7733a7d6054cf1"
+   ],
+   "duration": 20.236,
+   "lines": [
+    {
+     "text": "One array ends up doing two jobs: it's a fact about the pattern on its own, and it's the exact mechanism the search phase leans on to never step backward through the text.",
+     "start": 0.15,
+     "end": 11.341
+    },
+    {
+     "text": "Next, the same search question gets answered a completely different way \u2014 not with structure, but with a number.",
+     "start": 11.761,
+     "end": 19.886
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
