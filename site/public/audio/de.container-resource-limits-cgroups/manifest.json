@@ -1,0 +1,373 @@
+{
+ "topic": "de.container-resource-limits-cgroups",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "cd09d25db444c21c",
+   "takes": [
+    "400ed2887bff415bc986",
+    "f49d6b14ebc9d0f13fc2",
+    "8f596da7e0f27897a0a6"
+   ],
+   "duration": 23.136,
+   "lines": [
+    {
+     "text": "An executor pod keeps getting killed, and its own heap metric looks almost calm: about half of what it was allowed.",
+     "start": 0.15,
+     "end": 8.896
+    },
+    {
+     "text": "The engineer's instinct is to give it more memory. Watch what that actually does to how often it gets killed.",
+     "start": 9.316,
+     "end": 15.575
+    },
+    {
+     "text": "It gets killed more often, not less. Something the heap metric never showed is driving this.",
+     "start": 16.395,
+     "end": 22.786
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "d4bb71ef91193c5c",
+   "takes": [
+    "c2f6a52d18dbd830c98f",
+    "2e8482b25f6763dfeb83",
+    "039eda1f2b93f17f6a3f"
+   ],
+   "duration": 19.12,
+   "lines": [
+    {
+     "text": "Think about what the container's own limit actually counts. It isn't watching the heap specifically, it's watching everything the process touches.",
+     "start": 0.15,
+     "end": 10.339
+    },
+    {
+     "text": "So something took up the other half, and it never shows up on a heap dashboard at all.",
+     "start": 10.759,
+     "end": 17.065
+    },
+    {
+     "text": "Put a name on it.",
+     "start": 17.885,
+     "end": 18.77
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d8940eb71ddd3bd0",
+   "takes": [
+    "6392f926f2eb04d02977",
+    "0755bf6d4f640941c543"
+   ],
+   "duration": 18.552,
+   "lines": [
+    {
+     "text": "The JVM's own non-heap memory: metaspace, thread stacks, native buffers, none of them tracked by a heap metric.",
+     "start": 0.15,
+     "end": 8.761
+    },
+    {
+     "text": "A heap ceiling only bounds one part of a process. A container's limit bounds all of it, heap and everything the runtime needs besides.",
+     "start": 9.181,
+     "end": 18.202
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "47c8ef950ad0b6fd",
+   "takes": [
+    "02b896c0fd32d88d56fe",
+    "6e45bdf35a0bf8c54af2"
+   ],
+   "duration": 16.853,
+   "lines": [
+    {
+     "text": "Follow the limit itself down to where it actually lives: a single file the kernel reads and enforces.",
+     "start": 0.15,
+     "end": 7.825
+    },
+    {
+     "text": "Cross it, and the kernel's own killer steps in. It never asks which kind of memory pushed the process over the line.",
+     "start": 8.245,
+     "end": 16.503
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "b410626314f7f337",
+   "takes": [
+    "75ac0077d24cd286ea81",
+    "325c6cd1b9022119df99",
+    "89803ebd8fd49c5c4fed",
+    "1f7951082e78fd4f7330",
+    "9d910feaa2f7c43006e0"
+   ],
+   "duration": 37.911,
+   "lines": [
+    {
+     "text": "That same crossing can end a process three completely different ways, and each one leaves its own signature.",
+     "start": 0.15,
+     "end": 7.815
+    },
+    {
+     "text": "The kernel's own kill ends the whole process outright, no exception thrown, just gone.",
+     "start": 8.235,
+     "end": 14.45
+    },
+    {
+     "text": "A JVM running out of heap raises an error the program can catch and keep running past.",
+     "start": 14.87,
+     "end": 20.675
+    },
+    {
+     "text": "A Python process holding more and more in memory raises nothing at all. It just keeps growing until something else intervenes.",
+     "start": 21.095,
+     "end": 30.132
+    },
+    {
+     "text": "Three deaths, three logs. Guessing which one happened from the symptom alone is how postmortems go wrong.",
+     "start": 30.852,
+     "end": 37.561
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "c57759795ea2e8f9",
+   "takes": [
+    "2957334ffa084a358f71",
+    "b372f54b04592c0e188f",
+    "ae579c1df15904635967"
+   ],
+   "duration": 23.989,
+   "lines": [
+    {
+     "text": "Here's the part that trips people up about sizing a JVM inside a container: it does read the container's own limit.",
+     "start": 0.15,
+     "end": 7.647
+    },
+    {
+     "text": "But by default, it only reserves a quarter of that limit for the heap itself.",
+     "start": 8.067,
+     "end": 13.257
+    },
+    {
+     "text": "The rest is exactly what the earlier scene was missing: metaspace, thread stacks, native memory, all living outside the heap's own count.",
+     "start": 13.677,
+     "end": 23.639
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "7045df3fc23c2d2e",
+   "takes": [
+    "f6b79b3cbc951d6eb565",
+    "f308bb0cfa2fccf7332a",
+    "4a4a7e732f97aba9a37b"
+   ],
+   "duration": 30.671,
+   "lines": [
+    {
+     "text": "A data engine adds its own overhead on top of whatever memory an executor is given.",
+     "start": 0.15,
+     "end": 6.776
+    },
+    {
+     "text": "For a job running the engine's native runtime, that overhead is a small slice. For a job running another language's runtime underneath it, the slice is four times as large.",
+     "start": 7.196,
+     "end": 19.827
+    },
+    {
+     "text": "Either way, there's a floor beneath it, and heap plus overhead both have to fit inside the one limit the container was actually given.",
+     "start": 20.247,
+     "end": 30.321
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "f1cc96fe0212c4a7",
+   "takes": [
+    "ec8166a97d3899c91739",
+    "13bdd0fd407a7096a536",
+    "355e13d47d2d8b46eee3"
+   ],
+   "duration": 22.27,
+   "lines": [
+    {
+     "text": "Now follow the other resource the kernel rations: not memory, but time on the processor.",
+     "start": 0.15,
+     "end": 6.09
+    },
+    {
+     "text": "A quota and a repeating window. Spend the whole quota early in the window, and the kernel holds the process back for whatever's left of it.",
+     "start": 6.51,
+     "end": 15.672
+    },
+    {
+     "text": "That holding-back shows up as its own counted event, visible to anyone who goes looking.",
+     "start": 16.092,
+     "end": 21.921
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "397bdd8991465f5d",
+   "takes": [
+    "a114e0623a1f85f6d9e0",
+    "cdad3c0682371d3a6190"
+   ],
+   "duration": 10.601,
+   "lines": [
+    {
+     "text": "Here's a pod with a processor limit, sitting on a node that otherwise has nothing else running on it.",
+     "start": 0.15,
+     "end": 6.099
+    },
+    {
+     "text": "Is it still throttled, even with the whole node free?",
+     "start": 6.919,
+     "end": 10.251
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -3.2,
+   "wpm": 164,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "723ed29eef098735",
+   "takes": [
+    "494d7356ceb56fdd415e",
+    "2ec36df3e6491be01283"
+   ],
+   "duration": 14.188,
+   "lines": [
+    {
+     "text": "Yes. The limit is measured against the pod's own quota, never against what anyone else on the node is doing.",
+     "start": 0.15,
+     "end": 7.485
+    },
+    {
+     "text": "An idle node changes nothing about a process that asks for more than its own window allows.",
+     "start": 7.905,
+     "end": 13.838
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "4a761fb1af9af211",
+   "takes": [
+    "f4be7b225c103d8364e0",
+    "bfbf435e792d23ee9298",
+    "f3d82852c0add03c84f3"
+   ],
+   "duration": 31.054,
+   "lines": [
+    {
+     "text": "Three separate checks watch the same container, and each one answers a different question on failure.",
+     "start": 0.15,
+     "end": 7.553
+    },
+    {
+     "text": "One decides whether to restart it. One decides whether to pull it out of service without touching it. One simply holds the other two back until the slow part finishes.",
+     "start": 7.973,
+     "end": 18.262
+    },
+    {
+     "text": "Skip that last one on a process with a genuinely slow start, and the restart check can trigger before the process ever finishes waking up, restarting something that was never actually stuck.",
+     "start": 18.982,
+     "end": 30.704
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "fa689f7e346e212a",
+   "takes": [
+    "2c6632baa0938b0fa9cb",
+    "2bacb7a088e1f578278d"
+   ],
+   "duration": 15.395,
+   "lines": [
+    {
+     "text": "A limit is a kernel file, not a runtime setting layered on top of it.",
+     "start": 0.15,
+     "end": 5.687
+    },
+    {
+     "text": "Reading it right, and reading the right probe for a slow start, is what the next topic's eviction order and scheduling priority both build on.",
+     "start": 6.107,
+     "end": 15.045
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
