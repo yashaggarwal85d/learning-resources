@@ -1,0 +1,347 @@
+{
+ "topic": "de.images-layers-local-environments",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7dc06c583b55d9c4",
+   "takes": [
+    "d6bdd62fa1ef55c5dc8e",
+    "e427a2ff1c1eeb6c549f",
+    "3e6e7e341957ad0423ba"
+   ],
+   "duration": 24.064,
+   "lines": [
+    {
+     "text": "A pipeline change can pass every gate your tests and your reviewers set, and it still has to run somewhere.",
+     "start": 0.15,
+     "end": 7.446
+    },
+    {
+     "text": "Here is where it runs: packaged as an image, a stack of layers, one on top of the last.",
+     "start": 7.866,
+     "end": 15.784
+    },
+    {
+     "text": "Change one line of application code, and watch how much of that stack has to be rebuilt and pushed again.",
+     "start": 16.604,
+     "end": 23.714
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2e3df48f0357af19",
+   "takes": [
+    "706893920cec2a0c5134",
+    "a037213fbf3feed202fe",
+    "58ccbdc875017309425b"
+   ],
+   "duration": 21.426,
+   "lines": [
+    {
+     "text": "Six layers. The change lands on the instruction that copies the application's source code, fourth up from the base.",
+     "start": 0.15,
+     "end": 7.067
+    },
+    {
+     "text": "Think about what a layer actually is. Is it a record of just that one instruction, or everything up to and including it?",
+     "start": 7.487,
+     "end": 16.359
+    },
+    {
+     "text": "So how many of these six layers does the rebuild actually touch?",
+     "start": 17.309,
+     "end": 21.076
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d5535c13c6ef7388",
+   "takes": [
+    "10c5f7d2cb29fd232e31",
+    "dd8a612bd1ba450a0446",
+    "d9eef589c21469d2b18a"
+   ],
+   "duration": 23.295,
+   "lines": [
+    {
+     "text": "That layer, and every layer stacked on top of it: three layers rebuild, three stay cached.",
+     "start": 0.15,
+     "end": 7.559
+    },
+    {
+     "text": "A layer is a snapshot of everything on disk up to that instruction, not a private diff of what the instruction itself changed.",
+     "start": 7.979,
+     "end": 16.816
+    },
+    {
+     "text": "So nothing below the change is touched, and nothing above it can survive untouched either.",
+     "start": 17.236,
+     "end": 22.945
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "862647f1382f13dc",
+   "takes": [
+    "893a4de42db950e492c9",
+    "05829e6223ac8b3475f1"
+   ],
+   "duration": 17.462,
+   "lines": [
+    {
+     "text": "Watch the wave play upward from the changed layer, never downward.",
+     "start": 0.15,
+     "end": 5.164
+    },
+    {
+     "text": "The build tool's own guidance says it plainly: once a layer changes, every layer that comes after it has to run again, even when it wouldn't build anything differently.",
+     "start": 5.584,
+     "end": 17.112
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f8ac8c487fbc596e",
+   "takes": [
+    "f8fb95f3778e4f094126",
+    "00519fddf3227d9ea44c",
+    "224e307855a559308b5a"
+   ],
+   "duration": 25.174,
+   "lines": [
+    {
+     "text": "So the practical rule is to order instructions by how often they change.",
+     "start": 0.15,
+     "end": 5.021
+    },
+    {
+     "text": "A naive build copies the dependency manifest and the source code together, so any source edit forces every dependency to reinstall.",
+     "start": 5.441,
+     "end": 14.847
+    },
+    {
+     "text": "Reorder it: copy the manifest first, install, and copy the source last. The same edit now rebuilds two layers instead of four.",
+     "start": 15.267,
+     "end": 24.824
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "d46785d542ca1cf6",
+   "takes": [
+    "20e2a0fe6a1c0554a1e2",
+    "41bf3874a0cc00dd295e",
+    "ed0ba2f6d2306487d10b"
+   ],
+   "duration": 23.2,
+   "lines": [
+    {
+     "text": "Now delete a file in a later instruction. Does the image get smaller?",
+     "start": 0.15,
+     "end": 4.978
+    },
+    {
+     "text": "It can't. The layers underneath are read only, so nothing can be removed from them.",
+     "start": 5.528,
+     "end": 11.324
+    },
+    {
+     "text": "What actually happens is a tiny marker file gets added on top, telling the runtime to hide that name. The bytes underneath never leave the image.",
+     "start": 11.744,
+     "end": 22.85
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "d1c5d6780fc2b720",
+   "takes": [
+    "8169a957019975c02764",
+    "9a2c97143d5ca6d60521",
+    "ca9e7a133c6ec96e59f4"
+   ],
+   "duration": 30.466,
+   "lines": [
+    {
+     "text": "A build stage can carry a whole compiler toolchain and its cache. None of that has to ship.",
+     "start": 0.15,
+     "end": 6.702
+    },
+    {
+     "text": "Copy only the finished program into a second, fresh, minimal base, and the build stage's layers fall away entirely.",
+     "start": 7.122,
+     "end": 15.891
+    },
+    {
+     "text": "The project that publishes these minimal bases states its smallest image at about two mebibytes, against a lightweight distribution's five and a full distribution's one hundred and twenty four.",
+     "start": 16.311,
+     "end": 30.116
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The project that publishes these minimal bases states its smallest image at about two mebibytes, against a lightweight distribution's five and a full distribution's one hundred and twenty four.",
+     "said": "mebibytes",
+     "heard": "maybe bytes"
+    }
+   ]
+  },
+  "07": {
+   "hash": "e64ee18778c4d2cd",
+   "takes": [
+    "c7f7a2cf86178e6bed8b",
+    "069a66170e158f0f9d97"
+   ],
+   "duration": 15.268,
+   "lines": [
+    {
+     "text": "A container's own writable layer dies the moment the container does.",
+     "start": 0.15,
+     "end": 4.216
+    },
+    {
+     "text": "A named volume or a bind mount lives on past it, and a shared network lets services find each other by name instead of a changing address.",
+     "start": 4.636,
+     "end": 14.918
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "f97d830ff689d108",
+   "takes": [
+    "435dba980b0b2e5c6aa9",
+    "c16a4074c0321a124480"
+   ],
+   "duration": 21.551,
+   "lines": [
+    {
+     "text": "Bring up a database, an object store and a message broker together, and one plain ordering rule only decides which starts first, not which is actually ready.",
+     "start": 0.15,
+     "end": 11.352
+    },
+    {
+     "text": "Pair that ordering with a condition that waits for each service's own health check, and the application never greets a database that hasn't finished starting up.",
+     "start": 11.772,
+     "end": 21.201
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.1,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "ce41ff5585f0f72b",
+   "takes": [
+    "9fa7ac4bc64bce90e226",
+    "31c2f92106949a084b8d",
+    "a0b4fa54f8b3574c284b"
+   ],
+   "duration": 21.965,
+   "lines": [
+    {
+     "text": "Last choice: environment variable, or a mounted file?",
+     "start": 0.15,
+     "end": 4.763
+    },
+    {
+     "text": "An environment variable is simple, but anyone who can inspect the running container can read it in plain text.",
+     "start": 5.313,
+     "end": 13.177
+    },
+    {
+     "text": "A mounted file keeps a secret out of that inspection surface, readable only from inside the running container itself.",
+     "start": 13.597,
+     "end": 21.615
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "a1ca052e3b2fb0cd",
+   "takes": [
+    "7ceb73b16c070d4f937c",
+    "aa6580a0a6273a1a0392"
+   ],
+   "duration": 24.405,
+   "lines": [
+    {
+     "text": "An image is a frozen filesystem. Running it is something else entirely: a process on a machine, kept inside a boundary the kernel enforces with a number written to one of its own files.",
+     "start": 0.15,
+     "end": 14.875
+    },
+    {
+     "text": "What that boundary does when the process asks for more than it was given is exactly where we go next.",
+     "start": 15.295,
+     "end": 24.055
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 133,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "An image is a frozen filesystem. Running it is something else entirely: a process on a machine, kept inside a boundary the kernel enforces with a number written to one of its own files.",
+     "said": "filesystem",
+     "heard": "file system"
+    }
+   ]
+  }
+ }
+}
