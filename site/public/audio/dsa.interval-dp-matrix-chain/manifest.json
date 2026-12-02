@@ -1,0 +1,424 @@
+{
+ "topic": "dsa.interval-dp-matrix-chain",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "835a855c2a2d0afc",
+   "takes": [
+    "ca03bc88c657f22c0bf5",
+    "e480707430081a2c113d",
+    "49ea4ebf347bf9ff1ab4",
+    "025c34c251ca8e3705e9",
+    "6ac9a5ef453c327d5dcf"
+   ],
+   "duration": 38.768,
+   "lines": [
+    {
+     "text": "Three matrices. Multiply them in a different order, and you get the same answer \u2014 matrix multiplication doesn't care which pair you combine first.",
+     "start": 0.15,
+     "end": 9.814
+    },
+    {
+     "text": "But the cost of getting there is a different story.",
+     "start": 10.234,
+     "end": 13.456
+    },
+    {
+     "text": "Combine the first two matrices first, then bring in the third, and it costs four thousand five hundred operations.",
+     "start": 13.876,
+     "end": 21.548
+    },
+    {
+     "text": "Combine the last two first instead, and the exact same final answer costs twenty-seven thousand.",
+     "start": 21.968,
+     "end": 29.148
+    },
+    {
+     "text": "Same product, six times the work. So which order is cheapest, and how do you find it without just trying every one?",
+     "start": 29.568,
+     "end": 38.418
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2ce478f567a14024",
+   "takes": [
+    "86c1fbbee48a0896b5b9",
+    "495f787656146cae7087"
+   ],
+   "duration": 8.676,
+   "lines": [
+    {
+     "text": "Four matrices this time. Somewhere between them is the cheapest place to make the first cut.",
+     "start": 0.15,
+     "end": 5.755
+    },
+    {
+     "text": "Where would you split this chain?",
+     "start": 6.175,
+     "end": 8.326
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.7,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "9d7658e6c0d79adc",
+   "takes": [
+    "a71b499a449239771117"
+   ],
+   "duration": 12.477,
+   "lines": [
+    {
+     "text": "Between the second and third matrix. Every split gives a valid product \u2014 that's just associativity \u2014 but only one of them is cheapest, and the table is about to show you which.",
+     "start": 0.15,
+     "end": 12.127
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3c850cc84a801acd",
+   "takes": [
+    "022d311513d8134cde8a",
+    "bc91fd6bbd5e5a0030e9",
+    "c73ef9e19f77e446c1cf",
+    "d39d7651803afdb14b55",
+    "b237b7d395cb2964fce4",
+    "6577f9ca39c6e1f107fe"
+   ],
+   "duration": 52.325,
+   "lines": [
+    {
+     "text": "Here's the table that answers it: one cell for every interval of the chain, not one cell per position.",
+     "start": 0.15,
+     "end": 7.738
+    },
+    {
+     "text": "Cell i, j holds the cheapest cost to multiply everything from matrix i through matrix j.",
+     "start": 8.158,
+     "end": 14.88
+    },
+    {
+     "text": "Fill the shortest intervals first \u2014 single matrices cost nothing \u2014 then pairs, then triples, then the whole chain.",
+     "start": 15.3,
+     "end": 24.145
+    },
+    {
+     "text": "By the time you reach a longer interval, every shorter piece it could split into is already sitting in the table, waiting.",
+     "start": 24.565,
+     "end": 32.434
+    },
+    {
+     "text": "Watch the final cell: it tries splitting after the first matrix, after the second, after the third, and keeps whichever is cheapest.",
+     "start": 32.854,
+     "end": 42.212
+    },
+    {
+     "text": "Splitting after the second matrix wins, at five thousand \u2014 beating both of the other two splits by a wide margin.",
+     "start": 42.632,
+     "end": 51.975
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Cell i, j holds the cheapest cost to multiply everything from matrix i through matrix j.",
+     "said": "i j",
+     "heard": "ij"
+    }
+   ]
+  },
+  "04": {
+   "hash": "192cc8293e186287",
+   "takes": [
+    "35f14deacbe7712b47c8",
+    "5588bc3087aa4f180f11",
+    "45a93a69c14bd600a129",
+    "cc1c127165655b8047e6"
+   ],
+   "duration": 37.258,
+   "lines": [
+    {
+     "text": "The table only gives you a number. To get the actual parenthesization back, you need one more piece: which split won, at every cell.",
+     "start": 0.15,
+     "end": 11.1
+    },
+    {
+     "text": "Start at the whole chain, read off its winning split, and you get two smaller chains.",
+     "start": 11.52,
+     "end": 17.335
+    },
+    {
+     "text": "Read off each of those smaller chains' own winning splits, and keep going until every piece is a single matrix.",
+     "start": 17.755,
+     "end": 26.744
+    },
+    {
+     "text": "That's the same reconstruction idea from two topics ago \u2014 a recorded choice, walked backward \u2014 just walked over a tree shape instead of a straight line.",
+     "start": 27.164,
+     "end": 36.908
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The table only gives you a number. To get the actual parenthesization back, you need one more piece: which split won, at every cell.",
+     "said": "parenthesization",
+     "heard": "parenthesis ation"
+    },
+    {
+     "line": "The table only gives you a number. To get the actual parenthesization back, you need one more piece: which split won, at every cell.",
+     "said": "won",
+     "heard": "one"
+    }
+   ]
+  },
+  "05": {
+   "hash": "45aee07cdf0fbbae",
+   "takes": [
+    "97f31d723954f01b08f2",
+    "c24d8a8591105d89ecc3",
+    "b7761975db1ba1d6455a",
+    "2f98e25c575f0a5ac283",
+    "c942ab2ec3e40b7a298c"
+   ],
+   "duration": 38.366,
+   "lines": [
+    {
+     "text": "Now watch the same exact table shape solve a completely different-looking problem.",
+     "start": 0.15,
+     "end": 5.826
+    },
+    {
+     "text": "Four keys, each with its own search frequency. Build a search tree that makes the expensive-to-reach keys cheap to reach.",
+     "start": 6.246,
+     "end": 15.286
+    },
+    {
+     "text": "The cell for an interval of keys still asks the same kind of question \u2014 just not where to split a chain, but which key to make the root.",
+     "start": 15.706,
+     "end": 25.516
+    },
+    {
+     "text": "And instead of a multiplication count, what two halves add up to is total access weight.",
+     "start": 25.936,
+     "end": 32.112
+    },
+    {
+     "text": "Same evaluation order, same shape, a different meaning riding on top of it.",
+     "start": 32.532,
+     "end": 38.016
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "d6efbbaeb243aa1c",
+   "takes": [
+    "b80b447bd0aec3656cb5",
+    "7d757951532084ae10af"
+   ],
+   "duration": 9.512,
+   "lines": [
+    {
+     "text": "Four keys. One of them has to be the root of the whole tree.",
+     "start": 0.15,
+     "end": 4.752
+    },
+    {
+     "text": "Which one minimizes the expected cost of searching?",
+     "start": 5.172,
+     "end": 9.162
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "117e2bc3fc7df617",
+   "takes": [
+    "5fd30f0b3485868388a5",
+    "0e679fc6866535f7336a"
+   ],
+   "duration": 20.696,
+   "lines": [
+    {
+     "text": "The third key, the one accessed most often. On this particular set of frequencies the heaviest key wins the root \u2014 but that's a fact about this table, not a rule you can always apply.",
+     "start": 0.15,
+     "end": 12.41
+    },
+    {
+     "text": "A lighter key with heavy neighbors on both sides can win the root somewhere else. The table decides, not a shortcut.",
+     "start": 12.83,
+     "end": 20.346
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 159,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A lighter key with heavy neighbors on both sides can win the root somewhere else. The table decides, not a shortcut.",
+     "said": "root",
+     "heard": "route"
+    }
+   ]
+  },
+  "07": {
+   "hash": "d7e9cb412b0bbd1a",
+   "takes": [
+    "430bd9ed0f62858fd641",
+    "ae14d44df5a57be4f0cf",
+    "3663f1406950fee51865",
+    "a3cebc01cad66059d9a9"
+   ],
+   "duration": 28.233,
+   "lines": [
+    {
+     "text": "Before the speed-up, be honest about what this table already costs.",
+     "start": 0.15,
+     "end": 5.041
+    },
+    {
+     "text": "There are roughly n squared intervals to fill.",
+     "start": 5.461,
+     "end": 9.354
+    },
+    {
+     "text": "Each one scans up to n candidate splits or roots before it can settle on the best one.",
+     "start": 9.774,
+     "end": 15.77
+    },
+    {
+     "text": "n squared cells, times n work apiece, is n cubed overall \u2014 already a huge improvement over trying every parenthesization, but not the end of the story.",
+     "start": 16.19,
+     "end": 27.883
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "efdd1e50f5042d27",
+   "takes": [
+    "83e5c50d22f681e8247e",
+    "064a58e338a3d52bd0d0",
+    "a97a6d1a772b93502d7e",
+    "040bfba7b55f5f69c97e",
+    "c25bf9fb495a4cdd16ca",
+    "d4dc7bcc5a9dabcf98b0"
+   ],
+   "duration": 53.877,
+   "lines": [
+    {
+     "text": "Here's the fact Knuth proved: the winning split point can only move one way as the interval's two ends move.",
+     "start": 0.15,
+     "end": 7.72
+    },
+    {
+     "text": "The winning split for a slightly shorter interval on the left is never past the winning split for the whole interval, which is never past the winning split for a slightly longer interval on the right.",
+     "start": 8.14,
+     "end": 20.132
+    },
+    {
+     "text": "So instead of scanning the whole row of candidates, scan only the narrow window between those two already-known splits.",
+     "start": 20.552,
+     "end": 29.065
+    },
+    {
+     "text": "Watch the counters: on a chain of sixty elements, the full scan checks almost thirty-six thousand split points.",
+     "start": 29.485,
+     "end": 38.713
+    },
+    {
+     "text": "The narrowed scan checks about three thousand six hundred \u2014 a tenth of the work, landing on exactly the same table.",
+     "start": 39.133,
+     "end": 46.794
+    },
+    {
+     "text": "That's the saving named for it: Knuth's optimization, n cubed brought down to n squared.",
+     "start": 47.214,
+     "end": 53.527
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "ada3ae5168d96148",
+   "takes": [
+    "6cecc8cf059fe106c2e4",
+    "9636958ec7e5a5ac10ba",
+    "35678c657d87db0afdf2"
+   ],
+   "duration": 34.197,
+   "lines": [
+    {
+     "text": "One table, filled the same way every time, carried two different problems: matrix-chain order and optimal search trees.",
+     "start": 0.15,
+     "end": 9.407
+    },
+    {
+     "text": "And one proven property about how the winning choice moves turned a cubic cost quadratic.",
+     "start": 9.827,
+     "end": 15.037
+    },
+    {
+     "text": "Next time, the table itself stops being an option. Place eight queens, or fill in a Sudoku grid, and no two partial boards look alike \u2014 there's nothing worth remembering, only choices worth trying, and pruning, as little as you can get away with.",
+     "start": 15.457,
+     "end": 33.847
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
