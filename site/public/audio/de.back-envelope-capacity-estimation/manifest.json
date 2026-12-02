@@ -1,0 +1,361 @@
+{
+ "topic": "de.back-envelope-capacity-estimation",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "11f877c5748abfa1",
+   "takes": [
+    "951606b5333dbf4ac82b",
+    "9cd2297245072b662845",
+    "f0414c1a45ededcacf98"
+   ],
+   "duration": 24.929,
+   "lines": [
+    {
+     "text": "The shop gets told one sentence: about two million orders a day, with some clicks.",
+     "start": 0.15,
+     "end": 6.535
+    },
+    {
+     "text": "One engineer hears a mean rate a laptop could handle. Another hears clicks, a busy peak, and replication, and reaches for a real cluster.",
+     "start": 6.955,
+     "end": 18.046
+    },
+    {
+     "text": "Same sentence, two completely different machines. Which reading is actually right?",
+     "start": 18.466,
+     "end": 24.579
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7096aea8454a5851",
+   "takes": [
+    "4d13e9b7cbbe7fc531a7",
+    "3e6bc5e1dc4b88d5073b",
+    "a2c4b85c934179e4c34e"
+   ],
+   "duration": 18.94,
+   "lines": [
+    {
+     "text": "Worth reasoning through before the reveal settles it.",
+     "start": 0.15,
+     "end": 3.184
+    },
+    {
+     "text": "The laptop estimate did divide correctly by the number of seconds in a day. That part isn't the problem.",
+     "start": 3.604,
+     "end": 9.996
+    },
+    {
+     "text": "Something else is still missing from it, and it's big enough to move the final answer by more than a factor of ten. What is it?",
+     "start": 10.416,
+     "end": 18.59
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "13d94dca69b413fa",
+   "takes": [
+    "b09dcdf4378984eb0595",
+    "306e616fbabbb3efa567",
+    "25f0ae1057430e4cd2bd"
+   ],
+   "duration": 27.29,
+   "lines": [
+    {
+     "text": "Not a mistake in the division. A gap in what got multiplied in at all.",
+     "start": 0.15,
+     "end": 4.986
+    },
+    {
+     "text": "Orders aren't the only thing happening \u2014 each one carries its own clicks. On top of that sits a real peak, well above the daily average, and a replication factor that multiplies storage and network load together.",
+     "start": 5.406,
+     "end": 19.367
+    },
+    {
+     "text": "None of those are rounding errors. Each is its own real multiplication the first estimate simply never performed.",
+     "start": 19.788,
+     "end": 26.94
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "682a850d63d80582",
+   "takes": [
+    "5441045f565dcb45786f",
+    "1f83c3637ff5e465ca47",
+    "982ed95da3e92eb579f4"
+   ],
+   "duration": 29.835,
+   "lines": [
+    {
+     "text": "Here's the full chain, built one multiplication at a time rather than guessed at once.",
+     "start": 0.15,
+     "end": 5.615
+    },
+    {
+     "text": "Orders a day. Times how many events each order actually carries. Divide by seconds in a day for the mean rate.",
+     "start": 6.035,
+     "end": 15.627
+    },
+    {
+     "text": "Multiply by the peak ratio for the design rate. Multiply by the size of one event for a daily byte count. Multiply by retention and replication for the storage that actually has to be bought.",
+     "start": 16.047,
+     "end": 29.485
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "57e5c289661c625c",
+   "takes": [
+    "da914cecac49133a8343",
+    "0611c94f76abee95b725"
+   ],
+   "duration": 18.593,
+   "lines": [
+    {
+     "text": "Run that identical chain twice: once at the mean rate, once at the design rate.",
+     "start": 0.15,
+     "end": 6.004
+    },
+    {
+     "text": "The gap between the two isn't an academic footnote. It's the literal difference between a system that survives an ordinary busy afternoon and one that quietly falls over.",
+     "start": 6.424,
+     "end": 18.243
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "b85cbc8ff028f2a8",
+   "takes": [
+    "9f26dc947c88a64cc953",
+    "93f8b208478c0ca30d85"
+   ],
+   "duration": 27.402,
+   "lines": [
+    {
+     "text": "One more quantity worth naming precisely: how much work is in flight at any single instant.",
+     "start": 0.15,
+     "end": 7.743
+    },
+    {
+     "text": "Take the design rate, multiply it by how long one event actually spends being processed, and what comes out is a real count \u2014 not an abstraction. It's buffer memory. It's open connections. It's live consumer slots, all at once.",
+     "start": 8.163,
+     "end": 27.052
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.6,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "7f268bf54cad3919",
+   "takes": [
+    "608887a1f05da52ebc16",
+    "d20ce4b52600602892c9"
+   ],
+   "duration": 16.922,
+   "lines": [
+    {
+     "text": "Take that in-flight count and divide it by what a single consumer, or a single pooled connection, can actually hold.",
+     "start": 0.15,
+     "end": 7.87
+    },
+    {
+     "text": "What comes out the other side is the real number to go provision \u2014 not a round number chosen because it felt safe.",
+     "start": 8.29,
+     "end": 16.572
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "d61506c3ce7131ae",
+   "takes": [
+    "085bc9d94d00328631fe",
+    "5f21fff8c6941f58a843"
+   ],
+   "duration": 28.902,
+   "lines": [
+    {
+     "text": "Three numbers worth carrying around, each one dated and each one tagged with exactly what it is not.",
+     "start": 0.15,
+     "end": 7.179
+    },
+    {
+     "text": "A single-producer Kafka benchmark from a decade ago, on specific, now-old hardware. Today's object-store request floor, per prefix. And a warehouse scan rate, measured directly, right here, on this very machine, rather than borrowed from anyone else's claim.",
+     "start": 7.599,
+     "end": 28.552
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "87873a4ba48b1372",
+   "takes": [
+    "c8ff1277072f0aa46115",
+    "1949c47b861c1472a6d9",
+    "338017cf4120cc5cbe93"
+   ],
+   "duration": 21.336,
+   "lines": [
+    {
+     "text": "Here's that same benchmark number used two different ways.",
+     "start": 0.15,
+     "end": 3.746
+    },
+    {
+     "text": "Claiming a brand-new cluster will hit that decade-old number is a claim this evidence has no right to make.",
+     "start": 4.166,
+     "end": 11.015
+    },
+    {
+     "text": "Saying one partition alone won't bottleneck a design rate that sits far below it is the actual, narrow claim that same number genuinely supports.",
+     "start": 11.435,
+     "end": 20.986
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "e258fdd02aa2ab1d",
+   "takes": [
+    "3fbe26dd0b8ef23d3f56",
+    "31e50fd313806f810ba3",
+    "25bc5cb4b605c77cc8d7"
+   ],
+   "duration": 29.043,
+   "lines": [
+    {
+     "text": "One chain carries orders all the way to storage, a single row at a time.",
+     "start": 0.15,
+     "end": 6.132
+    },
+    {
+     "text": "The peak ratio decides what actually gets provisioned, not just what's expected on an average day.",
+     "start": 6.552,
+     "end": 13.181
+    },
+    {
+     "text": "One old, well-proven formula tells you how many consumers, pools or queue slots to actually buy. And three dated numbers, each one honestly labeled, round out the rest.",
+     "start": 13.601,
+     "end": 28.693
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "4bf77f90a74c57ac",
+   "takes": [
+    "6d4a694c7e73f52c4a68",
+    "98f487820cdb27c4f5d1"
+   ],
+   "duration": 18.402,
+   "lines": [
+    {
+     "text": "One more, to use this for real: a second business has roughly the same order volume, but every order now needs three separate approval calls before it ships.",
+     "start": 0.15,
+     "end": 11.345
+    },
+    {
+     "text": "Does that change require inventing a new kind of arithmetic, or does it fit inside the chain already built?",
+     "start": 11.765,
+     "end": 18.052
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "5723089114271750",
+   "takes": [
+    "c74c377c25e884e05a0c",
+    "53a2839f3b5f1988d3c3",
+    "34ad616722e0bb4e3bf3"
+   ],
+   "duration": 26.531,
+   "lines": [
+    {
+     "text": "It fits the existing chain exactly.",
+     "start": 0.15,
+     "end": 2.811
+    },
+    {
+     "text": "Three approval calls per order are simply three more events per order \u2014 precisely the multiplier this chain already has a slot for.",
+     "start": 3.231,
+     "end": 12.721
+    },
+    {
+     "text": "Nothing about calling something an approval instead of a click changes which arithmetic applies; the chain never cared what an event represented, only how many there are and how large each one is.",
+     "start": 13.141,
+     "end": 26.181
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.6,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
