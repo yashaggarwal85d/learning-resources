@@ -1,0 +1,391 @@
+{
+ "topic": "dsa.max-flow-min-cut",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "064a478b56581df5",
+   "takes": [
+    "74f1ba0e3a285a8542fd",
+    "f4886f680dbe9eb2bd29"
+   ],
+   "duration": 24.311,
+   "lines": [
+    {
+     "text": "Six depots, pipes between them, and a dispatcher who keeps sending shipments down whichever route still has room.",
+     "start": 0.15,
+     "end": 8.216
+    },
+    {
+     "text": "That dispatcher stops at seven units and reports no more routes left. Two more units could still go through, but only by taking back some of what already shipped. What kind of algorithm can undo its own earlier work?",
+     "start": 8.636,
+     "end": 23.961
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "eea7217ec020683c",
+   "takes": [
+    "eceb09395bd04bd27991",
+    "5b80ee30406752348940"
+   ],
+   "duration": 23.101,
+   "lines": [
+    {
+     "text": "Formally, a flow network is a directed graph with one source, one sink, and a capacity sitting on every edge.",
+     "start": 0.15,
+     "end": 8.225
+    },
+    {
+     "text": "At every other vertex, conservation holds: whatever comes in must go back out. This chapter's own six-vertex graph becomes six directed pipes, read exactly that way.",
+     "start": 8.645,
+     "end": 22.751
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "47412463b06ad9bd",
+   "takes": [
+    "a49fad83ec38547d976c",
+    "5c5dd946ace3ed2c9234"
+   ],
+   "duration": 14.936,
+   "lines": [
+    {
+     "text": "Before naming what actually fixes the stuck dispatcher, answer this one directly.",
+     "start": 0.15,
+     "end": 6.186
+    },
+    {
+     "text": "Could some other forward-only route ever beat that stuck count of seven, without undoing anything already sent?",
+     "start": 6.906,
+     "end": 14.586
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.6,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "b5f367242416ac11",
+   "takes": [
+    "de76ca57f325c648af44"
+   ],
+   "duration": 13.449,
+   "lines": [
+    {
+     "text": "No. Every forward-only route the dispatcher could ever try is already covered by the stuck run. Beating it needs a route that crosses one pipe backward, undoing flow already sent through it.",
+     "start": 0.15,
+     "end": 13.099
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "6a17a35f569b3a74",
+   "takes": [
+    "0708156be6a098999fa5",
+    "d32e0952d6f21ac72ee2"
+   ],
+   "duration": 18.53,
+   "lines": [
+    {
+     "text": "Here is that stuck run, four routes taken one after another.",
+     "start": 0.15,
+     "end": 4.805
+    },
+    {
+     "text": "Two units down the first, one down the second, one down the third, three down the fourth. Seven units total, and every route still open now runs into a pipe that is already completely full.",
+     "start": 5.225,
+     "end": 18.18
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.2,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "18c51a48694f20e3",
+   "takes": [
+    "ba4610633042508a8eb0",
+    "70e2e379ef722ad24bc0"
+   ],
+   "duration": 22.858,
+   "lines": [
+    {
+     "text": "Every pipe already carrying flow keeps a second number hiding beside its forward one.",
+     "start": 0.15,
+     "end": 6.778
+    },
+    {
+     "text": "That second number says how much of its own flow could still be undone. Underneath this stuck network, three separate pipes each hide a backward number greater than nothing at all.",
+     "start": 7.198,
+     "end": 22.508
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 118,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "c53a925396716e44",
+   "takes": [
+    "946f6ed0fedf88826fd4",
+    "1b5c45ef8c5a98d34d4c"
+   ],
+   "duration": 19.362,
+   "lines": [
+    {
+     "text": "One route through that undo-aware graph crosses a single pipe backward, pulling back exactly what was pushed through it earlier.",
+     "start": 0.15,
+     "end": 8.258
+    },
+    {
+     "text": "From there it keeps going forward the rest of the way to the sink. Pushing as much as that route allows lands on the true maximum: nine units in total.",
+     "start": 8.678,
+     "end": 19.012
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "7f1fcee7b1542e29",
+   "takes": [
+    "575de3d8ec275103e3d4",
+    "c384ad66c36287746e76"
+   ],
+   "duration": 24.27,
+   "lines": [
+    {
+     "text": "Stated as a loop, the whole algorithm is short: find any route with room left in either direction, push as much as it allows, repeat until none remains.",
+     "start": 0.15,
+     "end": 11.414
+    },
+    {
+     "text": "A completely different order of five routes reaches that identical maximum directly, and its own final route crosses that same pipe backward one more time.",
+     "start": 11.834,
+     "end": 23.92
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "2f72277f4bd307bf",
+   "takes": [
+    "82f05129005e21cb077b",
+    "22108f2d7ec43ca70835"
+   ],
+   "duration": 23.616,
+   "lines": [
+    {
+     "text": "Once no route remains, look at exactly which depots are still reachable from the source.",
+     "start": 0.15,
+     "end": 5.977
+    },
+    {
+     "text": "Those depots form one side of a split. Every pipe leaving that side is completely full, and every pipe crossing back into it carries nothing at all. The flow's own total matches that split's own capacity exactly.",
+     "start": 6.397,
+     "end": 23.266
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "8e7767bbf23cf502",
+   "takes": [
+    "ef68e73ad8b43c219af4",
+    "738f64c3bfc6f2b32da0"
+   ],
+   "duration": 21.843,
+   "lines": [
+    {
+     "text": "That match is not a coincidence of this one network; it holds everywhere.",
+     "start": 0.15,
+     "end": 4.795
+    },
+    {
+     "text": "The value of a maximum flow always equals the capacity of a minimum cut. Checked here, both numbers lock onto nine. Checked on a second, entirely separate network, both numbers lock onto twenty-three instead.",
+     "start": 5.215,
+     "end": 21.493
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "6b5db2c5f9d99056",
+   "takes": [
+    "ad2369837b86ecf31b8b",
+    "7ce32e81c546fb8d936a"
+   ],
+   "duration": 23.803,
+   "lines": [
+    {
+     "text": "One more consequence falls out for free when every capacity happens to be a whole number.",
+     "start": 0.15,
+     "end": 5.753
+    },
+    {
+     "text": "Every single push the algorithm makes is then a whole number too, so the final flow ends up whole-number everywhere. Give every pipe a capacity of exactly one, and the resulting flow on each pipe turns out to be nothing or one.",
+     "start": 6.173,
+     "end": 23.453
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "7056096685dd4b19",
+   "takes": [
+    "cb1aae38bb73cbc70e5a",
+    "b5ae356c95434ce39a84"
+   ],
+   "duration": 13.808,
+   "lines": [
+    {
+     "text": "One more question before naming how slow this loop can actually get.",
+     "start": 0.15,
+     "end": 4.631
+    },
+    {
+     "text": "Could a maximum flow ever need a closed loop of its own flow just to reach its largest possible value?",
+     "start": 5.351,
+     "end": 13.458
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11a": {
+   "hash": "062ab7db0082b110",
+   "takes": [
+    "454dd40d9ee9fffdeac3"
+   ],
+   "duration": 16.401,
+   "lines": [
+    {
+     "text": "No. Removing a closed loop of flow changes no depot's own balance of in against out, and it never changes the total value either, so a maximum flow with no such loop always exists.",
+     "start": 0.15,
+     "end": 16.051
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "ccce0bbe95196fa1",
+   "takes": [
+    "269896c515453732a313",
+    "c1558b4d50b784324e87"
+   ],
+   "duration": 35.226,
+   "lines": [
+    {
+     "text": "For whole-number capacities, the running time scales with the pipe count times the flow's own final value, and that bound can be exponential in how the input is written down.",
+     "start": 0.15,
+     "end": 11.662
+    },
+    {
+     "text": "One particular four-depot network forces a careless choice of route into millions of one-unit pushes, where choosing routes by breadth-first search instead finishes in just two. Fractional capacities still terminate; capacities that are irrational, named only here, can loop forever.",
+     "start": 12.082,
+     "end": 34.876
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "d22c87ff5ca9d7bf",
+   "takes": [
+    "43a2bb8fefc1a987ff92",
+    "5289124e608d264866f3"
+   ],
+   "duration": 22.661,
+   "lines": [
+    {
+     "text": "Watch what carries over to the very next problem: an edge either gets used or it does not, with nothing in between.",
+     "start": 0.15,
+     "end": 8.779
+    },
+    {
+     "text": "That whole-number guarantee is exactly the missing piece a pairing problem needs, because a pair is either chosen or it is not. Bipartite matching and Hopcroft-Karp, next.",
+     "start": 9.199,
+     "end": 22.311
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That whole-number guarantee is exactly the missing piece a pairing problem needs, because a pair is either chosen or it is not. Bipartite matching and Hopcroft-Karp, next.",
+     "said": "karp",
+     "heard": "carp"
+    }
+   ]
+  }
+ }
+}
