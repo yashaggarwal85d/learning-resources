@@ -1,0 +1,255 @@
+{
+ "topic": "dsa.xor-tricks-gray-codes",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b6f6c5d2e5478fc4",
+   "takes": [
+    "1fa4202089da2832bfcf",
+    "f032a3501dc2e86044a8"
+   ],
+   "duration": 14.752,
+   "lines": [
+    {
+     "text": "Most of these values have a partner somewhere in the row. One doesn't.",
+     "start": 0.15,
+     "end": 4.782
+    },
+    {
+     "text": "Fold the whole row together with XOR, one value at a time, and see what's left once every partner has cancelled out.",
+     "start": 5.202,
+     "end": 14.402
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "c2b636d3dc6120b5",
+   "takes": [
+    "72242bc437382f219d8c",
+    "924f8dd246d1b77a1733"
+   ],
+   "duration": 19.794,
+   "lines": [
+    {
+     "text": "Before the fold finishes, ask yourself what has to be true about an operation for this to work no matter what order the values arrive in.",
+     "start": 0.15,
+     "end": 9.609
+    },
+    {
+     "text": "Addition also touches every value. So do the other two bitwise operators you already know. Only one of the four actually erases a repeated value.",
+     "start": 10.029,
+     "end": 19.444
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "03c87f9b96dbb217",
+   "takes": [
+    "5706ca8a2d18b2debf79"
+   ],
+   "duration": 14.398,
+   "lines": [
+    {
+     "text": "XOR is the one operation where a value combined with itself vanishes to zero. Addition doubles a repeat instead of cancelling it, and AND or OR just hand a repeated value back unchanged.",
+     "start": 0.15,
+     "end": 14.048
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.6,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "79381b0cf9a01006",
+   "takes": [
+    "535a2a3de6736712b355",
+    "f148327cb997e279c718"
+   ],
+   "duration": 24.973,
+   "lines": [
+    {
+     "text": "Here's why order never matters. Two facts do all the work: a value XORed with itself is zero, and a value XORed with zero is itself.",
+     "start": 0.15,
+     "end": 11.263
+    },
+    {
+     "text": "Because XOR doesn't care which pair you combine first or in what order, every matched pair finds each other eventually and cancels \u2014 however the list happens to be shuffled.",
+     "start": 11.683,
+     "end": 24.623
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "4a726b553932d21c",
+   "takes": [
+    "1152591cc88c1376180c",
+    "6569e6d3ccebdeded2ae"
+   ],
+   "duration": 15.713,
+   "lines": [
+    {
+     "text": "Three lines, two variables, no third place to park a value in between.",
+     "start": 0.15,
+     "end": 4.781
+    },
+    {
+     "text": "Each line XORs one variable against the other and stores the result right back where it was. Run all three, and the values have traded places.",
+     "start": 5.201,
+     "end": 15.363
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "c3cc25337fcb3e23",
+   "takes": [
+    "23c8a9b7d9073a8732b5",
+    "58b4953d8ea4ae089a71"
+   ],
+   "duration": 12.777,
+   "lines": [
+    {
+     "text": "Same three lines. But this time x and y aren't two variables \u2014 they're two names for the exact same memory.",
+     "start": 0.15,
+     "end": 8.465
+    },
+    {
+     "text": "So exactly what comes out the other side of all that?",
+     "start": 8.885,
+     "end": 12.427
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "e23026e1afb761b1",
+   "takes": [
+    "f21b587457c1a112d8c1"
+   ],
+   "duration": 11.025,
+   "lines": [
+    {
+     "text": "The first line computes that single cell XORed with itself, which is zero \u2014 and overwrites the only copy of the value with it, before the next two lines even run.",
+     "start": 0.15,
+     "end": 10.675
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.5,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "8ca2d9cd4a3e6d00",
+   "takes": [
+    "f8ab828cd535911542ab",
+    "79a847eab2fa8cc01824"
+   ],
+   "duration": 15.312,
+   "lines": [
+    {
+     "text": "Watch the damage happen. The very first XOR already replaces the value with zero.",
+     "start": 0.15,
+     "end": 5.915
+    },
+    {
+     "text": "Everything after that is just zero XORed with itself, twice. There was never a second chance to recover what was there.",
+     "start": 6.335,
+     "end": 14.962
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "8db8e034672c929d",
+   "takes": [
+    "cd855b02f85428ff127e",
+    "40bb82496ca67d39d140"
+   ],
+   "duration": 24.062,
+   "lines": [
+    {
+     "text": "A completely different use for the same idea: building a sequence where every step changes exactly one bit.",
+     "start": 0.15,
+     "end": 8.289
+    },
+    {
+     "text": "Take a shorter list, mirror it, and prefix the original half with zero, the mirrored half with one. That's the whole construction \u2014 and one shift-and-XOR computes it directly, no mirroring required.",
+     "start": 8.709,
+     "end": 23.712
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.5,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "8701e91850fef0fe",
+   "takes": [
+    "71b9f284654b0d19dc16",
+    "3f9add6df595df6b3aef"
+   ],
+   "duration": 20.786,
+   "lines": [
+    {
+     "text": "One fact about XOR, pointed in three directions. Cancel a pair, no matter the order. Trade two values \u2014 unless they're the same cell. Step through every possible pattern one bit at a time.",
+     "start": 0.15,
+     "end": 13.49
+    },
+    {
+     "text": "Next, a question that isn't about which bit changed, but about how many bits are set in the first place.",
+     "start": 13.91,
+     "end": 20.436
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
