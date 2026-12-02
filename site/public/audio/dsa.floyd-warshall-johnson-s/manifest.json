@@ -1,0 +1,289 @@
+{
+ "topic": "dsa.floyd-warshall-johnson-s",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f4f59c9779625b30",
+   "takes": [
+    "33c1755634fa506751b8",
+    "4b0127e8a892b513520c",
+    "21bddc45e248c43c35de"
+   ],
+   "duration": 23.849,
+   "lines": [
+    {
+     "text": "Picture a few hundred cities, and every single pair of them wants its fastest route, all at once.",
+     "start": 0.15,
+     "end": 7.007
+    },
+    {
+     "text": "One way: a single dynamic program that checks every possible waypoint, for every pair, together.",
+     "start": 7.427,
+     "end": 15.822
+    },
+    {
+     "text": "Another way: the single-source algorithm, already built, run once from every city in turn.",
+     "start": 16.242,
+     "end": 23.499
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "a137b4d1df82f67d",
+   "takes": [
+    "a5841e0809c97d37cc7f",
+    "41ddb8b3a22e8da85aef",
+    "a968d59e40da95d38cad"
+   ],
+   "duration": 19.354,
+   "lines": [
+    {
+     "text": "One of these approaches has a fixed cost \u2014 it never cares how many roads actually exist, only how many cities.",
+     "start": 0.15,
+     "end": 7.572
+    },
+    {
+     "text": "The other's cost grows with the number of roads.",
+     "start": 7.992,
+     "end": 11.205
+    },
+    {
+     "text": "On a huge map with comparatively few roads between cities, which one does less total work?",
+     "start": 11.925,
+     "end": 19.004
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "9fecd25fc94a3adf",
+   "takes": [
+    "f4a04492bccff51e9130",
+    "72fc438dc0210f826e95"
+   ],
+   "duration": 20.537,
+   "lines": [
+    {
+     "text": "The one whose total cost is tied directly to the roads, not the cities.",
+     "start": 0.15,
+     "end": 4.92
+    },
+    {
+     "text": "The fixed-cost approach does the identical amount of work no matter how sparse the map is. The other one's cost shrinks right along with the road count \u2014 so on a sparse map, it comes out ahead.",
+     "start": 5.34,
+     "end": 20.187
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "d5cc54889aee578e",
+   "takes": [
+    "00928014f4806bce5490",
+    "b64d347ca0dbf2fbf368",
+    "bb81bee4b42091ad3227"
+   ],
+   "duration": 23.588,
+   "lines": [
+    {
+     "text": "Here's the dynamic program's own mechanism. It fills a whole table of distances, one allowed waypoint at a time.",
+     "start": 0.15,
+     "end": 8.07
+    },
+    {
+     "text": "For every single pair of cities, it asks one question: does routing through this new waypoint beat the best route found so far?",
+     "start": 8.49,
+     "end": 17.125
+    },
+    {
+     "text": "Repeat that question for every waypoint, and the whole table ends up correct.",
+     "start": 17.675,
+     "end": 23.238
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "7c10c6b5b4dad2b3",
+   "takes": [
+    "3d75f041685e7cdb5403",
+    "241cb8a72772451ecc32",
+    "1ae000c7cf8e8e5c5f28"
+   ],
+   "duration": 24.068,
+   "lines": [
+    {
+     "text": "A distance alone can't tell you which road actually got taken \u2014 two completely different routes can add up to the exact same number.",
+     "start": 0.15,
+     "end": 8.384
+    },
+    {
+     "text": "So keep a second table alongside the first. Each cell remembers one thing: the city visited right before the destination.",
+     "start": 8.804,
+     "end": 17.199
+    },
+    {
+     "text": "Follow that, one step backward at a time, and the actual route falls right out.",
+     "start": 17.619,
+     "end": 23.718
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Follow that, one step backward at a time, and the actual route falls right out.",
+     "said": "route",
+     "heard": "rote"
+    }
+   ]
+  },
+  "05": {
+   "hash": "d5842bb917c8b31e",
+   "takes": [
+    "9fb6a762ab76fa192c18",
+    "e580b04b20e392db841e",
+    "28d513ad4b7a98451c54"
+   ],
+   "duration": 19.473,
+   "lines": [
+    {
+     "text": "Take that identical table-filling idea, and strip out the numbers entirely.",
+     "start": 0.15,
+     "end": 5.219
+    },
+    {
+     "text": "Instead of adding distances, just ask whether both halves of a route are already reachable.",
+     "start": 5.639,
+     "end": 10.737
+    },
+    {
+     "text": "Same waypoints, same order, same rule for updating a cell \u2014 now it answers which city can reach which.",
+     "start": 11.157,
+     "end": 19.123
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "bc911d7bfc870317",
+   "takes": [
+    "a19b252a6ae1b4b4208a",
+    "be59677723dbbd980129",
+    "2c974be7547d71daddf5"
+   ],
+   "duration": 20.34,
+   "lines": [
+    {
+     "text": "Add one new city to the map, connected to every other city by a free road.",
+     "start": 0.15,
+     "end": 5.938
+    },
+    {
+     "text": "Run the slower, more general algorithm once from that new city, and use what it finds to adjust every single road's own length.",
+     "start": 6.358,
+     "end": 14.679
+    },
+    {
+     "text": "Could that adjustment ever flip which route between two cities is the cheapest one?",
+     "start": 15.399,
+     "end": 19.99
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "ac98f45849c61ca8",
+   "takes": [
+    "fce8d102a98c0130173e",
+    "850be431d105c9edbbe9"
+   ],
+   "duration": 21.212,
+   "lines": [
+    {
+     "text": "No. Every route between the same two cities shifts by the identical amount.",
+     "start": 0.15,
+     "end": 6.15
+    },
+    {
+     "text": "Whichever route you take between two fixed cities, the adjustment adds up to the exact same total. Shifting every option in a comparison by the same amount can never change which one was smallest to begin with.",
+     "start": 6.57,
+     "end": 20.862
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "1d44955698f7d9cb",
+   "takes": [
+    "f6cc341e3c2d73d7c636",
+    "1662986e900a31401fb2",
+    "2cf05fd12edd5733de90"
+   ],
+   "duration": 25.153,
+   "lines": [
+    {
+     "text": "Every algorithm in this chapter, so far, has answered a question about two cities, or one city against all the rest.",
+     "start": 0.15,
+     "end": 8.957
+    },
+    {
+     "text": "Neither of today's two answers needed a new trick underneath \u2014 just a new way of putting the old ones together.",
+     "start": 9.377,
+     "end": 16.56
+    },
+    {
+     "text": "The next kind of map has no loops in it at all, and that changes everything about how cheap the answer gets.",
+     "start": 16.98,
+     "end": 24.803
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
