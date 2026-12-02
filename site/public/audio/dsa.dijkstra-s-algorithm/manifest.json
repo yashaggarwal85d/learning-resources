@@ -1,0 +1,263 @@
+{
+ "topic": "dsa.dijkstra-s-algorithm",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e6e438bf80fdab97",
+   "takes": [
+    "a4f8c38293354779207d",
+    "c5f7bf50da30254da789",
+    "6c759361211e1b1cbc5b"
+   ],
+   "duration": 23.572,
+   "lines": [
+    {
+     "text": "Picture a road network where every road has its own drive time, and the question is the fastest way from one city to every other city at once.",
+     "start": 0.15,
+     "end": 10.54
+    },
+    {
+     "text": "There's a way to answer that without ever reconsidering a city once its fastest time is known.",
+     "start": 10.96,
+     "end": 16.513
+    },
+    {
+     "text": "But that only holds under one condition: no road can ever make a trip shorter by being driven.",
+     "start": 16.933,
+     "end": 23.222
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "58fb61c5fd2dd833",
+   "takes": [
+    "aa3c7471c3263dccca70",
+    "7d0f972338224645a81a"
+   ],
+   "duration": 11.114,
+   "lines": [
+    {
+     "text": "Take a graph with just one negative-weight edge sitting somewhere in it.",
+     "start": 0.15,
+     "end": 4.419
+    },
+    {
+     "text": "Does this algorithm still find the correct shortest distances, or does that one edge break it?",
+     "start": 5.139,
+     "end": 10.764
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.5,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "bc88326002955646",
+   "takes": [
+    "5d7f942633418b419f21",
+    "048d410b0d5c4c0a22bc",
+    "06512f408a26e8e8e9d3"
+   ],
+   "duration": 27.939,
+   "lines": [
+    {
+     "text": "No. A negative edge can make an already-settled vertex wrong.",
+     "start": 0.15,
+     "end": 4.95
+    },
+    {
+     "text": "The algorithm settles the closest unsettled vertex and never looks at it again.",
+     "start": 5.37,
+     "end": 10.852
+    },
+    {
+     "text": "If a cheaper route to that vertex only shows up later, through a negative edge, the algorithm has already moved on. It settled that vertex at a distance a later relaxation could have beaten, and it never finds out.",
+     "start": 11.272,
+     "end": 27.589
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "21e725c001d3474c",
+   "takes": [
+    "0673381d76ec52daa46e",
+    "e54fd2d9346390c072b1",
+    "5482dd18fe9831e502de",
+    "6529fb6d7e2ef1578400"
+   ],
+   "duration": 26.159,
+   "lines": [
+    {
+     "text": "Here's the mechanism. Pop the closest unsettled vertex from a priority queue.",
+     "start": 0.15,
+     "end": 5.702
+    },
+    {
+     "text": "Settle it \u2014 treat its distance as final.",
+     "start": 6.122,
+     "end": 8.984
+    },
+    {
+     "text": "Relax every one of its outgoing edges, checking whether going through this vertex improves the distance to each neighbor.",
+     "start": 9.404,
+     "end": 17.236
+    },
+    {
+     "text": "Repeat until the queue is empty. One settled vertex per round, and each one is final the moment it's popped.",
+     "start": 17.656,
+     "end": 25.809
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "2005da065c47d51e",
+   "takes": [
+    "a9c616c2d6f3d2e5e92d",
+    "9d73488a53fc70e725ba",
+    "aba80e906daf5aa5f7c4"
+   ],
+   "duration": 20.435,
+   "lines": [
+    {
+     "text": "Now watch this go wrong, on the exact graph where it does.",
+     "start": 0.15,
+     "end": 4.358
+    },
+    {
+     "text": "The algorithm settles a vertex at some distance \u2014 final, as far as it's concerned.",
+     "start": 4.778,
+     "end": 10.522
+    },
+    {
+     "text": "But a negative edge, reached only later in the search, could have beaten that distance. The vertex is never revisited, so the wrong distance stands.",
+     "start": 10.942,
+     "end": 20.085
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.4,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "d3d7627674a2668c",
+   "takes": [
+    "c2abfa8d8af05b3e8f15",
+    "39014b554c90e52105c8"
+   ],
+   "duration": 16.175,
+   "lines": [
+    {
+     "text": "Lazy deletion and a true decrease-key operation give the identical final distances, on any graph.",
+     "start": 0.15,
+     "end": 7.908
+    },
+    {
+     "text": "Do they also do the identical amount of work inside the priority queue, or does one of them do strictly more?",
+     "start": 8.628,
+     "end": 15.825
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "c565fdab55da47ed",
+   "takes": [
+    "6ca5c5a24fbbedf056e1",
+    "d3d89cc422f2148bc35e",
+    "e4a06a1df175df54410b"
+   ],
+   "duration": 33.275,
+   "lines": [
+    {
+     "text": "Lazy deletion does strictly more work. It pushes duplicate entries it has to discard later.",
+     "start": 0.15,
+     "end": 7.59
+    },
+    {
+     "text": "Lazy deletion never removes a stale entry when a vertex's distance improves. It just pushes a smaller one and leaves the old one sitting in the queue.",
+     "start": 8.01,
+     "end": 18.345
+    },
+    {
+     "text": "Every one of those old entries still has to be popped and thrown away later, as stale. Decrease-key updates a vertex's one existing entry in place, so that extra work never gets created to begin with.",
+     "start": 18.765,
+     "end": 32.925
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.05405405405405406,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Every one of those old entries still has to be popped and thrown away later, as stale. Decrease-key updates a vertex's one existing entry in place, so that extra work never gets created to begin with.",
+     "said": "vertexs",
+     "heard": "vertex as"
+    }
+   ]
+  },
+  "06": {
+   "hash": "a5d02149aa43795e",
+   "takes": [
+    "885efc19407a965b68a0",
+    "1feda7f6056312306a0e",
+    "514f61c0215ff2490096"
+   ],
+   "duration": 27.205,
+   "lines": [
+    {
+     "text": "This algorithm settles the closest vertex first, and that greedy choice is only safe because no edge can ever make a path shorter by being added to it.",
+     "start": 0.15,
+     "end": 10.649
+    },
+    {
+     "text": "The moment even one edge weight can turn negative, that safety breaks completely, and the closest-first order can no longer be trusted.",
+     "start": 11.069,
+     "end": 20.457
+    },
+    {
+     "text": "Handling that case \u2014 and telling when it makes the whole question unanswerable \u2014 is next.",
+     "start": 20.877,
+     "end": 26.855
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
