@@ -1,0 +1,407 @@
+{
+ "topic": "dsa.choosing-structure-operation-mix",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "9a7664d5fea7b7c9",
+   "takes": [
+    "2ee5f5395e59daf112af",
+    "726ff52fda925dd6e38c",
+    "247a73e930b74d09e3e2"
+   ],
+   "duration": 23.906,
+   "lines": [
+    {
+     "text": "One table, ten million keys, one question asked over and over at a different mix each time.",
+     "start": 0.15,
+     "end": 8.667
+    },
+    {
+     "text": "At ninety-five lookups out of every one hundred operations, a hash table wins by a wide margin.",
+     "start": 9.087,
+     "end": 16.396
+    },
+    {
+     "text": "Shift that mix toward range queries, and the very same hash table loses to a tree it had just beaten.",
+     "start": 16.816,
+     "end": 23.556
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "09649ad022d0452c",
+   "takes": [
+    "d080bb6a26dc6c8a6a45",
+    "046866a75c4170775cf7"
+   ],
+   "duration": 20.889,
+   "lines": [
+    {
+     "text": "A hash table answers an equality lookup in constant time and says nothing at all about order.",
+     "start": 0.15,
+     "end": 6.598
+    },
+    {
+     "text": "Ask it for the next key larger than a given one, or for every key between two bounds, and there's simply no order in there to consult. The table has nothing to answer that question with.",
+     "start": 7.018,
+     "end": 20.539
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.6,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "337dc4cb37959ff8",
+   "takes": [
+    "3305a6947e13c7000e64"
+   ],
+   "duration": 14.645,
+   "lines": [
+    {
+     "text": "Mix a small sliver of range queries into a stream that's otherwise all equality lookups. How large does that sliver have to get before a tree, kept in order the whole time, beats the hash table outright?",
+     "start": 0.15,
+     "end": 14.295
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "bf7c2144126744a8",
+   "takes": [
+    "ae20f7afba1c7f24366a",
+    "95b03da6c2b583eb37a4"
+   ],
+   "duration": 24.432,
+   "lines": [
+    {
+     "text": "Well under one percent. A hash table has no order at all, so answering even a single range query means scanning every key it holds.",
+     "start": 0.15,
+     "end": 11.348
+    },
+    {
+     "text": "That cost dwarfs a tree's own range query, which only ever costs the width of the range itself. The natural guess badly underestimates how lopsided that one operation's cost really is.",
+     "start": 11.768,
+     "end": 24.082
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.0,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "2ca391abd5fde7c3",
+   "takes": [
+    "78606363694c52ba71b2",
+    "f481192e3404f0ed5749"
+   ],
+   "duration": 22.34,
+   "lines": [
+    {
+     "text": "Measured directly: a hash table's range query costs a full scan of every key it holds, because it has no order to narrow the search with.",
+     "start": 0.15,
+     "end": 9.453
+    },
+    {
+     "text": "A tree's range query costs only the width of the range, because the tree is already sitting in order. That asymmetry is exactly why such a tiny share is enough to flip things.",
+     "start": 9.873,
+     "end": 21.99
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "4159770e4e0ffcc5",
+   "takes": [
+    "8416761aa96ba95d4852",
+    "a79fcb2393b730c76ab9"
+   ],
+   "duration": 21.047,
+   "lines": [
+    {
+     "text": "For the top few of a large collection, a small heap beats sorting the whole thing outright.",
+     "start": 0.15,
+     "end": 5.778
+    },
+    {
+     "text": "Measured directly: at ten percent of the collection, the heap wins. By twenty percent, sorting everything has already taken the lead back, because the heap's own bookkeeping grows larger the more it's asked to keep.",
+     "start": 6.198,
+     "end": 20.697
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "f106fb041ed86a62",
+   "takes": [
+    "d1dc0abc4f65b3affb78",
+    "8b9194fcb336990666bb"
+   ],
+   "duration": 27.757,
+   "lines": [
+    {
+     "text": "For membership at a scale too large to hold exactly, a Bloom filter answers using only a handful of bits per key.",
+     "start": 0.15,
+     "end": 7.729
+    },
+    {
+     "text": "A wrong yes happens rarely, and a wrong no never happens at all. Priced against an exact set at the identical key count, the filter comes out a small fraction of the size, using arithmetic a different topic already verified rather than rederiving it here.",
+     "start": 8.149,
+     "end": 27.407
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.044444444444444446,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A wrong yes happens rarely, and a wrong no never happens at all. Priced against an exact set at the identical key count, the filter comes out a small fraction of the size, using arithmetic a different topic already verified rather than rederiving it here.",
+     "said": "rederiving",
+     "heard": "re deriving"
+    }
+   ]
+  },
+  "07": {
+   "hash": "4366d56b51e62e0a",
+   "takes": [
+    "98889c0149e77a9e340a",
+    "bc8c23963ee0e70a6599"
+   ],
+   "duration": 19.91,
+   "lines": [
+    {
+     "text": "For grouping by an equivalence that only ever merges, union-find answers in near-constant amortised time per operation.",
+     "start": 0.15,
+     "end": 8.371
+    },
+    {
+     "text": "Its one missing move is splitting a group back apart once it's been merged. There simply is no such operation, by the structure's own design, from the ground up.",
+     "start": 8.791,
+     "end": 19.56
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.2,
+   "wpm": 145,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "For grouping by an equivalence that only ever merges, union-find answers in near-constant amortised time per operation.",
+     "said": "amortised",
+     "heard": "amortized"
+    }
+   ]
+  },
+  "08": {
+   "hash": "3ce2b4267be045d0",
+   "takes": [
+    "0d19cbcdeb32c398df23",
+    "4dfaeb7ea5935d034f75"
+   ],
+   "duration": 21.287,
+   "lines": [
+    {
+     "text": "A trie answers a prefix query bounded only by the length of the key itself, never by how many keys it's holding.",
+     "start": 0.15,
+     "end": 8.488
+    },
+    {
+     "text": "Ask it instead for a substring sitting in the middle of a word, not a prefix at all, and its own search, which only ever walks downward from the root, has no way to reach it.",
+     "start": 8.908,
+     "end": 20.937
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A trie answers a prefix query bounded only by the length of the key itself, never by how many keys it's holding.",
+     "said": "trie",
+     "heard": "try"
+    }
+   ]
+  },
+  "09": {
+   "hash": "3593e7618ab395ab",
+   "takes": [
+    "560e5bd5184b389e8d41",
+    "4337d7ed80f3e1d7982a"
+   ],
+   "duration": 18.876,
+   "lines": [
+    {
+     "text": "A range sum is one prefix sum minus an earlier one, because subtraction undoes addition exactly.",
+     "start": 0.15,
+     "end": 7.234
+    },
+    {
+     "text": "Does that identical trick, a running prefix maximum minus an earlier one, give the correct maximum of a range sitting strictly inside the array?",
+     "start": 7.654,
+     "end": 18.526
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "65b1263aa6c45730",
+   "takes": [
+    "a4b5ee08121485d51998",
+    "cc206d876ab0c4c559eb"
+   ],
+   "duration": 28.825,
+   "lines": [
+    {
+     "text": "No. Subtraction undoes addition, which is exactly why that trick recovers a range sum correctly in the first place.",
+     "start": 0.15,
+     "end": 9.348
+    },
+    {
+     "text": "Maximum has no such inverse. A running prefix maximum gives a wrong answer for a range that excludes an earlier, larger value, confirmed directly. A segment tree, built on an associative rule instead of an invertible one, gets it right.",
+     "start": 9.768,
+     "end": 28.475
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "f3bdb3cf90693dcc",
+   "takes": [
+    "9f8c2e89d50f39808cd4",
+    "c3c46967f7dd2c501989"
+   ],
+   "duration": 19.84,
+   "lines": [
+    {
+     "text": "Confirmed directly, on a constructed case: the prefix-maximum trick returns the wrong answer for a range that excludes an earlier, larger value.",
+     "start": 0.15,
+     "end": 10.178
+    },
+    {
+     "text": "A segment tree, built on nothing more than an associative combining rule, returns the correct answer on that exact same case.",
+     "start": 10.598,
+     "end": 19.49
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "dead9241d2033343",
+   "takes": [
+    "334b90b81f6206d17b66",
+    "d7b36ef6339aac33f129",
+    "d05420b77194b820a7f0"
+   ],
+   "duration": 44.327,
+   "lines": [
+    {
+     "text": "The structure gets chosen by the mix, never by the single biggest operation sitting in it.",
+     "start": 0.15,
+     "end": 5.704
+    },
+    {
+     "text": "Total cost is a weighted sum across every operation, its own frequency times its own cost, and that ranking moves as the mix moves. The identical ten million keys, the identical three structures, three different mixes, three different winners each time.",
+     "start": 6.124,
+     "end": 26.199
+    },
+    {
+     "text": "When a mix genuinely needs two things at once, the answer is sometimes two structures kept in sync over the identical data, the way a well known in-memory store keeps a hash table and a skip list together over one sorted collection.",
+     "start": 26.619,
+     "end": 43.977
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.023255813953488372,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "When a mix genuinely needs two things at once, the answer is sometimes two structures kept in sync over the identical data, the way a well known in-memory store keeps a hash table and a skip list together over one sorted collection.",
+     "said": "sorted",
+     "heard": "sordid"
+    }
+   ]
+  },
+  "12": {
+   "hash": "cd87355b1a9918ef",
+   "takes": [
+    "d879fb12ea9053e6c051",
+    "a9f0a30c569bbe9788fc"
+   ],
+   "duration": 28.872,
+   "lines": [
+    {
+     "text": "A structure holds data and answers questions about it. Some problems hand you no data at all, they hand you a situation instead: a position, a set of legal moves, a goal.",
+     "start": 0.15,
+     "end": 14.919
+    },
+    {
+     "text": "There's no table to put a situation in, because what's actually being searched over is the set of situations itself, and that's usually far too large to write down. Modelling problems as graphs, next.",
+     "start": 15.339,
+     "end": 28.522
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.029411764705882353,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "There's no table to put a situation in, because what's actually being searched over is the set of situations itself, and that's usually far too large to write down. Modelling problems as graphs, next.",
+     "said": "modelling",
+     "heard": "modeling"
+    }
+   ]
+  }
+ }
+}
