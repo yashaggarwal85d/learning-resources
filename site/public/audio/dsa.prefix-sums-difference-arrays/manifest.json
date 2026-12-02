@@ -1,0 +1,367 @@
+{
+ "topic": "dsa.prefix-sums-difference-arrays",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1af783ba55cdc805",
+   "takes": [
+    "318d39837060c39044ee",
+    "04fff8afa2fc8f43d3cc",
+    "d5e7f88f1ea4785c195d"
+   ],
+   "duration": 22.412,
+   "lines": [
+    {
+     "text": "Five numbers, and several questions about ranges inside them.",
+     "start": 0.15,
+     "end": 3.99
+    },
+    {
+     "text": "The obvious way: for each question, add up that range's own numbers, start to finish, every single time.",
+     "start": 4.41,
+     "end": 11.772
+    },
+    {
+     "text": "That's the same stop-redoing-work problem from last time, except now the questions jump anywhere in the array instead of sliding past each other.",
+     "start": 12.192,
+     "end": 22.062
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "cc2cbe761d43e5e8",
+   "takes": [
+    "17aa88a15ab04736893a",
+    "d291c30e41413863ca2e"
+   ],
+   "duration": 12.574,
+   "lines": [
+    {
+     "text": "Suppose the running total up to every index is already computed, once, before any question is asked.",
+     "start": 0.15,
+     "end": 8.174
+    },
+    {
+     "text": "How fast can a question about any range be answered now?",
+     "start": 8.594,
+     "end": 12.224
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.2,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "78b6a3c0e4714fbe",
+   "takes": [
+    "63fcd3a974374568e2bc"
+   ],
+   "duration": 13.769,
+   "lines": [
+    {
+     "text": "A single subtraction. The running total already holds everything added up to each point, so a range's sum is just the difference between two of those totals, no matter how far apart the two ends are.",
+     "start": 0.15,
+     "end": 13.419
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.4,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a0935f3ae9332f94",
+   "takes": [
+    "9e49c6b992e85320bd8a",
+    "1006a6b1dae296b7254b",
+    "73e8bc0bfd43c6010818"
+   ],
+   "duration": 18.394,
+   "lines": [
+    {
+     "text": "Build the running total once, left to right: each entry is the one before it, plus the next number.",
+     "start": 0.15,
+     "end": 6.894
+    },
+    {
+     "text": "Now a question about any range is answered by subtracting one stored total from another.",
+     "start": 7.314,
+     "end": 12.882
+    },
+    {
+     "text": "One pass up front replaces every future question with a single subtraction.",
+     "start": 13.302,
+     "end": 18.044
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "eadb2ffcd4d0ca63",
+   "takes": [
+    "a4b590fff59d35960d01",
+    "5620cc0f834c98fd60b0",
+    "0edc51375426fcb9c087"
+   ],
+   "duration": 24.297,
+   "lines": [
+    {
+     "text": "The same idea works in two dimensions. Each cell of a grid stores the total of everything above it and to its left.",
+     "start": 0.15,
+     "end": 7.753
+    },
+    {
+     "text": "Add the current cell, the total above, the total to the left, then subtract the corner, because that corner got counted twice.",
+     "start": 8.173,
+     "end": 17.207
+    },
+    {
+     "text": "Any rectangle's total now comes from four stored values, combined the same way.",
+     "start": 17.627,
+     "end": 23.947
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "388a347160b37384",
+   "takes": [
+    "bb72ed8098cd4c41c767",
+    "2204614802a33d97d282"
+   ],
+   "duration": 11.406,
+   "lines": [
+    {
+     "text": "Addition undoes itself with subtraction. The exclusive-or operation has no subtraction at all.",
+     "start": 0.15,
+     "end": 6.622
+    },
+    {
+     "text": "Can the same precompute-once trick still cancel out an overlap?",
+     "start": 7.042,
+     "end": 11.056
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "b09f251bc809e76b",
+   "takes": [
+    "bd8932da03bd3877b640"
+   ],
+   "duration": 20.479,
+   "lines": [
+    {
+     "text": "Yes. Any value exclusive-ored with itself is zero, which is exactly the property subtraction relies on for addition. Apply the same running total, cancel the same overlap, and the trick carries over completely unchanged.",
+     "start": 0.15,
+     "end": 20.129
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 103,
+   "wer": 0.02857142857142857,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Yes. Any value exclusive-ored with itself is zero, which is exactly the property subtraction relies on for addition. Apply the same running total, cancel the same overlap, and the trick carries over completely unchanged.",
+     "said": "ored",
+     "heard": "ord"
+    }
+   ]
+  },
+  "06": {
+   "hash": "4a702bdb440043c9",
+   "takes": [
+    "e47f6257a6a1081189fc",
+    "248dcd79c6dd5c30f430",
+    "853a0795bbcca5beb21e"
+   ],
+   "duration": 23.517,
+   "lines": [
+    {
+     "text": "Here it is in practice. Build the running exclusive-or left to right, exactly like before.",
+     "start": 0.15,
+     "end": 8.471
+    },
+    {
+     "text": "A range's exclusive-or still comes from two stored values, combined the same way a range sum was.",
+     "start": 8.891,
+     "end": 16.625
+    },
+    {
+     "text": "Same construction, same shape of question \u2014 only the operation underneath changed.",
+     "start": 17.045,
+     "end": 23.167
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 115,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "8c300f05306ca868",
+   "takes": [
+    "646642fdaa12677633f6",
+    "2338259ecba3ec7a30b4",
+    "47f71917438b8abc85aa",
+    "6ab479322bd18789be2f"
+   ],
+   "duration": 37.371,
+   "lines": [
+    {
+     "text": "A harder question now: how many ranges in this array add up to exactly some target value?",
+     "start": 0.15,
+     "end": 6.385
+    },
+    {
+     "text": "Track the running total as before, but also keep a count of how many times each running total has shown up.",
+     "start": 6.935,
+     "end": 13.973
+    },
+    {
+     "text": "If a target shows up as the difference of two running totals, that's a valid range \u2014 and the count of times the earlier total appeared is exactly how many such ranges end here.",
+     "start": 14.393,
+     "end": 26.495
+    },
+    {
+     "text": "A sliding window needs the running total to only grow in one direction to know which side to shrink. Negative numbers take that guarantee away completely.",
+     "start": 26.915,
+     "end": 37.021
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "bffaf1b283978a40",
+   "takes": [
+    "db3d338d5a495c1976b1",
+    "9c1c90946977371fe441",
+    "ce891c75f183495f8d59",
+    "d0ad5831c1c33bc3dbcd"
+   ],
+   "duration": 32.982,
+   "lines": [
+    {
+     "text": "Now flip the problem around. Instead of answering questions about a fixed array, apply many changes to it.",
+     "start": 0.15,
+     "end": 7.72
+    },
+    {
+     "text": "Mark only where each change begins and where it ends, on a separate helper array, instead of touching every number in between.",
+     "start": 8.14,
+     "end": 16.455
+    },
+    {
+     "text": "One running-total pass at the very end turns every one of those marks into the final, fully updated array.",
+     "start": 16.875,
+     "end": 25.272
+    },
+    {
+     "text": "Each individual change costs almost nothing. The whole batch of them resolves in a single pass.",
+     "start": 25.692,
+     "end": 32.632
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "8530aee47730a7d5",
+   "takes": [
+    "6d8ed0ebc61dfb695081",
+    "ed0c0a6888f6e0334d65",
+    "fe5a57ff44b1613461fe"
+   ],
+   "duration": 19.306,
+   "lines": [
+    {
+     "text": "The same four marks, one dimension up, update an entire rectangle of a grid at once.",
+     "start": 0.15,
+     "end": 6.615
+    },
+    {
+     "text": "Mark the rectangle's four corners, then run the two-dimensional running-total pass across the whole grid.",
+     "start": 7.035,
+     "end": 13.621
+    },
+    {
+     "text": "Every cell inside that rectangle picks up the change exactly once.",
+     "start": 14.041,
+     "end": 18.956
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "ff4f7d5b4a84e823",
+   "takes": [
+    "8cc8ee9810f371f2ca56",
+    "57ad06b711ea9f1aa721"
+   ],
+   "duration": 28.008,
+   "lines": [
+    {
+     "text": "One running total, computed once, answers four completely different questions. A range's sum. A range's exclusive-or. How many ranges hit an exact target. And a whole batch of changes, resolved at once.",
+     "start": 0.15,
+     "end": 17.506
+    },
+    {
+     "text": "Next time, the question changes again: not a fixed quantity about a range, but the best possible one hiding somewhere inside it.",
+     "start": 17.926,
+     "end": 27.658
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 118,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
