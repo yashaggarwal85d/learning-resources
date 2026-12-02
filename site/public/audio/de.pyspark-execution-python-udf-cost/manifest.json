@@ -1,0 +1,318 @@
+{
+ "topic": "de.pyspark-execution-python-udf-cost",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "52958677d2870a38",
+   "takes": [
+    "31064775bdd8256595a3",
+    "0b4454c08a1c724afa79",
+    "bae530ce4fafa6558d7d"
+   ],
+   "duration": 26.158,
+   "lines": [
+    {
+     "text": "Last topic, three separate operators collapsed into a single generated method, running entirely inside the JVM, start to finish.",
+     "start": 0.15,
+     "end": 10.375
+    },
+    {
+     "text": "Picture swapping one of those three for something Spark didn't write itself: a function you wrote, in ordinary Python.",
+     "start": 10.795,
+     "end": 18.192
+    },
+    {
+     "text": "Does that generated method simply keep going, or does something underneath it give out completely?",
+     "start": 18.612,
+     "end": 25.808
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "d99e3e46e0703e21",
+   "takes": [
+    "7a418a52ba0a893df706",
+    "198599f998019e4e60ad",
+    "63cf5442e02d563ac8fd"
+   ],
+   "duration": 19.404,
+   "lines": [
+    {
+     "text": "Here's a real commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.701
+    },
+    {
+     "text": "Generating code means writing out actual source and compiling it. Can that process reach into something it was never given the source of in the first place?",
+     "start": 3.121,
+     "end": 13.047
+    },
+    {
+     "text": "Think about what's actually sitting inside that generated file by the time it's handed to a compiler.",
+     "start": 13.597,
+     "end": 19.054
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "3893020cc8ecc5c2",
+   "takes": [
+    "82062ce4dd95416ff67f",
+    "f5a4ad5b78b1c6b697cf",
+    "9a56ad6019b8979fe4ab"
+   ],
+   "duration": 26.502,
+   "lines": [
+    {
+     "text": "It's tempting to assume codegen can generate a call into anything, Python included.",
+     "start": 0.15,
+     "end": 5.769
+    },
+    {
+     "text": "But codegen generates Java bytecode. It has no way to reach into a Python function's own body and inline it, so fusion simply stops cold the moment it hits one.",
+     "start": 6.189,
+     "end": 18.086
+    },
+    {
+     "text": "A Python function isn't a slower operator to fuse around. It's a complete gap codegen can't see past at all.",
+     "start": 18.506,
+     "end": 26.152
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But codegen generates Java bytecode. It has no way to reach into a Python function's own body and inline it, so fusion simply stops cold the moment it hits one.",
+     "said": "bytecode",
+     "heard": "bytecade"
+    },
+    {
+     "line": "A Python function isn't a slower operator to fuse around. It's a complete gap codegen can't see past at all.",
+     "said": "codegen",
+     "heard": "codagen"
+    }
+   ]
+  },
+  "03": {
+   "hash": "8b93ac4d5d908c89",
+   "takes": [
+    "9ab0b23b115abe123839",
+    "2cea70d4825d35c7ba23",
+    "f7b96835c6ae460830ab"
+   ],
+   "duration": 26.307,
+   "lines": [
+    {
+     "text": "Measured, and sourced directly from Spark's own code this time, not just observed behavior.",
+     "start": 0.15,
+     "end": 7.122
+    },
+    {
+     "text": "A pickled Python UDF's own execution path pickles every single row by itself, one at a time, specifically to send it across into a separate Python process.",
+     "start": 7.542,
+     "end": 21.421
+    },
+    {
+     "text": "That's the real mechanism behind the gap you're about to see measured directly.",
+     "start": 21.841,
+     "end": 25.957
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "8ba9d4a535f3881a",
+   "takes": [
+    "03bf76f5bbb888b1f915",
+    "24256230b1e9a22a2098",
+    "01c6b904d4e93bcc9cd2"
+   ],
+   "duration": 28.326,
+   "lines": [
+    {
+     "text": "I ran the identical computation three separate ways, on the same three million rows.",
+     "start": 0.15,
+     "end": 7.827
+    },
+    {
+     "text": "The built-in expression is fastest, by a wide margin, since it never leaves the JVM at all.",
+     "start": 8.247,
+     "end": 14.884
+    },
+    {
+     "text": "The Arrow-based UDF comes in several times slower than that. And the plain pickled UDF is slower again than the Arrow one, the slowest of the three by a clear margin.",
+     "start": 15.304,
+     "end": 27.976
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "79bf48f086ccc8ee",
+   "takes": [
+    "1f849957cc7b9bb3fcb6",
+    "b75d18ab16986462e3c9",
+    "ec57af590e364303b851"
+   ],
+   "duration": 23.041,
+   "lines": [
+    {
+     "text": "One more commitment, and it's the sharper question here.",
+     "start": 0.15,
+     "end": 3.579
+    },
+    {
+     "text": "Both the Arrow UDF and the pickled UDF leave the JVM to run actual Python code. So why is the Arrow one still so much faster, if both of them cross that same line?",
+     "start": 3.999,
+     "end": 15.824
+    },
+    {
+     "text": "Resist the easy answer about format alone. Think about how often each one actually crosses.",
+     "start": 16.374,
+     "end": 22.691
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "5769eaa195bfcdcc",
+   "takes": [
+    "b895946c5ef83f2c247d",
+    "c47eabf826bd48825862",
+    "7419352f8462a4cd40f4"
+   ],
+   "duration": 24.883,
+   "lines": [
+    {
+     "text": "It's easy to assume Arrow just uses some faster encoding for the same per-row crossing.",
+     "start": 0.15,
+     "end": 6.204
+    },
+    {
+     "text": "But that's not the real story. Arrow hands over an entire batch of rows in one crossing. Pickling crosses that same boundary once for every single row, one at a time.",
+     "start": 6.624,
+     "end": 19.072
+    },
+    {
+     "text": "The expensive part isn't the format. It's how many times you pay for it.",
+     "start": 19.492,
+     "end": 24.533
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "0851b368e62d62cc",
+   "takes": [
+    "5c2f8d855bdb925bb41b",
+    "63065c8a2ddb6e7e6849",
+    "205d9158ec3632fd536f"
+   ],
+   "duration": 24.347,
+   "lines": [
+    {
+     "text": "Measured and sourced together, confirming the same mechanism from two directions.",
+     "start": 0.15,
+     "end": 6.283
+    },
+    {
+     "text": "Arrow's own documentation states it directly: vectorised transfer, a whole batch at once, not row by row.",
+     "start": 6.703,
+     "end": 15.023
+    },
+    {
+     "text": "That single structural difference, batch versus row, is the entire reason behind the gap you measured a moment ago.",
+     "start": 15.443,
+     "end": 23.997
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Arrow's own documentation states it directly: vectorised transfer, a whole batch at once, not row by row.",
+     "said": "vectorised",
+     "heard": "vectorized"
+    }
+   ]
+  },
+  "07": {
+   "hash": "db90ce699f276a1f",
+   "takes": [
+    "746e6cc91d22989be8ca",
+    "ee8ba3be3061630278dc",
+    "4ed99c5a43a2f4a3217a"
+   ],
+   "duration": 37.391,
+   "lines": [
+    {
+     "text": "So here's the full picture, named precisely.",
+     "start": 0.15,
+     "end": 4.363
+    },
+    {
+     "text": "A built-in expression stays fully fused inside codegen's own loop, and it's fastest because of it. An Arrow UDF crosses the boundary once per batch. A pickled UDF crosses it once per row, and pays that cost every single time.",
+     "start": 4.783,
+     "end": 25.956
+    },
+    {
+     "text": "Reach for a built-in expression first. Reach for an Arrow UDF second. And keep a pickled UDF off of anything that actually runs often.",
+     "start": 26.376,
+     "end": 37.041
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 117,
+   "wer": 0.024390243902439025,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A built-in expression stays fully fused inside codegen's own loop, and it's fastest because of it. An Arrow UDF crosses the boundary once per batch. A pickled UDF crosses it once per row, and pays that cost every single time.",
+     "said": "codegens",
+     "heard": "kodigens"
+    }
+   ]
+  }
+ }
+}
