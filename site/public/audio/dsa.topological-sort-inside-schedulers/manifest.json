@@ -1,0 +1,383 @@
+{
+ "topic": "dsa.topological-sort-inside-schedulers",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "03710582d54fdae6",
+   "takes": [
+    "0008cce6b620f1475b53",
+    "ee9c1e3ce5ceecb980ff"
+   ],
+   "duration": 26.508,
+   "lines": [
+    {
+     "text": "Thirty-two slots out of two hundred ready tasks sounds like a small decision. It decides the whole pipeline's finish time, because every slot you fill with the wrong task is a slot the right task didn't get.",
+     "start": 0.15,
+     "end": 13.341
+    },
+    {
+     "text": "Before you answer, separate two different questions: which task the rule runs first, and which task actually finishes the pipeline sooner. They are not always the same question.",
+     "start": 13.761,
+     "end": 26.158
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "01a": {
+   "hash": "1c759957871195e9",
+   "takes": [
+    "9df6ce91af20e9b37c80",
+    "934532eb7e73fa1e4dec"
+   ],
+   "duration": 18.785,
+   "lines": [
+    {
+     "text": "The fan-out runs first, because the default rule counts tasks below, not how long the chain below is.",
+     "start": 0.15,
+     "end": 8.008
+    },
+    {
+     "text": "But watch the chain's own finish time in the next few steps. With only these two competing, there turns out to be enough slack that the order barely matters.",
+     "start": 8.428,
+     "end": 18.435
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 153,
+   "wer": 0.10526315789473684,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The fan-out runs first, because the default rule counts tasks below, not how long the chain below is.",
+     "said": "fan out",
+     "heard": "fanout"
+    }
+   ]
+  },
+  "02": {
+   "hash": "d04fa3d2a27e6554",
+   "takes": [
+    "4a4f5538377815a385c3"
+   ],
+   "duration": 13.091,
+   "lines": [
+    {
+     "text": "Nothing on this screen is new to you. What's worth noticing is how little of it survives once a real scheduler gets involved \u2014 everything after this step is about what changes when the graph stops sitting still.",
+     "start": 0.15,
+     "end": 12.741
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 170,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "49c1c2aed712395e",
+   "takes": [
+    "3338239287d9a1d031b0",
+    "e615ae126469b92744b8"
+   ],
+   "duration": 29.076,
+   "lines": [
+    {
+     "text": "Three shapes, three roles: a chain you'll track all topic, a fan-out that competes with it for workers, and a third branch that's longer than either but doesn't show up until later. Hold onto that third one.",
+     "start": 0.15,
+     "end": 14.809
+    },
+    {
+     "text": "Notice the fan-out's total work is small \u2014 five short tasks \u2014 while the chain is short but each step is long. Count and duration are already pulling in different directions.",
+     "start": 15.229,
+     "end": 28.726
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Three shapes, three roles: a chain you'll track all topic, a fan-out that competes with it for workers, and a third branch that's longer than either but doesn't show up until later. Hold onto that third one.",
+     "said": "onto",
+     "heard": "on to"
+    }
+   ]
+  },
+  "04": {
+   "hash": "215d90cbacd1d9c8",
+   "takes": [
+    "bc1015ca90a98777a9e6"
+   ],
+   "duration": 13.46,
+   "lines": [
+    {
+     "text": "Read the default slowly: a sum over descendants, not a maximum over any chain. That's the whole surprise of this topic, stated in one sentence before any code runs.",
+     "start": 0.15,
+     "end": 13.11
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "7eb40125168fb8b5",
+   "takes": [
+    "26fbe2dd0444d16c444a",
+    "c4bc09f5ee38b2553ba2"
+   ],
+   "duration": 26.069,
+   "lines": [
+    {
+     "text": "A set, not a list, is the detail worth sitting with. If a descendant were counted once per path reaching it, a diamond-shaped DAG would quietly inflate its own priority every time you added a redundant edge.",
+     "start": 0.15,
+     "end": 15.179
+    },
+    {
+     "text": "The source doesn't call this out as a design choice worth justifying. It's just the obvious way to answer 'how much depends on this,' which is exactly the topic's point.",
+     "start": 15.599,
+     "end": 25.719
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "d9a2a3fa7ae8633c",
+   "takes": [
+    "39eec76ddb803bedaf2b",
+    "03b4aafe602be1b5d9e2"
+   ],
+   "duration": 22.536,
+   "lines": [
+    {
+     "text": "The rule picked correctly, exactly as predicted. Now look at what that prediction didn't promise: a different finish time for the thing you actually care about.",
+     "start": 0.15,
+     "end": 10.884
+    },
+    {
+     "text": "Running the fan-out first used up worker time the chain wasn't going to need yet anyway. The ranking changed; the schedule's shape around it absorbed the difference.",
+     "start": 11.304,
+     "end": 22.186
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "ae15d2f6f82c6d87",
+   "takes": [
+    "452fa3390a3feec92f25",
+    "951de54757fb8380722f"
+   ],
+   "duration": 22.776,
+   "lines": [
+    {
+     "text": "This is the fix a user actually has to apply by hand \u2014 set every task's own weight to its own duration. Airflow doesn't do this for you; there's no separate critical-path rule.",
+     "start": 0.15,
+     "end": 13.133
+    },
+    {
+     "text": "And it works, for this one pair: the chain now outranks the fan-out. Don't conclude yet that it always will.",
+     "start": 13.553,
+     "end": 22.426
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "25bc5df5dd3ff010",
+   "takes": [
+    "d44331b2c787cc9362ad",
+    "45f95ee0e14d8fdc5592"
+   ],
+   "duration": 29.169,
+   "lines": [
+    {
+     "text": "Here's the branch you were told to hold onto. Add it back in, and the clean story from two steps ago breaks.",
+     "start": 0.15,
+     "end": 7.741
+    },
+    {
+     "text": "The duration-weighted rule isn't wrong here, it's just not aimed at what you assumed it was aimed at: a sum of durations is still a sum, not a longest path, and a sum can lose to a shorter sum that happens to sit on the chain you're watching.",
+     "start": 8.161,
+     "end": 28.819
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the branch you were told to hold onto. Add it back in, and the clean story from two steps ago breaks.",
+     "said": "onto",
+     "heard": "on to"
+    }
+   ]
+  },
+  "09": {
+   "hash": "956ac97bca88252e",
+   "takes": [
+    "b288b92fdd4a80ccad6b",
+    "fb873d0527ab1c71406c"
+   ],
+   "duration": 24.273,
+   "lines": [
+    {
+     "text": "Take the workers away entirely and the scheduling problem disappears \u2014 what's left is pure graph structure. The longest chain by duration is the floor nothing can beat, no matter how clever the ready-queue rule is.",
+     "start": 0.15,
+     "end": 17.484
+    },
+    {
+     "text": "Notice which chain that is. It isn't the one this whole topic has been narrating around.",
+     "start": 17.904,
+     "end": 23.923
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 129,
+   "wer": 0.027777777777777776,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Take the workers away entirely and the scheduling problem disappears \u2014 what's left is pure graph structure. The longest chain by duration is the floor nothing can beat, no matter how clever the ready-queue rule is.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "10": {
+   "hash": "51bf9569fcc58e5a",
+   "takes": [
+    "89fac51d464064e381d0",
+    "8aa6195af71a6f0ffad9"
+   ],
+   "duration": 21.842,
+   "lines": [
+    {
+     "text": "This bound doesn't care which rule you used, or whether your rule was any good at guessing the critical path. It's a worst case over every possible ready-queue order, including a bad one.",
+     "start": 0.15,
+     "end": 12.494
+    },
+    {
+     "text": "Both measured runs sit well inside it. That's expected \u2014 the bound is loose on purpose, a guarantee, not a prediction.",
+     "start": 12.914,
+     "end": 21.492
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.029411764705882353,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "This bound doesn't care which rule you used, or whether your rule was any good at guessing the critical path. It's a worst case over every possible ready-queue order, including a bad one.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "11": {
+   "hash": "97b258b88bb38011",
+   "takes": [
+    "d3fa1b4bbc5651328d1e",
+    "ff28c30c84e1d2c90f35"
+   ],
+   "duration": 12.152,
+   "lines": [
+    {
+     "text": "Both of these detect the exact same cycle. The question is which one was built to remember how it got there.",
+     "start": 0.15,
+     "end": 6.74
+    },
+    {
+     "text": "One of them is just counting. The other is tracking a path.",
+     "start": 7.16,
+     "end": 11.802
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.0,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11a": {
+   "hash": "245474b48ba1f1c8",
+   "takes": [
+    "15f2f69c2ce80fb74771",
+    "55b4709bcbe2974caac1"
+   ],
+   "duration": 23.453,
+   "lines": [
+    {
+     "text": "The depth-first search names the one faulty edge; Kahn's algorithm only shows the whole stuck group.",
+     "start": 0.15,
+     "end": 6.968
+    },
+    {
+     "text": "Kahn's algorithm never asks which edge is the problem; it just reports who's still stuck when it runs out of ready tasks. The depth-first search was watching the exact path it came in on, so it's the only one that can name an edge.",
+     "start": 7.388,
+     "end": 23.103
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "152f7c85cee859b5",
+   "takes": [
+    "7681dfea8dcff408b624"
+   ],
+   "duration": 9.967,
+   "lines": [
+    {
+     "text": "Carry forward the one habit this topic was really about: ask what a rule is actually optimizing before you trust that it's optimizing the thing you care about.",
+     "start": 0.15,
+     "end": 9.617
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
