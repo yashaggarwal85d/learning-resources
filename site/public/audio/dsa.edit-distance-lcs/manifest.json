@@ -1,0 +1,509 @@
+{
+ "topic": "dsa.edit-distance-lcs",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "4f8d2cc94992f4f1",
+   "takes": [
+    "27399e823c1299e21768",
+    "d7659ade98da3a6b0025",
+    "1fe4cbd497976e6c1a92",
+    "ac5d735941ac828f8c96",
+    "4378033e3682f4c1bd1c",
+    "2c6aed315c854afe6ab9",
+    "e77676e9a40e06a6e82b"
+   ],
+   "duration": 44.434,
+   "lines": [
+    {
+     "text": "Line these two words up by position, and almost every position disagrees.",
+     "start": 0.15,
+     "end": 4.875
+    },
+    {
+     "text": "That's not because the words are unrelated.",
+     "start": 5.295,
+     "end": 7.563
+    },
+    {
+     "text": "It's because one of them is shorter, so everything after the gap gets compared to the wrong letter.",
+     "start": 7.983,
+     "end": 15.176
+    },
+    {
+     "text": "Position-by-position comparison silently assumes the two sequences never slip relative to each other.",
+     "start": 15.596,
+     "end": 22.686
+    },
+    {
+     "text": "The moment one is missing a letter the other has, that assumption breaks, and the whole rest of the comparison is meaningless.",
+     "start": 23.106,
+     "end": 31.704
+    },
+    {
+     "text": "The chapter's table so far tracked one sequence against a budget.",
+     "start": 32.124,
+     "end": 36.145
+    },
+    {
+     "text": "This one has to track two sequences against each other, and let either one slip past the other.",
+     "start": 36.565,
+     "end": 44.084
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "f9b91df01ce97236",
+   "takes": [
+    "371512e7570d853cd7fb",
+    "9e9ea564f894d841f963",
+    "98b205ac83e0fe5ac1d2",
+    "58bef113610b6714958b"
+   ],
+   "duration": 21.321,
+   "lines": [
+    {
+     "text": "So here's the real question.",
+     "start": 0.15,
+     "end": 2.07
+    },
+    {
+     "text": "Not how many letters differ by position \u2014 how much of the first word can survive, unchanged, into the second?",
+     "start": 2.49,
+     "end": 10.204
+    },
+    {
+     "text": "Insert a letter, delete a letter, substitute a letter \u2014 count the fewest of those moves that gets you there.",
+     "start": 10.754,
+     "end": 18.0
+    },
+    {
+     "text": "Take a guess before the table answers it.",
+     "start": 18.42,
+     "end": 20.971
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "75a11753aee5b9e9",
+   "takes": [
+    "2172034d82750d32ea3c",
+    "fcbdd730b4ad30e83a81"
+   ],
+   "duration": 14.101,
+   "lines": [
+    {
+     "text": "Three moves does it: delete one letter, delete another, and change a third.",
+     "start": 0.15,
+     "end": 5.498
+    },
+    {
+     "text": "Any fewer provably can't fix every remaining mismatch; this script shows any more isn't necessary.",
+     "start": 5.918,
+     "end": 13.751
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.4,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "bd613a32246f6278",
+   "takes": [
+    "0868f8e96302b18dcdad",
+    "d5e27674efe50876e8a1",
+    "2bdb611026a780379b29",
+    "41ade901ff219bd1456a",
+    "6221a193b14a39ff4b4a",
+    "5a4d307d385e70302f7a",
+    "88df95d48fb0e65db8c9"
+   ],
+   "duration": 43.331,
+   "lines": [
+    {
+     "text": "Here's the state this table needs: not one position, but two \u2014 how far through the first word, how far through the second.",
+     "start": 0.15,
+     "end": 8.772
+    },
+    {
+     "text": "At every pair of positions, there are exactly three moves to consider.",
+     "start": 9.192,
+     "end": 14.469
+    },
+    {
+     "text": "Delete the next letter of the first word and move down a row.",
+     "start": 14.889,
+     "end": 19.025
+    },
+    {
+     "text": "Insert the next letter of the second word and move over a column.",
+     "start": 19.445,
+     "end": 23.848
+    },
+    {
+     "text": "Or match or substitute both next letters at once and move diagonally.",
+     "start": 24.268,
+     "end": 29.776
+    },
+    {
+     "text": "Whichever of those three costs least is this state's answer.",
+     "start": 30.196,
+     "end": 34.494
+    },
+    {
+     "text": "That's the whole transition \u2014 the same discipline as a single-array table, just carrying two independent positions instead of one.",
+     "start": 34.914,
+     "end": 42.981
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "76034ba6a9c045a5",
+   "takes": [
+    "389704c7bcdd5e99de30",
+    "b7a92f6e02866d53c245",
+    "e2a9a49d4f0d9a211f50",
+    "d712d7fcc1792ac9ddf0",
+    "2842b784ef2769e0fe77"
+   ],
+   "duration": 33.751,
+   "lines": [
+    {
+     "text": "Filled all the way to the last cell, the table lands exactly where the guess landed.",
+     "start": 0.15,
+     "end": 6.098
+    },
+    {
+     "text": "And the table doesn't just give you the number \u2014 it gives you the actual moves, if you walk backward from that last cell.",
+     "start": 6.518,
+     "end": 15.153
+    },
+    {
+     "text": "At every cell along the way, remember which of the three options actually won.",
+     "start": 15.573,
+     "end": 20.536
+    },
+    {
+     "text": "Walk that chain backward once, and you have the edit script itself, not just its length.",
+     "start": 20.956,
+     "end": 27.345
+    },
+    {
+     "text": "That's the traceback: no separate algorithm, just a second read of the same table.",
+     "start": 27.765,
+     "end": 33.401
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Filled all the way to the last cell, the table lands exactly where the guess landed.",
+     "said": "guess",
+     "heard": "guest"
+    }
+   ]
+  },
+  "05": {
+   "hash": "14eeb527dd39d8bc",
+   "takes": [
+    "dcef007438448f8a9acd",
+    "12d652305e1dbc680b69",
+    "938178b7551652c54308",
+    "91e0b8f65716d77e3ec3"
+   ],
+   "duration": 31.742,
+   "lines": [
+    {
+     "text": "Most linear-space tricks aren't free.",
+     "start": 0.15,
+     "end": 2.603
+    },
+    {
+     "text": "Keep only the rows you still need, and you usually give something up \u2014 here, it was the ability to recover the actual script, only the number survives.",
+     "start": 3.023,
+     "end": 14.27
+    },
+    {
+     "text": "So here's a real guess: a trick that gets the script back, in linear space, instead of the whole grid \u2014 what does that cost in time?",
+     "start": 14.69,
+     "end": 24.98
+    },
+    {
+     "text": "Does it double? Does it square? Or is there a way to get it back for nothing?",
+     "start": 25.53,
+     "end": 31.392
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "5e13fcacb2356c68",
+   "takes": [
+    "958ef4f8d7abb4601d4d",
+    "60ac62d4a066c38691ba"
+   ],
+   "duration": 15.989,
+   "lines": [
+    {
+     "text": "Nothing, in the sense that matters: the time bound stays exactly the same shape it always was.",
+     "start": 0.15,
+     "end": 7.345
+    },
+    {
+     "text": "The trick runs twice over problems whose sizes still add up to the original, not twice over the original itself.",
+     "start": 7.765,
+     "end": 15.639
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "23a73cc0bc0ee038",
+   "takes": [
+    "882da690fd6012335237",
+    "b7c1989dbda5d7e649dc",
+    "40cc15620949e32870ca",
+    "f6170d341684f1f1ed10",
+    "66d87cbdb2962a059d07",
+    "1e44ae9beaf3b68d5ad6",
+    "14cd8d0b1a742d425d0d"
+   ],
+   "duration": 39.127,
+   "lines": [
+    {
+     "text": "Here's how that actually works.",
+     "start": 0.15,
+     "end": 1.857
+    },
+    {
+     "text": "Split the first word exactly in half.",
+     "start": 2.277,
+     "end": 4.729
+    },
+    {
+     "text": "Scan forward from the start, using only the first half, against every prefix of the second word.",
+     "start": 5.149,
+     "end": 11.949
+    },
+    {
+     "text": "Scan backward from the end, using only the second half reversed, against every suffix of the second word reversed.",
+     "start": 12.369,
+     "end": 20.32
+    },
+    {
+     "text": "Neither scan ever needs more than two rows alive at once.",
+     "start": 20.741,
+     "end": 24.491
+    },
+    {
+     "text": "Add the two scans together, column by column, and exactly one column gives back the true answer for the whole problem.",
+     "start": 24.911,
+     "end": 32.489
+    },
+    {
+     "text": "Split there, and recurse on each half separately \u2014 a quarter of the size, every time.",
+     "start": 32.909,
+     "end": 38.777
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "80334c5dc9f8e00c",
+   "takes": [
+    "a78206198dcb735759c1",
+    "120f917faec1506c61af",
+    "57730879836c6259059c",
+    "df01ec8a1174b4357b79",
+    "fbf97e1715ea34f825ce",
+    "88f7dad5760f276565f4",
+    "a96f7227bca7c50720b1"
+   ],
+   "duration": 45.815,
+   "lines": [
+    {
+     "text": "Switch to a longer pair of sequences, so the saving actually shows.",
+     "start": 0.15,
+     "end": 4.364
+    },
+    {
+     "text": "If you already know the true distance is small, you don't need the whole table \u2014 only a stripe around the diagonal can ever hold the optimal path.",
+     "start": 4.784,
+     "end": 14.459
+    },
+    {
+     "text": "Fill just that stripe, and you still get the exact right answer, in a fraction of the cells.",
+     "start": 14.879,
+     "end": 20.879
+    },
+    {
+     "text": "But that soundness depends entirely on the stripe being wide enough.",
+     "start": 21.299,
+     "end": 25.69
+    },
+    {
+     "text": "Make it too narrow, and the table doesn't fail loudly, or refuse to answer.",
+     "start": 26.11,
+     "end": 31.617
+    },
+    {
+     "text": "It hands back a specific, finite, wrong number \u2014 too large \u2014 with nothing to tell you it's wrong.",
+     "start": 32.037,
+     "end": 39.356
+    },
+    {
+     "text": "A band is a bet on a bound you already have, not a shortcut you get for free.",
+     "start": 39.776,
+     "end": 45.465
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "5dfbf4bd2096f4a7",
+   "takes": [
+    "ed22b456bdeca3007278",
+    "79c753e0e71af32ee816",
+    "9195793838251f3aadf0",
+    "5bafb4477915f1d48210",
+    "25ecbe5a28e36a9e97d8",
+    "e6ecd1a51901e090fe27"
+   ],
+   "duration": 48.413,
+   "lines": [
+    {
+     "text": "One more way to speed up the exact same table, and this one changes nothing about what's being computed.",
+     "start": 0.15,
+     "end": 6.449
+    },
+    {
+     "text": "Take one whole column of this table \u2014 every cell's difference from the cell above it \u2014 and pack it into two patterns of bits, one word wide.",
+     "start": 6.869,
+     "end": 16.398
+    },
+    {
+     "text": "A handful of bitwise operations \u2014 and, or, exclusive or, a shift \u2014 advances that entire column at once.",
+     "start": 16.818,
+     "end": 26.578
+    },
+    {
+     "text": "Check it against the row the full table computed earlier, cell by cell, and it's identical.",
+     "start": 26.998,
+     "end": 33.145
+    },
+    {
+     "text": "Same recurrence, same worst-case shape \u2014 just computed a whole word at a time instead of one comparison at a time.",
+     "start": 33.565,
+     "end": 42.063
+    },
+    {
+     "text": "And unlike the band, its speed never depends on the answer being small.",
+     "start": 42.483,
+     "end": 48.063
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "d1c30fccd38bafae",
+   "takes": [
+    "bacca221eabf5038f31a",
+    "00c35e1a4f067d62c383",
+    "7aee11b5a7121cc70094",
+    "fe3f61d60a10a492a579",
+    "5686631cbc886c1fdd75",
+    "688c2c86155710384d0e"
+   ],
+   "duration": 35.024,
+   "lines": [
+    {
+     "text": "Four ways to work with one table.",
+     "start": 0.15,
+     "end": 2.356
+    },
+    {
+     "text": "Fill the whole thing.",
+     "start": 2.776,
+     "end": 3.999
+    },
+    {
+     "text": "Or never build it in full, splitting forward and backward until the pieces are trivial.",
+     "start": 4.419,
+     "end": 10.73
+    },
+    {
+     "text": "Or fill only a stripe, when you already have a bound to justify it.",
+     "start": 11.15,
+     "end": 16.023
+    },
+    {
+     "text": "Or pack a whole column into a machine word and let the hardware do the comparing.",
+     "start": 16.443,
+     "end": 21.808
+    },
+    {
+     "text": "Next, this exact table gets redrawn \u2014 not as a grid of numbers, but as a graph of moves \u2014 and the search for the fewest edits becomes a search for the shortest path through it.",
+     "start": 22.228,
+     "end": 34.674
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
