@@ -1,0 +1,353 @@
+{
+ "topic": "dsa.fast-slow-pointers",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "9521f2c9ddc75df7",
+   "takes": [
+    "0069393beadb6fd0c328",
+    "97ce920c9b8879260fd2",
+    "8255d7ac56fc5ac246f5",
+    "fa75490fb946d36907d2"
+   ],
+   "duration": 27.66,
+   "lines": [
+    {
+     "text": "Six nodes, each pointing to the next one in line. Watch the last one.",
+     "start": 0.15,
+     "end": 5.479
+    },
+    {
+     "text": "It doesn't point off the end. It points back into the middle of the list, forming a loop.",
+     "start": 5.899,
+     "end": 12.453
+    },
+    {
+     "text": "A hash set of every node you've visited would catch this instantly, but it costs memory proportional to the whole list.",
+     "start": 12.873,
+     "end": 19.902
+    },
+    {
+     "text": "The question for the rest of this topic: can two markers find the same loop, spending no extra memory at all?",
+     "start": 20.322,
+     "end": 27.31
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7687f662151f9b92",
+   "takes": [
+    "e5e8fdfaa746e84f5ed3",
+    "401cc91fd5026fe2ca64"
+   ],
+   "duration": 13.509,
+   "lines": [
+    {
+     "text": "Two markers, both starting at the very first node. One moves one step at a time. The other moves two steps at a time, every tick.",
+     "start": 0.15,
+     "end": 8.775
+    },
+    {
+     "text": "Will they ever land on the same node, at the same moment?",
+     "start": 9.195,
+     "end": 13.159
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "0e6f9b6f90a3b459",
+   "takes": [
+    "509a0047215b6306dc62"
+   ],
+   "duration": 21.667,
+   "lines": [
+    {
+     "text": "Yes, they must. The gap between them grows by exactly one every step, and once both markers are inside a loop of some fixed length, that growing gap is forced to land back on zero. There is no way for the faster marker to permanently dodge the slower one.",
+     "start": 0.15,
+     "end": 21.317
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "fe07658291b3cb8d",
+   "takes": [
+    "e398ee8823ef8bb971d5",
+    "2e990e9c53c6307d186e",
+    "b59fb96f0380c1c1338b"
+   ],
+   "duration": 20.172,
+   "lines": [
+    {
+     "text": "Watch the full walk. Slow takes one step, fast takes two, over and over.",
+     "start": 0.15,
+     "end": 6.308
+    },
+    {
+     "text": "After four steps, they land on the same node.",
+     "start": 6.728,
+     "end": 9.625
+    },
+    {
+     "text": "Notice something important: that meeting point is not where the loop actually begins. It just happens to be wherever the arithmetic landed them.",
+     "start": 10.045,
+     "end": 19.822
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "702d6982dc78b6a8",
+   "takes": [
+    "abfe0d5b4300434cc4e2",
+    "6651334171880eb21fba",
+    "f583633c4853533abe50"
+   ],
+   "duration": 17.572,
+   "lines": [
+    {
+     "text": "The two markers just met, inside the loop. Now take one of them and send it all the way back to the first node.",
+     "start": 0.15,
+     "end": 8.654
+    },
+    {
+     "text": "Move both markers one step at a time from here.",
+     "start": 9.074,
+     "end": 12.892
+    },
+    {
+     "text": "So this time around, exactly where will the two of them meet?",
+     "start": 13.312,
+     "end": 17.222
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04a": {
+   "hash": "e77fab55b2637e59",
+   "takes": [
+    "dcda4c889a2fa64f13bc",
+    "52213f1e2d5026e42765",
+    "7c242582847769c3ef54"
+   ],
+   "duration": 22.509,
+   "lines": [
+    {
+     "text": "At the node where the loop actually begins.",
+     "start": 0.15,
+     "end": 3.759
+    },
+    {
+     "text": "The distance from the start of the list to that node, and the distance the other marker still has to travel to lap back around to it, are tied together by the exact same arithmetic that forced the first meeting.",
+     "start": 4.179,
+     "end": 16.746
+    },
+    {
+     "text": "Walking both forward one step at a time lands them on the loop's entrance together.",
+     "start": 17.166,
+     "end": 22.159
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "c72f3373d3751b47",
+   "takes": [
+    "bed220f996773909900c",
+    "b4791b3d5f9d7403969f",
+    "e393aad67361a192b0f3"
+   ],
+   "duration": 19.734,
+   "lines": [
+    {
+     "text": "Reset, and walk. Two more steps, and both markers are standing on the same node.",
+     "start": 0.15,
+     "end": 7.369
+    },
+    {
+     "text": "That node is the actual start of the loop.",
+     "start": 7.789,
+     "end": 10.829
+    },
+    {
+     "text": "The same growing-gap argument that forced the first meeting is exactly what forces this one, onto exactly the right spot.",
+     "start": 11.249,
+     "end": 19.384
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.7,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "262690c198cdc102",
+   "takes": [
+    "0ce9119adb4ca8d017a4",
+    "76691f66a0f50b99a6b7",
+    "c75ab7231a57b933418e"
+   ],
+   "duration": 43.719,
+   "lines": [
+    {
+     "text": "There's another way to find the same answer, discovered by Richard Brent. Instead of a fixed speed difference, one marker sits still at the start of a block while the other runs ahead for that block's length, then the block doubles.",
+     "start": 0.15,
+     "end": 14.919
+    },
+    {
+     "text": "On the very same list, this approach finds the identical loop length and the identical entrance, using fewer total calls to move forward.",
+     "start": 15.339,
+     "end": 25.256
+    },
+    {
+     "text": "Brent's own paper from nineteen eighty reports that, on average, this approach runs around thirty six percent faster than the fixed-ratio version, and speeds up a related factoring algorithm by around twenty four percent.",
+     "start": 25.676,
+     "end": 43.369
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "2f8a266606145d5f",
+   "takes": [
+    "f789f8c19fd1543cd7ca",
+    "bc87da1bda3cd8a4e4b6",
+    "0ff05f1a3d99f042de49"
+   ],
+   "duration": 19.44,
+   "lines": [
+    {
+     "text": "Same two markers, same one step and two step rule, but now there's no loop at all.",
+     "start": 0.15,
+     "end": 6.199
+    },
+    {
+     "text": "When the fast marker runs off the end of the list, the slow marker is standing exactly in the middle.",
+     "start": 6.619,
+     "end": 13.089
+    },
+    {
+     "text": "No separate pass to count how long the list is first. One pass does the whole job.",
+     "start": 13.509,
+     "end": 19.09
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.6,
+   "wpm": 167,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "c2a6745020d0a9e7",
+   "takes": [
+    "6ed328c86548662747f8",
+    "cdd232e7a8d7d68347fa",
+    "6f8600928c6f77d871e3",
+    "339b733cdacb2526f49b"
+   ],
+   "duration": 37.905,
+   "lines": [
+    {
+     "text": "Here's the surprising part. An ordinary array can be treated as a linked list too.",
+     "start": 0.15,
+     "end": 5.518
+    },
+    {
+     "text": "Read each value as an instruction: go to the slot named by this number.",
+     "start": 5.938,
+     "end": 11.755
+    },
+    {
+     "text": "Since there are more slots filled than there are destinations to choose from, at least two of them must point to the same place, and that shared destination is the one duplicate value.",
+     "start": 12.175,
+     "end": 24.655
+    },
+    {
+     "text": "Run the exact same two-marker algorithm, and it finds that duplicate without sorting the array, without a hash set, and without changing a single value in it.",
+     "start": 25.075,
+     "end": 37.555
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "64374f38f56754e2",
+   "takes": [
+    "2225741ab3d1b5d9c86d",
+    "3555ff9402daa8c0f189",
+    "b7a328561c128bb1c353"
+   ],
+   "duration": 31.67,
+   "lines": [
+    {
+     "text": "One idea, four different payoffs. Detect whether a loop exists. Find exactly where it begins. Find the middle of an ordinary list. Find the one duplicate hiding in an array.",
+     "start": 0.15,
+     "end": 13.695
+    },
+    {
+     "text": "Every one of them comes from the same forced collision between a marker moving at one speed and a marker moving at another.",
+     "start": 14.115,
+     "end": 21.392
+    },
+    {
+     "text": "Next time, the two markers stop moving at a fixed speed difference altogether. Instead, they bound a window that grows and shrinks.",
+     "start": 21.812,
+     "end": 31.32
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
