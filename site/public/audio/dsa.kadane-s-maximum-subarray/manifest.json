@@ -1,0 +1,311 @@
+{
+ "topic": "dsa.kadane-s-maximum-subarray",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "78d349ed7166ffcc",
+   "takes": [
+    "4c278d4174ce9d6da46e",
+    "4b698c6fe380c9a85374",
+    "4551b441b9434f3c4743"
+   ],
+   "duration": 24.799,
+   "lines": [
+    {
+     "text": "An array, some of its numbers negative. The question: which contiguous run of it adds up to the most?",
+     "start": 0.15,
+     "end": 7.913
+    },
+    {
+     "text": "The obvious way checks every possible run, summing each one from nothing, no matter how many it already checked before.",
+     "start": 8.463,
+     "end": 16.948
+    },
+    {
+     "text": "That's exactly the kind of repeated work the last several topics in this chapter have all found a way to avoid.",
+     "start": 17.368,
+     "end": 24.449
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "9965517c22db2765",
+   "takes": [
+    "74d781d5158c9c34b552"
+   ],
+   "duration": 7.853,
+   "lines": [
+    {
+     "text": "Pick one position in the array. The best run ending exactly there \u2014 what does deciding it actually require?",
+     "start": 0.15,
+     "end": 7.503
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.0,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "a8f94fd28c54b542",
+   "takes": [
+    "428152a18a13241465d2"
+   ],
+   "duration": 13.557,
+   "lines": [
+    {
+     "text": "Just one number: the best run ending at the position right before it. Extend that run, or start fresh here \u2014 nothing earlier than that previous position can change which choice wins.",
+     "start": 0.15,
+     "end": 13.207
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "62409b9bb865f5de",
+   "takes": [
+    "20c65e360984989f360e",
+    "879e2bf595b3388189bf",
+    "05bd680ba8f260706661"
+   ],
+   "duration": 26.616,
+   "lines": [
+    {
+     "text": "Walk the array left to right, carrying one running value: the best run ending at the current position.",
+     "start": 0.15,
+     "end": 7.158
+    },
+    {
+     "text": "At each new number, two choices are compared: fold it onto the run that's already running, or let it start a brand new run by itself.",
+     "start": 7.578,
+     "end": 17.861
+    },
+    {
+     "text": "Whichever of those two is bigger becomes the new running value, and the best one seen anywhere along the way is the final answer.",
+     "start": 18.281,
+     "end": 26.266
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "976f38a5d0a371d6",
+   "takes": [
+    "052a4cdac96caddbc395",
+    "a2ceb56024ddd2ba847d",
+    "14e9c7094f61340651a3"
+   ],
+   "duration": 23.335,
+   "lines": [
+    {
+     "text": "Look at the one place in this array where folding onto the running run would have cost more than starting fresh.",
+     "start": 0.15,
+     "end": 7.11
+    },
+    {
+     "text": "A run whose total has turned negative can only pull down anything added after it \u2014 keeping it around never helps.",
+     "start": 7.53,
+     "end": 14.529
+    },
+    {
+     "text": "So the moment a running total goes negative, it's safe, in fact better, to simply let it go and start over.",
+     "start": 14.949,
+     "end": 22.985
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "ef094288089a6f52",
+   "takes": [
+    "73d90d0142818f918a27"
+   ],
+   "duration": 9.298,
+   "lines": [
+    {
+     "text": "Now let a run wrap around the end of the array and keep going from the start. Does the same extend or restart idea still work?",
+     "start": 0.15,
+     "end": 8.948
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.2,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "455a7c936ffc625c",
+   "takes": [
+    "98d40197d006a91a2dca"
+   ],
+   "duration": 17.94,
+   "lines": [
+    {
+     "text": "Not directly. The part of the array a wrapped run skips over is itself an ordinary run, so maximizing the wrapped part means minimizing that skipped part instead. Doubling the array and running the same pass on it can report a run longer than the array itself.",
+     "start": 0.15,
+     "end": 17.59
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "d51399470883af0d",
+   "takes": [
+    "74afb3b64936cea464cf",
+    "cd7e397eb0239dd4f25b",
+    "1a919c917e87216c39df"
+   ],
+   "duration": 27.266,
+   "lines": [
+    {
+     "text": "Run the same left to right trace twice: once tracking the largest ordinary run, once tracking the smallest.",
+     "start": 0.15,
+     "end": 8.292
+    },
+    {
+     "text": "The total of the whole array, minus that smallest run, is exactly the best a wrapped run can do.",
+     "start": 8.712,
+     "end": 15.909
+    },
+    {
+     "text": "If every number were negative, that subtraction would hand back a result no honest run could ever reach, so the ordinary answer is used instead.",
+     "start": 16.329,
+     "end": 26.916
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "f17038f391ca62bf",
+   "takes": [
+    "de8ef0602f1a684f5e90",
+    "4d3e7f74072bed3f6eca",
+    "f82d82925c8c22d42938"
+   ],
+   "duration": 24.738,
+   "lines": [
+    {
+     "text": "Trade the line for a grid. Pick a range of rows, and add them together one column at a time.",
+     "start": 0.15,
+     "end": 6.799
+    },
+    {
+     "text": "That collapses the whole row range down to a single row of numbers, and the two dimensional question becomes the one dimensional question all over again.",
+     "start": 7.219,
+     "end": 17.05
+    },
+    {
+     "text": "Try every possible range of rows this way, and the best of all of them is the answer for the whole grid.",
+     "start": 17.47,
+     "end": 24.388
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "11a79a3fe7dac167",
+   "takes": [
+    "1a5fe0ec3a8f70807995",
+    "e6764bf6fa9ecdf103bd",
+    "2ddccd475774f25bb510"
+   ],
+   "duration": 26.986,
+   "lines": [
+    {
+     "text": "Every trace so far assumed the array holds still while it's being searched.",
+     "start": 0.15,
+     "end": 5.124
+    },
+    {
+     "text": "Once the array can change between questions, a single stored sum per node isn't enough anymore.",
+     "start": 5.544,
+     "end": 11.025
+    },
+    {
+     "text": "A segment tree node needs its total, its best prefix, its best suffix, and its best run, so two neighboring nodes can be merged correctly even when the best run straddles the boundary between them.",
+     "start": 11.445,
+     "end": 26.636
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "c134ad80a061bf19",
+   "takes": [
+    "4a8c5a8cc91c20ba775d",
+    "f448da707e263058102b",
+    "f7dc7994b055c3004c22"
+   ],
+   "duration": 25.828,
+   "lines": [
+    {
+     "text": "One running choice \u2014 extend, or start fresh \u2014 turns out to answer four different shapes of the same question.",
+     "start": 0.15,
+     "end": 7.818
+    },
+    {
+     "text": "Ordinary, wrapped around, spread across a grid, or living inside a structure that changes \u2014 the same idea underneath every one.",
+     "start": 8.238,
+     "end": 17.858
+    },
+    {
+     "text": "Next, the chapter's last topic trades this running choice for an assumption about the array's own values.",
+     "start": 18.278,
+     "end": 25.478
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
