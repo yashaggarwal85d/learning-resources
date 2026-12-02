@@ -1,0 +1,439 @@
+{
+ "topic": "dsa.reservoir-sampling",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f01523e5b41377b2",
+   "takes": [
+    "8ce4aaa84839a32ce833",
+    "0a7e63eb3124db2a6e64"
+   ],
+   "duration": 20.557,
+   "lines": [
+    {
+     "text": "A log keeps flowing past, longer than anyone told you in advance, and there is room to keep only a small fixed slice of it.",
+     "start": 0.15,
+     "end": 9.247
+    },
+    {
+     "text": "The promise this topic has to keep is that every single line in the whole file ends up with exactly the same chance of surviving into that slice.",
+     "start": 9.667,
+     "end": 20.207
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2d7dc94cde2c4f0f",
+   "takes": [
+    "36d4909b53c2d29a38cb"
+   ],
+   "duration": 7.818,
+   "lines": [
+    {
+     "text": "Whatever rule decides replacement has to work the same way whether this is the tenth line or the millionth.",
+     "start": 0.15,
+     "end": 7.468
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "f11669d00038be65",
+   "takes": [
+    "fce97e2ea597b8a80dc0"
+   ],
+   "duration": 12.167,
+   "lines": [
+    {
+     "text": "The reservoir size divided by how many lines have arrived so far is the only rule that keeps every line equally likely, and it naturally shrinks as the stream grows.",
+     "start": 0.15,
+     "end": 11.817
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.6,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "10fa574471a5f254",
+   "takes": [
+    "f0c4c74a84021fd3833e",
+    "a1377bfd3ccf079f394a"
+   ],
+   "duration": 17.093,
+   "lines": [
+    {
+     "text": "Fill the reservoir with the first arrivals outright, no randomness needed yet.",
+     "start": 0.15,
+     "end": 5.713
+    },
+    {
+     "text": "After that, every new arrival draws a number across everything seen so far, and only a number landing inside the reservoir's own size causes a replacement.",
+     "start": 6.133,
+     "end": 16.743
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.0,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "0e9d207c3929ee2e",
+   "takes": [
+    "c4a347c16d22a3631933",
+    "25bce46d1460d3997b99"
+   ],
+   "duration": 24.058,
+   "lines": [
+    {
+     "text": "Assume every earlier arrival was already uniformly likely to be sitting in the reservoir, and watch what one more step does to that.",
+     "start": 0.15,
+     "end": 9.095
+    },
+    {
+     "text": "Each survivor's chance multiplies by one factor for not being evicted this round, and multiplying all those factors together collapses into the exact same simple ratio every time.",
+     "start": 9.515,
+     "end": 23.708
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "b141bc2e35118151",
+   "takes": [
+    "e7f302e0d2a7e5dc9721",
+    "d9c72d29790c8e6d9562"
+   ],
+   "duration": 19.688,
+   "lines": [
+    {
+     "text": "A rule based on knowing the total count ahead of time cannot run on a stream that never announces its own length.",
+     "start": 0.15,
+     "end": 7.592
+    },
+    {
+     "text": "A rule that only ever looks at the first arrivals ignores everyone who comes later, and a rule that flips a fixed coin on every arrival favors whichever arrivals happen to come late.",
+     "start": 8.012,
+     "end": 19.338
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.7,
+   "wpm": 168,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "209a32ef3871cbb4",
+   "takes": [
+    "f16146bce7728a195c91",
+    "bcced0c1569979ebf57b"
+   ],
+   "duration": 21.466,
+   "lines": [
+    {
+     "text": "Once the reservoir is full, almost every single arrival after it still has to generate one random number and ask whether it belongs in the reservoir.",
+     "start": 0.15,
+     "end": 10.817
+    },
+    {
+     "text": "At a huge stream length against a modest reservoir size, that adds up to a random decision for nearly every item that ever goes by.",
+     "start": 11.237,
+     "end": 21.116
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "8f6911c563b55720",
+   "takes": [
+    "2503c13d03c66c742f9c"
+   ],
+   "duration": 8.872,
+   "lines": [
+    {
+     "text": "The question is whether all of that random-number generation is actually necessary, or whether most of it is wasted effort.",
+     "start": 0.15,
+     "end": 8.522
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -3.2,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07a": {
+   "hash": "8b29b4ad05de362a",
+   "takes": [
+    "d5572b2a78fafe5bb70c"
+   ],
+   "duration": 11.547,
+   "lines": [
+    {
+     "text": "The number of items skipped before the next real replacement follows a predictable distribution, so that count can be generated directly instead of asking item by item.",
+     "start": 0.15,
+     "end": 11.197
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "194b4d3de9fcc57a",
+   "takes": [
+    "f9a7820864a2a7fe88ea",
+    "f2baa576d30f782d187f"
+   ],
+   "duration": 20.809,
+   "lines": [
+    {
+     "text": "Instead of asking every arriving item whether it replaces something, compute how many items will be skipped before the next replacement happens, in one step.",
+     "start": 0.15,
+     "end": 10.661
+    },
+    {
+     "text": "Only the items that actually end up entering the reservoir ever cost any random numbers at all; everything in between is skipped without a second look.",
+     "start": 11.081,
+     "end": 20.459
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "a4aca92efa75e6c3",
+   "takes": [
+    "f2f717eed90752c77d46",
+    "594278e8a0fe03159955"
+   ],
+   "duration": 22.121,
+   "lines": [
+    {
+     "text": "Run both approaches side by side at the same huge scale and the difference in how many random numbers each one generates is enormous.",
+     "start": 0.15,
+     "end": 9.462
+    },
+    {
+     "text": "The skip-based approach's cost tracks the reservoir size times roughly the logarithm of how many times larger the stream is, nowhere near the size of the stream itself.",
+     "start": 9.882,
+     "end": 21.771
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "2558a82f1365710f",
+   "takes": [
+    "9fb4cfe15d091f6e5850",
+    "dfc92204a4ec64273e62"
+   ],
+   "duration": 19.884,
+   "lines": [
+    {
+     "text": "On a stream that can only be read one item at a time in order, skipping ahead in the random-number sense still means reading every item in between.",
+     "start": 0.15,
+     "end": 9.666
+    },
+    {
+     "text": "Only when the underlying source can itself jump directly to a position does the skip also avoid that reading cost, not merely the randomness.",
+     "start": 10.086,
+     "end": 19.534
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "e2ac37c7ff1a4d98",
+   "takes": [
+    "4e5bb9b63d4c07b8bdc4"
+   ],
+   "duration": 9.668,
+   "lines": [
+    {
+     "text": "A reservoir can also favor some items more than others by weight, but that single word hides a real ambiguity worth pinning down first.",
+     "start": 0.15,
+     "end": 9.318
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11a": {
+   "hash": "c1339c7e9afd8aa4",
+   "takes": [
+    "6f803c0847d6ce3fab00"
+   ],
+   "duration": 11.196,
+   "lines": [
+    {
+     "text": "The weight that actually drives this construction is the chance an item wins at each individual draw, not the chance it ends up in the final sample overall.",
+     "start": 0.15,
+     "end": 10.846
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.2,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "68c9218a71f07452",
+   "takes": [
+    "cdcb1cc796fde0e84323",
+    "3b86e19c17a9e1650327"
+   ],
+   "duration": 20.361,
+   "lines": [
+    {
+     "text": "Give every item a uniformly random number, then raise that number to a power that depends inversely on the item's own weight.",
+     "start": 0.15,
+     "end": 8.922
+    },
+    {
+     "text": "Keep only the handful of items whose resulting numbers come out largest, held in a structure that always exposes the current smallest one for comparison.",
+     "start": 9.342,
+     "end": 20.011
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.0,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "49f1c87ad70317b0",
+   "takes": [
+    "96deae88756f11a14f19",
+    "e076a954a67071a69d34"
+   ],
+   "duration": 24.601,
+   "lines": [
+    {
+     "text": "Make one item ten times as heavy as four ordinary items and sample just two, and that one heavy item ends up included almost every single time.",
+     "start": 0.15,
+     "end": 11.623
+    },
+    {
+     "text": "The naive instinct of taking its share of the total weight and simply doubling it for two draws produces a number larger than one, which cannot be a probability at all.",
+     "start": 12.043,
+     "end": 24.251
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "f310662987f6210f",
+   "takes": [
+    "cbb4ccc27ebb0c7222dc",
+    "b1fecc1be506eda50d6d"
+   ],
+   "duration": 29.408,
+   "lines": [
+    {
+     "text": "Combining two separately sampled reservoirs fairly means favoring whichever stream actually contributed more items, in exact proportion to how many each one saw.",
+     "start": 0.15,
+     "end": 11.013
+    },
+    {
+     "text": "A real large-scale system's range partitioner keeps exactly that count alongside every sample it draws, while its simpler all-at-once sampling routine solves a completely different problem by counting first and retrying if needed.",
+     "start": 11.433,
+     "end": 29.058
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "15": {
+   "hash": "10939a397fec4e1e",
+   "takes": [
+    "107fb365ca38d331f7a4",
+    "af092f0db8d7426cc900"
+   ],
+   "duration": 21.282,
+   "lines": [
+    {
+     "text": "Every item ending up with the same chance of survival, from a stream read exactly once, is what this whole topic has been proving one way after another.",
+     "start": 0.15,
+     "end": 9.822
+    },
+    {
+     "text": "The next question is not which items survive but what order they end up in, where every possible ordering has to be equally likely instead.",
+     "start": 10.242,
+     "end": 20.932
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
