@@ -1,0 +1,469 @@
+{
+ "topic": "dsa.work-span-model-work",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "a261afcafe2e9776",
+   "takes": [
+    "fcb1f401a98f9e47b64e",
+    "982132ee47a3ccbc1c7c"
+   ],
+   "duration": 20.415,
+   "lines": [
+    {
+     "text": "Watch the same program run twice: once on a single core, once spread across sixteen, and the second run finishes in a fraction of the time.",
+     "start": 0.15,
+     "end": 10.355
+    },
+    {
+     "text": "Now run a different program of exactly the same size, written as one long dependent chain, and adding cores buys it nothing at all.",
+     "start": 10.775,
+     "end": 20.065
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "b7bed364a1faf603",
+   "takes": [
+    "f816b90ec96df8a1cb07"
+   ],
+   "duration": 12.528,
+   "lines": [
+    {
+     "text": "Before the reveal, think about what a tree of additions actually forces: how deep is its longest unavoidable chain, and does that depth change if you hand it more workers?",
+     "start": 0.15,
+     "end": 12.178
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "743a662244ba9b3e",
+   "takes": [
+    "1fee43dc0101cafcaf13"
+   ],
+   "duration": 15.054,
+   "lines": [
+    {
+     "text": "The longest chain of sums here is only four steps deep, so unlimited workers finish in four steps \u2014 but that same four-deep chain is also the hard ceiling on how much speed-up any worker count can ever buy.",
+     "start": 0.15,
+     "end": 14.704
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "f9740651d3285ad9",
+   "takes": [
+    "304b6760860f031c843d",
+    "d50379a32f1a2a1172fa"
+   ],
+   "duration": 23.409,
+   "lines": [
+    {
+     "text": "Give a name to what just happened: the total number of additions is the work, the longest unavoidable chain is the span, and dividing one by the other tells you the most speed-up physically available.",
+     "start": 0.15,
+     "end": 13.101
+    },
+    {
+     "text": "Neither number depends on how many workers you actually have \u2014 they are properties of the dependency structure itself, fixed before a single worker is assigned.",
+     "start": 13.521,
+     "end": 23.059
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "8a63922bc562f33a",
+   "takes": [
+    "e0193c554b54d583e979",
+    "ff4e8e23442a8c7d9960"
+   ],
+   "duration": 21.866,
+   "lines": [
+    {
+     "text": "Take the identical set of additions and force them into one strict order instead of a tree, and the span stops being four and becomes the entire count of additions.",
+     "start": 0.15,
+     "end": 11.5
+    },
+    {
+     "text": "Not one operation changed \u2014 only the order they are permitted to run in \u2014 and that alone erased every bit of available parallelism.",
+     "start": 11.92,
+     "end": 21.516
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "e18faf281529ca98",
+   "takes": [
+    "e927b2d24c723880f3b4",
+    "fb914d27e4dfa8117dce"
+   ],
+   "duration": 25.1,
+   "lines": [
+    {
+     "text": "A divide-and-conquer algorithm whose two halves run side by side only pays for the slower of those halves, plus whatever work has to happen afterward to combine them.",
+     "start": 0.15,
+     "end": 11.555
+    },
+    {
+     "text": "A merge sort built this way inherits its span almost entirely from that final combining step, because the two halves it waits on finish together, not one after another.",
+     "start": 11.975,
+     "end": 24.75
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "0b411227046a428a",
+   "takes": [
+    "c69bd675557c1b6497b0",
+    "27d623686252b0b9170e"
+   ],
+   "duration": 24.201,
+   "lines": [
+    {
+     "text": "Double the size of the input and watch what each of the two numbers does: one grows in a straight line, the other grows faster than that.",
+     "start": 0.15,
+     "end": 8.668
+    },
+    {
+     "text": "Because one outpaces the other, the ratio between them \u2014 the available parallelism \u2014 keeps climbing as the problem gets bigger, which is exactly backward from what a fixed ceiling would predict.",
+     "start": 9.088,
+     "end": 23.851
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "9e35cc818ce4d5ee",
+   "takes": [
+    "55798e6888af2d2f9abb",
+    "605e78b9724886f31bb4"
+   ],
+   "duration": 28.023,
+   "lines": [
+    {
+     "text": "Two separate limits apply here, and neither one is a guess: workers can never finish faster than the work divided evenly among them, and no worker count, however large, can ever beat the span by itself.",
+     "start": 0.15,
+     "end": 15.267
+    },
+    {
+     "text": "Those two floors hold independently of any scheduling decision \u2014 they are consequences of the dependency structure, not of how well a scheduler happens to be built.",
+     "start": 15.687,
+     "end": 27.673
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "2a852dee749287f6",
+   "takes": [
+    "7e84ba3b07d9ee27100b",
+    "012b1551fc6a30643fb2"
+   ],
+   "duration": 26.437,
+   "lines": [
+    {
+     "text": "A schedule that refuses to ever leave a worker idle while some ready task is waiting turns out to have a provable ceiling of its own: work divided by workers, plus the span.",
+     "start": 0.15,
+     "end": 13.083
+    },
+    {
+     "text": "That guarantee is not close to optimal by luck \u2014 it can be shown to land within a factor of two of whatever the best possible schedule could achieve, for any number of workers at all.",
+     "start": 13.503,
+     "end": 26.087
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "ee4480c3afa140a7",
+   "takes": [
+    "a628b7e69694b1fc2272",
+    "0560d6779f7577326a81"
+   ],
+   "duration": 25.24,
+   "lines": [
+    {
+     "text": "Running that exact never-idle rule on the same tree of additions, across one worker, a handful, and many, produces step counts that sit right where the two floors and this new ceiling predict they should.",
+     "start": 0.15,
+     "end": 14.739
+    },
+    {
+     "text": "Past a certain worker count the measured steps simply stop falling, because the span itself has already become the only thing left to wait on.",
+     "start": 15.159,
+     "end": 24.89
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "1fe129f00522842d",
+   "takes": [
+    "0141b5b2dc0d98b4c2fd",
+    "a4ea5d79d45e82ba4bf5"
+   ],
+   "duration": 18.425,
+   "lines": [
+    {
+     "text": "Now take away the one assumption that made the previous scheduler simple: a single list that every worker checks before deciding what to run next.",
+     "start": 0.15,
+     "end": 9.993
+    },
+    {
+     "text": "Ask what an individual worker, holding only its own private list, should actually do the moment that list runs dry.",
+     "start": 10.413,
+     "end": 18.075
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "a1998f986420cdda",
+   "takes": [
+    "f697dada05d581fe845b"
+   ],
+   "duration": 11.421,
+   "lines": [
+    {
+     "text": "Reach out to some other worker, chosen with no favoritism at all, and take a piece of its remaining work \u2014 a coordinator was never required in the first place.",
+     "start": 0.15,
+     "end": 11.071
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "7e5de238944951fa",
+   "takes": [
+    "491b8a94da0fb877c3ba",
+    "3a15a9a7f7d6955cbef6"
+   ],
+   "duration": 26.243,
+   "lines": [
+    {
+     "text": "Each worker treats its own list the way a single-threaded program treats its own call stack, taking from one particular end while it has anything left to do.",
+     "start": 0.15,
+     "end": 10.531
+    },
+    {
+     "text": "An idle worker becomes a thief instead, reaching into some other worker's list from the opposite end \u2014 deliberately the oldest entry there, the one statistically most likely to still be carrying real work underneath it.",
+     "start": 10.951,
+     "end": 25.893
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "eaaf10ab5b2b251a",
+   "takes": [
+    "86c6d44ffe41321e4bfe",
+    "798069989fa49f4b26d8"
+   ],
+   "duration": 31.724,
+   "lines": [
+    {
+     "text": "This protocol only carries a guarantee for a particular shape of computation \u2014 one where every dependency returns straight back to whichever task created it, the shape an ordinary recursive split-and-combine program already has.",
+     "start": 0.15,
+     "end": 15.465
+    },
+    {
+     "text": "For exactly that shape, the expected running time comes out to work divided by workers, plus a constant times the span \u2014 the identical guarantee as before, now achieved with nobody coordinating anything centrally.",
+     "start": 15.885,
+     "end": 31.374
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "73db4d0e04088b43",
+   "takes": [
+    "a5840772cd98635711c4",
+    "111b71a78fdeaf28f45e"
+   ],
+   "duration": 27.409,
+   "lines": [
+    {
+     "text": "Running this stealing protocol through a step-by-step simulation on a much larger version of the same tree shows a single worker completing everything alone, since there is nobody around to steal from.",
+     "start": 0.15,
+     "end": 13.685
+    },
+    {
+     "text": "Add more workers and the share of the work that changes hands through a steal does rise, but even with a great many workers involved, that stolen share stays a comfortably small slice of the total.",
+     "start": 14.105,
+     "end": 27.059
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.027777777777777776,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Add more workers and the share of the work that changes hands through a steal does rise, but even with a great many workers involved, that stolen share stays a comfortably small slice of the total.",
+     "said": "steal",
+     "heard": "steel"
+    }
+   ]
+  },
+  "14": {
+   "hash": "5c8ec9d1285fff7a",
+   "takes": [
+    "2cedbfe18256266d5dac",
+    "ecdfb2fbc138e7146f1b",
+    "af78db3de81b3469f798"
+   ],
+   "duration": 50.477,
+   "lines": [
+    {
+     "text": "This is not a hypothetical scheduler: it is the one a specific research language was built around from the start, and its own modern successor still advertises tuning its scheduling to whatever machine it happens to run on.",
+     "start": 0.15,
+     "end": 14.788
+    },
+    {
+     "text": "A popular Rust library runs this identical protocol under a familiar-sounding call, right down to warning that letting one half wait on the other inside it can cause an outright deadlock.",
+     "start": 15.208,
+     "end": 29.234
+    },
+    {
+     "text": "A different, widely used asynchronous runtime steals from private queues too, but for tasks that spend their time waiting on networks and disks rather than pure dependent computation \u2014 a related idea, applied somewhere this topic's guarantee does not reach.",
+     "start": 29.654,
+     "end": 50.127
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "15": {
+   "hash": "8b500a7052e4e796",
+   "takes": [
+    "bcd4221ef16082164417",
+    "4ad7e3d1e381fa4e446c"
+   ],
+   "duration": 25.373,
+   "lines": [
+    {
+     "text": "One detail was deliberately set aside: the moment a worker and a thief both reach for the very last entry in a list at the same instant.",
+     "start": 0.15,
+     "end": 9.958
+    },
+    {
+     "text": "That particular race has a well-known, carefully engineered fix elsewhere in this course \u2014 naming the problem honestly here does not require building its solution before this topic's own guarantee can stand.",
+     "start": 10.378,
+     "end": 25.023
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "16": {
+   "hash": "384aca797e692304",
+   "takes": [
+    "02f502b90d4419bf1507",
+    "a00917973c4bc347cbdb"
+   ],
+   "duration": 25.03,
+   "lines": [
+    {
+     "text": "Work, span and their ratio set a hard ceiling on one machine's many cores, and this stealing protocol reaches that ceiling without any central coordination at all.",
+     "start": 0.15,
+     "end": 12.46
+    },
+    {
+     "text": "The next question drops the assumption this whole topic quietly made: that every core can still read the same memory for free, no matter how many machines are actually involved.",
+     "start": 12.88,
+     "end": 24.68
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
