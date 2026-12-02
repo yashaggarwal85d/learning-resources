@@ -1,0 +1,351 @@
+{
+ "topic": "de.sort-based-shuffle-mechanics",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "d7b941bf60eae851",
+   "takes": [
+    "6bfcce93e72076a22ff1",
+    "5867d6e4473f74aef37c",
+    "a5912e3f087dcf676aa3"
+   ],
+   "duration": 21.872,
+   "lines": [
+    {
+     "text": "Four map tasks are about to run a shuffle. Each one sorts its own rows and spills them for a group by.",
+     "start": 0.15,
+     "end": 7.948
+    },
+    {
+     "text": "Here's the question before we look at anything. When those four tasks finish, how many files actually sit on disk?",
+     "start": 8.368,
+     "end": 16.499
+    },
+    {
+     "text": "Let's actually count them, rather than guess from how many tasks there are.",
+     "start": 17.049,
+     "end": 21.522
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.0,
+   "wpm": 151,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Four map tasks are about to run a shuffle. Each one sorts its own rows and spills them for a group by.",
+     "said": "by",
+     "heard": "buy"
+    }
+   ]
+  },
+  "02": {
+   "hash": "430ef225a8f363bc",
+   "takes": [
+    "7dc0f1eac031a5ad9134",
+    "07398db41b2c8a671128",
+    "d673681d2539b972a18d"
+   ],
+   "duration": 25.586,
+   "lines": [
+    {
+     "text": "I ran it against a real Spark session and listed every file it wrote.",
+     "start": 0.15,
+     "end": 5.416
+    },
+    {
+     "text": "Four map tasks produced exactly four shuffle data files, and separately, exactly four index files. One pair, per task.",
+     "start": 5.836,
+     "end": 16.118
+    },
+    {
+     "text": "Not four total, not eight combined into fewer files. Four distinct pairs, matching the task count precisely.",
+     "start": 16.538,
+     "end": 25.236
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "031e7d9733b55aa1",
+   "takes": [
+    "42b90599cd2ba539b4f3",
+    "0dac395234eca7a29555",
+    "8bd330b6d3d8f597ab0d"
+   ],
+   "duration": 25.022,
+   "lines": [
+    {
+     "text": "Commit to an answer before I show you the next measurement.",
+     "start": 0.15,
+     "end": 3.722
+    },
+    {
+     "text": "Same million rows, same group by, but this time split across eight map tasks instead of four. Does the file count climb to match, or does it stay at four since the underlying data hasn't changed at all?",
+     "start": 4.142,
+     "end": 18.938
+    },
+    {
+     "text": "Think about what a map task actually writes, not about how much data passes through it.",
+     "start": 19.488,
+     "end": 24.672
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "8217c011066ac902",
+   "takes": [
+    "936330eab54e5659db75",
+    "d076bac9d07b37d99514",
+    "717496536f968b115455"
+   ],
+   "duration": 26.432,
+   "lines": [
+    {
+     "text": "It's tempting to reason from the data: the rows are identical, so surely the files are too.",
+     "start": 0.15,
+     "end": 6.509
+    },
+    {
+     "text": "But a map task writes its own file no matter how much or how little passes through it. That's a property of the task, not of the row count.",
+     "start": 6.929,
+     "end": 17.143
+    },
+    {
+     "text": "Eight map tasks means eight pairs of files, over the exact same rows that four tasks turned into four pairs.",
+     "start": 17.563,
+     "end": 26.082
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "ce71765c18f51437",
+   "takes": [
+    "223936457cb205d20c29",
+    "1bf1fc85b4f219734f8f",
+    "45e470c31b3fc8d8d672"
+   ],
+   "duration": 19.963,
+   "lines": [
+    {
+     "text": "Measured, and it's exactly that.",
+     "start": 0.15,
+     "end": 2.448
+    },
+    {
+     "text": "The identical million rows, now split across eight map tasks, wrote eight brand new data files and eight brand new index files.",
+     "start": 2.868,
+     "end": 12.341
+    },
+    {
+     "text": "Nothing about the data moved. Only the task count did, and the file count followed it precisely.",
+     "start": 12.761,
+     "end": 19.613
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "226c3fc54259545e",
+   "takes": [
+    "782584b774e3f44ea3e8",
+    "6928dee544c2c009bb2d",
+    "7307ff5786c37f167fe3"
+   ],
+   "duration": 30.836,
+   "lines": [
+    {
+     "text": "So those files exist, scattered across whichever executors ran each map task. How does a reducer, somewhere else entirely, know where to find its piece?",
+     "start": 0.15,
+     "end": 11.701
+    },
+    {
+     "text": "The moment a map task finishes, it reports its block locations back to the driver.",
+     "start": 12.251,
+     "end": 17.623
+    },
+    {
+     "text": "And before a reducer ever reaches across the network for anything, it asks one thing first: the MapOutputTracker, which holds exactly that map from block to location.",
+     "start": 18.043,
+     "end": 30.486
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 130,
+   "wer": 0.1111111111111111,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And before a reducer ever reaches across the network for anything, it asks one thing first: the MapOutputTracker, which holds exactly that map from block to location.",
+     "said": "mapoutputtracker",
+     "heard": "map output tracker"
+    }
+   ]
+  },
+  "06": {
+   "hash": "93f32ebf4f772191",
+   "takes": [
+    "e9493da162c56cdc9550",
+    "996008dc35d648811f62",
+    "48374453036cc8de8005"
+   ],
+   "duration": 26.867,
+   "lines": [
+    {
+     "text": "One more commitment, and this one's sneakier.",
+     "start": 0.15,
+     "end": 3.037
+    },
+    {
+     "text": "Hold the four map tasks fixed this time, and instead grow the number of reduce buckets. Does the number of logical blocks being fetched grow the same way growing the map tasks did, or is that a totally different kind of scaling?",
+     "start": 3.457,
+     "end": 19.777
+    },
+    {
+     "text": "The honest answer requires knowing what's actually inside one map task's single sorted file.",
+     "start": 20.327,
+     "end": 26.517
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "b6d9dfdd36f997d3",
+   "takes": [
+    "8574ccdf3fbc80efcf3a",
+    "1b173b95722e737d284f",
+    "e37f2273c91231d5e283"
+   ],
+   "duration": 26.199,
+   "lines": [
+    {
+     "text": "The easy guess is that blocks only depend on map tasks, since that's what drove the count a moment ago.",
+     "start": 0.15,
+     "end": 6.78
+    },
+    {
+     "text": "But every map task's one file already has a contiguous span inside it for every single reduce bucket, not just one.",
+     "start": 7.2,
+     "end": 15.694
+    },
+    {
+     "text": "Add a bucket, and every map task's file gains one more span. The block count is the product of the two counts, not the sum of them.",
+     "start": 16.114,
+     "end": 25.849
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But every map task's one file already has a contiguous span inside it for every single reduce bucket, not just one.",
+     "said": "reduce",
+     "heard": "reduced"
+    }
+   ]
+  },
+  "07": {
+   "hash": "e83bb32fa937ba21",
+   "takes": [
+    "9514ea288c3883be49e2",
+    "e3f0f79314c85733f54c",
+    "42a27d1a2fc742dc4ee2"
+   ],
+   "duration": 27.5,
+   "lines": [
+    {
+     "text": "Measured: with four map tasks and ninety-seven buckets, that shuffle already carries three hundred eighty-eight logical blocks.",
+     "start": 0.15,
+     "end": 9.164
+    },
+    {
+     "text": "Grow either side of that multiplication, map tasks or reduce buckets, and the block count climbs with it. There's no flat floor anywhere in this.",
+     "start": 9.584,
+     "end": 21.613
+    },
+    {
+     "text": "That's the real shape of a shuffle's cost: not additive, multiplicative.",
+     "start": 22.033,
+     "end": 27.15
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "a0d23e4168f730c1",
+   "takes": [
+    "c169bf0d4d95ada82bc9",
+    "10fd55e2e78dd2597aed",
+    "2138868b23f38a1c2973"
+   ],
+   "duration": 37.777,
+   "lines": [
+    {
+     "text": "So here's the full mechanism, stated precisely.",
+     "start": 0.15,
+     "end": 3.382
+    },
+    {
+     "text": "Each map task writes exactly one sorted data file and one index file. Reducers never guess where those live, they ask the MapOutputTracker, which tracks every block's real location.",
+     "start": 3.802,
+     "end": 18.631
+    },
+    {
+     "text": "And what gets fetched is M map tasks times R reduce partitions worth of small blocks, over the network, serialized on both ends. That multiplication, not any single operation, is most of what a shuffle actually costs.",
+     "start": 19.051,
+     "end": 37.427
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.10344827586206896,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Each map task writes exactly one sorted data file and one index file. Reducers never guess where those live, they ask the MapOutputTracker, which tracks every block's real location.",
+     "said": "mapoutputtracker",
+     "heard": "map output tracker"
+    }
+   ]
+  }
+ }
+}
