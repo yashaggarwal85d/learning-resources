@@ -1,0 +1,397 @@
+{
+ "topic": "dsa.hash-tables-inside-hash",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "93ceedf849743e23",
+   "takes": [
+    "97e4d689c0ceb056263a",
+    "e42856aade6452b4fe80"
+   ],
+   "duration": 27.763,
+   "lines": [
+    {
+     "text": "A textbook hash join assumes the smaller table fits in memory. Here it does not, by a factor of twenty, and the join still produces the right answer.",
+     "start": 0.15,
+     "end": 11.633
+    },
+    {
+     "text": "Hold the three numbers in your head before the reveal: how many pieces does the table split into, how much of the other side has to wait on disk, and how cheap is the filter that keeps rows out before they arrive.",
+     "start": 12.053,
+     "end": 27.413
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "01a": {
+   "hash": "c63b98902de92317",
+   "takes": [
+    "6961b5bc083d4f6a382e",
+    "d060bb83405bb2a81131"
+   ],
+   "duration": 20.043,
+   "lines": [
+    {
+     "text": "Dozens of pieces, almost all of the probing side waiting on disk, and a filter spending under ten bits for every row on the smaller side.",
+     "start": 0.15,
+     "end": 10.889
+    },
+    {
+     "text": "None of those numbers come from a textbook formula here. They come from running the real splitting rule on this exact budget.",
+     "start": 11.309,
+     "end": 19.693
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2b6d3e7ca1f9fb5c",
+   "takes": [
+    "00dccd73630af5731a99",
+    "ef11ae176b861f2a5498"
+   ],
+   "duration": 23.002,
+   "lines": [
+    {
+     "text": "Draw the ordinary hash table first, the one with no box around it, because everything that follows is a constraint added on top of exactly this picture.",
+     "start": 0.15,
+     "end": 11.049
+    },
+    {
+     "text": "A production table never gets to forget that picture. It is the same buckets, the same chains, just forced to live inside a box someone else sized.",
+     "start": 11.469,
+     "end": 22.652
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "74d61532658947ad",
+   "takes": [
+    "bb3d85f7d05467b0b037",
+    "fc9c2f556d33e5b0036f"
+   ],
+   "duration": 26.465,
+   "lines": [
+    {
+     "text": "One number does two jobs here, and the trick is in how it is read. Take the low end of the number for one answer, spin the whole number around and take a different end for the other.",
+     "start": 0.15,
+     "end": 12.045
+    },
+    {
+     "text": "Nothing about this requires two separate hashes. A single well-mixed number has enough independent information hiding in its different bit positions to answer two unrelated questions at once.",
+     "start": 12.465,
+     "end": 26.115
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "fcc1f529d7caf640",
+   "takes": [
+    "7af4f862324caf0d6dc9",
+    "8f69543ca5666c6ff3b2"
+   ],
+   "duration": 25.68,
+   "lines": [
+    {
+     "text": "Watch the count climb by doubling, not by one at a time, because a table this size only cares about staying inside its box, not about hitting an exact number of pieces.",
+     "start": 0.15,
+     "end": 12.453
+    },
+    {
+     "text": "Doubling is cheap to reason about and cheap to implement: every old piece becomes exactly two new ones, so nothing about the existing layout has to be rebuilt from scratch.",
+     "start": 12.873,
+     "end": 25.33
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "fb6a119a9c52ef89",
+   "takes": [
+    "8082a39917572df1ff01",
+    "ece6e4306c366e84b30a"
+   ],
+   "duration": 26.385,
+   "lines": [
+    {
+     "text": "Before the executor's actual answer, think about what hashing even promises you. The same key always produces the same number, every single time, with no exceptions.",
+     "start": 0.15,
+     "end": 14.232
+    },
+    {
+     "text": "If that is true, then splitting the group that one key lives in can never put different copies of it in different places. The split changes nothing for that key at all.",
+     "start": 14.652,
+     "end": 26.035
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "afaee70f3662b29c",
+   "takes": [
+    "058982fdeb7d56badd20",
+    "61318470512a4219f593"
+   ],
+   "duration": 22.59,
+   "lines": [
+    {
+     "text": "No, every row that shares one key shares one hash value, so it always lands in the same half of any split, no matter how many times you split.",
+     "start": 0.15,
+     "end": 11.443
+    },
+    {
+     "text": "A rule that keeps splitting here would just burn memory forever without ever fixing the problem, which is exactly why the real executor refuses to keep going.",
+     "start": 11.863,
+     "end": 22.24
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "ee7a8a2710575faf",
+   "takes": [
+    "3a4bcfcf2607645791da",
+    "3b8416a750706b51d20b"
+   ],
+   "duration": 23.471,
+   "lines": [
+    {
+     "text": "This is the engine protecting itself from an infinite loop, not from a crash. Nothing breaks if it kept doubling; it would simply never finish.",
+     "start": 0.15,
+     "end": 9.821
+    },
+    {
+     "text": "Notice the scope of the fix: the whole table stops growing, not just the one stuck piece. One frequent key is treated as evidence that growing further will not help anywhere.",
+     "start": 10.241,
+     "end": 23.121
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "272001a6d4083992",
+   "takes": [
+    "2e678db77afa8dccf14a",
+    "aaff89b43c7d2fef7852"
+   ],
+   "duration": 20.964,
+   "lines": [
+    {
+     "text": "That number is the entire cost of this constraint laid bare. Almost everything on the probing side has to make a round trip to disk before it can even be compared.",
+     "start": 0.15,
+     "end": 11.613
+    },
+    {
+     "text": "This is the price of a build side that does not fit, paid up front, in exchange for still getting a correct join at the end.",
+     "start": 12.033,
+     "end": 20.614
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "47a70cd30a700585",
+   "takes": [
+    "60e9a0ede78c88421a64",
+    "af654b22b91c686abff9"
+   ],
+   "duration": 22.509,
+   "lines": [
+    {
+     "text": "A tiny table, kept separate from all the splitting, exists purely because a handful of keys are so common that losing them to disk even once would be wasteful.",
+     "start": 0.15,
+     "end": 12.308
+    },
+    {
+     "text": "The size of that table is capped on purpose. It is meant to catch only the most extreme few, not to quietly become a second full table.",
+     "start": 12.728,
+     "end": 22.159
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "06ad7ec6e1079e03",
+   "takes": [
+    "6f97e5172fc9394ef018",
+    "d2916c25a4fc5e1812d0"
+   ],
+   "duration": 21.003,
+   "lines": [
+    {
+     "text": "Two engines solve the identical collision problem with opposite instincts, and both are right for what they are given.",
+     "start": 0.15,
+     "end": 8.251
+    },
+    {
+     "text": "A variable-size entry wants room to grow sideways in a chain. A single fixed-size number wants a compact array where there is nothing extra to chase through memory.",
+     "start": 8.671,
+     "end": 20.653
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "3f83246687ce05d2",
+   "takes": [
+    "5c902d7263b92474ee7c",
+    "783a00f5fb48e298d551"
+   ],
+   "duration": 25.525,
+   "lines": [
+    {
+     "text": "The whole point of this filter is that it runs before the expensive work, not alongside it. A row that can never match is removed at the cheapest possible moment: the scan.",
+     "start": 0.15,
+     "end": 13.42
+    },
+    {
+     "text": "Notice which side builds the filter and which side uses it. The side that already knows which values are possible hands that knowledge to the side that has not looked yet.",
+     "start": 13.84,
+     "end": 25.175
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "3d6bc0166f026301",
+   "takes": [
+    "a3c7ba1ba45912f7a2f6",
+    "1bc6fadc67558ac51569"
+   ],
+   "duration": 25.731,
+   "lines": [
+    {
+     "text": "Fix the ratio of space to items, and the error rate is no longer a guess, it is arithmetic you can run yourself and then go check against a real built filter.",
+     "start": 0.15,
+     "end": 12.71
+    },
+    {
+     "text": "That agreement between the formula and the built filter is the whole argument for trusting the formula on a table this engine will build for you without ever showing you its insides.",
+     "start": 13.13,
+     "end": 25.381
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.2,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "132c234781e6d08b",
+   "takes": [
+    "455aa4d1457fccb3f9ed",
+    "333832e1086831fda9ec"
+   ],
+   "duration": 26.043,
+   "lines": [
+    {
+     "text": "Compare this against the filter you just watched work. Exactness is not free, and once the input grows past a line someone drew, the engine gives up detail on purpose.",
+     "start": 0.15,
+     "end": 13.029
+    },
+    {
+     "text": "A minimum and a maximum still rule out plenty of rows. It is a worse filter than before, deliberately, in exchange for a filter that costs almost nothing to keep around.",
+     "start": 13.449,
+     "end": 25.693
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "6d07cbaa1d71b1a7",
+   "takes": [
+    "c2e0cfab68884f9babd4",
+    "caebf8ce48ae830db629"
+   ],
+   "duration": 24.556,
+   "lines": [
+    {
+     "text": "Every piece you just watched, the splitting, the tiny resident table, the filter, is one engine's answer to a single missing resource: memory.",
+     "start": 0.15,
+     "end": 10.909
+    },
+    {
+     "text": "The next structure answers the identical shortage with a completely different move: instead of splitting into pieces kept in memory, it writes its own sorted pieces straight to disk.",
+     "start": 11.329,
+     "end": 24.206
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
