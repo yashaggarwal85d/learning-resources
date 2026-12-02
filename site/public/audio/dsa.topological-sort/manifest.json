@@ -1,0 +1,306 @@
+{
+ "topic": "dsa.topological-sort",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "fd7f31223bcc62a0",
+   "takes": [
+    "55eb9306d08c57f42329",
+    "ff010f932dddae3e4ac3",
+    "ed2d4ad1273d1d36ec52"
+   ],
+   "duration": 24.329,
+   "lines": [
+    {
+     "text": "Picture a build system with ten thousand targets, each one depending on a handful of others.",
+     "start": 0.15,
+     "end": 6.672
+    },
+    {
+     "text": "Every target has to run after everything it needs \u2014 and that order isn't found by trial and error.",
+     "start": 7.092,
+     "end": 13.292
+    },
+    {
+     "text": "It falls straight out of the same two traversals already built this chapter, just pointed at how many things still have to finish first, instead of how far away something is.",
+     "start": 13.712,
+     "end": 23.979
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "19a2c5f8ad0e5e7a",
+   "takes": [
+    "9bc5586e527e970a4cd6",
+    "bdc0b20cf34bf5cbb1ee"
+   ],
+   "duration": 11.733,
+   "lines": [
+    {
+     "text": "Here's a small graph that actually has a cycle somewhere in it.",
+     "start": 0.15,
+     "end": 3.939
+    },
+    {
+     "text": "Can a graph like that have any valid order at all \u2014 one where everything comes after everything it depends on?",
+     "start": 4.659,
+     "end": 11.383
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.3,
+   "wpm": 164,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "ffe9f9982d9cac7a",
+   "takes": [
+    "6b2eb36d5891967d784d",
+    "5eb493e123a5979f561f"
+   ],
+   "duration": 23.692,
+   "lines": [
+    {
+     "text": "No. A cycle rules it out completely.",
+     "start": 0.15,
+     "end": 3.83
+    },
+    {
+     "text": "Any order you tried would have to put some vertex in that cycle both before and after another vertex in the same cycle, since every vertex in a cycle can reach every other one in it. Nothing satisfies that \u2014 not a short cycle, not a long one.",
+     "start": 4.25,
+     "end": 23.342
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "bdbf96e2f547daed",
+   "takes": [
+    "50d3a9c924f908088985",
+    "12d0dcc2d1c5fd78a7bb",
+    "a9f1235c5ca58545aceb"
+   ],
+   "duration": 27.392,
+   "lines": [
+    {
+     "text": "Here's the first way to find that order: keep a queue of every vertex that currently has nothing left pointing into it.",
+     "start": 0.15,
+     "end": 7.552
+    },
+    {
+     "text": "Pull one out, and for everything it points to, take away one incoming edge.",
+     "start": 7.972,
+     "end": 13.431
+    },
+    {
+     "text": "The moment one of those drops to zero, it joins the queue too. That's the exact same queue mechanics already built for the widening frontier \u2014 just counting down incoming edges instead of counting up distance.",
+     "start": 13.851,
+     "end": 27.041
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the first way to find that order: keep a queue of every vertex that currently has nothing left pointing into it.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "04": {
+   "hash": "167626fb3637863a",
+   "takes": [
+    "241cffc36638c369362f",
+    "b96bbdc5152194b48ba2",
+    "8a1bc4118b82016dcfbd"
+   ],
+   "duration": 20.844,
+   "lines": [
+    {
+     "text": "Here's the second way: run the same depth-first search already built, and just write down the order things finished in.",
+     "start": 0.15,
+     "end": 7.387
+    },
+    {
+     "text": "Reverse that list, and you already have a valid order.",
+     "start": 7.807,
+     "end": 11.509
+    },
+    {
+     "text": "It doesn't have to match the queue's order vertex for vertex. It only has to respect every single edge \u2014 and it does.",
+     "start": 12.229,
+     "end": 20.494
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It doesn't have to match the queue's order vertex for vertex. It only has to respect every single edge \u2014 and it does.",
+     "said": "queues",
+     "heard": "cues"
+    }
+   ]
+  },
+  "05": {
+   "hash": "b192ca512e807e6a",
+   "takes": [
+    "b7e936a5104e11b57494",
+    "041e2625e981d9cc4a93",
+    "1f0d5f7bf3095453ad9b"
+   ],
+   "duration": 21.975,
+   "lines": [
+    {
+     "text": "Now go run that same queue version on a graph that actually has a cycle somewhere in it.",
+     "start": 0.15,
+     "end": 5.945
+    },
+    {
+     "text": "It drains itself dry. Some vertices never once hit zero, because they're all still waiting on each other.",
+     "start": 6.365,
+     "end": 13.958
+    },
+    {
+     "text": "The depth-first version doesn't need a separate check either \u2014 its own back-edge test already caught this the first time it ran.",
+     "start": 14.378,
+     "end": 21.625
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now go run that same queue version on a graph that actually has a cycle somewhere in it.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "06": {
+   "hash": "208c7bb963e620bf",
+   "takes": [
+    "ce77fc84d11af0d6b058",
+    "b2c594aec21a1ab17ada"
+   ],
+   "duration": 16.119,
+   "lines": [
+    {
+     "text": "Swap that plain queue for a heap that always pops the smallest label currently available.",
+     "start": 0.15,
+     "end": 6.483
+    },
+    {
+     "text": "Compared to the plain queue, on the same graph: always the identical order, always different, or could either happen?",
+     "start": 7.203,
+     "end": 15.769
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 127,
+   "wer": 0.10526315789473684,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Swap that plain queue for a heap that always pops the smallest label currently available.",
+     "said": "queue",
+     "heard": "cue"
+    },
+    {
+     "line": "Compared to the plain queue, on the same graph: always the identical order, always different, or could either happen?",
+     "said": "plain queue",
+     "heard": "plane q"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "7948b6473d0affa4",
+   "takes": [
+    "2607f3d8e7ec30c03387",
+    "2b27320fa5bb5db20547"
+   ],
+   "duration": 20.832,
+   "lines": [
+    {
+     "text": "Either \u2014 and whenever they differ, the heap gives the smaller one.",
+     "start": 0.15,
+     "end": 4.647
+    },
+    {
+     "text": "A queue only remembers who arrived first. If a smaller-labelled vertex becomes available one round later, it still has to wait behind whoever got there before it. A heap breaks that tie by label, every single time.",
+     "start": 5.067,
+     "end": 20.482
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.02631578947368421,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A queue only remembers who arrived first. If a smaller-labelled vertex becomes available one round later, it still has to wait behind whoever got there before it. A heap breaks that tie by label, every single time.",
+     "said": "labelled",
+     "heard": "labeled"
+    }
+   ]
+  },
+  "07": {
+   "hash": "9499e67d669ff0cf",
+   "takes": [
+    "00a1f02100ec2c130a12",
+    "a361886a2813954c9814",
+    "946787c5338793c7b12b"
+   ],
+   "duration": 19.868,
+   "lines": [
+    {
+     "text": "An order like this only says which things can come before which.",
+     "start": 0.15,
+     "end": 4.711
+    },
+    {
+     "text": "It says nothing about which vertices can reach each other at all, once cycles are allowed back in \u2014 whole groups that can each reach every other member of the group, and nothing outside it.",
+     "start": 5.131,
+     "end": 17.264
+    },
+    {
+     "text": "Finding those groups is next.",
+     "start": 17.684,
+     "end": 19.518
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
