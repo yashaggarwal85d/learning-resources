@@ -1,0 +1,409 @@
+{
+ "topic": "de.partition-sizing-repartition-coalesce",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "80c3b23a043335d7",
+   "takes": [
+    "49df04069d9e973aa4ff",
+    "2b3d75a51f3f07cd1c4f",
+    "6326f787f7483d126d97"
+   ],
+   "duration": 20.852,
+   "lines": [
+    {
+     "text": "The shuffle is the single biggest cost in everything measured in this chapter so far.",
+     "start": 0.15,
+     "end": 5.859
+    },
+    {
+     "text": "Its own biggest lever sounds almost too simple. How many separate pieces does the work actually get cut into, before any of it runs?",
+     "start": 6.279,
+     "end": 14.626
+    },
+    {
+     "text": "Let's find out exactly what decides that number, rather than assume it's automatic.",
+     "start": 15.176,
+     "end": 20.502
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "fe32c33a38482eb8",
+   "takes": [
+    "6664ea79a2e5b3b5eff0",
+    "ffcb34f4078bc231e238",
+    "e84d09122d64002fcc26"
+   ],
+   "duration": 26.261,
+   "lines": [
+    {
+     "text": "I ran the exact same group-by twice, changing nothing except one setting in between.",
+     "start": 0.15,
+     "end": 7.014
+    },
+    {
+     "text": "The first run produces exactly four output partitions. The second run, same data, same query, produces exactly seventeen.",
+     "start": 7.434,
+     "end": 16.616
+    },
+    {
+     "text": "That number isn't estimated from the data at all. It's a direct setting, read straight off a config.",
+     "start": 17.036,
+     "end": 25.911
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "2ffbd6714ad705c8",
+   "takes": [
+    "7a418a52ba0a893df706",
+    "591749021d760b7020b7",
+    "8b1a27a8a27dab1ea0d7"
+   ],
+   "duration": 21.733,
+   "lines": [
+    {
+     "text": "Here's a real commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.701
+    },
+    {
+     "text": "Asking for a specific, even partition count sounds like it could be a cheap relabeling. Does actually reaching it require moving every row across the cluster, or not?",
+     "start": 3.121,
+     "end": 14.235
+    },
+    {
+     "text": "Think about what guaranteeing an even size across every piece actually demands.",
+     "start": 14.785,
+     "end": 21.383
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "35387ed34f9b33ea",
+   "takes": [
+    "5afe618b09eb5e726174",
+    "58d0fd9245fbaad9660d",
+    "54f637d59dd6ae723df9"
+   ],
+   "duration": 22.073,
+   "lines": [
+    {
+     "text": "It's tempting to assume this is just bookkeeping, since nothing about the data itself changes.",
+     "start": 0.15,
+     "end": 5.308
+    },
+    {
+     "text": "But even sizes are the entire point here, and the only way to guarantee that is to redistribute every single row by hand.",
+     "start": 5.728,
+     "end": 13.789
+    },
+    {
+     "text": "That redistribution is exactly what a real shuffle is. There's no cheaper way to guarantee even pieces.",
+     "start": 14.209,
+     "end": 21.723
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f097f1fa4f2de26c",
+   "takes": [
+    "1e69b6fcbc76593f0e12",
+    "9987409e0768a6f57dc9",
+    "329032e69b5d17101d87"
+   ],
+   "duration": 21.082,
+   "lines": [
+    {
+     "text": "Measured, and the prediction holds exactly.",
+     "start": 0.15,
+     "end": 3.047
+    },
+    {
+     "text": "This call's own plan carries a genuine exchange node, the same kind of shuffle boundary measured back in this chapter's very first topics.",
+     "start": 3.467,
+     "end": 13.067
+    },
+    {
+     "text": "And the three resulting partitions do come out close to even, not just close to the number three.",
+     "start": 13.487,
+     "end": 20.732
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "This call's own plan carries a genuine exchange node, the same kind of shuffle boundary measured back in this chapter's very first topics.",
+     "said": "node",
+     "heard": "note"
+    }
+   ]
+  },
+  "05": {
+   "hash": "97594f064c07fe4f",
+   "takes": [
+    "befcbfd3dbf231917c64",
+    "076c1a6b45ffb7bbe75a",
+    "102349dd2a2e1b90defe"
+   ],
+   "duration": 21.304,
+   "lines": [
+    {
+     "text": "One more commitment, and this one has a real twist.",
+     "start": 0.15,
+     "end": 4.15
+    },
+    {
+     "text": "A different call asks for that exact same lower count. Does reaching it cost the same shuffle the last call just paid for, or is there a cheaper way to get fewer pieces?",
+     "start": 4.57,
+     "end": 16.442
+    },
+    {
+     "text": "Resist assuming every path to fewer pieces costs the same.",
+     "start": 16.992,
+     "end": 20.954
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "ac73abcbe19b0f15",
+   "takes": [
+    "b7b7765c0a8f50f217d9",
+    "2b0b02afe432a7c3b525",
+    "f4671a0373ca2608c9f1"
+   ],
+   "duration": 29.503,
+   "lines": [
+    {
+     "text": "It's easy to assume fewer pieces is fewer pieces, so the cost should be identical either way.",
+     "start": 0.15,
+     "end": 7.374
+    },
+    {
+     "text": "But this call only ever shrinks. It never has to even out the sizes, so it doesn't need every row moved. It just glues neighbouring pieces together wherever they already happen to sit.",
+     "start": 7.794,
+     "end": 22.182
+    },
+    {
+     "text": "Guaranteeing evenness is expensive. Simply merging what's already there isn't.",
+     "start": 22.602,
+     "end": 29.153
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.030303030303030304,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But this call only ever shrinks. It never has to even out the sizes, so it doesn't need every row moved. It just glues neighbouring pieces together wherever they already happen to sit.",
+     "said": "neighbouring",
+     "heard": "neighboring"
+    }
+   ]
+  },
+  "06": {
+   "hash": "321bb66bdb11636d",
+   "takes": [
+    "d84a1871e8e12f567b8f",
+    "510288309f7ba72ef69a",
+    "8327090481557a152fd2"
+   ],
+   "duration": 22.07,
+   "lines": [
+    {
+     "text": "Measured: this one reaches the identical count with zero shuffle boundaries anywhere in its plan.",
+     "start": 0.15,
+     "end": 6.423
+    },
+    {
+     "text": "And asking it to grow past where it started does nothing at all. Eight pieces asked to become twenty stays at eight.",
+     "start": 6.843,
+     "end": 15.562
+    },
+    {
+     "text": "It only ever merges downward. It can't manufacture pieces that weren't already there.",
+     "start": 15.982,
+     "end": 21.72
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.0,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "319dd1322f6da041",
+   "takes": [
+    "3bcf6d1528a9951d22b0",
+    "79bf4f3a753afc2ba6a8",
+    "88cf007b0ce80664a8d7"
+   ],
+   "duration": 24.011,
+   "lines": [
+    {
+     "text": "Last commitment, and it's the sharpest one here.",
+     "start": 0.15,
+     "end": 3.151
+    },
+    {
+     "text": "Merge everything all the way down to one single final piece. Does that only shrink the very last output, or does it reach backward and touch something that ran before it too?",
+     "start": 3.571,
+     "end": 16.53
+    },
+    {
+     "text": "Think about whether a merge like this adds a new boundary, or simply folds into what's already running.",
+     "start": 17.08,
+     "end": 23.661
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07a": {
+   "hash": "b84db4027cb0dbee",
+   "takes": [
+    "20dd396a3a3669e7528b",
+    "75c8e0504c42b88e2824",
+    "30e3b9ca6cecb1cedecd"
+   ],
+   "duration": 28.245,
+   "lines": [
+    {
+     "text": "It's reasonable to assume the earlier work still runs in parallel exactly as it did before.",
+     "start": 0.15,
+     "end": 6.573
+    },
+    {
+     "text": "But a merge like this adds no new boundary of its own. It folds directly into whatever fed it, so that earlier work loses its own parallelism right along with the final piece.",
+     "start": 6.993,
+     "end": 19.944
+    },
+    {
+     "text": "One number, placed carelessly, can quietly collapse far more than just the output you asked to shrink.",
+     "start": 20.364,
+     "end": 27.895
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "d6e0545f47ec5715",
+   "takes": [
+    "4c8e800e78ef11781e0e",
+    "b11a928070e270a7badf",
+    "f21bfc78c4363b197c88"
+   ],
+   "duration": 22.375,
+   "lines": [
+    {
+     "text": "Measured, and it's exactly that reach-backward collapse.",
+     "start": 0.15,
+     "end": 5.03
+    },
+    {
+     "text": "An eight-piece read, merged down to one, ends up with every single row of a two-million-row dataset sitting inside that one piece.",
+     "start": 5.45,
+     "end": 14.016
+    },
+    {
+     "text": "The read itself, which started on eight separate pieces, actually ran as a single task the whole time.",
+     "start": 14.436,
+     "end": 22.025
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 137,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The read itself, which started on eight separate pieces, actually ran as a single task the whole time.",
+     "said": "read",
+     "heard": "reed"
+    }
+   ]
+  },
+  "09": {
+   "hash": "38e433d008d698a5",
+   "takes": [
+    "5d74ad7c9f9f7652048e",
+    "3f28a15e9e380da08cc9",
+    "bcd22fcbdc270712c5a9"
+   ],
+   "duration": 30.33,
+   "lines": [
+    {
+     "text": "So here's everything this topic actually showed you, named precisely.",
+     "start": 0.15,
+     "end": 4.963
+    },
+    {
+     "text": "A shuffle's own partition count is a direct setting, not a number derived from the data. Guaranteeing even sizes costs a real shuffle every time. Merging costs nothing, but only shrinks, never grows.",
+     "start": 5.383,
+     "end": 19.906
+    },
+    {
+     "text": "And merging all the way down to one piece doesn't just shrink an output. It can quietly take everything upstream of it along for the ride.",
+     "start": 20.326,
+     "end": 29.98
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
