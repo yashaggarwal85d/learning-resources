@@ -1,0 +1,431 @@
+{
+ "topic": "de.task-scheduling-locality-parallelism",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "5596968bf126a5cc",
+   "takes": [
+    "7ec8199315a99362b982",
+    "a83c7c5deef728565007",
+    "41e384d7889d0b340572"
+   ],
+   "duration": 21.924,
+   "lines": [
+    {
+     "text": "Picture a real cluster. A task is about to run, and its data already sits on one specific machine.",
+     "start": 0.15,
+     "end": 7.984
+    },
+    {
+     "text": "Does the scheduler run it right there immediately, or does it sometimes wait a moment, hoping for an even better slot?",
+     "start": 8.404,
+     "end": 16.548
+    },
+    {
+     "text": "Let's see what a real session actually does, rather than guess.",
+     "start": 17.098,
+     "end": 21.575
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2c666c1719416dcf",
+   "takes": [
+    "370a4388d1801ac2d125",
+    "da5dbe19a1e7d13a4c02",
+    "bd28a06def719ad087f4"
+   ],
+   "duration": 30.075,
+   "lines": [
+    {
+     "text": "I checked the locality of every single task in this session, and here's the honest answer.",
+     "start": 0.15,
+     "end": 5.911
+    },
+    {
+     "text": "Every one of them reports process local. Not node local, not rack local, process local, every time.",
+     "start": 6.331,
+     "end": 13.949
+    },
+    {
+     "text": "And the reason is almost embarrassingly simple. This session has exactly one JVM, playing both driver and the only executor there is. There's no worse slot anywhere to wait for.",
+     "start": 14.369,
+     "end": 29.725
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "6d06f05e72a50704",
+   "takes": [
+    "528d4ad3497aedd11429",
+    "b45f2edab5b558aabdaa",
+    "4f452e615a914a2b9ea2"
+   ],
+   "duration": 24.037,
+   "lines": [
+    {
+     "text": "Here's a real question, and I want your answer before mine.",
+     "start": 0.15,
+     "end": 3.918
+    },
+    {
+     "text": "I create an RDD with absolutely no hints. No explicit partition count, no parent RDD to inherit anything from. How many partitions does it actually end up with?",
+     "start": 4.338,
+     "end": 17.451
+    },
+    {
+     "text": "Think about what Spark could possibly base that number on, with nothing else given.",
+     "start": 18.001,
+     "end": 23.687
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "91d1a111912e057f",
+   "takes": [
+    "62c7525563bfb15ecc67",
+    "af93c50e57beaa979455",
+    "46ac3f7e35a190e8ff4c"
+   ],
+   "duration": 21.817,
+   "lines": [
+    {
+     "text": "It's tempting to guess some fixed small number, since nothing was specified.",
+     "start": 0.15,
+     "end": 5.408
+    },
+    {
+     "text": "But Spark falls back to a specific setting, default parallelism, and in local mode that setting has one precise definition.",
+     "start": 5.828,
+     "end": 15.957
+    },
+    {
+     "text": "It's exactly the number of cores this session was given. Nothing fixed about it at all.",
+     "start": 16.377,
+     "end": 21.467
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "4b28358851f2b7ea",
+   "takes": [
+    "3fa70a0d7f9beb6003f9",
+    "86d3f715dc470602ab61",
+    "ba6b5088f8da58c1c5f7"
+   ],
+   "duration": 17.28,
+   "lines": [
+    {
+     "text": "Measured, and it's exactly that number.",
+     "start": 0.15,
+     "end": 2.87
+    },
+    {
+     "text": "This session is local with four cores, and the bare RDD gets exactly four partitions.",
+     "start": 3.29,
+     "end": 9.355
+    },
+    {
+     "text": "Change the core count on a future run, and that number would move right along with it. Nothing else is deciding it.",
+     "start": 9.775,
+     "end": 16.93
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "800ab136406a1a20",
+   "takes": [
+    "24fbf43370f5c4c7ae68",
+    "34387b873a29d1a55036",
+    "e7b203816c045fd6ba5c"
+   ],
+   "duration": 26.113,
+   "lines": [
+    {
+     "text": "One more commitment, and this one has a real trap in it.",
+     "start": 0.15,
+     "end": 4.165
+    },
+    {
+     "text": "Take that same four-partition data, and run a group by shuffle on it, no override specified at all. Does the output land on the same four partitions, or does something completely different take over?",
+     "start": 4.585,
+     "end": 19.639
+    },
+    {
+     "text": "Resist the pull of the last answer. This is a genuinely different operation.",
+     "start": 20.189,
+     "end": 25.763
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "be8be92c61150d19",
+   "takes": [
+    "0db3c303fb68f78db7eb",
+    "a4a00bb6bc1546893c50",
+    "281f30eb0fc8fbad1677"
+   ],
+   "duration": 25.218,
+   "lines": [
+    {
+     "text": "It's easy to assume the shuffle just redistributes what's already there, so surely it keeps the same four.",
+     "start": 0.15,
+     "end": 7.469
+    },
+    {
+     "text": "But the SQL shuffle partitions setting is its own separate thing, living entirely in the SQL layer, with its own default of two hundred.",
+     "start": 7.889,
+     "end": 18.196
+    },
+    {
+     "text": "It has no idea how many cores this session has. And the core count has no say over it either.",
+     "start": 18.616,
+     "end": 24.868
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 148,
+   "wer": 0.041666666666666664,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But the SQL shuffle partitions setting is its own separate thing, living entirely in the SQL layer, with its own default of two hundred.",
+     "said": "partitions",
+     "heard": "partition"
+    }
+   ]
+  },
+  "06": {
+   "hash": "0a3c872008aae80c",
+   "takes": [
+    "c4b6ab4b8a96e91ddafa",
+    "b39181aa199103c926f0",
+    "42ea4bdfb6de405b5440"
+   ],
+   "duration": 21.676,
+   "lines": [
+    {
+     "text": "Measured: two hundred, not four.",
+     "start": 0.15,
+     "end": 3.074
+    },
+    {
+     "text": "The group by writes out exactly two hundred partitions. That's the shuffle setting's own default, sitting right next to the four cores the bare RDD just confirmed a moment ago.",
+     "start": 3.494,
+     "end": 15.652
+    },
+    {
+     "text": "Two completely different numbers, from two completely different places.",
+     "start": 16.072,
+     "end": 21.326
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "3512ad5c8bc294ab",
+   "takes": [
+    "d28d79864ac9d0435385",
+    "837c2aa6dd3b4448f199",
+    "6d0c51b5e4d336430c75"
+   ],
+   "duration": 23.842,
+   "lines": [
+    {
+     "text": "Last commitment, and it's the sharpest test of all.",
+     "start": 0.15,
+     "end": 3.379
+    },
+    {
+     "text": "I set the shuffle partitions setting to eight by hand, then immediately create a brand new bare RDD. Does that fresh RDD's partition count move to eight as well, or does it hold steady at four?",
+     "start": 3.799,
+     "end": 17.062
+    },
+    {
+     "text": "If these two settings secretly share one dial underneath, this is where it would show.",
+     "start": 17.612,
+     "end": 23.492
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.027777777777777776,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "I set the shuffle partitions setting to eight by hand, then immediately create a brand new bare RDD. Does that fresh RDD's partition count move to eight as well, or does it hold steady at four?",
+     "said": "partitions",
+     "heard": "partition"
+    }
+   ]
+  },
+  "07a": {
+   "hash": "1546acf44d35e451",
+   "takes": [
+    "23618cfb0a47a83db5ee",
+    "98c63ccb6a47b7b96816",
+    "2ac5ac07da1d1f253526"
+   ],
+   "duration": 26.031,
+   "lines": [
+    {
+     "text": "The natural guess is that they move together, since they both govern some notion of parallelism.",
+     "start": 0.15,
+     "end": 6.144
+    },
+    {
+     "text": "But nothing about the shuffle partitions setting reaches into how a bare parallelize call decides anything.",
+     "start": 6.564,
+     "end": 14.35
+    },
+    {
+     "text": "That path only ever asks one question: how many cores are there. The SQL shuffle setting could be anything at all, and it wouldn't matter.",
+     "start": 14.77,
+     "end": 25.681
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But nothing about the shuffle partitions setting reaches into how a bare parallelize call decides anything.",
+     "said": "partitions",
+     "heard": "partition"
+    },
+    {
+     "line": "But nothing about the shuffle partitions setting reaches into how a bare parallelize call decides anything.",
+     "said": "parallelize",
+     "heard": "parallelized"
+    },
+    {
+     "line": "That path only ever asks one question: how many cores are there. The SQL shuffle setting could be anything at all, and it wouldn't matter.",
+     "said": "sql",
+     "heard": "sequel"
+    }
+   ]
+  },
+  "08": {
+   "hash": "cd314101655cbaf1",
+   "takes": [
+    "11aac3d871b8b63ced85",
+    "554502a0ec3ce3a21205",
+    "f0e10dfd64ac228a6b27"
+   ],
+   "duration": 22.726,
+   "lines": [
+    {
+     "text": "Measured, confirmed in both directions at once.",
+     "start": 0.15,
+     "end": 3.67
+    },
+    {
+     "text": "After that change, the group by's output moved to eight, exactly as set.",
+     "start": 4.09,
+     "end": 10.088
+    },
+    {
+     "text": "But the fresh bare RDD, created in the very same session right afterward, still came back with exactly four. Neither setting ever reaches over and touches the other.",
+     "start": 10.508,
+     "end": 22.376
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 127,
+   "wer": 0.03571428571428571,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But the fresh bare RDD, created in the very same session right afterward, still came back with exactly four. Neither setting ever reaches over and touches the other.",
+     "said": "bare",
+     "heard": "bear"
+    }
+   ]
+  },
+  "09": {
+   "hash": "16e6c8f6f73dcb62",
+   "takes": [
+    "c2d2ce1ac4a8fd311d7b",
+    "1dd9a5a537a79c7412c0",
+    "a45d70a499a9f321face",
+    "ae637814f40c980b5723"
+   ],
+   "duration": 41.595,
+   "lines": [
+    {
+     "text": "So here's the full picture, stated precisely.",
+     "start": 0.15,
+     "end": 3.138
+    },
+    {
+     "text": "Default parallelism comes from the core count, full stop. Shuffle partitions come from their own separate SQL setting, full stop. Two knobs, two different jobs, never touching.",
+     "start": 3.558,
+     "end": 16.38
+    },
+    {
+     "text": "Everything downstream of that is its own story: where a task actually gets placed, and how several jobs share those slots once they're running.",
+     "start": 16.8,
+     "end": 26.017
+    },
+    {
+     "text": "Locality waits trade fairness for a better slot. FIFO or FAIR scheduling decides how jobs split the queue. Neither shows up on a single JVM, but both are exactly as real on a cluster with more than one.",
+     "start": 26.437,
+     "end": 41.245
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
