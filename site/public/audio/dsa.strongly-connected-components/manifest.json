@@ -1,0 +1,277 @@
+{
+ "topic": "dsa.strongly-connected-components",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "52bd233c55d33c7f",
+   "takes": [
+    "7985362e1f7941bc0df4",
+    "849cc32c3d07a58efacd",
+    "1874d1ade3bc06a87c92"
+   ],
+   "duration": 21.249,
+   "lines": [
+    {
+     "text": "A graph where every vertex can reach every other looks, from a distance, exactly like one where only small pockets can reach each other.",
+     "start": 0.15,
+     "end": 9.102
+    },
+    {
+     "text": "Telling the two apart, even on a graph with a billion edges, takes exactly one more depth-first search.",
+     "start": 9.522,
+     "end": 16.769
+    },
+    {
+     "text": "Just one extra number carried alongside each vertex.",
+     "start": 17.189,
+     "end": 20.899
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "d45ef8fdd7f9b85e",
+   "takes": [
+    "9c8bed7ba820439e0421",
+    "a7d7521796dfb024e92d"
+   ],
+   "duration": 15.637,
+   "lines": [
+    {
+     "text": "Take any directed graph, find every one of these mutually-reachable groups, and shrink each one down to a single point.",
+     "start": 0.15,
+     "end": 8.493
+    },
+    {
+     "text": "Is what's left always acyclic, sometimes acyclic, or never acyclic?",
+     "start": 9.213,
+     "end": 15.287
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c4b11deb9e7ba91c",
+   "takes": [
+    "f5e39813a37d1e5f7b29",
+    "4ba0c37271dc8e15819d"
+   ],
+   "duration": 15.232,
+   "lines": [
+    {
+     "text": "Always.",
+     "start": 0.15,
+     "end": 0.782
+    },
+    {
+     "text": "If those shrunken points still formed a cycle, it would mean their original groups could all reach each other \u2014 forward and back. But then they weren't separate groups to begin with. They'd already have been one.",
+     "start": 1.202,
+     "end": 14.882
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "64bd6db27ab4e90a",
+   "takes": [
+    "f96d9c18c1f1281c1882",
+    "e394eb43063609509f0b",
+    "0516251050ec1ba7cd48"
+   ],
+   "duration": 33.308,
+   "lines": [
+    {
+     "text": "Here's the first way to find these groups: one single pass of depth-first search.",
+     "start": 0.15,
+     "end": 6.07
+    },
+    {
+     "text": "Alongside the usual discovery order, carry one more number for each vertex \u2014 the smallest discovery number reachable from it, through the search tree and through edges back up to something still active.",
+     "start": 6.49,
+     "end": 21.353
+    },
+    {
+     "text": "The instant that number catches back up to the vertex's own discovery number, pop everything above it off the stack. That's a complete group, found on the spot.",
+     "start": 21.773,
+     "end": 32.958
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "151c5ca386efe12b",
+   "takes": [
+    "6b0e37a5b14b1cce35a8",
+    "c91204a6c4841616160d",
+    "b8539020c3741857cd4f"
+   ],
+   "duration": 30.157,
+   "lines": [
+    {
+     "text": "Here's a second way, simpler to describe: run depth-first search once, just to get a finishing order.",
+     "start": 0.15,
+     "end": 6.867
+    },
+    {
+     "text": "Reverse every edge in the graph.",
+     "start": 7.287,
+     "end": 9.916
+    },
+    {
+     "text": "Run depth-first search again, in that reversed finishing order \u2014 and every new tree this second pass builds is exactly one of these groups. Simpler to picture, but it costs a second full pass and a reversed copy of the graph, against the first method's single pass.",
+     "start": 10.336,
+     "end": 29.807
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.4,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "20084a90d0e1b679",
+   "takes": [
+    "5ecfc81ff6ff341ddc20",
+    "86f0c43869f1fe976b68",
+    "cbbb3a66e4227f787768"
+   ],
+   "duration": 22.24,
+   "lines": [
+    {
+     "text": "Shrink every one of those groups down to a point, on this same graph.",
+     "start": 0.15,
+     "end": 4.62
+    },
+    {
+     "text": "What's left has no cycle in it \u2014 not by assumption, but checked directly, with the exact same cycle test built earlier in this chapter.",
+     "start": 5.04,
+     "end": 16.311
+    },
+    {
+     "text": "A cycle among the shrunken points would mean they were never really separate to begin with.",
+     "start": 16.731,
+     "end": 21.89
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "a4027e337a5e2753",
+   "takes": [
+    "dedb2b64c3026334bba9",
+    "e3149880b68a9e0a54cf",
+    "739e38ebc01e9bef8fe5"
+   ],
+   "duration": 33.099,
+   "lines": [
+    {
+     "text": "Now take a hard-looking logic problem instead: a formula built from pairs of either-or clauses, and the question of whether any assignment of true and false can satisfy every one of them.",
+     "start": 0.15,
+     "end": 13.805
+    },
+    {
+     "text": "Turn each clause into a pair of implications, and look at the resulting graph's own groups.",
+     "start": 14.225,
+     "end": 20.032
+    },
+    {
+     "text": "If some variable and its own opposite end up in the same group, is that formula satisfiable, unsatisfiable, or does it depend on everything else in the formula?",
+     "start": 20.752,
+     "end": 32.749
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "fa8dd4ddea60b29e",
+   "takes": [
+    "30e5cb264fca1e553cbb",
+    "758d4a49c0de6dcf60e7"
+   ],
+   "duration": 21.979,
+   "lines": [
+    {
+     "text": "Unsatisfiable. Always, no matter what else is in the formula.",
+     "start": 0.15,
+     "end": 4.944
+    },
+    {
+     "text": "Landing in the same group means each one forces the other to carry the same value. But a variable and its own opposite can never share a value \u2014 one is true exactly when the other is false. No assignment can get around that.",
+     "start": 5.364,
+     "end": 21.629
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "a1db9f5b89519ed1",
+   "takes": [
+    "ee2ff301e8513c382ae3",
+    "4a5c4d7e7838728226ee",
+    "13c467a4d64da8b88afb"
+   ],
+   "duration": 30.815,
+   "lines": [
+    {
+     "text": "One key, one boundary, one order statistic \u2014 that was the last chapter's whole business.",
+     "start": 0.15,
+     "end": 7.776
+    },
+    {
+     "text": "This chapter asked something different about a graph with no weights anywhere: what can reach what, and which groups can all reach each other.",
+     "start": 8.196,
+     "end": 19.711
+    },
+    {
+     "text": "Every single answer cost exactly one pass over the graph. The next question puts a cost on every edge, and asks for the cheapest way through.",
+     "start": 20.131,
+     "end": 30.465
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
