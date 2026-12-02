@@ -1,0 +1,275 @@
+{
+ "topic": "de.driver-executors-task-hierarchy",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "8ffca386c959945a",
+   "takes": [
+    "afe34a303e50704a5078",
+    "81781d42ee2c4ceb4b77",
+    "5916f2b507303118da00"
+   ],
+   "duration": 20.964,
+   "lines": [
+    {
+     "text": "Application. Job. Stage. Task. You've heard all four words, probably nodded along every time.",
+     "start": 0.15,
+     "end": 8.669
+    },
+    {
+     "text": "Here's the test. Pick any one of them, and say exactly what fixes its count.",
+     "start": 9.089,
+     "end": 14.164
+    },
+    {
+     "text": "Most people can't, on the spot. So let's actually measure it, instead of reciting it.",
+     "start": 14.584,
+     "end": 20.614
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "470a65f594b93609",
+   "takes": [
+    "9ef8949b0ff01f9eb0cc",
+    "221557decc40ad21f6e8",
+    "1ae89df966d796ae2764"
+   ],
+   "duration": 22.036,
+   "lines": [
+    {
+     "text": "I ran this for real, on a real Spark session. Four partitions, one count.",
+     "start": 0.15,
+     "end": 5.951
+    },
+    {
+     "text": "One job ran. That part's obvious, one action, one job.",
+     "start": 6.371,
+     "end": 11.17
+    },
+    {
+     "text": "But its one stage got exactly four tasks. Not three, not five. One task for every partition, no more.",
+     "start": 11.59,
+     "end": 21.686
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "86bb9dfc2d2951ea",
+   "takes": [
+    "558dacdf9b25430fd278",
+    "ac13398fa39ce173664e",
+    "4bf6f64d2f35f9bc8ccf"
+   ],
+   "duration": 18.053,
+   "lines": [
+    {
+     "text": "Now commit to an answer before I give you mine.",
+     "start": 0.15,
+     "end": 3.421
+    },
+    {
+     "text": "Same data, same four partitions, sitting right there, unchanged. I call count on it a second time.",
+     "start": 3.841,
+     "end": 11.541
+    },
+    {
+     "text": "Does Spark reuse that first job, since nothing about the data moved, or does something new happen?",
+     "start": 11.961,
+     "end": 17.703
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "4ea54c4125ce5b9e",
+   "takes": [
+    "60e2f3c4001014118a41",
+    "c5d71ebbfb467489ba9f",
+    "a81c7481a3d0ae6bd3a4"
+   ],
+   "duration": 19.315,
+   "lines": [
+    {
+     "text": "The instinct is to say the same job, because the data really hasn't changed at all.",
+     "start": 0.15,
+     "end": 5.411
+    },
+    {
+     "text": "But a job was never a property of the data. It's what one action spawns, full stop.",
+     "start": 5.831,
+     "end": 11.853
+    },
+    {
+     "text": "Call the action twice and you get two jobs, every single time, even against identical data.",
+     "start": 12.273,
+     "end": 18.965
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "91691bf707a3cb8c",
+   "takes": [
+    "2c08a9d30466cb83c45a",
+    "c8e61f1490005e60e71f",
+    "cafdbed9c6b6b13344a6"
+   ],
+   "duration": 17.366,
+   "lines": [
+    {
+     "text": "I checked this directly against Spark's own status tracker, not a guess.",
+     "start": 0.15,
+     "end": 4.905
+    },
+    {
+     "text": "The second count got a job id the first one never had.",
+     "start": 5.325,
+     "end": 9.084
+    },
+    {
+     "text": "That exact same dataset, both times. Different job, because a different action is what triggered it.",
+     "start": 9.504,
+     "end": 17.016
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That exact same dataset, both times. Different job, because a different action is what triggered it.",
+     "said": "dataset",
+     "heard": "data set"
+    }
+   ]
+  },
+  "05": {
+   "hash": "d0ca049bb1e4a032",
+   "takes": [
+    "1ce134aa326cde2ba655",
+    "6c093d96bb30049a9e01",
+    "3e978e05698b583d1904"
+   ],
+   "duration": 21.194,
+   "lines": [
+    {
+     "text": "One more measurement. Same million rows, repartitioned from four pieces into eight.",
+     "start": 0.15,
+     "end": 6.964
+    },
+    {
+     "text": "Count it again, and the task count for that stage follows the new partition count exactly. Eight.",
+     "start": 7.384,
+     "end": 14.759
+    },
+    {
+     "text": "Not the row count. Not the data size. The partition count, and only that.",
+     "start": 15.179,
+     "end": 20.844
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "1a41d622cf31cdb0",
+   "takes": [
+    "43cacd18a083051039b5",
+    "bd76cea169272ba8b6a6",
+    "5e2e11a23acf6ed6daf7"
+   ],
+   "duration": 22.722,
+   "lines": [
+    {
+     "text": "Last piece, and it's worth being precise here, because Spark's own glossary already is.",
+     "start": 0.15,
+     "end": 6.096
+    },
+    {
+     "text": "The driver is the process running your program's main function, and it owns the SparkContext.",
+     "start": 6.516,
+     "end": 12.358
+    },
+    {
+     "text": "Executors are a completely separate set of processes, one set per application, and they're the ones that actually run the tasks the driver sends them.",
+     "start": 12.778,
+     "end": 22.372
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 143,
+   "wer": 0.13333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The driver is the process running your program's main function, and it owns the SparkContext.",
+     "said": "sparkcontext",
+     "heard": "spark context"
+    }
+   ]
+  },
+  "07": {
+   "hash": "39da4889e8d848c7",
+   "takes": [
+    "6ddc390d68c22b7a88ed",
+    "0a6435cec4e754d7126d",
+    "29f953e7be0855bfb9a5"
+   ],
+   "duration": 27.091,
+   "lines": [
+    {
+     "text": "So, four words, four fixed scopes, and now you've actually watched each one get fixed.",
+     "start": 0.15,
+     "end": 8.056
+    },
+    {
+     "text": "Each action you call gets exactly one job of its own. Whatever forces a shuffle is what cuts a new stage inside it.",
+     "start": 8.476,
+     "end": 16.276
+    },
+    {
+     "text": "And every single task you see in that stage is simply one partition's worth of work. Nothing about any of that was ever a guess.",
+     "start": 16.696,
+     "end": 26.741
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
