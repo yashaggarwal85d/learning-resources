@@ -1,0 +1,359 @@
+{
+ "topic": "dsa.sliding-windows",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f14bb611ac2fb337",
+   "takes": [
+    "97c3823cff333b471e68",
+    "6717f92e76a254945591",
+    "99d21bfb22539dc70c1f"
+   ],
+   "duration": 24.348,
+   "lines": [
+    {
+     "text": "Five numbers. We want the biggest sum of any three in a row.",
+     "start": 0.15,
+     "end": 4.881
+    },
+    {
+     "text": "The obvious way: pick a starting point, add up its three numbers, write down the total, then move on and add up the next three from scratch.",
+     "start": 5.301,
+     "end": 15.018
+    },
+    {
+     "text": "Every one of those windows shares two of its three numbers with the window right before it. Adding all three again throws that overlap away.",
+     "start": 15.438,
+     "end": 23.998
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "20b81c9f9744ae53",
+   "takes": [
+    "f7cc367d2242f9aebb91",
+    "78469aa8eff5f17ab344",
+    "e27f961461dadfb652e7"
+   ],
+   "duration": 16.187,
+   "lines": [
+    {
+     "text": "Sliding the window forward by one drops exactly one number off the left and picks up exactly one new number on the right.",
+     "start": 0.15,
+     "end": 8.763
+    },
+    {
+     "text": "Everything else inside the window hasn't changed at all.",
+     "start": 9.183,
+     "end": 12.104
+    },
+    {
+     "text": "So how much work should one slide actually cost?",
+     "start": 12.524,
+     "end": 15.837
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c9f22461cb3f91e9",
+   "takes": [
+    "fd66289a8db97f054e78"
+   ],
+   "duration": 11.819,
+   "lines": [
+    {
+     "text": "Constant work. Take the old sum, subtract the number that just left, add the number that just arrived. Nothing else in the window needs to be touched.",
+     "start": 0.15,
+     "end": 11.469
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "8a4b3e2a87e5db44",
+   "takes": [
+    "275908110e31aaddbd20",
+    "ee65b9eb4bf55cb747a8",
+    "a037b383f35ad94f7193",
+    "ffedcd6d298d25a301b1"
+   ],
+   "duration": 28.966,
+   "lines": [
+    {
+     "text": "Here's the full trace. Start by adding up the first three numbers once: six.",
+     "start": 0.15,
+     "end": 5.667
+    },
+    {
+     "text": "Slide right. Subtract the five that left, add the zero that arrived. The new sum is one.",
+     "start": 6.087,
+     "end": 12.325
+    },
+    {
+     "text": "Slide again. Subtract the two that left, add the three that arrived. The new sum is two.",
+     "start": 12.745,
+     "end": 19.755
+    },
+    {
+     "text": "Across all three windows, six was the biggest, and we never recomputed a sum from its raw numbers more than once.",
+     "start": 20.175,
+     "end": 28.616
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "0cf3c97b2709bd4e",
+   "takes": [
+    "c64825b1c1a600e3a229",
+    "2c4bd946df55561ae638",
+    "ab2d17a9defdb0223f9a"
+   ],
+   "duration": 31.379,
+   "lines": [
+    {
+     "text": "Now a harder version. The string is e, c, e, b, a, and we're only allowed two distinct letters in our window at a time.",
+     "start": 0.15,
+     "end": 11.798
+    },
+    {
+     "text": "E, c, e uses two distinct letters, and it's valid. Add the b, and now there are three distinct letters. That's too many.",
+     "start": 12.218,
+     "end": 22.921
+    },
+    {
+     "text": "Nothing told us in advance how long a valid window would be. The window has to find its own size as it goes.",
+     "start": 23.341,
+     "end": 31.029
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "5587fb6845d6431a",
+   "takes": [
+    "20ab35d6c08a9eed7935",
+    "6501092b8bc522b9843d"
+   ],
+   "duration": 8.158,
+   "lines": [
+    {
+     "text": "The window just grew to three distinct characters, one too many.",
+     "start": 0.15,
+     "end": 4.997
+    },
+    {
+     "text": "Which side should move to fix it?",
+     "start": 5.417,
+     "end": 7.808
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "de8d106abcde99b1",
+   "takes": [
+    "a8e3ae7d60f15a2e38f4"
+   ],
+   "duration": 18.468,
+   "lines": [
+    {
+     "text": "The left side. The violation only ever came from adding a new character on the right. The only way to remove a character without undoing that addition is to drop characters off the left, one at a time, until the count is back under the limit.",
+     "start": 0.15,
+     "end": 18.118
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "014aecb811b4071b",
+   "takes": [
+    "00f3b8fa32a63c9f7831",
+    "66418243d338d1eb8061",
+    "54f73a3e3180c72cbe05"
+   ],
+   "duration": 24.085,
+   "lines": [
+    {
+     "text": "Watch both pointers now.",
+     "start": 0.15,
+     "end": 1.717
+    },
+    {
+     "text": "The moment the distinct count climbs past two, left jumps forward on its own, dropping characters until the count is back to two.",
+     "start": 2.137,
+     "end": 10.655
+    },
+    {
+     "text": "The longest valid window turns out to be e, c, e: length three. And notice \u2014 once left moves forward, it never has to move back.",
+     "start": 11.075,
+     "end": 23.735
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "77fac79b5a248269",
+   "takes": [
+    "e1a2cbd319086a1e9939",
+    "4eb5ca3e624b5b2d7926",
+    "4cf9e184b4bc66464412",
+    "f61c2b87a68d80a009b3",
+    "f8d0c0e6dcd90b171543"
+   ],
+   "duration": 29.508,
+   "lines": [
+    {
+     "text": "Plot where left and right are standing after every step.",
+     "start": 0.15,
+     "end": 3.664
+    },
+    {
+     "text": "Both lines only ever go up. Neither one ever comes back down.",
+     "start": 4.084,
+     "end": 9.086
+    },
+    {
+     "text": "Every index gets added to the window exactly once, by right, and removed at most once, by left.",
+     "start": 9.506,
+     "end": 16.82
+    },
+    {
+     "text": "Add those two totals together, and you can never exceed twice the length of the string.",
+     "start": 17.24,
+     "end": 22.673
+    },
+    {
+     "text": "That's the whole argument for linear time, even though left can take several steps in a single move.",
+     "start": 23.093,
+     "end": 29.158
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "ba85be3d08cf5b54",
+   "takes": [
+    "4b915330f3030104cc64",
+    "e6052ed02c774fe5325d",
+    "40de8509c88d6a60f3b8"
+   ],
+   "duration": 31.42,
+   "lines": [
+    {
+     "text": "One more kind of window: instead of a sum, you want the maximum.",
+     "start": 0.15,
+     "end": 4.899
+    },
+    {
+     "text": "A sum can be updated by subtracting the old number and adding the new one. A maximum can't \u2014 if the number you just dropped was the maximum, subtracting it tells you nothing about what the next-biggest number in the window actually is.",
+     "start": 5.319,
+     "end": 21.87
+    },
+    {
+     "text": "That's exactly the gap the monotonic deque from earlier in the course was built to close, and it slots in here without any changes at all.",
+     "start": 22.29,
+     "end": 31.07
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 157,
+   "wer": 0.038461538461538464,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That's exactly the gap the monotonic deque from earlier in the course was built to close, and it slots in here without any changes at all.",
+     "said": "deque",
+     "heard": "dq"
+    }
+   ]
+  },
+  "09": {
+   "hash": "902f24b2a1d7d777",
+   "takes": [
+    "6da5c4e58fcae82048d4",
+    "2d6d337d86ea8302275b",
+    "b2946286c22ae1336ead",
+    "1d27b5090bb563bf03f7"
+   ],
+   "duration": 41.593,
+   "lines": [
+    {
+     "text": "Two different problems, two different pieces of state. A fixed window carries a single running sum, updated in constant time on every slide.",
+     "start": 0.15,
+     "end": 12.38
+    },
+    {
+     "text": "A variable window carries a count of what's inside it, and a rule that only ever shrinks from the left.",
+     "start": 12.8,
+     "end": 19.391
+    },
+    {
+     "text": "And when the thing you need isn't a sum or a count but a maximum, you don't invent anything new \u2014 you reach for the structure this chapter already gave you.",
+     "start": 19.811,
+     "end": 30.348
+    },
+    {
+     "text": "Next time, instead of one sliding window answering one question, we'll spend a single pass up front to answer many different questions at once.",
+     "start": 30.768,
+     "end": 41.243
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
