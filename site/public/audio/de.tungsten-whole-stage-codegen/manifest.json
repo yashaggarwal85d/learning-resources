@@ -1,0 +1,460 @@
+{
+ "topic": "de.tungsten-whole-stage-codegen",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b6b164051cefbcfb",
+   "takes": [
+    "64321bc25700d0f6e49f",
+    "e378abb98af3e70c1408",
+    "b1ea00fdac1588d3b2fc"
+   ],
+   "duration": 24.584,
+   "lines": [
+    {
+     "text": "Catalyst already settled on three operators for this query, back in the last topic.",
+     "start": 0.15,
+     "end": 5.399
+    },
+    {
+     "text": "Here's the question this one actually answers. Does each of those three run its own loop, calling the next one row by row, or does something else take over entirely once the plan is chosen?",
+     "start": 5.819,
+     "end": 18.299
+    },
+    {
+     "text": "Let's look at what the engine itself generates, rather than guess from the operator names.",
+     "start": 18.849,
+     "end": 24.234
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "d3ee2d6a69117a38",
+   "takes": [
+    "187765ef85d5bfc9ef89",
+    "6a5be2f896078dc64546",
+    "b8995fc259080c307efe"
+   ],
+   "duration": 23.657,
+   "lines": [
+    {
+     "text": "I pulled this straight from a real session's own plan text.",
+     "start": 0.15,
+     "end": 4.055
+    },
+    {
+     "text": "Range, filter, and project, three separate operators, all carry the exact same marker, star one, in the printed plan.",
+     "start": 4.475,
+     "end": 14.417
+    },
+    {
+     "text": "And Spark's own codegen report agrees with that marker. It names exactly one fused subtree, not three.",
+     "start": 14.837,
+     "end": 23.307
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 119,
+   "wer": 0.11764705882352941,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And Spark's own codegen report agrees with that marker. It names exactly one fused subtree, not three.",
+     "said": "codegen",
+     "heard": "codogen"
+    },
+    {
+     "line": "And Spark's own codegen report agrees with that marker. It names exactly one fused subtree, not three.",
+     "said": "subtree",
+     "heard": "subtray"
+    }
+   ]
+  },
+  "03": {
+   "hash": "129f4168878007f2",
+   "takes": [
+    "7a418a52ba0a893df706",
+    "32a59d5f9b76f1e25a34",
+    "95787bad2648c32b79a2"
+   ],
+   "duration": 21.527,
+   "lines": [
+    {
+     "text": "Here's a real commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.701
+    },
+    {
+     "text": "That one generated method still has to hold a row's data somehow while it works on it. Does it build an ordinary object for each row, the way a normal interpreted loop would?",
+     "start": 3.121,
+     "end": 14.171
+    },
+    {
+     "text": "Think about what Tungsten is actually trying to avoid here, not what sounds like the simplest implementation.",
+     "start": 14.721,
+     "end": 21.177
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "dcb3d2ce54369de4",
+   "takes": [
+    "f6393b9de05ab65f2d3f",
+    "fecc64d4afa61da45713",
+    "f8b92f97f837acf5d90f"
+   ],
+   "duration": 27.444,
+   "lines": [
+    {
+     "text": "It's tempting to assume generated code still needs some kind of object to carry a row's fields around.",
+     "start": 0.15,
+     "end": 7.35
+    },
+    {
+     "text": "But that per-field, per-object overhead is exactly what Tungsten set out to remove. The generated code writes raw bytes directly instead.",
+     "start": 7.77,
+     "end": 18.803
+    },
+    {
+     "text": "Skipping the object isn't an optimization layered on top. It's the entire point of generating this code in the first place.",
+     "start": 19.223,
+     "end": 27.094
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It's tempting to assume generated code still needs some kind of object to carry a row's fields around.",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  },
+  "04": {
+   "hash": "fd468d0c91287107",
+   "takes": [
+    "1e69b6fcbc76593f0e12",
+    "245ae34b0ccb3f909124",
+    "a92337ab7089966f0d8a"
+   ],
+   "duration": 21.477,
+   "lines": [
+    {
+     "text": "Measured, and the prediction holds exactly.",
+     "start": 0.15,
+     "end": 3.047
+    },
+    {
+     "text": "The generated Java source itself calls something named unsafe row writer, and writes every field straight into a structure called unsafe row.",
+     "start": 3.467,
+     "end": 13.432
+    },
+    {
+     "text": "That's raw bytes, laid out by hand in memory, never a plain object with ordinary getters and setters.",
+     "start": 13.852,
+     "end": 21.127
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "d1b83bf8188e6d40",
+   "takes": [
+    "19eab985563e5e63abf4",
+    "204c72fc625ebc75bc07",
+    "f21c8f8f37997db75e9d"
+   ],
+   "duration": 23.723,
+   "lines": [
+    {
+     "text": "One more commitment, and this one has a genuine twist in it.",
+     "start": 0.15,
+     "end": 5.43
+    },
+    {
+     "text": "The same fused pipeline reads its data from a vectorised parquet scan. Does that scan carry the same stage marker as everything running after it, or does it sit apart somehow?",
+     "start": 5.85,
+     "end": 16.964
+    },
+    {
+     "text": "Think about what a vectorised reader is actually doing differently from everything downstream of it.",
+     "start": 17.514,
+     "end": 23.373
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The same fused pipeline reads its data from a vectorised parquet scan. Does that scan carry the same stage marker as everything running after it, or does it sit apart somehow?",
+     "said": "vectorised",
+     "heard": "vectorized"
+    },
+    {
+     "line": "Think about what a vectorised reader is actually doing differently from everything downstream of it.",
+     "said": "vectorised",
+     "heard": "vectorized"
+    }
+   ]
+  },
+  "05a": {
+   "hash": "72d9ee9955263b72",
+   "takes": [
+    "443d80a1dd0ac3a8c811",
+    "a7f6aa2ce9552694eef1",
+    "2b0b98615a0150bc7014"
+   ],
+   "duration": 26.294,
+   "lines": [
+    {
+     "text": "It's easy to assume the scan shares the marker, since it feeds directly into the same fused pipeline.",
+     "start": 0.15,
+     "end": 6.747
+    },
+    {
+     "text": "But a vectorised reader works on a whole batch of columns at once. That's a genuinely different execution model from one generated method running row by row.",
+     "start": 7.167,
+     "end": 17.906
+    },
+    {
+     "text": "So it sits outside the fused code entirely, and something else has to connect the two worlds back together.",
+     "start": 18.326,
+     "end": 25.944
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But a vectorised reader works on a whole batch of columns at once. That's a genuinely different execution model from one generated method running row by row.",
+     "said": "vectorised",
+     "heard": "vectorized"
+    }
+   ]
+  },
+  "06": {
+   "hash": "b1cdc059dbadbca5",
+   "takes": [
+    "3a9f751676b385ef0ed6",
+    "6b298b66e5fe0525c273",
+    "a7dd45909e68e5624892"
+   ],
+   "duration": 24.083,
+   "lines": [
+    {
+     "text": "Measured: the parquet scan itself reports batched true, and carries no stage marker at all.",
+     "start": 0.15,
+     "end": 6.958
+    },
+    {
+     "text": "A separate node, named columnar to row, carries its own star one marker instead.",
+     "start": 7.378,
+     "end": 13.148
+    },
+    {
+     "text": "That node is the bridge. It's where the batch-of-columns world hands off into the row-at-a-time, fused world the rest of the plan runs in.",
+     "start": 13.568,
+     "end": 23.733
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That node is the bridge. It's where the batch-of-columns world hands off into the row-at-a-time, fused world the rest of the plan runs in.",
+     "said": "world",
+     "heard": "whirled"
+    }
+   ]
+  },
+  "07": {
+   "hash": "354ba319ebd044e8",
+   "takes": [
+    "00d8d99b9417afc57f89",
+    "4b070d2d1689ad7f12dc",
+    "baab3f0e0d315e284f52"
+   ],
+   "duration": 25.136,
+   "lines": [
+    {
+     "text": "Last commitment, and it's the cleanest test of whether this fusion is reliable or fragile.",
+     "start": 0.15,
+     "end": 5.57
+    },
+    {
+     "text": "I drop the codegen field limit all the way down to zero, so every single stage blows straight past it on purpose. Does the plan end up with fewer markers now, or does it lose them completely?",
+     "start": 5.99,
+     "end": 18.577
+    },
+    {
+     "text": "Think about whether fusion happens stage by stage, or all at once for a whole subtree.",
+     "start": 19.127,
+     "end": 24.786
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.02702702702702703,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "I drop the codegen field limit all the way down to zero, so every single stage blows straight past it on purpose. Does the plan end up with fewer markers now, or does it lose them completely?",
+     "said": "codegen",
+     "heard": "codagen"
+    }
+   ]
+  },
+  "07a": {
+   "hash": "d6269d89cf07eca0",
+   "takes": [
+    "fbbc310ec56bdbf70548",
+    "8a2adccc6204eb590297",
+    "bd0c6d2b6278b7936520"
+   ],
+   "duration": 23.226,
+   "lines": [
+    {
+     "text": "It's reasonable to guess that some smaller stages might still sneak in under a much lower limit.",
+     "start": 0.15,
+     "end": 5.748
+    },
+    {
+     "text": "But fusion isn't decided field by field. A whole subtree either stays under the limit together, or the entire thing falls back at once.",
+     "start": 6.168,
+     "end": 16.561
+    },
+    {
+     "text": "One stage over the limit doesn't shrink the fusion. It removes that stage's fusion completely.",
+     "start": 16.981,
+     "end": 22.876
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.041666666666666664,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But fusion isn't decided field by field. A whole subtree either stays under the limit together, or the entire thing falls back at once.",
+     "said": "subtree",
+     "heard": "subtray"
+    }
+   ]
+  },
+  "08": {
+   "hash": "1784abf071b36358",
+   "takes": [
+    "6d7637248d4e1f1ea3dc",
+    "80abab5c48cf1ffc8daa",
+    "f61ae3713eaa31bb2504"
+   ],
+   "duration": 21.137,
+   "lines": [
+    {
+     "text": "Measured, and it's exactly that complete removal.",
+     "start": 0.15,
+     "end": 3.657
+    },
+    {
+     "text": "With the limit at zero, every single star marker disappears from the plan, everywhere.",
+     "start": 4.077,
+     "end": 10.236
+    },
+    {
+     "text": "And Spark's own codegen report says so directly too. It reports zero fused subtrees, not some smaller number than before.",
+     "start": 10.656,
+     "end": 20.787
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And Spark's own codegen report says so directly too. It reports zero fused subtrees, not some smaller number than before.",
+     "said": "codegen",
+     "heard": "codigen"
+    }
+   ]
+  },
+  "09": {
+   "hash": "eb76e1fcfc05d0e9",
+   "takes": [
+    "5d74ad7c9f9f7652048e",
+    "d2c9350e6788c0e41019",
+    "59527d36350eda9c78b6"
+   ],
+   "duration": 31.065,
+   "lines": [
+    {
+     "text": "So here's everything this topic actually showed you, named precisely.",
+     "start": 0.15,
+     "end": 4.963
+    },
+    {
+     "text": "A shared stage marker fuses a whole subtree of operators into one generated method, which writes unsafe row bytes directly instead of ordinary objects.",
+     "start": 5.383,
+     "end": 16.684
+    },
+    {
+     "text": "The vectorised reader sits outside all of that, bridged in by its own node. And when fusion fails, it fails for a whole stage at once, visibly, with the marker and the report agreeing.",
+     "start": 17.104,
+     "end": 30.715
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.041666666666666664,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A shared stage marker fuses a whole subtree of operators into one generated method, which writes unsafe row bytes directly instead of ordinary objects.",
+     "said": "subtree",
+     "heard": "subtray"
+    },
+    {
+     "line": "The vectorised reader sits outside all of that, bridged in by its own node. And when fusion fails, it fails for a whole stage at once, visibly, with the marker and the report agreeing.",
+     "said": "vectorised",
+     "heard": "vectorized"
+    }
+   ]
+  }
+ }
+}
