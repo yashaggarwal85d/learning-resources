@@ -1,0 +1,402 @@
+{
+ "topic": "dsa.prim-s-algorithm",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7967db16b66bf9f5",
+   "takes": [
+    "3c53224fbac4bf7599e2",
+    "7a3d028b70bb493702d8"
+   ],
+   "duration": 25.365,
+   "lines": [
+    {
+     "text": "Picture a complete graph on twenty thousand points, every single pair joined by an edge.",
+     "start": 0.15,
+     "end": 6.845
+    },
+    {
+     "text": "Sorting that whole edge list for Kruskal is the slow part before a single decision gets made. A heap pays an operation for every useful edge. A plain array, with no heap at all, scans and scans and somehow still might win.",
+     "start": 7.265,
+     "end": 25.015
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "c358fa20bff0d75e",
+   "takes": [
+    "433f4af933b2fbe96dd6",
+    "546655a9fdb4ffcc0db0"
+   ],
+   "duration": 12.057,
+   "lines": [
+    {
+     "text": "Here is the question worth answering before the mechanism arrives.",
+     "start": 0.15,
+     "end": 3.634
+    },
+    {
+     "text": "On a dense graph, does the fancier structure, the heap, beat a plain array that carries no heap at all?",
+     "start": 4.354,
+     "end": 11.707
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 149,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "On a dense graph, does the fancier structure, the heap, beat a plain array that carries no heap at all?",
+     "said": "plain",
+     "heard": "plane"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "1d8fea7b79ed7d67",
+   "takes": [
+    "9165b910a721a52707a3"
+   ],
+   "duration": 17.62,
+   "lines": [
+    {
+     "text": "No. The array's own cost never depends on how many edges the graph has, only on how many vertices it has. Once a graph is dense enough, paying one fixed cost per vertex beats paying a heap operation for every single edge.",
+     "start": 0.15,
+     "end": 17.27
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3d09d1d3eb130596",
+   "takes": [
+    "40629b281b27aa1711b5",
+    "89d76c5ffb803201ccf4"
+   ],
+   "duration": 26.878,
+   "lines": [
+    {
+     "text": "Prim's algorithm grows one tree outward from a single starting vertex.",
+     "start": 0.15,
+     "end": 5.081
+    },
+    {
+     "text": "The cut is always the tree built so far against everything still outside it, and the lightest edge crossing that cut gets added next. Correctness follows in one line from the cut property already proved, because that cut always respects every edge already sitting in the tree.",
+     "start": 5.501,
+     "end": 26.528
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.0,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "e9cdb3fda46c17f9",
+   "takes": [
+    "2c5083413038c1e32fb2",
+    "808e7a22a48cb7c01a8f"
+   ],
+   "duration": 26.055,
+   "lines": [
+    {
+     "text": "The lazy implementation pushes every edge leaving a newly added vertex onto a priority queue, then pops the minimum.",
+     "start": 0.15,
+     "end": 8.623
+    },
+    {
+     "text": "If both ends of that popped edge already sit inside the tree, it gets thrown away on the spot. Run on this chapter's own graph, it builds the identical tree Kruskal already built, from the very first vertex Kruskal's own run never even needed to pick.",
+     "start": 9.043,
+     "end": 25.705
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "48212b0f01b2aa3a",
+   "takes": [
+    "d27534dd7265075e9e7b",
+    "4c61856144bb81f55441"
+   ],
+   "duration": 26.857,
+   "lines": [
+    {
+     "text": "The eager implementation keeps only one entry per vertex still outside the tree, the cheapest edge into the tree seen so far.",
+     "start": 0.15,
+     "end": 8.846
+    },
+    {
+     "text": "A decrease-key, which is just a sift-up on the identical binary heap, improves that entry whenever a better edge turns up. Run on the same graph, it builds the identical tree, in the identical order, and it never needs to push more entries than the lazy version did.",
+     "start": 9.266,
+     "end": 26.507
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "3b04ff7ef0afaa27",
+   "takes": [
+    "121168e9fe95c4cfd136",
+    "11c417ee3cce38f20ad5"
+   ],
+   "duration": 20.234,
+   "lines": [
+    {
+     "text": "Prim's own loop and Dijkstra's own loop are the identical loop, with exactly one line changed.",
+     "start": 0.15,
+     "end": 6.004
+    },
+    {
+     "text": "Prim's key is an edge's own weight. Dijkstra's key is the whole path length travelled so far. Everything else about the loop, the cut, the priority queue, the decrease-key, stays exactly the same.",
+     "start": 6.424,
+     "end": 19.884
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Prim's key is an edge's own weight. Dijkstra's key is the whole path length travelled so far. Everything else about the loop, the cut, the priority queue, the decrease-key, stays exactly the same.",
+     "said": "travelled",
+     "heard": "traveled"
+    },
+    {
+     "line": "Prim's key is an edge's own weight. Dijkstra's key is the whole path length travelled so far. Everything else about the loop, the cut, the priority queue, the decrease-key, stays exactly the same.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "07": {
+   "hash": "828b1ce83342603a",
+   "takes": [
+    "ddfbc82a6d86b34ddd3b",
+    "f3f35dd244d4c491ec24"
+   ],
+   "duration": 26.743,
+   "lines": [
+    {
+     "text": "The array version keeps no heap at all. It is a plain array of keys, scanned from end to end for the minimum, once for every vertex added.",
+     "start": 0.15,
+     "end": 11.191
+    },
+    {
+     "text": "Run on this chapter's own graph, that comes to twenty-one comparisons in total, a number that gets fixed the moment the vertex count is fixed, no matter how many edges the graph actually ends up with.",
+     "start": 11.611,
+     "end": 26.393
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "b7971f5436ca8043",
+   "takes": [
+    "5f3f7930a4e5826a2d45",
+    "8b1a54f2146bfd9f7b30"
+   ],
+   "duration": 9.671,
+   "lines": [
+    {
+     "text": "Hold the same six vertices fixed, and add far more edges between them.",
+     "start": 0.15,
+     "end": 5.295
+    },
+    {
+     "text": "Does the array version's own comparison count change at all?",
+     "start": 6.015,
+     "end": 9.321
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.3,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "3b069fe0b8f708aa",
+   "takes": [
+    "34e94581e87b4949ce1e"
+   ],
+   "duration": 15.753,
+   "lines": [
+    {
+     "text": "No. Every scan still walks the identical list of vertices not yet in the tree. More edges change which keys get updated during a scan, never how many cells that scan actually visits.",
+     "start": 0.15,
+     "end": 15.403
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "7b97d2938818c185",
+   "takes": [
+    "993653d9f27a58781191",
+    "ddb6cc0a1ccb3c05c77d"
+   ],
+   "duration": 26.085,
+   "lines": [
+    {
+     "text": "Here is the crossover, derived from first principles. The array version's cost is proportional to the vertex count, squared.",
+     "start": 0.15,
+     "end": 8.456
+    },
+    {
+     "text": "The heap version's cost is proportional to the edge count, times a logarithm of the vertex count. The heap wins exactly while that second number stays below the first, and that boundary names one clean ratio between edges and vertices.",
+     "start": 8.876,
+     "end": 25.735
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "f981df24fc440766",
+   "takes": [
+    "9913568629f6db42cd00",
+    "ff400bd9dadaeef4fe20"
+   ],
+   "duration": 23.769,
+   "lines": [
+    {
+     "text": "Now the crossover, measured directly rather than only derived.",
+     "start": 0.15,
+     "end": 4.451
+    },
+    {
+     "text": "Sweeping the edge count upward on random graphs, the heap version's own cost first climbs past the array version's fixed cost near where the derived ratio predicted. Big O hides constant factors, so this checks the order of magnitude, never an exact match.",
+     "start": 4.871,
+     "end": 23.419
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.0,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "e1458254edd35a2b",
+   "takes": [
+    "a5f4e08eaaf572025688",
+    "d8bdda408d47300775ed"
+   ],
+   "duration": 26.091,
+   "lines": [
+    {
+     "text": "Kruskal's own cost is keyed to how many edges the graph has, through its sort.",
+     "start": 0.15,
+     "end": 5.454
+    },
+    {
+     "text": "Prim's array version is keyed only to how many vertices the graph has. On a dense graph, Prim's array version wins by the measured margin. On a sparse graph, or one whose edges already arrive sorted, Kruskal stays competitive or wins outright.",
+     "start": 5.874,
+     "end": 25.741
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "850b72d685815950",
+   "takes": [
+    "483e825e364d151b5951",
+    "65067c151bf3dbdde746"
+   ],
+   "duration": 27.662,
+   "lines": [
+    {
+     "text": "The array version wants an adjacency matrix or list, but it touches memory in one straight line as it scans.",
+     "start": 0.15,
+     "end": 8.582
+    },
+    {
+     "text": "The heap version wants an adjacency list, or the compressed layout from earlier in this milestone, and pays real overhead per heap operation. A dense or complete graph, where nearly every pair of points counts as an edge, is the array version's natural home.",
+     "start": 9.002,
+     "end": 27.312
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "4aba2407bb85f208",
+   "takes": [
+    "4c76a5a56e25eea5479b",
+    "123972ae01efd42a6fe6"
+   ],
+   "duration": 27.447,
+   "lines": [
+    {
+     "text": "A minimum spanning tree was certified by one single lemma about cuts: look at any cut, and the lightest edge crossing it is always safe.",
+     "start": 0.15,
+     "end": 10.388
+    },
+    {
+     "text": "The next chapter keeps the cuts, but changes what the edges mean. Now an edge is a pipe with a capacity, and a cut is a bottleneck whose capacity is whatever crosses it. Max flow, min cut, next.",
+     "start": 10.808,
+     "end": 27.097
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
