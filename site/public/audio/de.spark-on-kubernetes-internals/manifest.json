@@ -1,0 +1,447 @@
+{
+ "topic": "de.spark-on-kubernetes-internals",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "4b41980ab9530019",
+   "takes": [
+    "28e5580cc3076fe08503",
+    "811c60af98d6422c3ea6"
+   ],
+   "duration": 14.042,
+   "lines": [
+    {
+     "text": "A cheaper class of machine comes with a catch: it can be taken back on short notice, with only a brief warning first.",
+     "start": 0.15,
+     "end": 7.926
+    },
+    {
+     "text": "One of those machines, running part of a nightly job overnight, is about to be reclaimed.",
+     "start": 8.346,
+     "end": 13.692
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 167,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "c633a5eda6ba542e",
+   "takes": [
+    "0d90925010af3961029b",
+    "61aafda93e500efdb3b3"
+   ],
+   "duration": 15.766,
+   "lines": [
+    {
+     "text": "Before anything is done to soften the blow, what actually gets lost when that machine disappears mid-job?",
+     "start": 0.15,
+     "end": 7.108
+    },
+    {
+     "text": "Is it just the one single piece of work that happened to be running right then, or is it something bigger than that?",
+     "start": 8.058,
+     "end": 15.416
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "0ef81b999f037bf2",
+   "takes": [
+    "484fdd54b531e0a3a771",
+    "3145808f14154301ce0c"
+   ],
+   "duration": 17.191,
+   "lines": [
+    {
+     "text": "Something bigger. The piece of work in flight isn't the only casualty \u2014 everything that produced the data sitting on that machine has to be redone too, because that data goes with it.",
+     "start": 0.15,
+     "end": 12.788
+    },
+    {
+     "text": "That's a whole phase of the job repeated, not one task.",
+     "start": 13.208,
+     "end": 16.841
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "6645bdc04f95e45d",
+   "takes": [
+    "9322fc03c8f8334dee6f",
+    "41616b435d6fe1683416",
+    "9eacf0cf830d05986722"
+   ],
+   "duration": 28.305,
+   "lines": [
+    {
+     "text": "Submitting work normally means handing it to a cluster manager that already exists, standing by before you ever show up.",
+     "start": 0.15,
+     "end": 7.706
+    },
+    {
+     "text": "Here there's no such thing waiting. One process starts, and that process itself turns around and asks the platform to create every worker it needs, then connects to them once they exist.",
+     "start": 8.126,
+     "end": 22.39
+    },
+    {
+     "text": "The coordinator builds its own workforce, on the spot, every single time.",
+     "start": 23.11,
+     "end": 27.955
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "e17d9260659fae6e",
+   "takes": [
+    "2b278f58cf301f950596",
+    "0c6ba4d1904b2da70d80"
+   ],
+   "duration": 19.362,
+   "lines": [
+    {
+     "text": "Once the work is done, every worker it created shuts down and disappears.",
+     "start": 0.15,
+     "end": 5.101
+    },
+    {
+     "text": "The coordinator doesn't. It sticks around afterward, marked finished, holding none of the machine's resources at all \u2014 kept purely so whoever runs this later can still read what happened.",
+     "start": 5.521,
+     "end": 19.012
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "f1716dc03fa31882",
+   "takes": [
+    "5862236aa5f41de62bca",
+    "0b8d633c41a6007bf905"
+   ],
+   "duration": 20.106,
+   "lines": [
+    {
+     "text": "What actually removes every worker when the coordinator itself is finally deleted is one explicit tie, pointing from each worker back to it by name.",
+     "start": 0.15,
+     "end": 10.798
+    },
+    {
+     "text": "Get that name wrong, and deleting the real coordinator leaves its workers behind, running, doing nothing, billed anyway.",
+     "start": 11.218,
+     "end": 19.756
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.8,
+   "wpm": 128,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Get that name wrong, and deleting the real coordinator leaves its workers behind, running, doing nothing, billed anyway.",
+     "said": "billed",
+     "heard": "build"
+    }
+   ]
+  },
+  "06": {
+   "hash": "3f82109adafa210f",
+   "takes": [
+    "c518c267ded05750eee4",
+    "8d485c89b28681cd1efb"
+   ],
+   "duration": 29.968,
+   "lines": [
+    {
+     "text": "Letting the number of workers shrink and grow on its own runs into a problem this particular platform doesn't solve for you: there's no separate, standing place to hand off data that's still needed once the worker holding it goes idle.",
+     "start": 0.15,
+     "end": 16.613
+    },
+    {
+     "text": "So shrinking has to ask first: is this particular idle worker still the only copy of something another phase needs? If so, it has to stay, even while it's doing nothing.",
+     "start": 17.033,
+     "end": 29.618
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b2ca4367d92f8a6b",
+   "takes": [
+    "f159d63cac6d98740e8a",
+    "1b21d61833c1545502ca"
+   ],
+   "duration": 24.072,
+   "lines": [
+    {
+     "text": "Left to its own defaults, that question never gets a hard deadline. A worker holding onto needed data can simply sit there indefinitely, waiting for the data itself to eventually be cleaned up naturally rather than on any fixed schedule.",
+     "start": 0.15,
+     "end": 16.771
+    },
+    {
+     "text": "Which is exactly the resource cost of that convenience: nothing ever forces the question.",
+     "start": 17.491,
+     "end": 23.722
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Left to its own defaults, that question never gets a hard deadline. A worker holding onto needed data can simply sit there indefinitely, waiting for the data itself to eventually be cleaned up naturally rather than on any fixed schedule.",
+     "said": "onto",
+     "heard": "on to"
+    }
+   ]
+  },
+  "08": {
+   "hash": "927730e05f6b6a64",
+   "takes": [
+    "939c5087e7af4e3aad8c",
+    "64dd143741856424399f"
+   ],
+   "duration": 21.591,
+   "lines": [
+    {
+     "text": "Killed outright, a worker takes whatever it was holding with it, and all of that has to be produced again from scratch.",
+     "start": 0.15,
+     "end": 8.602
+    },
+    {
+     "text": "Given the chance to leave gracefully instead, it can move everything it's holding over to its neighbors first, before it actually goes \u2014 so nothing downstream even notices it left.",
+     "start": 9.022,
+     "end": 21.241
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "750fddc4b87b60c3",
+   "takes": [
+    "20529bc7614f0838bded",
+    "cac6ef88e59ef868705a"
+   ],
+   "duration": 12.876,
+   "lines": [
+    {
+     "text": "Graceful departure is switched on now. The warning before the machine actually disappears is short, but fixed.",
+     "start": 0.15,
+     "end": 7.794
+    },
+    {
+     "text": "Does any of that earlier phase still have to be redone?",
+     "start": 8.614,
+     "end": 12.526
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "b5350a7a8a485452",
+   "takes": [
+    "97a9b2d237ca43249a36",
+    "3b85bdf39753186e4537"
+   ],
+   "duration": 17.38,
+   "lines": [
+    {
+     "text": "Not if everything finishes moving before the warning runs out. Nothing has to be redone at all in that case.",
+     "start": 0.15,
+     "end": 6.668
+    },
+    {
+     "text": "The entire question comes down to a race: does the handoff finish inside the window, whatever caused that window to open in the first place.",
+     "start": 7.088,
+     "end": 17.03
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "eb3f8c18afdf15d3",
+   "takes": [
+    "e7770d561efb3e36825d",
+    "f36a7a4b2557bc8d8f8a"
+   ],
+   "duration": 22.673,
+   "lines": [
+    {
+     "text": "One more way to sidestep the whole problem: never let that in-between data live on a worker in the first place.",
+     "start": 0.15,
+     "end": 7.574
+    },
+    {
+     "text": "Hand it instead to a separate service built only to hold it. Lose a worker after that, and there's nothing left on it to lose \u2014 you've just added one more thing that has to be run and kept healthy.",
+     "start": 7.994,
+     "end": 22.323
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "170ce85ab3e2ef20",
+   "takes": [
+    "68b560eb799b1907a30d",
+    "2737e94f32636b2bf572"
+   ],
+   "duration": 26.453,
+   "lines": [
+    {
+     "text": "Anything the usual configuration knobs can't express \u2014 a toleration, a sidecar, a security setting \u2014 can still be written directly into a template for the pod itself.",
+     "start": 0.15,
+     "end": 12.814
+    },
+    {
+     "text": "But wherever that template and the usual configuration disagree on the same value, the usual configuration always wins. The template only ever fills in the gaps it leaves open.",
+     "start": 13.234,
+     "end": 26.103
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "abb5422a5d262940",
+   "takes": [
+    "0ec4beab300fcf223c3b",
+    "03c6e44a36df8fa9be98"
+   ],
+   "duration": 26.409,
+   "lines": [
+    {
+     "text": "Two separate, real projects both do roughly the same thing here: turn \"run this application\" into a resource the platform itself watches and reconciles, the same loop from earlier in this chapter, pointed at a different kind of job.",
+     "start": 0.15,
+     "end": 16.768
+    },
+    {
+     "text": "They are not the same project wearing two names, and not interchangeable \u2014 each defines its own resource, under its own name.",
+     "start": 17.188,
+     "end": 26.059
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.1,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "8b8e0a478a8de4f0",
+   "takes": [
+    "2a43e486d783f6caef0c",
+    "aca540cda33205258955",
+    "91362ce059d033e399cf"
+   ],
+   "duration": 27.449,
+   "lines": [
+    {
+     "text": "One managed option runs this workload on infrastructure you still operate yourself, just with someone else handling the application layer on top.",
+     "start": 0.15,
+     "end": 10.314
+    },
+    {
+     "text": "Another skips that infrastructure layer entirely, carving out its own slice of compute inside a platform you didn't have to build.",
+     "start": 10.734,
+     "end": 19.525
+    },
+    {
+     "text": "Less to run yourself, either way, in exchange for depending more on whichever one you pick.",
+     "start": 20.245,
+     "end": 27.099
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "37eac027d9686cf4",
+   "takes": [
+    "4e96a6307e782b45d9c2",
+    "ff2ff4a640a5761773a1"
+   ],
+   "duration": 12.148,
+   "lines": [
+    {
+     "text": "A worker here is meant to be thrown away: lose it, and whatever it was doing simply happens again somewhere else.",
+     "start": 0.15,
+     "end": 7.624
+    },
+    {
+     "text": "Not everything running on the same platform can be treated that way.",
+     "start": 8.044,
+     "end": 11.798
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
