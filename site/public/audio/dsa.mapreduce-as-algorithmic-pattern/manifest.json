@@ -1,0 +1,431 @@
+{
+ "topic": "dsa.mapreduce-as-algorithmic-pattern",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "97288fb1f2b40373",
+   "takes": [
+    "c966d8b80856cf599a35",
+    "e7ecd1050f392df494f5"
+   ],
+   "duration": 29.627,
+   "lines": [
+    {
+     "text": "A count of every word in a huge body of text can be written so that each occurrence of every word becomes its own separate record, sent across the network exactly as it was found.",
+     "start": 0.15,
+     "end": 13.11
+    },
+    {
+     "text": "Collapsing duplicate records before they ever leave their own machine fixes that waste in one line \u2014 but changing which sums get collapsed early, in a different one-line change, can quietly produce the wrong answer instead.",
+     "start": 13.53,
+     "end": 29.277
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.4,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "9082b6e9a257f9aa",
+   "takes": [
+    "6e23d073c682be2e2d9e"
+   ],
+   "duration": 11.632,
+   "lines": [
+    {
+     "text": "Before the reveal, think about what changes when the thing being combined early stops being a plain sum and becomes an average of several numbers instead.",
+     "start": 0.15,
+     "end": 11.282
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d6f02e4a1d0226ce",
+   "takes": [
+    "e8631a5908e1036797b8"
+   ],
+   "duration": 18.413,
+   "lines": [
+    {
+     "text": "The gap this introduces has no fixed size and no fixed direction \u2014 it depends entirely on how the values happened to be split up before anyone averaged anything, which makes it far more dangerous than a sum that is simply too big or too small.",
+     "start": 0.15,
+     "end": 18.063
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "2b4e19d6df0c7616",
+   "takes": [
+    "ebae9247aab67d035554",
+    "a059302acbcfcd1b4b6b"
+   ],
+   "duration": 22.928,
+   "lines": [
+    {
+     "text": "Every record gets processed completely independently of every other record first, producing a new key and value for each one.",
+     "start": 0.15,
+     "end": 10.137
+    },
+    {
+     "text": "Those new records then travel, each one routed by its own key to exactly one of several waiting collection points, using nothing more than that key's own hash.",
+     "start": 10.557,
+     "end": 22.578
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "db4764b2797b3e87",
+   "takes": [
+    "1e33049df48d3b8f0e26",
+    "98ff9afd905439275849"
+   ],
+   "duration": 30.583,
+   "lines": [
+    {
+     "text": "Walk through counting words with this in mind: the independent step hands back a one for every single word it sees, and the collection step simply adds up every one that lands under the same word.",
+     "start": 0.15,
+     "end": 14.799
+    },
+    {
+     "text": "Neither of those two steps, taken by itself, forces anything to wait on anything else \u2014 the only place where every piece of work has to actually meet every other piece is the routing step sitting between them.",
+     "start": 15.219,
+     "end": 30.233
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "7d25a6181f5f3437",
+   "takes": [
+    "2cbe07d293fa739f201c",
+    "31ed76049c3e6d332ee9"
+   ],
+   "duration": 24.419,
+   "lines": [
+    {
+     "text": "That routing step is also the only place in this whole computation where data has to leave the machine it started on and travel somewhere else entirely.",
+     "start": 0.15,
+     "end": 9.261
+    },
+    {
+     "text": "Everything on either side of that one step is already free in the sense that matters here, so whatever gets measured about the cost of this kind of computation is really measuring that one routing step and nothing else.",
+     "start": 9.681,
+     "end": 24.069
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "b721cac58d6b61a7",
+   "takes": [
+    "888168afa483a5a3a794",
+    "b161fdcf7408524fdfc7"
+   ],
+   "duration": 25.436,
+   "lines": [
+    {
+     "text": "When whatever is being combined does not care what order it arrives in or how it gets grouped along the way, there is no reason to wait until everything has arrived somewhere central before starting to combine it.",
+     "start": 0.15,
+     "end": 13.398
+    },
+    {
+     "text": "A single independent task can fold its own duplicate records together right where they were produced, well before any of them are sent anywhere.",
+     "start": 13.818,
+     "end": 25.086
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "180906baac3742cb",
+   "takes": [
+    "e4ae02edf0d8d4af57e7",
+    "54561009dc891a50f075"
+   ],
+   "duration": 29.313,
+   "lines": [
+    {
+     "text": "Running the identical word count twice, once letting records fold together early and once forcing every single one to travel untouched, shows a dramatic difference in how much data actually crosses the network.",
+     "start": 0.15,
+     "end": 14.527
+    },
+    {
+     "text": "Despite that difference in traffic, both versions land on exactly the same final counts for every word \u2014 folding records together early changed nothing about correctness, only how much had to move.",
+     "start": 14.947,
+     "end": 28.963
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "9ebf3411e24350cd",
+   "takes": [
+    "3f23f35d0e45d993b63b",
+    "35e09ecc5e262903e4e1"
+   ],
+   "duration": 28.849,
+   "lines": [
+    {
+     "text": "That safety is not a lucky coincidence of this one example \u2014 it only works because nothing in this setup promises which pieces will be folded together first or in what sequence they will arrive.",
+     "start": 0.15,
+     "end": 13.437
+    },
+    {
+     "text": "Anything combined early has to produce the same answer no matter how it gets grouped and no matter what order its pieces show up in, because those two things are genuinely left up to chance here.",
+     "start": 13.857,
+     "end": 28.499
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "821db81cb597d64b",
+   "takes": [
+    "6a83c6df14d4fa75deb5"
+   ],
+   "duration": 13.855,
+   "lines": [
+    {
+     "text": "Now put that same early-folding trick on a function that is supposed to compute an average instead of a running total, and ask what happens to several of those averages once they themselves get averaged together.",
+     "start": 0.15,
+     "end": 13.505
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "b9b20a663c2ce021",
+   "takes": [
+    "4e2b3c76db53eb0803ca"
+   ],
+   "duration": 19.069,
+   "lines": [
+    {
+     "text": "Averaging a handful of averages together is not the same calculation as averaging every original value directly, and exactly how far off it lands depends entirely on how many values went into each of those smaller averages.",
+     "start": 0.15,
+     "end": 18.719
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.2,
+   "wpm": 116,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "53dc5cc5d344485e",
+   "takes": [
+    "6c25e51ccf1e42bbdbd6",
+    "a7aecc2d92bda70a8250"
+   ],
+   "duration": 32.43,
+   "lines": [
+    {
+     "text": "A small worked example makes the gap concrete: average three very differently sized groups of numbers by first averaging each group and then averaging those three results, and compare that to averaging every number together directly.",
+     "start": 0.15,
+     "end": 16.896
+    },
+    {
+     "text": "The fix keeps a running total and a running count separately all the way through, only dividing one by the other at the very last possible moment, which turns out to always land on the correct answer.",
+     "start": 17.316,
+     "end": 32.08
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "fb666dd6227e1b03",
+   "takes": [
+    "077e6d2d627dac7d1805",
+    "8708b54993d1ee22a703"
+   ],
+   "duration": 30.063,
+   "lines": [
+    {
+     "text": "Picture the whole computation instead as a sequence of rounds, where each round means every machine computes locally for a while and then everyone exchanges data with everyone else exactly once.",
+     "start": 0.15,
+     "end": 14.501
+    },
+    {
+     "text": "A formal way of costing this kind of computation counts only two things about it: how many of those rounds it takes, and the largest amount of data that any single machine ever has to receive during any one of them.",
+     "start": 14.921,
+     "end": 29.713
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "6c54a03a43778119",
+   "takes": [
+    "ed0436eed535ee31d08e",
+    "9beb9a0a785e16e6f76a"
+   ],
+   "duration": 27.362,
+   "lines": [
+    {
+     "text": "Joining two different sets of records together, by routing records with matching keys from each set onto the same machine, turns out to need only one round and no duplication of any record at all.",
+     "start": 0.15,
+     "end": 13.908
+    },
+    {
+     "text": "Joining three different sets together instead, each one connected to the next in a cycle, forces some amount of genuine duplication if the whole thing is still going to finish in that same single round.",
+     "start": 14.328,
+     "end": 27.012
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "f7caa52347677a74",
+   "takes": [
+    "bed7bbe0ae307f10c1ce",
+    "4fc8adfaea28e6fed28e"
+   ],
+   "duration": 29.92,
+   "lines": [
+    {
+     "text": "Now follow a connection through a long sequence of links, where reaching the far end requires having already confirmed every single link along the way.",
+     "start": 0.15,
+     "end": 11.887
+    },
+    {
+     "text": "Doubling how far each round can see, starting from wherever the previous round left off, still needs more rounds the longer that sequence of links happens to be, which no fixed number of rounds can ever cover once the sequence grows past it.",
+     "start": 12.307,
+     "end": 29.57
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "14": {
+   "hash": "3307dc0616bf3efc",
+   "takes": [
+    "513a9757d428be007616",
+    "ab32a56d3f5407398b05"
+   ],
+   "duration": 43.405,
+   "lines": [
+    {
+     "text": "Matching records from two different sources by a shared key, routing by that key and then combining whatever lands together, is exactly the same underlying idea as splitting data into pieces small enough to fit in one machine's memory and joining each piece there.",
+     "start": 0.15,
+     "end": 19.498
+    },
+    {
+     "text": "A single enormously popular key that routes almost everything toward one particular machine causes the exact same kind of trouble here that an enormously popular value caused back when everything still fit on one machine \u2014 the currency being spent has simply changed from disk time to network time.",
+     "start": 19.918,
+     "end": 43.055
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 127,
+   "wer": 0.020833333333333332,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A single enormously popular key that routes almost everything toward one particular machine causes the exact same kind of trouble here that an enormously popular value caused back when everything still fit on one machine \u2014 the currency being spent has simply changed from disk time to network time.",
+     "said": "routes",
+     "heard": "roots"
+    }
+   ]
+  },
+  "15": {
+   "hash": "b2016abfe1c47a61",
+   "takes": [
+    "36670d4a878755564d7c",
+    "0ff52a825ec2248495f3"
+   ],
+   "duration": 29.195,
+   "lines": [
+    {
+     "text": "A handful of rounds of work that can genuinely run independently still finishes in a handful of rounds no matter how many additional machines join in to help.",
+     "start": 0.15,
+     "end": 10.434
+    },
+    {
+     "text": "A problem whose fastest known solution fundamentally requires an amount of work that explodes as its input grows stays exactly that explosive no matter how many machines end up sharing that same exploding amount of work.",
+     "start": 10.854,
+     "end": 28.846
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
