@@ -1,0 +1,335 @@
+{
+ "topic": "de.adaptive-query-execution-aqe",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "eade701755a87a6d",
+   "takes": [
+    "ee2545963fe1374c977a",
+    "ebd63649e2bbeb0782f5"
+   ],
+   "duration": 13.316,
+   "lines": [
+    {
+     "text": "A big table is about to join the result of grouping another big table down to a tiny number of rows.",
+     "start": 0.15,
+     "end": 7.912
+    },
+    {
+     "text": "Before a single task runs, what does the planner even commit to?",
+     "start": 8.332,
+     "end": 12.966
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "deb93ea9bf5dd086",
+   "takes": [
+    "9a9070ce139e8fb0c2d2",
+    "57fb5676690fec8f87d4",
+    "6276568d0f2920b7c727"
+   ],
+   "duration": 24.254,
+   "lines": [
+    {
+     "text": "Here's the measured plan, captured before any shuffle has run.",
+     "start": 0.15,
+     "end": 4.521
+    },
+    {
+     "text": "Both sides get sorted, then merged. That's the planner's own default for two large tables joined on equality.",
+     "start": 4.941,
+     "end": 13.389
+    },
+    {
+     "text": "But notice what it doesn't know yet: the real size of that grouped result. All it has is the size of the table going into the grouping, which is large.",
+     "start": 13.809,
+     "end": 23.904
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "5023c3e2183dddba",
+   "takes": [
+    "d842f18af52b793b90c1",
+    "50219387be4998c68f1a",
+    "7770e520d4d26c121423"
+   ],
+   "duration": 17.062,
+   "lines": [
+    {
+     "text": "That grouping still has to shuffle its own rows to finish counting them.",
+     "start": 0.15,
+     "end": 4.453
+    },
+    {
+     "text": "The moment it does, Spark has a real number for how many rows came out.",
+     "start": 4.873,
+     "end": 9.942
+    },
+    {
+     "text": "Does the join sitting above it, which hasn't run yet, get a second look with that number in hand?",
+     "start": 10.362,
+     "end": 16.712
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "a118e1044309634c",
+   "takes": [
+    "87eac1a846816db42219"
+   ],
+   "duration": 10.987,
+   "lines": [
+    {
+     "text": "It does. A shuffle boundary is the one moment every partition's real size exists before the next step runs, and Spark takes that moment to reconsider.",
+     "start": 0.15,
+     "end": 10.637
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "14d6bcf170c43706",
+   "takes": [
+    "2fc24b9a975b66859921",
+    "3ed6b9ec0d7ed2da0dab",
+    "ad72f5040f1ee9dcec00"
+   ],
+   "duration": 25.881,
+   "lines": [
+    {
+     "text": "Here's the plan after that reconsideration.",
+     "start": 0.15,
+     "end": 2.706
+    },
+    {
+     "text": "The sort-merge strategy is gone completely. The now-known-tiny side gets broadcast instead, and the other side reads its own shuffle output locally rather than sorting and merging anything.",
+     "start": 3.126,
+     "end": 17.871
+    },
+    {
+     "text": "Same query, same data, a different strategy chosen only once the truth about one side's size existed.",
+     "start": 18.291,
+     "end": 25.531
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "97c5d68e59b22c9b",
+   "takes": [
+    "d04733136d81b96a8347",
+    "cede3ba6fd3408b79720",
+    "488ed6ca6c4ac710f4b2"
+   ],
+   "duration": 21.459,
+   "lines": [
+    {
+     "text": "Nothing about the join operator itself changed between those two plans.",
+     "start": 0.15,
+     "end": 4.465
+    },
+    {
+     "text": "What changed is that a number existed which simply didn't exist before: the grouped side's real, tiny size.",
+     "start": 4.885,
+     "end": 13.817
+    },
+    {
+     "text": "That's the number the broadcast threshold is checked against, and it only existed once the grouping had actually run.",
+     "start": 14.237,
+     "end": 21.109
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Nothing about the join operator itself changed between those two plans.",
+     "said": "join",
+     "heard": "joint"
+    }
+   ]
+  },
+  "06": {
+   "hash": "9a7b4d1e7f9c4ad2",
+   "takes": [
+    "9cc2e375f78fcb9653e7",
+    "3284101232b213c4386e",
+    "85e23e48656a4e79a729"
+   ],
+   "duration": 24.939,
+   "lines": [
+    {
+     "text": "Switch to a different query entirely. This one is configured with two hundred shuffle partitions from the start, the way a lot of real queries are.",
+     "start": 0.15,
+     "end": 9.917
+    },
+    {
+     "text": "Nobody sized that number to the data; it's just a session-wide default somebody set once.",
+     "start": 10.337,
+     "end": 16.204
+    },
+    {
+     "text": "If the real work barely needs a handful of partitions, does Spark still run two hundred separate tasks anyway?",
+     "start": 16.624,
+     "end": 24.589
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "6e3b1d836b9bc20d",
+   "takes": [
+    "516124872dd53c37b6b6"
+   ],
+   "duration": 9.438,
+   "lines": [
+    {
+     "text": "No. The same reconsideration that can swap a join's strategy can also merge small partitions together once their real sizes are known.",
+     "start": 0.15,
+     "end": 9.088
+    }
+   ],
+   "lufs": -15.8,
+   "true_peak": -2.6,
+   "wpm": 140,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "No. The same reconsideration that can swap a join's strategy can also merge small partitions together once their real sizes are known.",
+     "said": "joins",
+     "heard": "join"
+    }
+   ]
+  },
+  "07": {
+   "hash": "a0586bf17cef7e22",
+   "takes": [
+    "bdebe03b69a55bfa2b59",
+    "2885748d7e8305f2194f",
+    "87e94106ad97e93f7e50"
+   ],
+   "duration": 21.001,
+   "lines": [
+    {
+     "text": "Look at the two plans side by side.",
+     "start": 0.15,
+     "end": 2.756
+    },
+    {
+     "text": "The version captured before any shuffle has nothing resembling a merge step for those partitions. It simply commits to the configured count.",
+     "start": 3.176,
+     "end": 12.225
+    },
+    {
+     "text": "Only the version captured after the shuffle shows the small partitions actually combined before whatever reads them next.",
+     "start": 12.645,
+     "end": 20.651
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "cbe70f547af2cf18",
+   "takes": [
+    "472c691d0b39853cb907",
+    "953fabb7033faf71f1fa",
+    "5c6de744aa68d1605406"
+   ],
+   "duration": 23.137,
+   "lines": [
+    {
+     "text": "That configured count of two hundred was never actually sized to this data; nobody tuned it for this particular query.",
+     "start": 0.15,
+     "end": 7.407
+    },
+    {
+     "text": "The number that ended up running came from somewhere else entirely: the shuffle's own real output, measured after the fact.",
+     "start": 7.827,
+     "end": 16.441
+    },
+    {
+     "text": "Nobody has to guess a shuffle-partition count correctly up front anymore for this to work.",
+     "start": 16.861,
+     "end": 22.787
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "44abb5717508de50",
+   "takes": [
+    "1c026d92ca153ee60cb0",
+    "061eb8eaf14cca80a40a"
+   ],
+   "duration": 27.506,
+   "lines": [
+    {
+     "text": "Both of today's examples share the same shape. Something runs, a shuffle boundary is crossed, and only then does Spark get to rewrite what comes next.",
+     "start": 0.15,
+     "end": 11.509
+    },
+    {
+     "text": "That also marks the edge of what this can touch: whatever already happened before that first boundary, the scan, the filter, the initial projection, is already done. No amount of reconsidering later changes it.",
+     "start": 11.929,
+     "end": 27.156
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
