@@ -1,0 +1,385 @@
+{
+ "topic": "de.clickstream-ad-click-analytics",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "630e5d0b2f6eb1cc",
+   "takes": [
+    "f0b3465d96ad600a2385",
+    "ff7b30e3aee0071843bf",
+    "63e89704142e0c97e32b"
+   ],
+   "duration": 25.38,
+   "lines": [
+    {
+     "text": "An advertising partner gets paid, quite literally, per click.",
+     "start": 0.15,
+     "end": 4.498
+    },
+    {
+     "text": "This particular streaming dashboard reports one count for yesterday's total clicks. Finance's own reconciled batch run reports a noticeably larger count, and the invoice that actually goes out uses that larger number.",
+     "start": 4.918,
+     "end": 19.767
+    },
+    {
+     "text": "Neither one of these two pipelines, carefully examined, actually contains a bug.",
+     "start": 20.187,
+     "end": 25.029
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "9488d7c81ad5f301",
+   "takes": [
+    "58e8426ad78786b30172",
+    "ed9d0343209a15c0ae05"
+   ],
+   "duration": 20.529,
+   "lines": [
+    {
+     "text": "Late events, outright duplicates, and bot filtering are all genuinely real failure modes this design already has to handle somewhere.",
+     "start": 0.15,
+     "end": 8.44
+    },
+    {
+     "text": "Only one of those three actually points toward a streaming count that comes out smaller than the reconciled batch recount sitting right next to it. Which one does?",
+     "start": 8.86,
+     "end": 20.179
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c2770e85e1ca36d6",
+   "takes": [
+    "f25be45cbb42cb63ec08",
+    "20a383518e721067a5cf"
+   ],
+   "duration": 25.687,
+   "lines": [
+    {
+     "text": "A duplicate would push that streaming count upward, never downward, so a duplicate genuinely can't explain a count that ends up smaller.",
+     "start": 0.15,
+     "end": 9.756
+    },
+    {
+     "text": "A late event, though, behaves completely differently: it lands safely in the log, but it never actually reaches a window that has already fired its result. That is exactly the direction this particular gap runs in.",
+     "start": 10.176,
+     "end": 25.337
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "73e39d20b655160d",
+   "takes": [
+    "a4346ea88ec154b91856",
+    "41c6814f6aafeafb58d0",
+    "dff4ed488a4c85603c89"
+   ],
+   "duration": 33.107,
+   "lines": [
+    {
+     "text": "A client sdk out in the field batches its own events, retries the ones that fail, and tags every single one with its own id.",
+     "start": 0.15,
+     "end": 9.799
+    },
+    {
+     "text": "A stateless collector, scaled according to Little's law, hands each event off cleanly to one durable, shared log sitting behind it.",
+     "start": 10.219,
+     "end": 20.05
+    },
+    {
+     "text": "A lake landing zone and a full warehouse sit just behind that log, with dashboards layered directly on top. Every single hop in this chain carries its own decision card.",
+     "start": 20.47,
+     "end": 32.757
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.0,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "22a293e2981f3aa3",
+   "takes": [
+    "6c71571693c08a9180e8",
+    "92165d507796e5ff9e6b"
+   ],
+   "duration": 25.277,
+   "lines": [
+    {
+     "text": "A session closes the moment activity genuinely stops for some stated gap, never at some fixed clock boundary chosen in advance.",
+     "start": 0.15,
+     "end": 8.886
+    },
+    {
+     "text": "Bot traffic gets flagged by a classifier that carries a real, unavoidable false-positive cost running in either direction: wrongly calling an actual person a bot, or wrongly letting a real bot straight through.",
+     "start": 9.306,
+     "end": 24.927
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "81cb5f96ab451105",
+   "takes": [
+    "1795064204428b4007c7",
+    "b6679ff1a3202d54f7d1",
+    "cb18c47965f81b0fd2a8"
+   ],
+   "duration": 29.731,
+   "lines": [
+    {
+     "text": "The correctness boundary in this design sits immediately after the log, and nowhere else.",
+     "start": 0.15,
+     "end": 6.568
+    },
+    {
+     "text": "A late event does land there, safely, in that very same log.",
+     "start": 6.988,
+     "end": 11.855
+    },
+    {
+     "text": "But if that same event arrives only after the stream's own window has already fired its result, it gets dropped from that particular result by default, unless this design explicitly chose to allow for exactly this kind of lateness.",
+     "start": 12.275,
+     "end": 29.381
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "361f874258547a91",
+   "takes": [
+    "5f17ef62dccf4824ba2f",
+    "2c1d3258ae9bddfd22e4"
+   ],
+   "duration": 25.524,
+   "lines": [
+    {
+     "text": "The streaming path runs idempotent upserts, each one keyed by its own deterministic id, producing a fast count that's only approximately right.",
+     "start": 0.15,
+     "end": 11.351
+    },
+    {
+     "text": "A scheduled batch job then recomputes that exact same count directly from the immutable log, and its number overrides the streaming figure completely, for anything that actually gets billed.",
+     "start": 11.771,
+     "end": 25.174
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "4383fe33a3220304",
+   "takes": [
+    "cb1de980fbc10f919ef4",
+    "86fe18c54b74d1cd6221",
+    "e656a71267f16e33d504"
+   ],
+   "duration": 28.674,
+   "lines": [
+    {
+     "text": "That one transformation now genuinely exists twice: once inside the stream engine, and once inside the batch engine sitting beside it.",
+     "start": 0.15,
+     "end": 10.649
+    },
+    {
+     "text": "The instant only one of those two copies actually gets updated, a real drift gap opens up directly between them.",
+     "start": 11.069,
+     "end": 19.801
+    },
+    {
+     "text": "That gap is a real, ongoing cost that has to be budgeted for, never some bug waiting around to eventually be fixed away for good.",
+     "start": 20.221,
+     "end": 28.324
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "e698906942ba44df",
+   "takes": [
+    "f9a29ec038ee8711da1c",
+    "27f590e9c122defeec31",
+    "e79cc0094e5cbfa44633"
+   ],
+   "duration": 30.127,
+   "lines": [
+    {
+     "text": "The estimate sheet runs peak rate, daily bytes, and fully replicated storage straight through this shop's own stated constants.",
+     "start": 0.15,
+     "end": 9.804
+    },
+    {
+     "text": "The single dominant cost lever here is almost certainly either the lake's own scan volume, or the log's cross-region replication traffic.",
+     "start": 10.224,
+     "end": 19.454
+    },
+    {
+     "text": "The failure table names, plainly, what actually breaks, and precisely how far each failure's own blast radius genuinely reaches.",
+     "start": 19.874,
+     "end": 29.777
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "43bc5fe9eb3f8743",
+   "takes": [
+    "fcfcf65901ab0b25fac8",
+    "f33e1a8637554f28dbde",
+    "e1b6067f5b135ac1d8df",
+    "a87cb45b284993a88b89"
+   ],
+   "duration": 32.058,
+   "lines": [
+    {
+     "text": "Six hops total, three real alternatives sitting at each one of them.",
+     "start": 0.15,
+     "end": 4.74
+    },
+    {
+     "text": "A session is defined by a gap, never by a clock; bot filtering carries a real cost no matter which way it's wrong.",
+     "start": 5.16,
+     "end": 13.98
+    },
+    {
+     "text": "A late event simply misses a window that has already fired. The stream exists for speed; the batch is the actual number of record.",
+     "start": 14.4,
+     "end": 23.441
+    },
+    {
+     "text": "And running two separate logic paths costs real drift, something budgeted for carefully, never fully eliminated.",
+     "start": 23.861,
+     "end": 31.708
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "709769a57b6c9266",
+   "takes": [
+    "74db797f17e360c41c76",
+    "a2f8b05334598e930322",
+    "d2f090ec3dc00412afb9"
+   ],
+   "duration": 36.367,
+   "lines": [
+    {
+     "text": "One more, to use this for real: a completely different ad partner's count disagrees once again, in this new scenario.",
+     "start": 0.15,
+     "end": 8.786
+    },
+    {
+     "text": "This time, though, a client-side retry storm produced one genuine duplicate burst instead.",
+     "start": 9.206,
+     "end": 15.926
+    },
+    {
+     "text": "The stream's own idempotent keying absorbed that burst entirely cleanly. A batch recount run before its own dedup window actually closed briefly double-counted it instead. Same exact symptom, yet a genuinely different cause underneath it.",
+     "start": 16.346,
+     "end": 36.017
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 115,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The stream's own idempotent keying absorbed that burst entirely cleanly. A batch recount run before its own dedup window actually closed briefly double-counted it instead. Same exact symptom, yet a genuinely different cause underneath it.",
+     "said": "dedup",
+     "heard": "d dup"
+    }
+   ]
+  },
+  "10a": {
+   "hash": "e866abfa5802fef3",
+   "takes": [
+    "cadc0abf17d9b2f30b20",
+    "02069149890f5c829efc",
+    "b5ba76e96dc33e3b4adb"
+   ],
+   "duration": 27.2,
+   "lines": [
+    {
+     "text": "A count that simply disagrees is only ever a symptom on its own, never a diagnosis by itself.",
+     "start": 0.15,
+     "end": 6.944
+    },
+    {
+     "text": "Last time, the actual cause was a late-event sliver missing a window. This time, it's a timing collision between a retry storm and the batch recount's own dedup window closing late.",
+     "start": 7.364,
+     "end": 20.397
+    },
+    {
+     "text": "Simply assuming last time's cause would have pointed any fix at entirely the wrong hop in this pipeline.",
+     "start": 20.817,
+     "end": 26.85
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Last time, the actual cause was a late-event sliver missing a window. This time, it's a timing collision between a retry storm and the batch recount's own dedup window closing late.",
+     "said": "dedup",
+     "heard": "deed up"
+    }
+   ]
+  }
+ }
+}
