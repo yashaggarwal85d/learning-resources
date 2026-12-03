@@ -1,0 +1,385 @@
+{
+ "topic": "de.e-commerce-warehouse-incremental",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "d4da45743cd68749",
+   "takes": [
+    "b7da4ceda0417de53827",
+    "77320a34a40a9d73ed28",
+    "71bcad01e9b3338aafe4"
+   ],
+   "duration": 27.959,
+   "lines": [
+    {
+     "text": "This shop's nightly warehouse rebuild runs long enough, and costs enough, that finance has started asking pointed questions about it.",
+     "start": 0.15,
+     "end": 10.267
+    },
+    {
+     "text": "The team switches that whole rebuild over to an incremental approach instead.",
+     "start": 10.687,
+     "end": 15.657
+    },
+    {
+     "text": "Weeks later, the warehouse's own order count comes up short against the source, because every cancelled order quietly never reappeared anywhere in that incremental extract.",
+     "start": 16.077,
+     "end": 27.609
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "e396f6f8e1acda26",
+   "takes": [
+    "88b089104cf539af9f1b",
+    "f61cbd96c8b716f81872"
+   ],
+   "duration": 19.395,
+   "lines": [
+    {
+     "text": "Incremental loads genuinely have more than one way to go wrong, each in its own distinct fashion.",
+     "start": 0.15,
+     "end": 7.533
+    },
+    {
+     "text": "Only one of those failure modes produces a permanent, silent gap, rather than ordinary staleness that eventually catches back up on its own. Which one is it?",
+     "start": 7.953,
+     "end": 19.046
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.2,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "db07450849a2fa27",
+   "takes": [
+    "41c1e2f3d8ea4d0e8659",
+    "a9280c5562979d79f6e0"
+   ],
+   "duration": 23.759,
+   "lines": [
+    {
+     "text": "A load that simply runs slower produces staleness: a count sitting behind, but one that eventually catches back up once the backlog clears.",
+     "start": 0.15,
+     "end": 8.616
+    },
+    {
+     "text": "A deleted row produces a gap that never closes by itself, because the extract was only ever built to pull rows that are changed or new, never to notice something quietly missing.",
+     "start": 9.036,
+     "end": 23.409
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "ba5457e2f8962dca",
+   "takes": [
+    "4b016cfe71c465b3c4f0",
+    "68c34be666854ca20260",
+    "7d3f182799bcc9126fe9"
+   ],
+   "duration": 29.441,
+   "lines": [
+    {
+     "text": "One fact tracking each order line, another tracking a daily snapshot of inventory, surrounded by conformed customer, product, and date dimensions.",
+     "start": 0.15,
+     "end": 10.395
+    },
+    {
+     "text": "A decision card weighs three real alternatives side by side: a wide denormalised table, a Data Vault, and this dimensional model.",
+     "start": 10.815,
+     "end": 22.05
+    },
+    {
+     "text": "Each one gets priced specifically for this exact workload, not for some generic, average one.",
+     "start": 22.47,
+     "end": 29.091
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A decision card weighs three real alternatives side by side: a wide denormalised table, a Data Vault, and this dimensional model.",
+     "said": "denormalised",
+     "heard": "denormalized"
+    }
+   ]
+  },
+  "04": {
+   "hash": "d3dc69ea142a29fd",
+   "takes": [
+    "a65c44a80540ed456730",
+    "152153700badde73ee4d",
+    "defdeec9e2ef97b9266f"
+   ],
+   "duration": 26.934,
+   "lines": [
+    {
+     "text": "A cancelled order's row simply vanishes at the source, with nothing left behind to mark that it ever happened.",
+     "start": 0.15,
+     "end": 7.963
+    },
+    {
+     "text": "The incremental extract, built only ever to pull rows that are changed or brand new, never once asks what's actually missing.",
+     "start": 8.383,
+     "end": 18.324
+    },
+    {
+     "text": "So that row sits in the warehouse forever, completely unless this design deliberately adds a clause that goes looking for it.",
+     "start": 18.744,
+     "end": 26.584
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "865aaf255d17b771",
+   "takes": [
+    "c079305810e98177470b",
+    "0ba890e1de4211a59fd7",
+    "b7e71a0b9f89f500fd52"
+   ],
+   "duration": 20.902,
+   "lines": [
+    {
+     "text": "An order-line fact lands before its own customer dimension has even arrived yet.",
+     "start": 0.15,
+     "end": 4.658
+    },
+    {
+     "text": "Rather than drop that fact outright, or block the whole load waiting on it, it gets an inferred, placeholder dimension key instead.",
+     "start": 5.078,
+     "end": 14.537
+    },
+    {
+     "text": "That placeholder gets backfilled properly the moment the real dimension row actually shows up.",
+     "start": 14.957,
+     "end": 20.552
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "62a403f506dd5e1a",
+   "takes": [
+    "0be8ec85f8e9c8cce4b6",
+    "b54713a1562d640928e4",
+    "a05c8c6dbbc85c5d51ad"
+   ],
+   "duration": 32.083,
+   "lines": [
+    {
+     "text": "A customer's address change becomes a brand new row under the SCD policy that keeps its own full history intact.",
+     "start": 0.15,
+     "end": 9.048
+    },
+    {
+     "text": "A simple phone-number correction, by contrast, just overwrites the existing row under the policy that keeps no history of the old number at all.",
+     "start": 9.468,
+     "end": 20.021
+    },
+    {
+     "text": "Both of these merge by one stated unique key. Without that key, the load degrades quietly into pure append, and silently duplicates instead.",
+     "start": 20.441,
+     "end": 31.733
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "29beb308b7452722",
+   "takes": [
+    "c56c3b81b2e5fb1e8b4f",
+    "59253764b3f326e822a5",
+    "1c3478d4d20bc1ce1e8f"
+   ],
+   "duration": 27.166,
+   "lines": [
+    {
+     "text": "A genuinely small handful of derived marts serve this shop's own dominant queries. Not every mart somebody requests actually earns its own keep.",
+     "start": 0.15,
+     "end": 12.788
+    },
+    {
+     "text": "Revenue itself gets defined exactly once, inside one shared semantic layer.",
+     "start": 13.208,
+     "end": 19.159
+    },
+    {
+     "text": "That way it's never quietly recomputed slightly differently inside each separate mart that happens to need it.",
+     "start": 19.579,
+     "end": 26.816
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 113,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "23d31d4ec4de3179",
+   "takes": [
+    "abd52ca1caca689c8783",
+    "9760dc11387864f205e7",
+    "de2ea13ca9a9b6b9321d"
+   ],
+   "duration": 24.043,
+   "lines": [
+    {
+     "text": "A full refresh's own cost rises quite steeply as table size grows larger.",
+     "start": 0.15,
+     "end": 5.517
+    },
+    {
+     "text": "An incremental refresh's cost rises far more slowly, but it carries its own fixed overhead that a full refresh simply never pays.",
+     "start": 5.937,
+     "end": 15.843
+    },
+    {
+     "text": "Those two lines cross at one specific table size, computed directly from this shop's own real numbers.",
+     "start": 16.263,
+     "end": 23.693
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.7,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "7bf444b62026fe51",
+   "takes": [
+    "e7b5626114c3ac4b8e39",
+    "2e1053d23405f8da6134",
+    "2e9ebadaa7c3a267a020"
+   ],
+   "duration": 32.171,
+   "lines": [
+    {
+     "text": "Grain gets decided first, and only then does a model get chosen from three real alternatives.",
+     "start": 0.15,
+     "end": 7.544
+    },
+    {
+     "text": "A deleted row and a late-arriving dimension each get their own clearly named guard.",
+     "start": 7.964,
+     "end": 13.9
+    },
+    {
+     "text": "An SCD policy decides exactly what history gets kept; a unique key decides what merges cleanly instead of silently duplicating. And the full-versus-incremental crossover is one computed number, never simply a guess.",
+     "start": 14.32,
+     "end": 31.821
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "7bbe8434e692d08e",
+   "takes": [
+    "5085ed1872114d22c2bb",
+    "cdae4067181141b5e0de",
+    "7dd8a6473af35eed9455"
+   ],
+   "duration": 22.166,
+   "lines": [
+    {
+     "text": "One more, to use this for real: a completely different table has been running incremental for well over a year now.",
+     "start": 0.15,
+     "end": 8.197
+    },
+    {
+     "text": "It sits well past the point where a full refresh would actually be cheaper, because nobody ever once recomputed that crossover as the table kept growing larger.",
+     "start": 8.617,
+     "end": 18.932
+    },
+    {
+     "text": "What's genuinely the right first move here?",
+     "start": 19.352,
+     "end": 21.816
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "7ca52e9c6a8591fd",
+   "takes": [
+    "bae2c7543a65198f38e2",
+    "e882b304c54cf7ebe3af",
+    "53dc008f8dd4b2ff32a7"
+   ],
+   "duration": 24.191,
+   "lines": [
+    {
+     "text": "Incremental has failed is only ever a feeling, never an actual measurement of anything.",
+     "start": 0.15,
+     "end": 6.56
+    },
+    {
+     "text": "The crossover formula takes this exact table's own current size and change rate and states, quite directly, which side of that line it genuinely sits on right now.",
+     "start": 6.98,
+     "end": 18.175
+    },
+    {
+     "text": "That side may not even match whatever side the original symptom actually seemed to suggest.",
+     "start": 18.595,
+     "end": 23.841
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
