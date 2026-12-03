@@ -1,0 +1,301 @@
+{
+ "topic": "de.broadcast-hash-join",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "af7f9065288c34a1",
+   "takes": [
+    "b5ff50f791ab07f0640b",
+    "8f3f4a79de9669b951bf",
+    "9799024f0ce0b905efe1"
+   ],
+   "duration": 32.922,
+   "lines": [
+    {
+     "text": "Two tables agreeing on their own split at write time let a join skip its shuffle. Here's a completely different route to the same destination: what if one side is just small enough to copy to every machine in the first place?",
+     "start": 0.15,
+     "end": 17.18
+    },
+    {
+     "text": "That's the real question. Not whether Spark can shrink a shuffle, but whether it needs one at all once one side is small enough.",
+     "start": 17.73,
+     "end": 26.958
+    },
+    {
+     "text": "Let's see what a real plan actually does once one side genuinely is that small.",
+     "start": 27.378,
+     "end": 32.572
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.023809523809523808,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Two tables agreeing on their own split at write time let a join skip its shuffle. Here's a completely different route to the same destination: what if one side is just small enough to copy to every machine in the first place?",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "02": {
+   "hash": "2360fd541f9c8173",
+   "takes": [
+    "d6693e571fcb9b397562",
+    "ec6c29ed5df0ecaad05d",
+    "b72d36df62a4784b4030"
+   ],
+   "duration": 21.46,
+   "lines": [
+    {
+     "text": "I measured this directly, and there's nothing left to shuffle at all.",
+     "start": 0.15,
+     "end": 4.205
+    },
+    {
+     "text": "The small side gets copied, whole, to every single machine doing the work. Once every machine already has the whole thing, the large side never needs to move.",
+     "start": 4.625,
+     "end": 16.938
+    },
+    {
+     "text": "So the plan simply has no shuffle step in it anywhere.",
+     "start": 17.358,
+     "end": 21.11
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "ab737ce12253028d",
+   "takes": [
+    "7a418a52ba0a893df706",
+    "e9f1cd7b4865b01a1365",
+    "8f085badad64356c7ee0"
+   ],
+   "duration": 23.181,
+   "lines": [
+    {
+     "text": "Here's a real commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.701
+    },
+    {
+     "text": "Same join, but the small side has grown. It's now past the point Spark considers safe to copy everywhere. Does it still get copied, or does something change?",
+     "start": 3.121,
+     "end": 15.491
+    },
+    {
+     "text": "Think about whether a size limit like this one is usually a strong suggestion, or an actual wall.",
+     "start": 16.041,
+     "end": 22.831
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "642e6d71cef754f9",
+   "takes": [
+    "9a6d5e45789208398e67",
+    "05018f600a6dab64bd54",
+    "c356166ab6738a26c579"
+   ],
+   "duration": 21.246,
+   "lines": [
+    {
+     "text": "It's tempting to assume that a hard limit like this one actually bends a little for a close call.",
+     "start": 0.15,
+     "end": 6.308
+    },
+    {
+     "text": "But it doesn't bend at all. The moment the estimate crosses it, copying the whole thing everywhere is off the table completely.",
+     "start": 6.728,
+     "end": 14.359
+    },
+    {
+     "text": "There's no partial copy, no smaller broadcast. The option is simply gone.",
+     "start": 14.779,
+     "end": 20.896
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f656ffef1ca4f9d5",
+   "takes": [
+    "cf55e1c7f2c37423223c",
+    "863a137d436dc2c33231",
+    "ade94e9c79e2f9cef959"
+   ],
+   "duration": 24.014,
+   "lines": [
+    {
+     "text": "Measured, and the wall really is a wall.",
+     "start": 0.15,
+     "end": 3.009
+    },
+    {
+     "text": "Nothing gets copied anywhere now. Both sides pay for a real shuffle instead, and the join itself falls back to the same shuffle-based strategy a join between two large tables would use.",
+     "start": 3.429,
+     "end": 17.843
+    },
+    {
+     "text": "Crossing that one number changed the entire shape of the plan, not just its size.",
+     "start": 18.263,
+     "end": 23.664
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "a504adc84a309414",
+   "takes": [
+    "76bd022f63599976a838",
+    "10c04f418e78c718ea49",
+    "78ac51959dc83542d5d9"
+   ],
+   "duration": 24.042,
+   "lines": [
+    {
+     "text": "One more commitment, back under the size limit, but changing something else about the question entirely.",
+     "start": 0.15,
+     "end": 6.906
+    },
+    {
+     "text": "This time, the condition joining the two tables isn't an equality anymore \u2014 it's a plain comparison. Does copying the small side still work the same way underneath?",
+     "start": 7.326,
+     "end": 18.268
+    },
+    {
+     "text": "Think about what a hash actually needs to be useful for finding a match.",
+     "start": 18.819,
+     "end": 23.692
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "55d2830e1157b637",
+   "takes": [
+    "ef39cd26da5a8ad970b3",
+    "426f2fe5505b5701ae43",
+    "85be10511c967ee4f479"
+   ],
+   "duration": 19.39,
+   "lines": [
+    {
+     "text": "It's easy to assume a comparison just gets hashed some other way.",
+     "start": 0.15,
+     "end": 5.376
+    },
+    {
+     "text": "But a hash only helps when you're checking equality. A plain comparison gives the engine nothing to hash at all.",
+     "start": 5.796,
+     "end": 12.929
+    },
+    {
+     "text": "So the matching itself has to work completely differently once there's no equality to lean on.",
+     "start": 13.349,
+     "end": 19.04
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "55e527a1f00e4406",
+   "takes": [
+    "332fe29f5d90e5eaa912",
+    "d7cbc558f5d368abb4ad",
+    "75e910d6f9918f6ac96d"
+   ],
+   "duration": 27.07,
+   "lines": [
+    {
+     "text": "Measured, and the copying still happens, but the matching changes completely.",
+     "start": 0.15,
+     "end": 6.07
+    },
+    {
+     "text": "The small side is still copied whole, so there's still no shuffle anywhere. But now every row on the large side is checked against the small side directly, one by one, instead of through a lookup.",
+     "start": 6.49,
+     "end": 21.691
+    },
+    {
+     "text": "Same decision to copy. A completely different way of using what got copied.",
+     "start": 22.111,
+     "end": 26.72
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "75128f8b043440d9",
+   "takes": [
+    "5d74ad7c9f9f7652048e",
+    "9593b4c0457bf6084dc1"
+   ],
+   "duration": 26.87,
+   "lines": [
+    {
+     "text": "So here's everything this topic actually showed you, named precisely.",
+     "start": 0.15,
+     "end": 4.963
+    },
+    {
+     "text": "Copying a small side whole removes the shuffle entirely, but only below a hard size limit. Cross that limit, and the fallback is total, not partial. And a plain comparison instead of equality still lets copying happen, but turns the matching itself into checking every pair directly.",
+     "start": 5.383,
+     "end": 26.52
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.02127659574468085,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Copying a small side whole removes the shuffle entirely, but only below a hard size limit. Cross that limit, and the fallback is total, not partial. And a plain comparison instead of equality still lets copying happen, but turns the matching itself into checking every pair directly.",
+     "said": "whole",
+     "heard": "hole"
+    }
+   ]
+  }
+ }
+}
