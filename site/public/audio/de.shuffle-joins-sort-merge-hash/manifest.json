@@ -1,0 +1,295 @@
+{
+ "topic": "de.shuffle-joins-sort-merge-hash",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "5f6b147ab766ecc5",
+   "takes": [
+    "c4fbaf528ca9a5c83096",
+    "173458eee99f4c6acff8",
+    "aa89fea2d4141d3bb2c0"
+   ],
+   "duration": 28.712,
+   "lines": [
+    {
+     "text": "Copying a small side everywhere only works when one side actually is small. Here's the harder case: two tables that are both too big for that trick. Spark still has to pick something.",
+     "start": 0.15,
+     "end": 14.296
+    },
+    {
+     "text": "So that's the real question for this topic. Left alone, with no hint at all, which of two valid strategies does the planner actually reach for?",
+     "start": 14.716,
+     "end": 24.749
+    },
+    {
+     "text": "Let's look at a real plan instead of guessing.",
+     "start": 25.299,
+     "end": 28.362
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -2.1,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "21ab91b4fab7648a",
+   "takes": [
+    "3798fb11b7142992855d",
+    "efc6230292d25e6892cf",
+    "cb7544ad34fcdd6e941b"
+   ],
+   "duration": 25.153,
+   "lines": [
+    {
+     "text": "I measured this directly, and the plan names its own choice plainly.",
+     "start": 0.15,
+     "end": 4.748
+    },
+    {
+     "text": "Left alone, Spark sorts both sides of this join before merging them together. That's its own default, not one option among several it happens to try first.",
+     "start": 5.168,
+     "end": 17.586
+    },
+    {
+     "text": "Each side gets its own sort step, sitting right where the merge needs sorted input to work.",
+     "start": 18.006,
+     "end": 24.803
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "75d55d6fe580fa38",
+   "takes": [
+    "7a418a52ba0a893df706",
+    "9721ae4c2aa5c29d1370",
+    "78517df161733ac038c4"
+   ],
+   "duration": 21.264,
+   "lines": [
+    {
+     "text": "Here's a real commitment before the next reveal.",
+     "start": 0.15,
+     "end": 2.701
+    },
+    {
+     "text": "Now a hint tells Spark to use the other approach instead, one built on hashing rather than sorting. Does that approach still sort the data first, the way the first one did?",
+     "start": 3.121,
+     "end": 15.855
+    },
+    {
+     "text": "Think about what a hash table actually needs from its input before you answer.",
+     "start": 16.405,
+     "end": 20.913
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "86210aa9132c48a5",
+   "takes": [
+    "8fb0350a0a7466f6fdd5",
+    "8568e830d1c55f9049e1",
+    "aea90e64e2b3299afea7"
+   ],
+   "duration": 22.471,
+   "lines": [
+    {
+     "text": "It's tempting to assume any matching strategy needs its input in some kind of order first.",
+     "start": 0.15,
+     "end": 6.278
+    },
+    {
+     "text": "But a hash table doesn't care about order at all. It just needs a place to put each value, so there's genuinely nothing to sort.",
+     "start": 6.698,
+     "end": 15.016
+    },
+    {
+     "text": "That absence of a sort isn't a shortcut on one side. It's the whole mechanism changing.",
+     "start": 15.436,
+     "end": 22.121
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "92ae26f07ee9c9d3",
+   "takes": [
+    "3ce2f65e9bdaf4d82e7e",
+    "37d4b985559ad6a11d1e",
+    "e6d57755d67be0571976"
+   ],
+   "duration": 21.969,
+   "lines": [
+    {
+     "text": "Measured, and the sort is gone completely, not just shortened.",
+     "start": 0.15,
+     "end": 5.155
+    },
+    {
+     "text": "The hinted strategy produces a plan with no sort step anywhere in it at all. Not on the side that got the hint, and not on the other side either.",
+     "start": 5.575,
+     "end": 15.205
+    },
+    {
+     "text": "Switching the strategy removed an entire step from both halves of the join at once.",
+     "start": 15.625,
+     "end": 21.619
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "27678e61cdf48e4b",
+   "takes": [
+    "24d617dc478a46767ef3",
+    "1e8cfe9d4ecbcee07696",
+    "a2a3d2341cf1605c4ee3"
+   ],
+   "duration": 21.79,
+   "lines": [
+    {
+     "text": "One more commitment, moving from what each strategy does to how it fails.",
+     "start": 0.15,
+     "end": 5.585
+    },
+    {
+     "text": "Imagine the side this hash-based approach builds its lookup from grows far larger than planned. Does it slow down the same graceful way the sorting approach would?",
+     "start": 6.005,
+     "end": 16.09
+    },
+    {
+     "text": "Think about where each approach's own data actually has to live while it works.",
+     "start": 16.64,
+     "end": 21.44
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "eca28876983acf23",
+   "takes": [
+    "a7ee29808189bb9fc41c",
+    "9ad686d75737f0308c90",
+    "243a124001f5fedd0e4e"
+   ],
+   "duration": 23.32,
+   "lines": [
+    {
+     "text": "It's easy to assume both approaches shuffle the same data, so both should struggle the same way.",
+     "start": 0.15,
+     "end": 6.934
+    },
+    {
+     "text": "But a sort can always spill extra data to disk and keep going, just more slowly. A lookup table being built has nowhere to spill to once it's too big.",
+     "start": 7.354,
+     "end": 18.315
+    },
+    {
+     "text": "One of these has a safety net built in. The other one doesn't.",
+     "start": 18.735,
+     "end": 22.97
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "52223b64a378e411",
+   "takes": [
+    "dac31de96cd9d3efb7ef",
+    "1191b09b2e939ce46dd6",
+    "58b0aec98aa24bbec5bd"
+   ],
+   "duration": 26.27,
+   "lines": [
+    {
+     "text": "And that's confirmed directly in Spark's own planner, in its own comments.",
+     "start": 0.15,
+     "end": 5.497
+    },
+    {
+     "text": "Building that lookup table is named outright as something that can run out of memory once it gets big enough. The sorting approach has nothing like it, because it can always fall back to disk.",
+     "start": 5.917,
+     "end": 18.469
+    },
+    {
+     "text": "Same job, two strategies, two completely different ways of running out of room.",
+     "start": 18.889,
+     "end": 25.92
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "e8b5b4ea854d282a",
+   "takes": [
+    "5d74ad7c9f9f7652048e",
+    "b810a1d6ea391f68fc25"
+   ],
+   "duration": 24.11,
+   "lines": [
+    {
+     "text": "So here's everything this topic actually showed you, named precisely.",
+     "start": 0.15,
+     "end": 4.963
+    },
+    {
+     "text": "Sorting both sides first is the planner's own default for two large tables. A hint can switch to hashing instead, which drops every sort on both sides \u2014 but trades away the safety net sorting had, risking real memory trouble if one side turns out bigger than expected.",
+     "start": 5.383,
+     "end": 23.76
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 142,
+   "wer": 0.02127659574468085,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Sorting both sides first is the planner's own default for two large tables. A hint can switch to hashing instead, which drops every sort on both sides \u2014 but trades away the safety net sorting had, risking real memory trouble if one side turns out bigger than expected.",
+     "said": "had",
+     "heard": "hat"
+    }
+   ]
+  }
+ }
+}
