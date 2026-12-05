@@ -1,0 +1,401 @@
+{
+ "topic": "de.data-intervals-catchup-backfills",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b8dcb2f6a9bac1eb",
+   "takes": [
+    "fc7210250f3d0a665ae2",
+    "7bc1a9f203bf21494251",
+    "826b0b4a0c9dc5e58b1a"
+   ],
+   "duration": 21.456,
+   "lines": [
+    {
+     "text": "Someone kicks off a five year backfill on a Friday afternoon, just to be safe.",
+     "start": 0.15,
+     "end": 4.924
+    },
+    {
+     "text": "By evening, the production source that normally handles a thousand queries a minute is timing out.",
+     "start": 5.344,
+     "end": 11.193
+    },
+    {
+     "text": "Nothing changed about the query. It's running the exact same extract Monday runs. Five years of times over, all at once.",
+     "start": 11.613,
+     "end": 21.106
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "41182d5746f625ab",
+   "takes": [
+    "7202a66d344152fde1ca",
+    "f840a019301a75ea79ec",
+    "3adc416f26549be153a6",
+    "1b756b48f9140b8d6f33"
+   ],
+   "duration": 33.153,
+   "lines": [
+    {
+     "text": "Here's a word that quietly carries more weight than it sounds like it should: logical date.",
+     "start": 0.15,
+     "end": 6.616
+    },
+    {
+     "text": "A daily run labeled for the first of January does not mean it executes on the first of January.",
+     "start": 7.036,
+     "end": 14.534
+    },
+    {
+     "text": "It means that run owns the data up through the end of that day, and only actually runs once that day has fully closed.",
+     "start": 14.954,
+     "end": 23.918
+    },
+    {
+     "text": "This isn't a guess about how the scheduler behaves. It's read straight out of Airflow's own scheduling logic, called directly.",
+     "start": 24.338,
+     "end": 32.803
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "e6b410acfd683c7c",
+   "takes": [
+    "a83297144ac343f1394d",
+    "c021d434f36583db43d3",
+    "7fe7afaeedaa009ea790",
+    "8e7f74886423f9c589a5"
+   ],
+   "duration": 31.711,
+   "lines": [
+    {
+     "text": "Now a setting that decides something much bigger than timing: whether missed history gets scheduled at all.",
+     "start": 0.15,
+     "end": 7.304
+    },
+    {
+     "text": "Turn catchup on, and the scheduler walks forward from the very first day it ever missed.",
+     "start": 7.724,
+     "end": 12.868
+    },
+    {
+     "text": "Leave it off, which is what a fresh Airflow three install does by default, and it skips straight to whatever day is most recently finished, ignoring everything before it.",
+     "start": 13.288,
+     "end": 23.859
+    },
+    {
+     "text": "Same engine, same starting point. One setting decides whether weeks of history exist to the scheduler at all.",
+     "start": 24.279,
+     "end": 31.361
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Turn catchup on, and the scheduler walks forward from the very first day it ever missed.",
+     "said": "catchup",
+     "heard": "catch up"
+    }
+   ]
+  },
+  "04": {
+   "hash": "8bda4ec737311ca6",
+   "takes": [
+    "79fdab5248424804d8bb",
+    "9fe3b2490ed120e0c889",
+    "dbef1fb1853ebe4e4cba",
+    "c7e7ca3fd10fa56971ee"
+   ],
+   "duration": 26.939,
+   "lines": [
+    {
+     "text": "Quick question before the next reveal.",
+     "start": 0.15,
+     "end": 2.053
+    },
+    {
+     "text": "A backfill issues the exact same requests, one per partition, that an ordinary day's run makes.",
+     "start": 2.473,
+     "end": 9.431
+    },
+    {
+     "text": "Does the orchestrator give that backfill some separate, protected allowance to work with, or does every one of those requests draw from the same budget production traffic is already competing for?",
+     "start": 9.851,
+     "end": 24.084
+    },
+    {
+     "text": "Think about it before I answer.",
+     "start": 24.634,
+     "end": 26.589
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.6,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04a": {
+   "hash": "680dc8c4b0323aa3",
+   "takes": [
+    "ae037d10c362a9bc395d"
+   ],
+   "duration": 21.106,
+   "lines": [
+    {
+     "text": "The same budget. Airflow controls how many of its own runs execute at once, but it has no idea what the task underneath is actually asking of \u2014 in this case \u2014 a database. Every request still lands on whatever that source can sustain, backfill or not.",
+     "start": 0.15,
+     "end": 20.756
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "b73f0a368039ebc0",
+   "takes": [
+    "6cea646ce17424fbeb5e",
+    "f3703b40c674fdbf100f",
+    "5456ed8c4c659e69277d",
+    "b748ee917e0e4c68d6e2"
+   ],
+   "duration": 30.035,
+   "lines": [
+    {
+     "text": "Here's that bounded concurrency, not described, actually run.",
+     "start": 0.15,
+     "end": 4.727
+    },
+    {
+     "text": "Ten days, capped at two runs active at any moment.",
+     "start": 5.147,
+     "end": 8.845
+    },
+    {
+     "text": "Reading the real metadata database while this executes shows exactly that: two running, the rest waiting their turn, never three.",
+     "start": 9.265,
+     "end": 19.472
+    },
+    {
+     "text": "This is the mechanism Airflow three moved into the scheduler itself, with its own concurrency knob, separate from however the Dag is normally configured.",
+     "start": 19.892,
+     "end": 29.685
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "bb5ce6e0ec37565a",
+   "takes": [
+    "976e50dc46a77f1bdca3",
+    "d758c85b8ba9642190f3",
+    "650480c586db65b08a49",
+    "14bfbef9912ea8ce1135"
+   ],
+   "duration": 35.545,
+   "lines": [
+    {
+     "text": "Now the part that actually matters when something goes wrong mid-backfill.",
+     "start": 0.15,
+     "end": 4.438
+    },
+    {
+     "text": "Six of those ten days have already finished successfully. The scheduler process is killed outright, mid-run.",
+     "start": 4.858,
+     "end": 13.292
+    },
+    {
+     "text": "Restart it, and watch what happens: those six stay exactly as they were. Only the four that never finished pick back up.",
+     "start": 13.712,
+     "end": 22.295
+    },
+    {
+     "text": "Their original start times, from before the kill, are still sitting right there in the database, untouched. That's the proof it wasn't restarted from the beginning. It was resumed.",
+     "start": 22.715,
+     "end": 35.195
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "62c694cfaaf54690",
+   "takes": [
+    "b8504c5a0673fbc83ac1",
+    "6ed4e307d011ec6fd34e",
+    "66bd8c96774e1eecd022",
+    "3442c6e5b81b81b611b7"
+   ],
+   "duration": 29.879,
+   "lines": [
+    {
+     "text": "A different orchestrator makes this same trade differently.",
+     "start": 0.15,
+     "end": 4.102
+    },
+    {
+     "text": "Dagster's default launches one separate run for every single partition in the range you ask for.",
+     "start": 4.522,
+     "end": 9.599
+    },
+    {
+     "text": "Opt in explicitly, and an asset can instead run as one single operation covering the entire range in one pass \u2014 one query instead of years of separate ones.",
+     "start": 10.019,
+     "end": 21.402
+    },
+    {
+     "text": "Same problem, same two options Airflow's own bounded-concurrency design is wrestling with, just drawn at a different point.",
+     "start": 21.822,
+     "end": 29.529
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "c1de57f30cdf3fa8",
+   "takes": [
+    "07b40db6e1e7bf8f166b",
+    "ba6709546b2bb82c6b2e",
+    "ac29501c52858ca34e5c",
+    "9bda4064aff439685d6f"
+   ],
+   "duration": 32.08,
+   "lines": [
+    {
+     "text": "So: a logical date marks where an interval starts, never when the work actually runs.",
+     "start": 0.15,
+     "end": 6.955
+    },
+    {
+     "text": "Catchup is the switch that decides whether missed history gets scheduled in the first place.",
+     "start": 7.375,
+     "end": 13.072
+    },
+    {
+     "text": "A backfill, done properly, is bounded and it survives being killed halfway through.",
+     "start": 13.492,
+     "end": 19.164
+    },
+    {
+     "text": "But none of that protects the one thing actually paying for it: the source's own request budget, spent all the same, just compressed into history instead of today.",
+     "start": 19.584,
+     "end": 31.73
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 133,
+   "wer": 0.13333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Catchup is the switch that decides whether missed history gets scheduled in the first place.",
+     "said": "catchup",
+     "heard": "catch up"
+    }
+   ]
+  },
+  "09": {
+   "hash": "36e45c38ce5a87c9",
+   "takes": [
+    "3d5fc8c3da0375e01e26",
+    "15e6f25c350ae5f606ed",
+    "64e44d1f9af3a5b80477",
+    "d543f45f3bb5d9457850"
+   ],
+   "duration": 17.37,
+   "lines": [
+    {
+     "text": "One last scenario.",
+     "start": 0.15,
+     "end": 1.357
+    },
+    {
+     "text": "A particular day already shows success in the database. Someone re-runs a backfill over a range that happens to include it, using whatever the default setting is.",
+     "start": 1.777,
+     "end": 12.571
+    },
+    {
+     "text": "Does that already-finished day get redone?",
+     "start": 12.991,
+     "end": 15.61
+    },
+    {
+     "text": "Take a moment.",
+     "start": 16.16,
+     "end": 17.02
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A particular day already shows success in the database. Someone re-runs a backfill over a range that happens to include it, using whatever the default setting is.",
+     "said": "re runs",
+     "heard": "reruns"
+    }
+   ]
+  },
+  "09a": {
+   "hash": "7da39be3070cde81",
+   "takes": [
+    "06586fdf481e2b459e03"
+   ],
+   "duration": 17.669,
+   "lines": [
+    {
+     "text": "No. The default behavior is explicit about this: if a run already exists for that date, nothing new gets created, no matter whether that run succeeded or failed. Redoing it would need a different setting, chosen on purpose.",
+     "start": 0.15,
+     "end": 17.319
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
