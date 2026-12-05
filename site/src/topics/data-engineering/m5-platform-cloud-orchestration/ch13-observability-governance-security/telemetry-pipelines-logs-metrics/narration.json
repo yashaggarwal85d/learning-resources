@@ -12,7 +12,7 @@
       "lines": [
         "Before I tell you what that question is, commit to an answer yourself.",
         "The pipeline already had three numbers sitting there: whether every task succeeded, how many rows got written, and how old the newest partition actually is.",
-        "Which one of those three would have told you, in the middle of the night, that something was wrong?"
+        "Which one of those three would have actually told you, in the middle of the night, that something was wrong?"
       ],
       "answer": [
         "Task success doesn't do it, because a task can exit cleanly while doing essentially nothing useful.",
@@ -59,7 +59,8 @@
       "lines": [
         "Put four of those pieces together and you get six signals worth watching on any pipeline.",
         "Three carry straight over from any web service: how fast, how often it fails, how much is flowing through. Three are specific to a pipeline: how far behind a consumer is, how big a backlog has grown, and how fresh the data actually is.",
-        "That last one is the one with no equivalent anywhere else. A request-response service has nothing like it. And it's the one that would have caught last night's failure instantly: a partition that sat over ten hours old while every task bar on the dashboard stayed green the entire time."
+        "That last one is the one with no equivalent anywhere else. A request-response service has nothing like it.",
+        "And it's the one that would have caught last night's failure instantly: a partition that sat over ten hours old while every task bar on the dashboard stayed green the entire time."
       ]
     },
     {
@@ -87,7 +88,7 @@
       "lines": [
         "One more to actually commit to, because this is the test that matters.",
         "A brand new stage gets added to this pipeline. It has no instrumentation yet, it runs faster than any reasonable scrape interval, and three other jobs read whatever it writes.",
-        "Is wiring up throughput and error rate enough, or is there something else this stage needs before you'd trust it?"
+        "Is wiring up throughput and error rate enough, or is there something else this stage needs before you would trust it?"
       ],
       "answer": [
         "Throughput and error rate only tell you the job ran and didn't crash. That's exactly the all-green picture from the very start of this topic.",

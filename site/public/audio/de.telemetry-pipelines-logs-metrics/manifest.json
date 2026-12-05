@@ -1,0 +1,478 @@
+{
+ "topic": "de.telemetry-pipelines-logs-metrics",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "54284459fcbf60d0",
+   "takes": [
+    "a2ec14b027169f5457df",
+    "a03c8c47d75f42105201",
+    "56c4b8c3cc2343a7a1c0"
+   ],
+   "duration": 24.142,
+   "lines": [
+    {
+     "text": "Here's a pipeline that looks, from the outside, completely healthy.",
+     "start": 0.15,
+     "end": 4.281
+    },
+    {
+     "text": "Every single task in last night's run reported success. Nothing paged. And yet the table a stakeholder reads from was still stale when they opened it this morning.",
+     "start": 4.701,
+     "end": 15.794
+    },
+    {
+     "text": "So the pipeline wasn't actually lying to anyone. It was just never asked the one question that mattered.",
+     "start": 16.214,
+     "end": 23.792
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "b7f1ca9d737ef685",
+   "takes": [
+    "41ba2ec66d42a7ff8426",
+    "b57f3b21b51f0661a492",
+    "5e491a6d11e67c48aa85"
+   ],
+   "duration": 23.509,
+   "lines": [
+    {
+     "text": "Before I tell you what that question is, commit to an answer yourself.",
+     "start": 0.15,
+     "end": 4.48
+    },
+    {
+     "text": "The pipeline already had three numbers sitting there: whether every task succeeded, how many rows got written, and how old the newest partition actually is.",
+     "start": 4.9,
+     "end": 15.634
+    },
+    {
+     "text": "Which one of those three would have actually told you, in the middle of the night, that something was wrong?",
+     "start": 16.054,
+     "end": 23.159
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c1c6d82f36085986",
+   "takes": [
+    "d91b5dde9f8066d2e8fd",
+    "a6d0f5488f213480079b",
+    "d64b667a0f91dd36cc84"
+   ],
+   "duration": 25.57,
+   "lines": [
+    {
+     "text": "Task success doesn't do it, because a task can exit cleanly while doing essentially nothing useful.",
+     "start": 0.15,
+     "end": 7.106
+    },
+    {
+     "text": "Row count doesn't do it either. A job can rewrite yesterday's same rows every single night and report a perfectly healthy count.",
+     "start": 7.526,
+     "end": 16.091
+    },
+    {
+     "text": "Only the age of the newest partition measures what a reader actually experiences, regardless of what the task itself believes happened.",
+     "start": 16.511,
+     "end": 25.221
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "7c7e7905fe4219a4",
+   "takes": [
+    "b117ad6c5b7f9eeddb5a",
+    "9e7eafb2ed6e472cb47b",
+    "61abf2c4b92a4e8eb2fa"
+   ],
+   "duration": 23.71,
+   "lines": [
+    {
+     "text": "That gap starts with how you even write down what happened.",
+     "start": 0.15,
+     "end": 3.79
+    },
+    {
+     "text": "A sentence in a log file is something a human has to read and interpret. A structured record just carries the same named fields every single time: which run, which task, which asset, which partition.",
+     "start": 4.21,
+     "end": 18.381
+    },
+    {
+     "text": "That one small discipline is what makes everything after it possible.",
+     "start": 18.802,
+     "end": 23.36
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "315ea40937de9355",
+   "takes": [
+    "d5548327b3be380320ba",
+    "103d87b3cd02a913ec0e",
+    "d7b27708c6317cea03e2"
+   ],
+   "duration": 23.472,
+   "lines": [
+    {
+     "text": "Here's what that discipline is actually worth.",
+     "start": 0.15,
+     "end": 2.59
+    },
+    {
+     "text": "Mix four separate runs together into one pile of log lines, and a human is stuck reading every one of them to find the run they care about.",
+     "start": 3.01,
+     "end": 12.496
+    },
+    {
+     "text": "Ask the same question of the structured version, by that one key, and you get back only the records that actually belong to your run. Nothing else.",
+     "start": 12.916,
+     "end": 23.122
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "9f127052c1892644",
+   "takes": [
+    "9f7c32d470af69f841f8",
+    "e28dd2165446b900cad0",
+    "6ff4b783e1a9a3f7de50"
+   ],
+   "duration": 24.073,
+   "lines": [
+    {
+     "text": "Now, not every number behaves the same way, and picking the wrong shape for one will bite you later.",
+     "start": 0.15,
+     "end": 6.613
+    },
+    {
+     "text": "Rows processed only ever climbs. It's a running total, and the only thing that can bring it back down is the process itself restarting.",
+     "start": 7.033,
+     "end": 15.528
+    },
+    {
+     "text": "That's the entire contract of what's called a counter: up, or back to the start. Nothing in between.",
+     "start": 15.948,
+     "end": 23.723
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "09d99fca3caf1167",
+   "takes": [
+    "63b88e3fd9c4ce02d27f",
+    "e4bc5eca3ca4a66fcbf4",
+    "d35e0d5585c42f460629"
+   ],
+   "duration": 26.056,
+   "lines": [
+    {
+     "text": "A queue, on the other hand, genuinely falls. Things get drained out of it, not just added.",
+     "start": 0.15,
+     "end": 6.312
+    },
+    {
+     "text": "Try to force that falling number through something that only knows how to increase, and watch what happens to a real queue that drained down to seventy.",
+     "start": 6.732,
+     "end": 17.063
+    },
+    {
+     "text": "The honest answer a counter can give you isn't seventy. It's zero, because resetting is the only decrease it has.",
+     "start": 17.483,
+     "end": 25.706
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 147,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A queue, on the other hand, genuinely falls. Things get drained out of it, not just added.",
+     "said": "queue",
+     "heard": "cue"
+    },
+    {
+     "line": "Try to force that falling number through something that only knows how to increase, and watch what happens to a real queue that drained down to seventy.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "07": {
+   "hash": "af137a478e15d3e4",
+   "takes": [
+    "b4744098b2c155af0345",
+    "587d77d103e4a4d27cf7",
+    "5f221800806621cea7fa"
+   ],
+   "duration": 35.636,
+   "lines": [
+    {
+     "text": "Task duration is a different shape of problem entirely, because it isn't one number at all. It's a whole distribution of them.",
+     "start": 0.15,
+     "end": 9.362
+    },
+    {
+     "text": "A histogram handles that by sorting observations into buckets and keeping a running sum alongside them.",
+     "start": 9.782,
+     "end": 16.716
+    },
+    {
+     "text": "But read a percentile back out of those buckets and remember what you're holding: an estimate interpolated between bucket edges, not an exact figure, and definitely not something you can average across two separate machines.",
+     "start": 17.136,
+     "end": 35.286
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "1bbf2d0207546a18",
+   "takes": [
+    "94eeafe003708c0bf7fc",
+    "153e2b9a2a17386f3eb0",
+    "6ffd65464da131f92fc2",
+    "be2e00c4426d0df57248"
+   ],
+   "duration": 45.557,
+   "lines": [
+    {
+     "text": "Put four of those pieces together and you get six signals worth watching on any pipeline.",
+     "start": 0.15,
+     "end": 6.735
+    },
+    {
+     "text": "Three carry straight over from any web service: how fast, how often it fails, how much is flowing through. Three are specific to a pipeline: how far behind a consumer is, how big a backlog has grown, and how fresh the data actually is.",
+     "start": 7.155,
+     "end": 25.848
+    },
+    {
+     "text": "That last one is the one with no equivalent anywhere else. A request-response service has nothing like it.",
+     "start": 26.268,
+     "end": 33.14
+    },
+    {
+     "text": "And it's the one that would have caught last night's failure instantly: a partition that sat over ten hours old while every task bar on the dashboard stayed green the entire time.",
+     "start": 33.56,
+     "end": 45.207
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.7,
+   "wpm": 146,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And it's the one that would have caught last night's failure instantly: a partition that sat over ten hours old while every task bar on the dashboard stayed green the entire time.",
+     "said": "task bar",
+     "heard": "taskbar"
+    }
+   ]
+  },
+  "09": {
+   "hash": "58d7d78fabd8313d",
+   "takes": [
+    "9b17cffc8e0162ac3be0",
+    "d51b52f77413359bb634",
+    "e0cf866c9ebb6e647794"
+   ],
+   "duration": 35.301,
+   "lines": [
+    {
+     "text": "Getting that number out of the pipeline is its own small problem, because of how it gets collected.",
+     "start": 0.15,
+     "end": 6.319
+    },
+    {
+     "text": "A scraper that checks in every fifteen seconds simply never catches a job that starts and finishes in four. It isn't unlucky. It's structurally impossible for it to see.",
+     "start": 6.739,
+     "end": 19.837
+    },
+    {
+     "text": "Pushing the value in instead solves that, but be careful: a gateway built for pushing keeps repeating that same old number forever, long after the job that sent it is gone, unless someone deletes it.",
+     "start": 20.257,
+     "end": 34.951
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "06331e3df429708f",
+   "takes": [
+    "337b9dc7fefd82d327ae",
+    "25f9bf2a3fcbbdfcd849",
+    "43e0a70a893ebed41658"
+   ],
+   "duration": 29.433,
+   "lines": [
+    {
+     "text": "One more thing worth trying before you call any of this done: add a single label splitting that same counter by customer.",
+     "start": 0.15,
+     "end": 8.099
+    },
+    {
+     "text": "It looks like a small, reasonable addition. It is not. Each distinct customer now gets its own separate series, stored and queried independently.",
+     "start": 8.519,
+     "end": 20.492
+    },
+    {
+     "text": "Ten customers, ten series. Ten thousand customers, ten thousand series, out of what used to be one.",
+     "start": 20.912,
+     "end": 29.083
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "eb61fe2060d818a4",
+   "takes": [
+    "a136d87b3060bf734ce6",
+    "9daa6e0280ae9e228782",
+    "3927573741d37fd404d5"
+   ],
+   "duration": 27.073,
+   "lines": [
+    {
+     "text": "So here's everything this pipeline now actually has to say about itself.",
+     "start": 0.15,
+     "end": 5.062
+    },
+    {
+     "text": "A record carries its own fields and its own key. Each number gets the metric shape it actually behaves like. Six signals are watched, one with no equivalent outside a pipeline.",
+     "start": 5.482,
+     "end": 19.717
+    },
+    {
+     "text": "And every one of those signals got there by being pushed or pulled, deliberately, not by accident.",
+     "start": 20.137,
+     "end": 26.723
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "685463fd3e554840",
+   "takes": [
+    "aeca2708685acd6a013e",
+    "2dd6f7f9d4c95cd185b3",
+    "c08938b2166f210a9dfa"
+   ],
+   "duration": 26.469,
+   "lines": [
+    {
+     "text": "One more to actually commit to, because this is the test that matters.",
+     "start": 0.15,
+     "end": 4.316
+    },
+    {
+     "text": "A brand new stage gets added to this pipeline. It has no instrumentation yet, it runs faster than any reasonable scrape interval, and three other jobs read whatever it writes.",
+     "start": 4.736,
+     "end": 18.089
+    },
+    {
+     "text": "Is wiring up throughput and error rate enough, or is there something else this stage needs before you would trust it?",
+     "start": 18.509,
+     "end": 26.119
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12a": {
+   "hash": "7bf221e30b6ac528",
+   "takes": [
+    "12c57fb7e7df434fb504",
+    "de9a587c630ad27719c1",
+    "8966ce6332a6a179ab17"
+   ],
+   "duration": 30.441,
+   "lines": [
+    {
+     "text": "Throughput and error rate only tell you the job ran and didn't crash. That's exactly the all-green picture from the very start of this topic.",
+     "start": 0.15,
+     "end": 8.951
+    },
+    {
+     "text": "What's missing is freshness: whether what it wrote is actually new, pushed at the end of each run, because nothing running faster than the scrape interval can be reliably pulled.",
+     "start": 9.371,
+     "end": 22.042
+    },
+    {
+     "text": "Skip that, and you've built the same silent failure you opened this topic with, just one stage further down the pipeline.",
+     "start": 22.462,
+     "end": 30.091
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
