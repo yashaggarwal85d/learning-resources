@@ -44,21 +44,21 @@
     },
     {
       "lines": [
-        "Turn Parquet's page index on, and the same query now reads only twenty-five hundred rows — finer than ORC's fixed default.",
+        "Turn Parquet's page index on, and the same query now reads only two thousand five hundred rows — finer than ORC's fixed default.",
         "That precision isn't free. The page index costs four times as many metadata bytes as ORC's own row index."
       ]
     },
     {
       "lines": [
         "All three measured together: ten thousand rows and two hundred index bytes for ORC. Twenty-five thousand rows and eighty index bytes for Parquet's bare row-group statistics.",
-        "Twenty-five hundred rows and eight hundred index bytes once Parquet's page index is switched on."
+        "Two thousand five hundred rows and eight hundred index bytes once Parquet's page index is switched on."
       ],
       "takeaway": "Finer pruning always costs more index bytes — ORC and Parquet just sit at different points on that trade-off."
     },
     {
       "lines": [
-        "Now the history behind ORC's own name in Hive. Before the zero point thirteen release, Hive only guaranteed atomicity and durability at the partition level.",
-        "The zero point thirteen release added full row-level transactions, built so that any storage format with a row identifier could use them.",
+        "Now the history behind ORC's own name in Hive. Before the zero point one three release, Hive only guaranteed atomicity and durability at the partition level.",
+        "The zero point one three release added full row-level transactions, built so that any storage format with a row identifier could use them.",
         "But the actual integration work was only ever done for ORC — which is exactly why ORC became Hive's own default."
       ]
     },

@@ -1,0 +1,355 @@
+{
+ "topic": "de.orc-versus-parquet",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f91826dc72fe10e7",
+   "takes": [
+    "ab98f797fccfc458f47e",
+    "66fafe7c9bda722c78e8",
+    "5a54f2affe388200ddfc"
+   ],
+   "duration": 29.215,
+   "lines": [
+    {
+     "text": "A single Parquet file, however well encoded and however skippable, is still just one immutable file.",
+     "start": 0.15,
+     "end": 9.65
+    },
+    {
+     "text": "ORC is the one real rival that made nearly every one of the same layout decisions differently.",
+     "start": 10.07,
+     "end": 16.659
+    },
+    {
+     "text": "Same data, two very different shapes. The question this topic answers is what that difference actually costs, and what it actually buys.",
+     "start": 17.079,
+     "end": 28.865
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 113,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7e7fce52838ad9f6",
+   "takes": [
+    "41cb81901c89b2914810",
+    "31cb3ae1e09fcc08ef02"
+   ],
+   "duration": 19.502,
+   "lines": [
+    {
+     "text": "Neither format gets any special configuration here. ORC's own row index is built in, one entry for every ten thousand rows, always present.",
+     "start": 0.15,
+     "end": 11.944
+    },
+    {
+     "text": "Does that fixed index prune finer than Parquet's bare row-group statistics, by default, with nothing turned on?",
+     "start": 12.364,
+     "end": 19.152
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "582289c30073162a",
+   "takes": [
+    "e6418d8e1c2cfc182ca8",
+    "a5bad0ee9222c38f3ef0"
+   ],
+   "duration": 20.938,
+   "lines": [
+    {
+     "text": "Yes. Parquet's row-group size is a choice the writer makes, and it's often set larger than ten thousand rows, so ORC's fixed, always-on index can prune finer with no configuration at all.",
+     "start": 0.15,
+     "end": 15.738
+    },
+    {
+     "text": "Watch what happens on a real selective query over the same hundred thousand rows.",
+     "start": 16.158,
+     "end": 20.588
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.8,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "0e672e1475e750b4",
+   "takes": [
+    "134631649eb200164fcd",
+    "83f6bd36fa2ce3b83169",
+    "017333d3966bacb1c3f7"
+   ],
+   "duration": 23.309,
+   "lines": [
+    {
+     "text": "Inside an ORC stripe, each column is stored as several named streams, placed right next to each other in the file.",
+     "start": 0.15,
+     "end": 8.422
+    },
+    {
+     "text": "An ordinary integer column, for instance, becomes a present stream and a data stream.",
+     "start": 8.842,
+     "end": 15.355
+    },
+    {
+     "text": "Index streams always sit at the front of the stripe, so an ordinary scan never has to read them at all.",
+     "start": 15.775,
+     "end": 22.959
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "537241627a396aa4",
+   "takes": [
+    "287c8546105978715f64",
+    "ac18bbed945366675a05",
+    "9d3608d4dc6fce4a05de"
+   ],
+   "duration": 24.574,
+   "lines": [
+    {
+     "text": "Here's the real measurement, on a hundred thousand rows. A selective query reads ten thousand rows under ORC's fixed row index.",
+     "start": 0.15,
+     "end": 9.264
+    },
+    {
+     "text": "The same query, under Parquet's bare row-group statistics at this row-group size, reads twenty-five thousand rows.",
+     "start": 9.684,
+     "end": 19.757
+    },
+    {
+     "text": "ORC's index needed no configuration to win that comparison.",
+     "start": 20.177,
+     "end": 24.224
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "c49b3d526de9238e",
+   "takes": [
+    "bacc88289f25f020e7b8"
+   ],
+   "duration": 11.06,
+   "lines": [
+    {
+     "text": "ORC's index is fixed at ten thousand rows, with nothing to configure. Does Parquet have any way to prune finer than that, once a writer turns something on?",
+     "start": 0.15,
+     "end": 10.71
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.1,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "7fb83527ff710c62",
+   "takes": [
+    "87ed1d0e65040b5b017b",
+    "99834a9e57b7825445e7"
+   ],
+   "duration": 16.613,
+   "lines": [
+    {
+     "text": "Yes. Parquet's own page index adds a second, finer layer of statistics inside each row group. It's opt-in, because that extra layer costs its own metadata.",
+     "start": 0.15,
+     "end": 11.976
+    },
+    {
+     "text": "Once it's turned on, it can out-prune ORC's fixed default.",
+     "start": 12.396,
+     "end": 16.262
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.1,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "4d0268a478fc6644",
+   "takes": [
+    "090999890a4788ba5290",
+    "05475c65daf49ef34f5a"
+   ],
+   "duration": 20.827,
+   "lines": [
+    {
+     "text": "Turn Parquet's page index on, and the same query now reads only two thousand five hundred rows \u2014 finer than ORC's fixed default.",
+     "start": 0.15,
+     "end": 10.226
+    },
+    {
+     "text": "That precision isn't free. The page index costs four times as many metadata bytes as ORC's own row index.",
+     "start": 10.646,
+     "end": 20.477
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 118,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "135165dc4e99a0fe",
+   "takes": [
+    "984c27c92a3a9bff1195",
+    "154f09f2c2d19133bf54"
+   ],
+   "duration": 21.887,
+   "lines": [
+    {
+     "text": "All three measured together: ten thousand rows and two hundred index bytes for ORC. Twenty-five thousand rows and eighty index bytes for Parquet's bare row-group statistics.",
+     "start": 0.15,
+     "end": 14.097
+    },
+    {
+     "text": "Two thousand five hundred rows and eight hundred index bytes once Parquet's page index is switched on.",
+     "start": 14.517,
+     "end": 21.537
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "7883c1c5f15f3736",
+   "takes": [
+    "9f8ada95cf61933b343c",
+    "17b617eca0c349cda875",
+    "60a874356461afbf5e0c"
+   ],
+   "duration": 31.772,
+   "lines": [
+    {
+     "text": "Now the history behind ORC's own name in Hive. Before the zero point one three release, Hive only guaranteed atomicity and durability at the partition level.",
+     "start": 0.15,
+     "end": 12.601
+    },
+    {
+     "text": "The zero point one three release added full row-level transactions, built so that any storage format with a row identifier could use them.",
+     "start": 13.021,
+     "end": 22.244
+    },
+    {
+     "text": "But the actual integration work was only ever done for ORC \u2014 which is exactly why ORC became Hive's own default.",
+     "start": 22.664,
+     "end": 31.422
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "997d568e766a3878",
+   "takes": [
+    "a7682a81d604983fcd4b",
+    "50e9af145395bf2e5344",
+    "aab095997dcf9c6cd4cd"
+   ],
+   "duration": 28.126,
+   "lines": [
+    {
+     "text": "So why did Parquet become the lakehouse-wide default anyway? Parquet was built from the start to be used by any framework, with no ecosystem favored over another.",
+     "start": 0.15,
+     "end": 11.462
+    },
+    {
+     "text": "And the table formats this chapter turns to next chose Parquet as their own default storage format.",
+     "start": 11.882,
+     "end": 19.141
+    },
+    {
+     "text": "ORC hasn't disappeared \u2014 it still runs in legacy Hive tables, and in some Trino estates that still read them.",
+     "start": 19.561,
+     "end": 27.776
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So why did Parquet become the lakehouse-wide default anyway? Parquet was built from the start to be used by any framework, with no ecosystem favored over another.",
+     "said": "lakehouse",
+     "heard": "lake house"
+    }
+   ]
+  },
+  "10": {
+   "hash": "3d91af556c9b8980",
+   "takes": [
+    "d63838a52ec3d33b0696",
+    "ad0e371aaf3920601f3b",
+    "752dee89f33fc4fb87c7"
+   ],
+   "duration": 24.735,
+   "lines": [
+    {
+     "text": "Step back, and here's the shape of it. ORC's fixed row index beats a bare row-group default, with nothing configured.",
+     "start": 0.15,
+     "end": 8.517
+    },
+    {
+     "text": "Parquet's own opt-in page index beats ORC's fixed default, once it's turned on.",
+     "start": 8.937,
+     "end": 14.698
+    },
+    {
+     "text": "And the wider ecosystem picked Parquet anyway \u2014 not because ORC's index lost, but because Parquet was built to belong to everyone.",
+     "start": 15.118,
+     "end": 24.385
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
