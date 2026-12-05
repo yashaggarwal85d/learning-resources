@@ -1,0 +1,353 @@
+{
+ "topic": "de.lineage-driven-impact-analysis",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "62ad7a44b45502a2",
+   "takes": [
+    "b76542f531d4ff07b8f9",
+    "ceb3bb6e0dcaee4f34fe",
+    "efaa7bf0abfc0ad63afd"
+   ],
+   "duration": 32.54,
+   "lines": [
+    {
+     "text": "Somebody wants to rename a single column on the orders table. Look it up in the catalog, and it tells you three other tables touch it.",
+     "start": 0.15,
+     "end": 8.499
+    },
+    {
+     "text": "The actual truth, planted ahead of time just for this exercise, is far bigger \u2014 a dozen or so real dependents, plus one script nobody ever wired up to report anything at all.",
+     "start": 8.919,
+     "end": 23.756
+    },
+    {
+     "text": "How many people actually need a heads-up, and how many will slip past you no matter how good your tooling is?",
+     "start": 24.176,
+     "end": 32.19
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "dd58dc24578e4f03",
+   "takes": [
+    "3f6e4d8e4279d8551c0b",
+    "a6c0d9703c2c94055dec",
+    "f45a1022c957f6d37797"
+   ],
+   "duration": 25.676,
+   "lines": [
+    {
+     "text": "Here's a name for the thing you actually want to compute.",
+     "start": 0.15,
+     "end": 3.661
+    },
+    {
+     "text": "Take whatever change you're proposing, and just follow every arrow leading away from it, as far downstream as those arrows go \u2014 not only the things that touch it directly.",
+     "start": 4.081,
+     "end": 15.5
+    },
+    {
+     "text": "Whatever that walk actually reaches is the real size of the damage. Touch nothing downstream at all, and there's nothing to even review.",
+     "start": 15.92,
+     "end": 25.326
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.7,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "810cc7ccba1d9829",
+   "takes": [
+    "6c9a1217f5033bc9ffba",
+    "a69ce1c4b15cf1e174d3",
+    "18b21c2a16db9e710f1f"
+   ],
+   "duration": 29.705,
+   "lines": [
+    {
+     "text": "Here's one for you to actually work out for yourself, well before I go ahead and give you the actual answer.",
+     "start": 0.15,
+     "end": 7.099
+    },
+    {
+     "text": "Say three different things all read from one table, but only two of them actually build one of their own output columns out of the specific column somebody wants to drop.",
+     "start": 7.519,
+     "end": 18.771
+    },
+    {
+     "text": "Trace that relationship two different ways \u2014 at the whole-table level, and at the single-column level \u2014 and see whether you land on the same group both times.",
+     "start": 19.191,
+     "end": 29.355
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "b94854655e208618",
+   "takes": [
+    "ad40dd1022babca6d7be",
+    "2ef51b57aad3a4299c51"
+   ],
+   "duration": 20.704,
+   "lines": [
+    {
+     "text": "You don't land on the same group. The column-level version comes out smaller.",
+     "start": 0.15,
+     "end": 5.314
+    },
+    {
+     "text": "Knowing a table gets read at all tells you nothing about which column actually mattered to the reader \u2014 so tracking it at the column level correctly drops the one reader that was only ever after something else entirely.",
+     "start": 5.734,
+     "end": 20.354
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "b07614f7906a2138",
+   "takes": [
+    "6dc1d5437d262a297661",
+    "4a0d8e074bb9c0489cc8",
+    "5b1e0d8cf5db5bf99184"
+   ],
+   "duration": 27.052,
+   "lines": [
+    {
+     "text": "And that's exactly what actually happens when you run it for real.",
+     "start": 0.15,
+     "end": 4.225
+    },
+    {
+     "text": "Tracking at the whole-table level flags absolutely everyone who reads that table, whether or not they ever touch the column in question.",
+     "start": 4.645,
+     "end": 12.961
+    },
+    {
+     "text": "Tracking column by column flags only the ones whose own output genuinely comes from that specific column \u2014 strictly fewer, and strictly the right ones, not just a different guess.",
+     "start": 13.381,
+     "end": 26.702
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "daee1f65db2bc33f",
+   "takes": [
+    "acb4a469db958ce793a0",
+    "0aa651cec254ef59d54d"
+   ],
+   "duration": 26.188,
+   "lines": [
+    {
+     "text": "Run that exact same trace in the opposite direction, and it earns its keep in a completely different way.",
+     "start": 0.15,
+     "end": 7.338
+    },
+    {
+     "text": "The moment something upstream breaks or ships bad data, walk forward along those same arrows and flag everything downstream as questionable, and say exactly why. Nobody has to stumble onto the problem days later on their own.",
+     "start": 7.758,
+     "end": 25.838
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "c88a9429e2a03db6",
+   "takes": [
+    "bdd2405441f3f78ac8da",
+    "23a852022b677c417d2d",
+    "4fee811b185f07fe9dcc"
+   ],
+   "duration": 42.279,
+   "lines": [
+    {
+     "text": "Once you've got your list of everything affected, there's one more obvious step.",
+     "start": 0.15,
+     "end": 5.351
+    },
+    {
+     "text": "Look up who's actually responsible for each affected thing, through the catalog, and then collapse the list. Someone responsible for ten different affected tables should get exactly one message listing all ten \u2014 not ten separate pings they'll start tuning out by the third one.",
+     "start": 5.771,
+     "end": 25.56
+    },
+    {
+     "text": "Winding down an old table for good runs through that exact same lookup-and-notify step, just repeated on a schedule until every last reader has either answered or been pushed further up the chain.",
+     "start": 25.98,
+     "end": 41.929
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 131,
+   "wer": 0.05714285714285714,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Winding down an old table for good runs through that exact same lookup-and-notify step, just repeated on a schedule until every last reader has either answered or been pushed further up the chain.",
+     "said": "lookup",
+     "heard": "look up"
+    }
+   ]
+  },
+  "07": {
+   "hash": "69b20f8edaad1a8e",
+   "takes": [
+    "afe1095da422dc5cefac",
+    "e6b96151348eba7ff560"
+   ],
+   "duration": 27.109,
+   "lines": [
+    {
+     "text": "Now bring back the actual planted truth from the very start, and ask the harder version of the same question.",
+     "start": 0.15,
+     "end": 7.313
+    },
+    {
+     "text": "A dozen or so genuine dependents, a couple of dashboards, and one script that was simply never hooked up to announce itself to anything. Run the best possible column-by-column trace you can build. Does it reach every single one of those, including that one lone script?",
+     "start": 7.733,
+     "end": 26.759
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.020833333333333332,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A dozen or so genuine dependents, a couple of dashboards, and one script that was simply never hooked up to announce itself to anything. Run the best possible column-by-column trace you can build. Does it reach every single one of those, including that one lone script?",
+     "said": "lone",
+     "heard": "loan"
+    }
+   ]
+  },
+  "07a": {
+   "hash": "616e81a0626f6a5a",
+   "takes": [
+    "315049d9989991686089",
+    "57ca4c1aac7ef969c47d"
+   ],
+   "duration": 21.307,
+   "lines": [
+    {
+     "text": "It reaches every one of them \u2014 except that one script, and nothing can fix that.",
+     "start": 0.15,
+     "end": 5.451
+    },
+    {
+     "text": "That script was never wired up to say anything about itself in the first place, so there's genuinely no trail for any trace to follow there. That's not the trace falling short \u2014 it's a hole in what ever got recorded to begin with.",
+     "start": 5.871,
+     "end": 20.957
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.046511627906976744,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That script was never wired up to say anything about itself in the first place, so there's genuinely no trail for any trace to follow there. That's not the trace falling short \u2014 it's a hole in what ever got recorded to begin with.",
+     "said": "what ever",
+     "heard": "whatever"
+    }
+   ]
+  },
+  "08": {
+   "hash": "6e7911db8b91c717",
+   "takes": [
+    "e14fb030b1f1d4e22f25",
+    "e7bcc18aedb13c34d3f8",
+    "d3998c4e9342a593b7b4"
+   ],
+   "duration": 24.966,
+   "lines": [
+    {
+     "text": "And sure enough, running it for real lines up exactly with that.",
+     "start": 0.15,
+     "end": 5.05
+    },
+    {
+     "text": "Every single person reachable through a real, recorded connection gets correctly notified, full stop.",
+     "start": 5.47,
+     "end": 12.303
+    },
+    {
+     "text": "That one disconnected script never shows up anywhere, under any version of the trace you try \u2014 not because the trace failed, but because there was simply never anything there to find.",
+     "start": 12.723,
+     "end": 24.616
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.4,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "6d3be18a814bc8e3",
+   "takes": [
+    "3612b727dbea16da38b0",
+    "457e7292ddf7bc256db2",
+    "3f6fd509cbae91ae5b26"
+   ],
+   "duration": 32.845,
+   "lines": [
+    {
+     "text": "So really, the whole idea here boils down to two honest truths.",
+     "start": 0.15,
+     "end": 4.788
+    },
+    {
+     "text": "Figuring out what a change will actually break is just a matter of following the arrows as far as they genuinely go. Tracking it column by column narrows that list down to exactly the people who truly need to know.",
+     "start": 5.208,
+     "end": 19.368
+    },
+    {
+     "text": "But the honest answer to how many you'll still miss is never, ever zero \u2014 because this only ever knows about what someone actually bothered to wire up and report in the first place.",
+     "start": 19.788,
+     "end": 32.495
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
