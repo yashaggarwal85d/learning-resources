@@ -1,0 +1,338 @@
+{
+ "topic": "de.timing-failure-models",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b5016b9b8914b2e4",
+   "takes": [
+    "445d6509b54a4be34f40",
+    "f4e519d3690becba41b3",
+    "c0d4262fbcf19e5105ec"
+   ],
+   "duration": 30.037,
+   "lines": [
+    {
+     "text": "Notice what just happened. The team said their protocol was correct, and they were right, inside the model their tests actually exercised.",
+     "start": 0.15,
+     "end": 10.17
+    },
+    {
+     "text": "Production simply doesn't run inside that model. It runs inside whatever the real machines and the real network actually do.",
+     "start": 10.59,
+     "end": 20.423
+    },
+    {
+     "text": "So the question worth sitting with isn't what broke. It's which unstated assumption the test suite never challenged in the first place.",
+     "start": 20.843,
+     "end": 29.687
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "825f52960c69ecd3",
+   "takes": [
+    "28d0a18fa3258fd091c5",
+    "cdca5c1e004fe3f89c25",
+    "826bd578954bd957dc75"
+   ],
+   "duration": 23.769,
+   "lines": [
+    {
+     "text": "Here's the trap worth noticing before you answer. Telling a client a write is acknowledged feels like it settles the matter.",
+     "start": 0.15,
+     "end": 8.246
+    },
+    {
+     "text": "But that sentence is a promise about the future, not a fact about where any byte currently sits.",
+     "start": 8.666,
+     "end": 15.388
+    },
+    {
+     "text": "Ask yourself what actually has to be true on disk, somewhere, for that promise to still be honest a moment later.",
+     "start": 15.808,
+     "end": 23.419
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the trap worth noticing before you answer. Telling a client a write is acknowledged feels like it settles the matter.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "But that sentence is a promise about the future, not a fact about where any byte currently sits.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "28ef1106365a5239",
+   "takes": [
+    "dde12e6e01beb82dc6dc",
+    "a192feed9b42f0b901e3",
+    "4bbb4f2ffbbb9bc307b0"
+   ],
+   "duration": 20.818,
+   "lines": [
+    {
+     "text": "The honest answer is yes, on its own, that single dropped message already breaks the promise.",
+     "start": 0.15,
+     "end": 6.753
+    },
+    {
+     "text": "If the only durable copy ever made was the one on the machine that just disappeared, the acknowledgement was already false the moment it was said.",
+     "start": 7.173,
+     "end": 16.172
+    },
+    {
+     "text": "Nothing else needs to go wrong. One silent message is enough.",
+     "start": 16.592,
+     "end": 20.468
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3a8f682795b84374",
+   "takes": [
+    "d4547765d3bdd91f4178",
+    "a240301e0a10703ca983",
+    "5a1a9846cdeceee17397"
+   ],
+   "duration": 27.958,
+   "lines": [
+    {
+     "text": "Resist treating partial synchrony as one vague idea in the middle. The paper actually gives two sharply different shapes for it.",
+     "start": 0.15,
+     "end": 8.949
+    },
+    {
+     "text": "One hides the delay bound from the protocol entirely. The other reveals it, but only after a moment the protocol has no way to detect arriving.",
+     "start": 9.369,
+     "end": 18.367
+    },
+    {
+     "text": "Those aren't the same assumption wearing different words, and a protocol built for one can fail outright under the other.",
+     "start": 18.787,
+     "end": 27.608
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "32ffcdfa310e8c5c",
+   "takes": [
+    "148f13b9bca143c8d78f",
+    "34823c1138fb97accec7",
+    "01e631dd605d1f1c9694"
+   ],
+   "duration": 29.128,
+   "lines": [
+    {
+     "text": "Here's the correction worth making early. Byzantine isn't just a worse version of a process going silent.",
+     "start": 0.15,
+     "end": 7.88
+    },
+    {
+     "text": "A silent process you can eventually work around by waiting it out or ignoring it. A lying process actively spends effort convincing the others of something false.",
+     "start": 8.3,
+     "end": 21.326
+    },
+    {
+     "text": "That's why outvoting liars costs more spare machines than simply outlasting the silent ones ever did.",
+     "start": 21.746,
+     "end": 28.778
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.6,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "7871b5051bf7c0cc",
+   "takes": [
+    "c6c8d529b07d2c88f80b",
+    "62d5f9b704b657418f53",
+    "0d1afb961738e3a04003"
+   ],
+   "duration": 26.021,
+   "lines": [
+    {
+     "text": "Watch the gap between these two promises, because it's smaller than it sounds and people assume it away constantly.",
+     "start": 0.15,
+     "end": 7.266
+    },
+    {
+     "text": "The weaker one only guarantees that trying forever eventually works once. It says nothing at all about any single attempt.",
+     "start": 7.686,
+     "end": 15.736
+    },
+    {
+     "text": "Everything people casually call a reliable connection is really that weaker promise, plus retrying and filtering duplicates, bolted on afterward.",
+     "start": 16.156,
+     "end": 25.671
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "09eaf6e11bfa8513",
+   "takes": [
+    "4391acde2a8786e73320",
+    "77f2df7be09ff5b5bac5",
+    "7cafd0818a11dcbb70b5"
+   ],
+   "duration": 26.011,
+   "lines": [
+    {
+     "text": "Here's what should actually surprise you. This isn't three different bugs in three different protocols.",
+     "start": 0.15,
+     "end": 6.592
+    },
+    {
+     "text": "It's the exact same handful of lines, run three separate times, failing for three unrelated reasons each time reality supplied a different missing assumption.",
+     "start": 7.012,
+     "end": 17.934
+    },
+    {
+     "text": "That's the real lesson a model buys you: it tells you in advance which of those three failures you're even protected against.",
+     "start": 18.355,
+     "end": 25.661
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "f2459f7f7cc5d24b",
+   "takes": [
+    "7cf92baa41508f3f8ff1",
+    "80b19becdef952676f75",
+    "b5ac94ddedeaff649e93",
+    "5b3d6dc5c6c95b3c50a8"
+   ],
+   "duration": 33.628,
+   "lines": [
+    {
+     "text": "Carry forward the shape of the argument, not just the vocabulary.",
+     "start": 0.15,
+     "end": 5.428
+    },
+    {
+     "text": "A model is a contract a protocol is correct relative to, so ask which contract before trusting any claim of correctness at all.",
+     "start": 5.848,
+     "end": 14.701
+    },
+    {
+     "text": "A lying witness is a different kind of problem than a silent one, never just a worse version of the same problem.",
+     "start": 15.121,
+     "end": 22.271
+    },
+    {
+     "text": "And one small, ordinary-looking protocol just failed three separate ways, each one traced back to a single missing assumption.",
+     "start": 22.691,
+     "end": 33.278
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "7c7367e9bb8038ae",
+   "takes": [
+    "ecc57b7f96e75918412f",
+    "326cbbb1af103b6806a6"
+   ],
+   "duration": 14.161,
+   "lines": [
+    {
+     "text": "Before you answer, think about what those two counters are actually capable of seeing.",
+     "start": 0.15,
+     "end": 5.364
+    },
+    {
+     "text": "A counter can only ever report the thing it was built to count. It cannot report on a fault nobody told it to watch for.",
+     "start": 5.784,
+     "end": 13.811
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "844ba6d5b5c97b16",
+   "takes": [
+    "01109039dab6a1f447be",
+    "b573fd5b004c96abbecb",
+    "b97973d1931987c83220"
+   ],
+   "duration": 27.651,
+   "lines": [
+    {
+     "text": "No, and the reason is worth remembering well past this topic.",
+     "start": 0.15,
+     "end": 6.193
+    },
+    {
+     "text": "A reordered pair of messages still counts as nothing dropped. A restart that only lost unflushed memory still counts as nothing crashed, by most definitions a dashboard uses.",
+     "start": 6.613,
+     "end": 18.364
+    },
+    {
+     "text": "A quiet counter is evidence that one particular fault didn't fire. It is never evidence that the underlying model actually held.",
+     "start": 18.784,
+     "end": 27.301
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
