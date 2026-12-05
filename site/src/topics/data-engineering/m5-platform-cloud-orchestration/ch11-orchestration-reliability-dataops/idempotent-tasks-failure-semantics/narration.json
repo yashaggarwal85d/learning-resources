@@ -3,7 +3,7 @@
   "steps": [
     {
       "lines": [
-        "A worker is killed in the middle of a task.",
+        "A worker process is suddenly killed in the middle of a running task.",
         "The scheduler does exactly what it's supposed to do and retries it.",
         "And by the time the data lands, twice as many rows come out as went in.",
         "Nothing in the logs even says this happened."
@@ -64,7 +64,7 @@
       "lines": [
         "So: every task runs at least once, never exactly once.",
         "An overwrite keyed to its own interval survives a retry untouched. An append does not.",
-        "Trigger rules decide who runs, who's skipped, and who becomes upstream failed, and we watched that happen for real.",
+        "Trigger rules decide who runs, who is skipped, and who becomes upstream failed, and we watched that happen for real.",
         "And retries are a budget worth protecting, not a blanket fix for every kind of failure."
       ]
     },

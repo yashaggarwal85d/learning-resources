@@ -1,0 +1,395 @@
+{
+ "topic": "de.idempotent-tasks-failure-semantics",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "fa8e7bceef275f59",
+   "takes": [
+    "2650336e3819885de196",
+    "13b4f76a9fe0301c8e01",
+    "b8a844c33921c1e60f3d",
+    "164fba4ac7e2ddbfa758"
+   ],
+   "duration": 18.325,
+   "lines": [
+    {
+     "text": "A worker process is suddenly killed in the middle of a running task.",
+     "start": 0.15,
+     "end": 4.7
+    },
+    {
+     "text": "The scheduler does exactly what it's supposed to do and retries it.",
+     "start": 5.12,
+     "end": 9.377
+    },
+    {
+     "text": "And by the time the data lands, twice as many rows come out as went in.",
+     "start": 9.797,
+     "end": 14.903
+    },
+    {
+     "text": "Nothing in the logs even says this happened.",
+     "start": 15.323,
+     "end": 17.975
+    }
+   ],
+   "lufs": -16.8,
+   "true_peak": -2.6,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "4c355c417685682b",
+   "takes": [
+    "1e552bc4fc3b39ddd435",
+    "f70e2dc68f1234e966a6",
+    "2c5407c3bf2587e6462d"
+   ],
+   "duration": 24.744,
+   "lines": [
+    {
+     "text": "Here's the trap. Retried does not mean it ran once, cleanly, and then ran again.",
+     "start": 0.15,
+     "end": 6.863
+    },
+    {
+     "text": "The first attempt may already have written its output, in full, before the scheduler ever lost track of it.",
+     "start": 7.283,
+     "end": 14.375
+    },
+    {
+     "text": "So a retry isn't a correctness mechanism on its own. It's only safe if running the exact same work twice does no harm.",
+     "start": 14.795,
+     "end": 24.394
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "59fe9e4b032d22f4",
+   "takes": [
+    "ac75ff2473185b7bdfca",
+    "169a10a3f756afbdd7ff",
+    "34135d27630ddda1f4ed",
+    "981335ae938a5f50a468",
+    "01a8f9886496ae1340a3"
+   ],
+   "duration": 34.599,
+   "lines": [
+    {
+     "text": "Here's that idea measured directly, not just described.",
+     "start": 0.15,
+     "end": 4.395
+    },
+    {
+     "text": "The same three rows, written twice, two different ways.",
+     "start": 4.815,
+     "end": 9.348
+    },
+    {
+     "text": "One way writes to a file named for its own interval, and overwrites it each time. After two runs, it still holds three rows.",
+     "start": 9.768,
+     "end": 18.22
+    },
+    {
+     "text": "The other way appends instead. After the exact same two runs, it holds six.",
+     "start": 18.64,
+     "end": 25.419
+    },
+    {
+     "text": "Same task, same retry, same two runs. Only the write mode decided whether the retry was harmless or not.",
+     "start": 25.839,
+     "end": 34.249
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Same task, same retry, same two runs. Only the write mode decided whether the retry was harmless or not.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "04": {
+   "hash": "d72078cdadd41ef3",
+   "takes": [
+    "9bf0ec18fc2c433d9308",
+    "d86e276de1f4b153991c",
+    "e02135fbcfeae9481b6e",
+    "bce8776ff2183186d461"
+   ],
+   "duration": 13.58,
+   "lines": [
+    {
+     "text": "Quick question first.",
+     "start": 0.15,
+     "end": 1.478
+    },
+    {
+     "text": "One task times out. A separate task hits a row that's simply malformed.",
+     "start": 1.898,
+     "end": 6.83
+    },
+    {
+     "text": "Does the executor retry both of those the same way?",
+     "start": 7.25,
+     "end": 10.666
+    },
+    {
+     "text": "Think it through before I answer.",
+     "start": 11.216,
+     "end": 13.23
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04a": {
+   "hash": "dce4dbe9d84d9339",
+   "takes": [
+    "0fee0ee168a267c1e6a7"
+   ],
+   "duration": 17.185,
+   "lines": [
+    {
+     "text": "No. A timeout is often transient and worth retrying. A malformed row is a data problem no retry fixes, so retrying it anyway just burns through attempts a real transient failure might have actually needed.",
+     "start": 0.15,
+     "end": 16.835
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "78351e8f00a18b66",
+   "takes": [
+    "58fda33a2a2c40211dd3",
+    "1c8899510a0dac798635",
+    "dd0ae2910ac8a99c30c7",
+    "006560e9b54fe49f73fc",
+    "5dab9da524897b3f87de"
+   ],
+   "duration": 33.919,
+   "lines": [
+    {
+     "text": "Now a real three task workflow, run for real, not simulated.",
+     "start": 0.15,
+     "end": 5.309
+    },
+    {
+     "text": "The first task fails on purpose.",
+     "start": 5.729,
+     "end": 7.976
+    },
+    {
+     "text": "A second task, left on the default rule, never runs at all. Its real recorded state afterward is upstream failed.",
+     "start": 8.396,
+     "end": 17.618
+    },
+    {
+     "text": "A third task, told explicitly to run when something upstream fails, runs anyway, and succeeds.",
+     "start": 18.038,
+     "end": 25.954
+    },
+    {
+     "text": "Every one of those three states came straight out of a real metadata database after a real run.",
+     "start": 26.374,
+     "end": 33.569
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "45eb3f202531db4d",
+   "takes": [
+    "4d9c1be502e3bdea7a6a",
+    "0ec43d5e4a4947a725fa",
+    "15fba2b96d207e864c8a",
+    "4410888f4d088c221520"
+   ],
+   "duration": 36.86,
+   "lines": [
+    {
+     "text": "Now the mechanism behind the scariest version of this: a worker that dies without telling anyone at all.",
+     "start": 0.15,
+     "end": 7.706
+    },
+    {
+     "text": "Airflow's own documented answer is a heartbeat. Every running task instance is expected to check in periodically.",
+     "start": 8.126,
+     "end": 16.509
+    },
+    {
+     "text": "When that heartbeat goes quiet for too long, the scheduler assumes the worker is gone, and marks the task failed, or retries it if it still can.",
+     "start": 16.929,
+     "end": 27.05
+    },
+    {
+     "text": "Notice the word assumes. The scheduler cannot actually know the task didn't just finish quietly a moment before it lost contact.",
+     "start": 27.47,
+     "end": 36.51
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "8309fa948c5966b6",
+   "takes": [
+    "564bc0866c5c2099d8e7",
+    "6c6260ee4e185dc71d26",
+    "936ff1cb1fdbb8ace66b"
+   ],
+   "duration": 23.938,
+   "lines": [
+    {
+     "text": "One more piece: a timeout caps how long any one task is allowed to run.",
+     "start": 0.15,
+     "end": 5.947
+    },
+    {
+     "text": "That's useful. But retrying something that was never going to succeed, over and over, doesn't make it more likely to succeed.",
+     "start": 6.367,
+     "end": 14.71
+    },
+    {
+     "text": "It just spends a limited budget of attempts on nothing, and delays the moment someone actually notices the real problem.",
+     "start": 15.13,
+     "end": 23.588
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.1,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "52f9b4b15398a300",
+   "takes": [
+    "6c8da553a75f1d866cf1",
+    "882f61e6f4299e9ca179",
+    "66d3846c8d35148da3cf",
+    "9828bde623e112067409"
+   ],
+   "duration": 29.894,
+   "lines": [
+    {
+     "text": "So: every task runs at least once, never exactly once.",
+     "start": 0.15,
+     "end": 5.225
+    },
+    {
+     "text": "An overwrite keyed to its own interval survives a retry untouched. An append does not.",
+     "start": 5.645,
+     "end": 13.069
+    },
+    {
+     "text": "Trigger rules decide who runs, who is skipped, and who becomes upstream failed, and we watched that happen for real.",
+     "start": 13.489,
+     "end": 23.131
+    },
+    {
+     "text": "And retries are a budget worth protecting, not a blanket fix for every kind of failure.",
+     "start": 23.551,
+     "end": 29.544
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "c2cbe5d56e91a8eb",
+   "takes": [
+    "7c569da5209324824837",
+    "66c40d4176e74b8c440d",
+    "27c37c83d711a9f289e7",
+    "8f655db63876300ed713"
+   ],
+   "duration": 15.13,
+   "lines": [
+    {
+     "text": "One more scenario.",
+     "start": 0.15,
+     "end": 1.423
+    },
+    {
+     "text": "Picture a task instance stuck on running for six hours straight. Nothing in its log complains. Nothing shows progress either.",
+     "start": 1.843,
+     "end": 10.766
+    },
+    {
+     "text": "What's actually worth checking first?",
+     "start": 11.186,
+     "end": 13.37
+    },
+    {
+     "text": "Take a second.",
+     "start": 13.92,
+     "end": 14.78
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "7172a711aa166189",
+   "takes": [
+    "2b100fc4b52fe925bf18"
+   ],
+   "duration": 13.113,
+   "lines": [
+    {
+     "text": "Its heartbeat. Nothing about looking like it's still running rules out a worker that already died silently \u2014 the heartbeat is the one honest signal, and it's exactly what the scheduler itself is watching.",
+     "start": 0.15,
+     "end": 12.763
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
