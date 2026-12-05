@@ -1,0 +1,355 @@
+{
+ "topic": "de.row-column-security-dynamic",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "860266f0e9f6cd32",
+   "takes": [
+    "cf73027bb259a351dcbb",
+    "67bdd41d5d6017687812"
+   ],
+   "duration": 26.931,
+   "lines": [
+    {
+     "text": "The email column is supposedly masked for anyone on the analyst team, and somehow an analyst still gets the real addresses.",
+     "start": 0.15,
+     "end": 8.712
+    },
+    {
+     "text": "Three different queries ran. One filtered straight on the masked column. One hit a table built from a copy of the data. One read a file straight out of storage. Which of those did the masking actually cover, and which one slipped past it?",
+     "start": 9.132,
+     "end": 26.581
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7c3b8d264521c995",
+   "takes": [
+    "a3a303ef4624dabb66a2",
+    "a6ecfd1f7eba4be89502",
+    "37e1e66e79be041e784b"
+   ],
+   "duration": 22.015,
+   "lines": [
+    {
+     "text": "Here's the line that actually matters, and it's worth drawing clearly.",
+     "start": 0.15,
+     "end": 4.248
+    },
+    {
+     "text": "A filter written into the application only protects whoever's request goes through that particular application.",
+     "start": 4.668,
+     "end": 11.652
+    },
+    {
+     "text": "A policy written into the engine itself applies to every single query against that table, no matter who sends it or what tool they're using.",
+     "start": 12.072,
+     "end": 21.665
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "665093e3946a9f3f",
+   "takes": [
+    "f3f99c86b6a603fa5ca1",
+    "634c3638fdc8d9d0bf92"
+   ],
+   "duration": 15.6,
+   "lines": [
+    {
+     "text": "So try this one before I tell you.",
+     "start": 0.15,
+     "end": 2.668
+    },
+    {
+     "text": "A table holds three thousand customer rows, and there's no row-security policy on it yet. Query it as the role that's eventually going to be restricted. How many rows come back?",
+     "start": 3.088,
+     "end": 15.25
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.4,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "1b7a8684be5f2a2e",
+   "takes": [
+    "7068f8f381062d6288bd",
+    "ab4c8e654b1d97718edf"
+   ],
+   "duration": 16.727,
+   "lines": [
+    {
+     "text": "Every single one of them. A role's name alone restricts nothing \u2014 nothing has actually told the engine to hold anything back yet.",
+     "start": 0.15,
+     "end": 9.42
+    },
+    {
+     "text": "Until a policy exists on that table, whatever grants that role holds just apply, in full.",
+     "start": 9.84,
+     "end": 16.377
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "43f0488d6cb35157",
+   "takes": [
+    "d999c08161d017c0b0da",
+    "cb84940f058d601cd877"
+   ],
+   "duration": 13.185,
+   "lines": [
+    {
+     "text": "And that's exactly what happens when it's actually run.",
+     "start": 0.15,
+     "end": 3.124
+    },
+    {
+     "text": "With no policy anywhere in sight, that role's query comes back with the entire table \u2014 all three thousand rows, measured directly.",
+     "start": 3.544,
+     "end": 12.835
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "dcd9c44786abd43a",
+   "takes": [
+    "71a6c007af6dff18ce5b",
+    "2eb0ea09f81522804125",
+    "0626963f6577165d2c39"
+   ],
+   "duration": 28.703,
+   "lines": [
+    {
+     "text": "Here's what a row-security policy actually is, underneath all the vendor terminology.",
+     "start": 0.15,
+     "end": 5.654
+    },
+    {
+     "text": "It's a yes-or-no expression the engine checks against every single row, and it runs before whatever the user's own query asked for.",
+     "start": 6.074,
+     "end": 14.985
+    },
+    {
+     "text": "There's exactly one carve-out \u2014 a function proven mathematically incapable of leaking anything might get run a touch earlier by the optimizer. Everything else waits its turn.",
+     "start": 15.405,
+     "end": 28.353
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "30e447040cfc9f33",
+   "takes": [
+    "6dc4f4d48ad9f0883d51",
+    "30e5604036dfb750436f"
+   ],
+   "duration": 20.108,
+   "lines": [
+    {
+     "text": "Same test, new twist. Work it out first.",
+     "start": 0.15,
+     "end": 3.424
+    },
+    {
+     "text": "Put a policy on that table limiting this role to one region \u2014 which happens to be a third of the rows. Run the exact same query again. Nothing about the query itself changed. How many rows this time?",
+     "start": 3.844,
+     "end": 19.758
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "44372747e675bf16",
+   "takes": [
+    "c37c2938727c6827f043",
+    "95d56a6156b7ecb1d8d3"
+   ],
+   "duration": 15.15,
+   "lines": [
+    {
+     "text": "Exactly whatever the policy allows \u2014 full stop.",
+     "start": 0.15,
+     "end": 3.51
+    },
+    {
+     "text": "The policy gets checked whether or not the query's own conditions ever mention it. The query never had to ask for anything; the engine asked on its own.",
+     "start": 3.93,
+     "end": 14.8
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "1c9ee15d8711a1ac",
+   "takes": [
+    "4d1aba94397e3d1590e7",
+    "6d871b43d663632ba5e2"
+   ],
+   "duration": 15.989,
+   "lines": [
+    {
+     "text": "And sure enough: the identical query, not touched at all, now comes back with exactly one thousand rows out of the three thousand that exist.",
+     "start": 0.15,
+     "end": 11.335
+    },
+    {
+     "text": "The policy decided that. The query had nothing to do with it.",
+     "start": 11.755,
+     "end": 15.639
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "57de7e71a091232e",
+   "takes": [
+    "1a24b2baa282a087d0eb",
+    "ac5b4397bfa224328501",
+    "a2797e3b280ec9143839"
+   ],
+   "duration": 28.277,
+   "lines": [
+    {
+     "text": "Now look at what actually happened under the hood, not just at the row count.",
+     "start": 0.15,
+     "end": 4.902
+    },
+    {
+     "text": "Read the plan the engine chose before any policy existed, and there's no extra step in it at all. Read the plan again after the policy goes on, and a whole new step shows up \u2014 a Filter.",
+     "start": 5.322,
+     "end": 17.348
+    },
+    {
+     "text": "Whenever an engine has to choose between running fast and keeping something secret, it chooses secret, every time, even when that costs more.",
+     "start": 17.768,
+     "end": 27.927
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "0357ef2e2e8308fb",
+   "takes": [
+    "e9d905560f163aff0b35",
+    "8b3890cd9adde72e5e5b",
+    "4a12043e7e816db64f8b"
+   ],
+   "duration": 36.249,
+   "lines": [
+    {
+     "text": "One more thing worth knowing, because it closes the loop on the Hook.",
+     "start": 0.15,
+     "end": 4.22
+    },
+    {
+     "text": "A superuser account \u2014 the kind that's allowed to bypass this entire mechanism by design \u2014 still sees all three thousand rows, measured directly, policy or no policy.",
+     "start": 4.64,
+     "end": 17.967
+    },
+    {
+     "text": "Reading the underlying file straight off disk works exactly the same way. So does a copy someone already pulled out, or a view built on top that nobody thought to protect. None of those ever ask the engine anything in the first place.",
+     "start": 18.387,
+     "end": 35.899
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.07692307692307693,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A superuser account \u2014 the kind that's allowed to bypass this entire mechanism by design \u2014 still sees all three thousand rows, measured directly, policy or no policy.",
+     "said": "superuser",
+     "heard": "super user"
+    }
+   ]
+  },
+  "10": {
+   "hash": "946bde7f04c3dede",
+   "takes": [
+    "98ea7cc942a578dcccd5",
+    "0960e61b7317f37e46e5",
+    "7234f8d907f7716ba42f"
+   ],
+   "duration": 22.456,
+   "lines": [
+    {
+     "text": "So here's the whole shape of it.",
+     "start": 0.15,
+     "end": 2.527
+    },
+    {
+     "text": "A policy inside the engine runs before the query, covers every caller, and can genuinely cost something to run \u2014 all three measured directly.",
+     "start": 2.947,
+     "end": 13.766
+    },
+    {
+     "text": "None of that reaches whoever never had to go through the engine at all. That gap is exactly where the Hook's leak came from.",
+     "start": 14.186,
+     "end": 22.106
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
