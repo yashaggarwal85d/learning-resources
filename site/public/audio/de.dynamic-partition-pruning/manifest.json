@@ -1,0 +1,373 @@
+{
+ "topic": "de.dynamic-partition-pruning",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "2beae7ecad871cc9",
+   "takes": [
+    "6919a48f7e5a5ef5e841",
+    "1b59808091c5f025ac75",
+    "dac4315a9a3bca566383"
+   ],
+   "duration": 21.826,
+   "lines": [
+    {
+     "text": "Picture a million-row table split into a hundred pieces by region.",
+     "start": 0.15,
+     "end": 4.641
+    },
+    {
+     "text": "A second, much smaller table has its own filter, and that filter only cares about a handful of those regions.",
+     "start": 5.061,
+     "end": 14.209
+    },
+    {
+     "text": "The real question is how much of that big table a join even needs to touch to answer it.",
+     "start": 14.629,
+     "end": 21.476
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.7,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "fe21f9c326224b64",
+   "takes": [
+    "e08cd588acf2250a7d3c",
+    "896d2598e41ccd397c76",
+    "dbf68a6642fd5d7f17c6"
+   ],
+   "duration": 17.781,
+   "lines": [
+    {
+     "text": "Turn the relevant setting off entirely and run the join.",
+     "start": 0.15,
+     "end": 3.992
+    },
+    {
+     "text": "Every single piece of the big table gets read. All of them, regardless of what the small table's filter actually wanted.",
+     "start": 4.412,
+     "end": 13.052
+    },
+    {
+     "text": "That's the number everything else in this one gets compared against.",
+     "start": 13.472,
+     "end": 17.431
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3a17922a09c0db2b",
+   "takes": [
+    "b66d67fd3f4c83cfdb3f",
+    "3dcfa7e2933ce133ecb3",
+    "bd9711581bd581b242fa"
+   ],
+   "duration": 16.491,
+   "lines": [
+    {
+     "text": "The big table happens to be split by the exact same column the join uses to match rows.",
+     "start": 0.15,
+     "end": 6.29
+    },
+    {
+     "text": "That feels like it should be the whole story.",
+     "start": 6.71,
+     "end": 10.069
+    },
+    {
+     "text": "Is lining those two columns up, on its own, enough to skip reading most of the table?",
+     "start": 10.489,
+     "end": 16.141
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "f81a01ca6b59a1f5",
+   "takes": [
+    "c5691c5c0547ae5bfde8"
+   ],
+   "duration": 8.609,
+   "lines": [
+    {
+     "text": "It isn't. Something else has to be true about how the join itself gets planned, not just about how the table is stored.",
+     "start": 0.15,
+     "end": 8.259
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "89c3456dbd082845",
+   "takes": [
+    "f7088418e7f1ff617cec",
+    "546885065ef0b71948da",
+    "54991a43785af6f09c5a"
+   ],
+   "duration": 15.861,
+   "lines": [
+    {
+     "text": "Here's what's still missing: the planner has to decide to broadcast the small table in the first place.",
+     "start": 0.15,
+     "end": 6.658
+    },
+    {
+     "text": "Splitting the big table the right way does nothing by itself.",
+     "start": 7.078,
+     "end": 10.676
+    },
+    {
+     "text": "Both things have to be true together before any skipping happens.",
+     "start": 11.096,
+     "end": 15.511
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "749deb1f72ce196f",
+   "takes": [
+    "c88c4fbb7ed374929128",
+    "0251359036e923f01129",
+    "4a619ff145d0439e39db"
+   ],
+   "duration": 24.248,
+   "lines": [
+    {
+     "text": "Here's the part worth sitting with: the small table doesn't get read twice just because its values are being reused for two different jobs.",
+     "start": 0.15,
+     "end": 9.097
+    },
+    {
+     "text": "It gets sent out once, as part of planning the join itself, and that exact same copy doubles as the filter deciding which pieces of the big table to skip.",
+     "start": 9.517,
+     "end": 20.344
+    },
+    {
+     "text": "Nothing extra gets fetched to make this work.",
+     "start": 20.764,
+     "end": 23.898
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "292a8daea48f16cf",
+   "takes": [
+    "b6fb76d9ec5aa68c7b12",
+    "addda3a89bbab91143ba",
+    "7ce2b81e149513943d6a"
+   ],
+   "duration": 14.909,
+   "lines": [
+    {
+     "text": "Flip the first condition instead and leave the second one alone.",
+     "start": 0.15,
+     "end": 4.129
+    },
+    {
+     "text": "This time the big table was never split into pieces by anything at all.",
+     "start": 4.549,
+     "end": 9.697
+    },
+    {
+     "text": "Does that same small-table filter still manage to cut down what gets read?",
+     "start": 10.117,
+     "end": 14.559
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.5,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "9f5e835c93e4fab2",
+   "takes": [
+    "54f6bfc4a958aa9966b2"
+   ],
+   "duration": 9.849,
+   "lines": [
+    {
+     "text": "No. There's no boundary inside the table for a filter like that to act on, so nothing gets skipped no matter how narrow the filter is.",
+     "start": 0.15,
+     "end": 9.499
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b1114802063dc491",
+   "takes": [
+    "a6faba6e229e1b30000d",
+    "732a64b3956b100223eb",
+    "004248513e4620f25912"
+   ],
+   "duration": 18.342,
+   "lines": [
+    {
+     "text": "Check the plan, and there's no trace of the skipping behavior anywhere in it.",
+     "start": 0.15,
+     "end": 4.777
+    },
+    {
+     "text": "The big table gets read start to finish, exactly as if that small table's filter had never existed.",
+     "start": 5.197,
+     "end": 11.983
+    },
+    {
+     "text": "Without pieces to begin with, there was never anything for a filter to remove.",
+     "start": 12.403,
+     "end": 17.992
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "6bb593ff2a6c2dc4",
+   "takes": [
+    "5783c5a7cf54575e9e5c",
+    "be06c9d6925bd9d8e6f3",
+    "b4108733767a2456c1f3"
+   ],
+   "duration": 27.458,
+   "lines": [
+    {
+     "text": "Here's exactly where to go look for proof this is happening, rather than taking it on faith.",
+     "start": 0.15,
+     "end": 5.583
+    },
+    {
+     "text": "A formatted version of the plan has its own separate section just for this, naming precisely which part of the big table's scan is being filtered, and showing the small table's own values being read again to build that filter.",
+     "start": 6.003,
+     "end": 20.493
+    },
+    {
+     "text": "That second read is not wasted work; it's the mechanism itself, written right into the plan.",
+     "start": 20.913,
+     "end": 27.108
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 160,
+   "wer": 0.025,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A formatted version of the plan has its own separate section just for this, naming precisely which part of the big table's scan is being filtered, and showing the small table's own values being read again to build that filter.",
+     "said": "tables",
+     "heard": "table"
+    }
+   ]
+  },
+  "09": {
+   "hash": "40c15eff010bb610",
+   "takes": [
+    "ee8887dd641cd1d639ba",
+    "11a80e5dbb230b850f3e",
+    "e8d8664a7b731e1c23a8"
+   ],
+   "duration": 20.116,
+   "lines": [
+    {
+     "text": "Now put both conditions back in place at the same time and look at the real numbers.",
+     "start": 0.15,
+     "end": 6.225
+    },
+    {
+     "text": "Twelve pieces read instead of every single one of them. Three regions touched instead of all of them.",
+     "start": 6.645,
+     "end": 14.263
+    },
+    {
+     "text": "And the final answer that comes out the other end is identical either way.",
+     "start": 14.683,
+     "end": 19.766
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "e98636c7b976853f",
+   "takes": [
+    "93afbe9727767ed28b0d",
+    "33f3905f8c7827333780",
+    "06684b599d970171441f"
+   ],
+   "duration": 21.989,
+   "lines": [
+    {
+     "text": "Two separate things had to be true at once: the big table split by the right column, and the join actually choosing to broadcast the small side.",
+     "start": 0.15,
+     "end": 9.342
+    },
+    {
+     "text": "Neither one alone was enough; only both together changed what got read.",
+     "start": 9.762,
+     "end": 14.346
+    },
+    {
+     "text": "And you don't have to guess whether it happened. The plan itself names the exact mechanism, right there to check.",
+     "start": 14.766,
+     "end": 21.639
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
