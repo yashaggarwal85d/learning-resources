@@ -1,0 +1,295 @@
+{
+ "topic": "de.text-interchange-formats-their",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7d0485c50599e59b",
+   "takes": [
+    "81ae32aea61e8b049209",
+    "43cbe355e92e3db5f1ac",
+    "25ff865b36f7b0a5ebcd"
+   ],
+   "duration": 33.904,
+   "lines": [
+    {
+     "text": "Here's a value nobody thinks to worry about: somebody's own name.",
+     "start": 0.15,
+     "end": 4.783
+    },
+    {
+     "text": "A customer name written as Smith John, with a comma between the two, lands in an export exactly where a column boundary could be, and a reader that just splits on every comma it sees counts four columns where there are really only three.",
+     "start": 5.203,
+     "end": 22.523
+    },
+    {
+     "text": "The reader isn't broken. It's doing exactly what it was told to do, split on every comma, and that instruction turns out to be the wrong one.",
+     "start": 22.943,
+     "end": 33.554
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7b1b87d3d191b268",
+   "takes": [
+    "38eca4e2b929d4f6c057",
+    "50c3d4e374cec487cc58",
+    "0a03ff11466852b08d8e"
+   ],
+   "duration": 20.38,
+   "lines": [
+    {
+     "text": "Quoting that field fixed the comma, so it's tempting to think quoting just solves everything that could trip up a reader.",
+     "start": 0.15,
+     "end": 7.7
+    },
+    {
+     "text": "Here's a second field, this time with a quote mark living inside it.",
+     "start": 8.12,
+     "end": 12.909
+    },
+    {
+     "text": "Does wrapping it in quotes handle that too, or does an embedded quote need some rule all its own?",
+     "start": 13.329,
+     "end": 20.03
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "74859adba8442646",
+   "takes": [
+    "acbc59f1509cdfd955d8",
+    "8d6cc987b2304034ad2b",
+    "5e3cc27d704eadcb84a3"
+   ],
+   "duration": 20.093,
+   "lines": [
+    {
+     "text": "Quoting really did solve the comma, and that's exactly what makes this tempting.",
+     "start": 0.15,
+     "end": 5.66
+    },
+    {
+     "text": "But quoting only tells a reader where a field starts and ends. It says nothing about a quote mark that shows up inside the field itself.",
+     "start": 6.08,
+     "end": 15.002
+    },
+    {
+     "text": "That's a second, completely separate rule, and it's what we look at next.",
+     "start": 15.422,
+     "end": 19.744
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3aad7d02ac71462f",
+   "takes": [
+    "c7b0cff0527727ab3400",
+    "19c87f92f45ca910f836",
+    "7632cfdada4b9280443e"
+   ],
+   "duration": 33.802,
+   "lines": [
+    {
+     "text": "If you've written code in almost any other language, your instinct here is a backslash, escape the quote the way you would in a string literal.",
+     "start": 0.15,
+     "end": 8.795
+    },
+    {
+     "text": "Try that in a plain text table and watch what a correct reader actually does with it: it reads back wrong, because a backslash means nothing special to this format at all.",
+     "start": 9.215,
+     "end": 22.407
+    },
+    {
+     "text": "The one rule this format actually has looks stranger but is far simpler: write the quote twice in a row, and that's the whole escape mechanism.",
+     "start": 22.827,
+     "end": 33.452
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "716be9a7e160594d",
+   "takes": [
+    "0cdca2cdc822239f5229",
+    "d57b1b582714554eafb2",
+    "399466fe37dd10c192e3"
+   ],
+   "duration": 32.406,
+   "lines": [
+    {
+     "text": "Every line based tool you've ever used treats a line break as the end of something, a text editor's own line count, a naive reader, all of them.",
+     "start": 0.15,
+     "end": 12.027
+    },
+    {
+     "text": "A properly quoted field breaks that assumption completely: a street address spanning two physical lines is still one single field, one single record.",
+     "start": 12.447,
+     "end": 22.838
+    },
+    {
+     "text": "Split on the line break instead of actually parsing the quotes, and you don't get an error. You get a silently wrong record count.",
+     "start": 23.258,
+     "end": 32.056
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "62c0ec9979d5c254",
+   "takes": [
+    "e5f2ed06b889df89600a",
+    "933c74c5af467dc73f60",
+    "98062a1be90b147cc160"
+   ],
+   "duration": 39.953,
+   "lines": [
+    {
+     "text": "Ask yourself, for a second, whether a number with this many digits sitting plainly in a file could possibly come back wrong. It looks completely exact.",
+     "start": 0.15,
+     "end": 11.858
+    },
+    {
+     "text": "Nothing in the file changes. The bytes on disk never move. What changes is the choice a reader makes about how to hold that number in memory.",
+     "start": 12.278,
+     "end": 23.886
+    },
+    {
+     "text": "A parser that keeps every digit exact hands it back untouched. A parser that stores it the way most languages store a number by default hands you back a value one smaller, with no warning at all.",
+     "start": 24.306,
+     "end": 39.603
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "645ce8aaf77f809f",
+   "takes": [
+    "611f17e0d1c91a95fa33",
+    "8da7602e7cf41fc35431",
+    "89fed58d6499aff7a00d"
+   ],
+   "duration": 31.776,
+   "lines": [
+    {
+     "text": "Open this file in a plain text editor and you will see nothing wrong with it at all. It looks like an ordinary, well formed object.",
+     "start": 0.15,
+     "end": 9.579
+    },
+    {
+     "text": "The problem lives in a few bytes before the text even starts, bytes your editor doesn't bother showing you, that exist purely to signal which encoding the file is in.",
+     "start": 9.999,
+     "end": 21.56
+    },
+    {
+     "text": "A reader that doesn't know to skip that signal treats it as the file's actual first character, and the very first thing it expects to see is already wrong.",
+     "start": 21.98,
+     "end": 31.426
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "e40f80acf0702ae0",
+   "takes": [
+    "71045643cae9d339e234",
+    "20ad6bfa6052ed904a5f",
+    "4b2cee778747311fdfc0"
+   ],
+   "duration": 31.547,
+   "lines": [
+    {
+     "text": "Every single trap you just watched traces back to the same missing piece: none of these formats carries a type, or a schema, anywhere in the file itself.",
+     "start": 0.15,
+     "end": 11.698
+    },
+    {
+     "text": "A reader has to guess the structure every single time it opens one, which is exactly the guessing that broke in five different ways just now.",
+     "start": 12.118,
+     "end": 22.145
+    },
+    {
+     "text": "That's the real reason none of them is where data actually lives. They're a doorway data passes through, not a place it stays.",
+     "start": 22.565,
+     "end": 31.197
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "2406dc03b8ef29c9",
+   "takes": [
+    "a3f3a20ca8996d9d0bda",
+    "8c14821ad75249b561f3",
+    "1d5f2941c511cf520302"
+   ],
+   "duration": 33.715,
+   "lines": [
+    {
+     "text": "Five readers, each one confidently doing exactly what it was told, and each one wrong in its own way: a comma, a quote, a line break, a number, an invisible signature.",
+     "start": 0.15,
+     "end": 12.414
+    },
+    {
+     "text": "Every fix was the same shape too: stop guessing the structure, and actually parse it the way the format's own rule says to.",
+     "start": 12.834,
+     "end": 21.655
+    },
+    {
+     "text": "Underneath every one of these files is still a row of values. Whether that row is stored a row at a time or a column at a time is the very next question.",
+     "start": 22.075,
+     "end": 33.365
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
