@@ -1,0 +1,313 @@
+{
+ "topic": "de.rocksdb-state-store-checkpointing",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "5cdbcc994d7caf7b",
+   "takes": [
+    "d7ac5ad3e39580577a48",
+    "a6e72f083575b799e1e3"
+   ],
+   "duration": 15.606,
+   "lines": [
+    {
+     "text": "That correctness guarantee from last time leans on one thing surviving a restart: the place that actually holds a running total between triggers.",
+     "start": 0.15,
+     "end": 9.606
+    },
+    {
+     "text": "Here's what that place is, and when the obvious choice for it stops being enough.",
+     "start": 10.026,
+     "end": 15.256
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.4,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "9f38befbbea66414",
+   "takes": [
+    "794384cf96d031426e79",
+    "2500e09440cb4a278d58"
+   ],
+   "duration": 23.735,
+   "lines": [
+    {
+     "text": "By default, that place is a plain object, sitting in the same memory the rest of the program uses.",
+     "start": 0.15,
+     "end": 7.793
+    },
+    {
+     "text": "One object per key being tracked. A handful of keys, nothing to notice. Millions of keys, millions of those objects, all living in the one spot the garbage collector has to walk.",
+     "start": 8.213,
+     "end": 23.385
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "b8e0603705d740e4",
+   "takes": [
+    "5dfd61441a4fa6ad45e6",
+    "46a906860df4486b4e79"
+   ],
+   "duration": 15.002,
+   "lines": [
+    {
+     "text": "Here's a question worth sitting with before the answer comes.",
+     "start": 0.15,
+     "end": 3.475
+    },
+    {
+     "text": "Grow that key count toward a million, still on the default place. Does the time spent collecting garbage stay flat, or does it climb along with the key count?",
+     "start": 3.895,
+     "end": 14.652
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "27f3502e64e9c384",
+   "takes": [
+    "7d903c6337c69721ae79"
+   ],
+   "duration": 6.165,
+   "lines": [
+    {
+     "text": "It climbs. More live objects for the collector to walk, every single pass.",
+     "start": 0.15,
+     "end": 5.815
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "53e7783ec933f5b2",
+   "takes": [
+    "1ea7f35742eefc62433e",
+    "0bf633e0dca6ec05216b"
+   ],
+   "duration": 13.234,
+   "lines": [
+    {
+     "text": "Climbs, and measured directly.",
+     "start": 0.15,
+     "end": 2.394
+    },
+    {
+     "text": "The default place pays real, climbing collection time as the key count grows. Hand the identical workload to the other option, and that cost barely moves.",
+     "start": 2.814,
+     "end": 12.884
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.25,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Climbs, and measured directly.",
+     "said": "measured",
+     "heard": "measure"
+    }
+   ]
+  },
+  "05": {
+   "hash": "5b280bf8ae2bf1a5",
+   "takes": [
+    "7f82805c32b74c97e498",
+    "d3b32916f40c206a658f"
+   ],
+   "duration": 14.397,
+   "lines": [
+    {
+     "text": "Here's why one option stays flat where the other doesn't.",
+     "start": 0.15,
+     "end": 3.888
+    },
+    {
+     "text": "It keeps those millions of entries somewhere else entirely -- not program memory, but space the collector was never built to look at in the first place.",
+     "start": 4.308,
+     "end": 14.047
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "405828312ff31219",
+   "takes": [
+    "a5a0b68962cab3879b75",
+    "d9b93175566cbd534e00"
+   ],
+   "duration": 12.915,
+   "lines": [
+    {
+     "text": "Here's a different kind of question.",
+     "start": 0.15,
+     "end": 2.411
+    },
+    {
+     "text": "Every time progress gets saved, does the whole running state get written out again from scratch, or is there a cheaper way that writes less than everything?",
+     "start": 2.831,
+     "end": 12.565
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "0b1b54a6c10e7c6d",
+   "takes": [
+    "f3f307c9b78f9e23d4c3"
+   ],
+   "duration": 5.253,
+   "lines": [
+    {
+     "text": "There's a cheaper way. Only what changed gets written, not the whole thing again.",
+     "start": 0.15,
+     "end": 4.903
+    }
+   ],
+   "lufs": -15.6,
+   "true_peak": -2.5,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "6d81c6a19ce6c347",
+   "takes": [
+    "8c96f076da935d99c4da",
+    "1c0b965cd7d3cd5ad047"
+   ],
+   "duration": 13.5,
+   "lines": [
+    {
+     "text": "There's a cheaper way, and it's measured, not assumed.",
+     "start": 0.15,
+     "end": 4.026
+    },
+    {
+     "text": "Turn that option on, and the amount written per save collapses -- same workload, same data, a fraction of the bytes.",
+     "start": 4.446,
+     "end": 13.15
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "9a72c0b4cd03d395",
+   "takes": [
+    "263000c1c9d7f8538c0f",
+    "6ec2dc935b7513ee238d"
+   ],
+   "duration": 12.041,
+   "lines": [
+    {
+     "text": "Here's the part that doesn't go away.",
+     "start": 0.15,
+     "end": 2.479
+    },
+    {
+     "text": "The expensive full write still happens eventually, in the background. The cheaper option only puts it off -- it never skips it for good.",
+     "start": 2.899,
+     "end": 11.691
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "656adf83f8acfe31",
+   "takes": [
+    "6785c744f66fd65a4b57",
+    "7817cdc0c73128af22cc"
+   ],
+   "duration": 12.591,
+   "lines": [
+    {
+     "text": "Here's one more fact genuinely worth sitting with on your way out.",
+     "start": 0.15,
+     "end": 4.04
+    },
+    {
+     "text": "Every single example run in this entire chapter stayed nowhere near the point where any of this actually mattered.",
+     "start": 4.46,
+     "end": 12.241
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.6,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "b45038b62b54f6bb",
+   "takes": [
+    "ef431e1bd7c08a599892",
+    "bc6afd256f51c00941df"
+   ],
+   "duration": 12.713,
+   "lines": [
+    {
+     "text": "Two ways of holding the same running state, and one real question between them.",
+     "start": 0.15,
+     "end": 5.387
+    },
+    {
+     "text": "Does a growing key count ever become the collector's own problem, or does it never reach that far at all?",
+     "start": 5.807,
+     "end": 12.363
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.4,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
