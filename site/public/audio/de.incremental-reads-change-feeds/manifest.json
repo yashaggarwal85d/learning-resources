@@ -1,0 +1,349 @@
+{
+ "topic": "de.incremental-reads-change-feeds",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "0d51ad99f87cce3e",
+   "takes": [
+    "6ccaf921749f2c662f68",
+    "1b016253ca415ce81ad6"
+   ],
+   "duration": 19.857,
+   "lines": [
+    {
+     "text": "Everything up to now has been about a table as a sequence of point-in-time snapshots \u2014 one full state, then another full state, then another.",
+     "start": 0.15,
+     "end": 9.19
+    },
+    {
+     "text": "But that sequence is itself a kind of data. The question this topic asks is: between any two of those states, what actually changed?",
+     "start": 9.61,
+     "end": 19.507
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "3d4c52f78cf977cc",
+   "takes": [
+    "559b5c8723f11c356b66",
+    "b695b0861d2c0c2b14ea"
+   ],
+   "duration": 23.401,
+   "lines": [
+    {
+     "text": "Picture a maintenance operation that merges two files on disk into one, purely to tidy up storage. Not a single row's value is touched \u2014 rows just move to a new home.",
+     "start": 0.15,
+     "end": 11.413
+    },
+    {
+     "text": "If something were watching that table for changes, would it report that this commit changed nothing at all, or would it report a long list of things that look like they changed?",
+     "start": 11.833,
+     "end": 23.051
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.03225806451612903,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture a maintenance operation that merges two files on disk into one, purely to tidy up storage. Not a single row's value is touched \u2014 rows just move to a new home.",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "8147ab1e5e6dafa2",
+   "takes": [
+    "e8a933414d67015d1c41",
+    "a8839e29019e9070e272"
+   ],
+   "duration": 22.853,
+   "lines": [
+    {
+     "text": "It reports a long list, and here's why. Something watching for changes has to compare before and after somehow.",
+     "start": 0.15,
+     "end": 9.133
+    },
+    {
+     "text": "Without a way to tell a row that merely moved from a row that was actually edited, every row in that merged file looks brand new, and every row in the old files looks deleted.",
+     "start": 9.553,
+     "end": 22.503
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "c3d2080bd6c6414f",
+   "takes": [
+    "7f1afabd10625fa4aadd",
+    "94044579a0fc3f386821"
+   ],
+   "duration": 31.195,
+   "lines": [
+    {
+     "text": "Here's the real fix, reproduced directly: give every row an identity of its own, separate from whatever file it happens to live in right now.",
+     "start": 0.15,
+     "end": 10.543
+    },
+    {
+     "text": "That identity is assigned exactly once, the moment a row is created, and it never changes. Alongside it rides a second marker, one that only moves forward the moment that specific row's value is genuinely edited \u2014 never when the row is simply relocated.",
+     "start": 10.963,
+     "end": 30.845
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the real fix, reproduced directly: give every row an identity of its own, separate from whatever file it happens to live in right now.",
+     "said": "reproduced",
+     "heard": "reproduce"
+    }
+   ]
+  },
+  "04": {
+   "hash": "ac5e7a02e3b4e314",
+   "takes": [
+    "226fd9689a7513cf21bd",
+    "d845c141abf0a68b0e7f"
+   ],
+   "duration": 32.324,
+   "lines": [
+    {
+     "text": "This was tested directly. Take a file holding several rows, with exactly one row's value edited for real. The file itself has to be rewritten whole to hold that edit.",
+     "start": 0.15,
+     "end": 12.213
+    },
+    {
+     "text": "A watcher that only compares which files exist before and after sees the entire old file vanish and the entire new file appear \u2014 reporting nearly every row in it as either deleted or newly inserted, when only one of them actually changed.",
+     "start": 12.633,
+     "end": 31.974
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "e4d7161831443289",
+   "takes": [
+    "3eafa8b40e957eec437e",
+    "4e50c99cf3bb0c4bbe27"
+   ],
+   "duration": 23.163,
+   "lines": [
+    {
+     "text": "Now rerun that exact same comparison, but this time matching rows by their own identity instead of by which file they're sitting in.",
+     "start": 0.15,
+     "end": 9.601
+    },
+    {
+     "text": "The result: exactly one row comes back as a real change \u2014 the one whose edit marker actually moved. Every other row carried across unmodified, and is correctly left out.",
+     "start": 10.021,
+     "end": 22.813
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "77b2532673b50c40",
+   "takes": [
+    "c1b0b2b260df2de7fea1",
+    "9a1c8979f1d347138c5e"
+   ],
+   "duration": 28.524,
+   "lines": [
+    {
+     "text": "So scale that same setup up. Two separate files, ten rows apiece, get merged into a single file \u2014 a pure tidy-up, with every value held exactly as it was.",
+     "start": 0.15,
+     "end": 13.315
+    },
+    {
+     "text": "Run that same naive, file-comparing watcher against this larger merge. Does the count of reported changes stay roughly the same as before, or does it grow in proportion to how many rows got touched by the rewrite?",
+     "start": 13.735,
+     "end": 28.174
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "7b310f547d7bb6e5",
+   "takes": [
+    "6d3544f821217e1303dc",
+    "81125d947268dd882ad4"
+   ],
+   "duration": 20.501,
+   "lines": [
+    {
+     "text": "It grows right along with the rewrite \u2014 every single row in both files gets double-counted, once as a deletion and once as an insertion.",
+     "start": 0.15,
+     "end": 10.823
+    },
+    {
+     "text": "A watcher with no concept of row identity cannot tell the difference between a tidy-up and a total rewrite. To it, they look identical.",
+     "start": 11.243,
+     "end": 20.151
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b1e74427eed7c9cb",
+   "takes": [
+    "75f1141e18973f9a6a60",
+    "7218f30a86f523ab8b8e"
+   ],
+   "duration": 24.619,
+   "lines": [
+    {
+     "text": "This was measured directly, for real. The file-comparing watcher reports dozens of apparent changes for a merge that altered exactly zero row values.",
+     "start": 0.15,
+     "end": 12.566
+    },
+    {
+     "text": "The identity-aware watcher reports none at all \u2014 it recognizes every single row as the same row it always was, just sitting somewhere new.",
+     "start": 12.986,
+     "end": 24.269
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "65af41adcc9ae41e",
+   "takes": [
+    "d1b1119074ee719cc6cd",
+    "977768e977f2da8b7eaf",
+    "99f03e0234712843beb1",
+    "4fade23c3daafae87cb8"
+   ],
+   "duration": 41.151,
+   "lines": [
+    {
+     "text": "Two of the best-known table formats besides the one used here describe this exact same underlying idea, each in their own words.",
+     "start": 0.15,
+     "end": 10.788
+    },
+    {
+     "text": "One streams every change out as a record tagged with what kind of change it was \u2014 an insertion, the value before an edit, the value after it, or a deletion.",
+     "start": 11.208,
+     "end": 23.363
+    },
+    {
+     "text": "The other offers a choice: capture every single intermediate step along the way, or ask only for each row's most current value.",
+     "start": 23.783,
+     "end": 32.657
+    },
+    {
+     "text": "That second option turns out cheaper, since it never has to re-surface work that later tidy-ups already folded away.",
+     "start": 33.077,
+     "end": 40.801
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.09523809523809523,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That second option turns out cheaper, since it never has to re-surface work that later tidy-ups already folded away.",
+     "said": "re surface",
+     "heard": "resurface"
+    }
+   ]
+  },
+  "09": {
+   "hash": "636c86a706e77542",
+   "takes": [
+    "2d944846e3fa39149fbe",
+    "53b5cb9ffe859eb35fed"
+   ],
+   "duration": 28.137,
+   "lines": [
+    {
+     "text": "One more mechanism, reproduced directly: a plain scan that only understands growth \u2014 rows being appended, nothing else.",
+     "start": 0.15,
+     "end": 9.383
+    },
+    {
+     "text": "Given a starting point and a stopping point, it hands back exactly the rows added in between. But hand it a range that includes any kind of rewrite at all, even a harmless tidy-up, and it refuses outright rather than guess.",
+     "start": 9.803,
+     "end": 27.787
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "fd9c6d0e0cef8a95",
+   "takes": [
+    "b21280b774e5fcad673c",
+    "464ba8a15fa2f4329b11"
+   ],
+   "duration": 27.476,
+   "lines": [
+    {
+     "text": "So here's the whole idea in one line. A row that only moved and a row that genuinely changed look identical to anything comparing files before and after.",
+     "start": 0.15,
+     "end": 11.59
+    },
+    {
+     "text": "Telling them apart takes a row identity that survives the move \u2014 and whichever vocabulary a format uses for it, that's the one piece every one of these systems needs before downstream change-tracking can be trusted at all.",
+     "start": 12.01,
+     "end": 27.126
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
