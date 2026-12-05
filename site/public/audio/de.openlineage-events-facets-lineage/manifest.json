@@ -1,0 +1,405 @@
+{
+ "topic": "de.openlineage-events-facets-lineage",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "c3707e2de31b62f4",
+   "takes": [
+    "bae72f6ad4a6535f19ef",
+    "37710a7d6c621e4d4c82"
+   ],
+   "duration": 27.191,
+   "lines": [
+    {
+     "text": "One column in a revenue table comes out wrong. You've got the actual Spark code in front of you, and a catalog entry that just says it's derived from orders.",
+     "start": 0.15,
+     "end": 11.278
+    },
+    {
+     "text": "Which input columns, through which transformations, actually produced that one number? And here's the real question: would just reading the SQL text get you the same answer as watching what the engine actually ran?",
+     "start": 11.698,
+     "end": 26.841
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "f9e275f91a0ba221",
+   "takes": [
+    "ed6ebd5a0a1a9f2dd17c",
+    "c05c84322800e7a16de7"
+   ],
+   "duration": 22.016,
+   "lines": [
+    {
+     "text": "There's a standard way of describing exactly this, and it only has three moving pieces.",
+     "start": 0.15,
+     "end": 6.068
+    },
+    {
+     "text": "Whatever the work itself is, keep that separate in your head from any one time it happened, and keep that separate again from whatever it touched along the way. Three different questions, three different answers.",
+     "start": 6.488,
+     "end": 21.666
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a1409d397800db92",
+   "takes": [
+    "0b8fe9f7957897560c36",
+    "d92e817bea227de5bb98"
+   ],
+   "duration": 16.642,
+   "lines": [
+    {
+     "text": "Work this one out first.",
+     "start": 0.15,
+     "end": 1.593
+    },
+    {
+     "text": "A run fires off a starting event the moment it begins, and a finishing event once it's done. Does that starting event already know what the job is going to write out, or does that only show up once it's actually finished?",
+     "start": 2.013,
+     "end": 16.292
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "289cbced8ccaf0c3",
+   "takes": [
+    "f7097b2d294c1932758e",
+    "2ffac67a528464a63966"
+   ],
+   "duration": 19.339,
+   "lines": [
+    {
+     "text": "Only once it's finished \u2014 there's no way around that.",
+     "start": 0.15,
+     "end": 3.244
+    },
+    {
+     "text": "These events build on each other over time. The starting one carries whatever's true the moment things kick off, and the finishing one adds whatever became true by the time the job was actually done \u2014 including the thing it wrote.",
+     "start": 3.664,
+     "end": 18.989
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.6,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "aef4f435bfdb5a37",
+   "takes": [
+    "df74047f5dad2cdb2a39",
+    "ccb02ebebf96f80869c2"
+   ],
+   "duration": 20.473,
+   "lines": [
+    {
+     "text": "And that's exactly what you see when you actually look.",
+     "start": 0.15,
+     "end": 3.75
+    },
+    {
+     "text": "The starting event comes through with an empty list of outputs. The finishing event, for that exact same run, is the one that adds the output and a description of its schema \u2014 nothing about any of that existed in the record before that moment.",
+     "start": 4.17,
+     "end": 20.123
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "e39b1a7038bdca73",
+   "takes": [
+    "27de4019df747e69873d",
+    "b622da578af385ae2b94",
+    "6e923dce2787c8155db6"
+   ],
+   "duration": 29.639,
+   "lines": [
+    {
+     "text": "Here's one small detail that genuinely matters more than it sounds like it should.",
+     "start": 0.15,
+     "end": 5.994
+    },
+    {
+     "text": "Any of these events can carry optional little attachments \u2014 a schema, a map of which input columns feed which output column, a quality result, even the SQL itself.",
+     "start": 6.414,
+     "end": 19.369
+    },
+    {
+     "text": "And the whole point of making them optional is that something reading the event just skips right past whichever attachment it doesn't recognize, instead of falling over.",
+     "start": 19.789,
+     "end": 29.289
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.7,
+   "wpm": 140,
+   "wer": 0.03571428571428571,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Any of these events can carry optional little attachments \u2014 a schema, a map of which input columns feed which output column, a quality result, even the SQL itself.",
+     "said": "sql",
+     "heard": "sequel"
+    }
+   ]
+  },
+  "06": {
+   "hash": "096a4db382939694",
+   "takes": [
+    "27f9fa242016044f314f",
+    "1d4d39ead9e036eab457",
+    "b18e585d50691632f0d2"
+   ],
+   "duration": 25.158,
+   "lines": [
+    {
+     "text": "New puzzle. Figure it out before I tell you.",
+     "start": 0.15,
+     "end": 3.443
+    },
+    {
+     "text": "Say a query has a conditional expression in it, calls out to a custom function, and reads from a table whose actual name only gets built once the job is running.",
+     "start": 3.863,
+     "end": 14.963
+    },
+    {
+     "text": "If you just read the raw SQL text, do you end up finding the exact same column relationships as someone who watches the engine actually execute it?",
+     "start": 15.383,
+     "end": 24.808
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "If you just read the raw SQL text, do you end up finding the exact same column relationships as someone who watches the engine actually execute it?",
+     "said": "sql",
+     "heard": "sequel"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "068a37343be7607e",
+   "takes": [
+    "6a90db5b12d1998ec93c",
+    "2e07df4810844b905c92"
+   ],
+   "duration": 22.118,
+   "lines": [
+    {
+     "text": "No \u2014 and the gap is bigger than people expect.",
+     "start": 0.15,
+     "end": 4.078
+    },
+    {
+     "text": "Reading plain text, you can see that a custom function gets called, but you've got zero visibility into what it actually touches inside itself. And a table name that only gets assembled at runtime never resolves to anything real in the text at all.",
+     "start": 4.498,
+     "end": 21.768
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "4f330af6f25682d0",
+   "takes": [
+    "0e1e8b7fcd96522ca1c0",
+    "dab1040ae775440c37e3",
+    "f627fe34cad4f1a0fb16"
+   ],
+   "duration": 28.428,
+   "lines": [
+    {
+     "text": "Measuring it side by side makes that gap completely concrete.",
+     "start": 0.15,
+     "end": 4.46
+    },
+    {
+     "text": "Reading the text alone catches only the one argument that's visible on the surface, missing a second column the function quietly reads on its own. The table name just stays as an unresolved placeholder.",
+     "start": 4.88,
+     "end": 17.905
+    },
+    {
+     "text": "Walking the actual plan the engine ran catches the function's entire real set of inputs, and the table name exactly as it ended up resolving.",
+     "start": 18.325,
+     "end": 28.078
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "a96a2cee7246ddb9",
+   "takes": [
+    "63e1f1affaab485af71f",
+    "f6c16198bf5b40f50aa9",
+    "896a5ffc90fb409e9564"
+   ],
+   "duration": 28.745,
+   "lines": [
+    {
+     "text": "On the plumbing side, things have actually simplified a fair bit recently.",
+     "start": 0.15,
+     "end": 4.063
+    },
+    {
+     "text": "What used to be a separate, fragile Airflow package now lives built directly inside Airflow itself. Spark listens to its own internal job events, and Flink and dbt each do their own version of the same thing from their own internals.",
+     "start": 4.483,
+     "end": 21.851
+    },
+    {
+     "text": "Totally different engines underneath, but they all end up emitting the exact same shape of event.",
+     "start": 22.271,
+     "end": 28.395
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "bbafff66823fe748",
+   "takes": [
+    "7ccc72863c8f3c70d65d",
+    "a4e29a6f3bb58db08f87",
+    "50e229afac161e8075ea"
+   ],
+   "duration": 27.482,
+   "lines": [
+    {
+     "text": "One particular project is worth naming directly, because it's the reference point for all of this.",
+     "start": 0.15,
+     "end": 6.132
+    },
+    {
+     "text": "It's the project that implements this whole specification in its original, canonical form, and it was originally open-sourced by a company called WeWork.",
+     "start": 6.552,
+     "end": 16.881
+    },
+    {
+     "text": "And it's far from the only thing reading these events \u2014 a couple of the bigger metadata catalogs pull from the exact same stream into their own graphs.",
+     "start": 17.301,
+     "end": 27.132
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "00c53bbd865d41d2",
+   "takes": [
+    "cdcd83e4172246ccfbc6",
+    "9a5bbecde7628c9dc9b8",
+    "127de3fbb0814421c6cd"
+   ],
+   "duration": 27.791,
+   "lines": [
+    {
+     "text": "One honest limitation is worth sitting with before moving on.",
+     "start": 0.15,
+     "end": 3.944
+    },
+    {
+     "text": "A graph built this way is only ever as good as what actually got instrumented. Anything decided purely at the moment something runs, and never turned into an event at all, simply isn't going to show up in the graph.",
+     "start": 4.364,
+     "end": 19.075
+    },
+    {
+     "text": "Same goes for anything that leaves the systems you're actually watching \u2014 a one-off export, a manual copy somebody made by hand.",
+     "start": 19.495,
+     "end": 27.441
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "03fccad82e022735",
+   "takes": [
+    "d8a183d35004802e7f85",
+    "21a8b6fb7053bbbea6d4",
+    "91b0742e163a73e218e9"
+   ],
+   "duration": 26.911,
+   "lines": [
+    {
+     "text": "So here's the whole shape of it, pulled together.",
+     "start": 0.15,
+     "end": 3.35
+    },
+    {
+     "text": "A job, a run and a dataset, reported through events that build on each other over time rather than all at once. Optional attachments carry extra meaning that nothing breaks if a reader doesn't understand.",
+     "start": 3.77,
+     "end": 19.012
+    },
+    {
+     "text": "And watching what actually ran will always tell you more than reading what the text merely suggested it might do.",
+     "start": 19.432,
+     "end": 26.561
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.05714285714285714,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A job, a run and a dataset, reported through events that build on each other over time rather than all at once. Optional attachments carry extra meaning that nothing breaks if a reader doesn't understand.",
+     "said": "dataset",
+     "heard": "data set"
+    }
+   ]
+  }
+ }
+}
