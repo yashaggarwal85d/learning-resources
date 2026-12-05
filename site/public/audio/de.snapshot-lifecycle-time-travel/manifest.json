@@ -1,0 +1,331 @@
+{
+ "topic": "de.snapshot-lifecycle-time-travel",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "fa331a4e673b94db",
+   "takes": [
+    "c1e947bc17614d33321e",
+    "8a569295c8b03ed7e34d"
+   ],
+   "duration": 23.076,
+   "lines": [
+    {
+     "text": "A column surviving a rename is one kind of memory a table keeps. A whole table remembering its own past versions is a bigger kind, and it raises a harder question.",
+     "start": 0.15,
+     "end": 12.027
+    },
+    {
+     "text": "How far back can you actually go to see an old version of a table, and at what point does the table simply stop remembering it existed at all?",
+     "start": 12.447,
+     "end": 22.726
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.7,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "0a799e3979a7dac4",
+   "takes": [
+    "b8bc1ef4cd9c1e09e082",
+    "e9b2f8e46d8bab68cdab"
+   ],
+   "duration": 16.256,
+   "lines": [
+    {
+     "text": "Picture a table that commits three more times after its very first commit, each time adding something new.",
+     "start": 0.15,
+     "end": 7.803
+    },
+    {
+     "text": "Can a query still go back and read that table exactly the way it looked the moment right after that very first commit?",
+     "start": 8.223,
+     "end": 15.905
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "ee799a8a1b96fe73",
+   "takes": [
+    "102d7c11eee509b29397",
+    "b6c12cf7f929272d1023"
+   ],
+   "duration": 19.3,
+   "lines": [
+    {
+     "text": "Yes, with one condition attached. Every version a table has ever committed stays fully readable, for as long as nothing has gone back and expired it.",
+     "start": 0.15,
+     "end": 9.518
+    },
+    {
+     "text": "Expiring is a deliberate act someone has to take. Until that happens, the old version just sits there, waiting to be asked for.",
+     "start": 9.938,
+     "end": 18.95
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "b2aa401e9e76492b",
+   "takes": [
+    "5dd53d6bae1551184488",
+    "30bfbca8a14970545a74"
+   ],
+   "duration": 20.838,
+   "lines": [
+    {
+     "text": "And this was checked directly, on a real chain of committed versions, two different ways at once.",
+     "start": 0.15,
+     "end": 6.503
+    },
+    {
+     "text": "Asking for an old version by its own identity worked, and so did asking for whichever version was current at some earlier moment in time. Stepping a table backward to an older version worked the same way.",
+     "start": 6.923,
+     "end": 20.488
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "3f1181ff70763c9f",
+   "takes": [
+    "6c1ff50fe71391792584",
+    "2d6a585fc59bf83f7318"
+   ],
+   "duration": 17.629,
+   "lines": [
+    {
+     "text": "Here's the part that's easy to miss: replacing a file with a new one doesn't make the old file disappear.",
+     "start": 0.15,
+     "end": 7.347
+    },
+    {
+     "text": "The format's own documentation says so directly \u2014 an old file sticks around for as long as any remembered version still points back to it.",
+     "start": 7.767,
+     "end": 17.279
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.5,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "18af068c8d3c2e13",
+   "takes": [
+    "5264360823889ad7da62",
+    "bd6dc5bdd1bf49b7e07e"
+   ],
+   "duration": 23.169,
+   "lines": [
+    {
+     "text": "So what actually gets rid of it? Checked directly: deliberately retiring two old versions, then clearing out whichever files only those two versions still needed.",
+     "start": 0.15,
+     "end": 11.024
+    },
+    {
+     "text": "The exact space those files were taking up came back for real, measured directly off the disk. And asking for either retired version afterward now genuinely fails.",
+     "start": 11.444,
+     "end": 22.819
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "dbb30791acf6029b",
+   "takes": [
+    "152de3fa9574dc867701",
+    "95e0b10582901b2dc1d3"
+   ],
+   "duration": 33.676,
+   "lines": [
+    {
+     "text": "Now here's where that same mechanism runs into a real legal obligation. A privacy law doesn't just want a record hidden going forward \u2014 it wants it permanently, completely gone.",
+     "start": 0.15,
+     "end": 12.704
+    },
+    {
+     "text": "But committing a correction that hides a record from the current view doesn't erase the original file it came from. That file is still sitting there, still fully readable by anyone stepping back in time, until the version pointing at it is deliberately retired and cleared.",
+     "start": 13.124,
+     "end": 33.326
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b1f713e6e44604e5",
+   "takes": [
+    "11206c1fc3ff67033c06",
+    "9358964d3e59fd9147bf"
+   ],
+   "duration": 14.016,
+   "lines": [
+    {
+     "text": "So picture someone in the middle of reading a version, files half-open, when cleanup decides that exact version is old enough to retire and clear away.",
+     "start": 0.15,
+     "end": 9.664
+    },
+    {
+     "text": "What happens to that read, caught mid-flight?",
+     "start": 10.084,
+     "end": 13.666
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "What happens to that read, caught mid-flight?",
+     "said": "read",
+     "heard": "reed"
+    }
+   ]
+  },
+  "07a": {
+   "hash": "4a3fe24d61b92b02",
+   "takes": [
+    "07fcc3abbdefd8f79979",
+    "a6001f9218392fd07a27"
+   ],
+   "duration": 18.806,
+   "lines": [
+    {
+     "text": "It can genuinely fail, or worse. Both this format and its closest rival warn about exactly this scenario in their own documentation, in plain terms.",
+     "start": 0.15,
+     "end": 11.599
+    },
+    {
+     "text": "The read was still depending on a file that cleanup just decided nobody needed any more.",
+     "start": 12.019,
+     "end": 18.456
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 131,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The read was still depending on a file that cleanup just decided nobody needed any more.",
+     "said": "any more",
+     "heard": "anymore"
+    }
+   ]
+  },
+  "08": {
+   "hash": "e467f988bde5f1e5",
+   "takes": [
+    "3b728a2ea7ffbb3f0ae0",
+    "7af14c6b6a20ccb39bd7"
+   ],
+   "duration": 24.944,
+   "lines": [
+    {
+     "text": "Checked directly, run twice, back to back. With a cleanup window shorter than that reader's own in-flight read, the exact file it was depending on vanished out from under it, and the read failed for real.",
+     "start": 0.15,
+     "end": 15.788
+    },
+    {
+     "text": "Run the identical scenario again with a window generous enough to outlast that read, and it finishes cleanly every time.",
+     "start": 16.208,
+     "end": 24.594
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "1b5f10adde18700e",
+   "takes": [
+    "c8be75c0c516beba4f77",
+    "e2f485daaecfd57c2519"
+   ],
+   "duration": 25.895,
+   "lines": [
+    {
+     "text": "So there's really one single dial controlling all of this, and it has to satisfy two opposite demands at once.",
+     "start": 0.15,
+     "end": 8.233
+    },
+    {
+     "text": "Set it too generous, and old space never gets reclaimed, and a record someone legally has to erase just keeps on lingering. Set it too aggressive, and a reader or a writer still mid-flight gets its floor pulled out from underneath it.",
+     "start": 8.653,
+     "end": 25.545
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "4030dad9a6d3efd7",
+   "takes": [
+    "a9bfbbcb843749452c87",
+    "14e38111255be0c8a552"
+   ],
+   "duration": 29.812,
+   "lines": [
+    {
+     "text": "So here's the whole idea in one line. Going backward in time and clearing old space both read from, and act on, that exact same chain of committed versions.",
+     "start": 0.15,
+     "end": 14.406
+    },
+    {
+     "text": "Deliberately retiring an old version is the one act that both reclaims real space and finally makes an erasure permanent \u2014 and the window you choose for that act is the one dial balancing all of it.",
+     "start": 14.826,
+     "end": 29.462
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
