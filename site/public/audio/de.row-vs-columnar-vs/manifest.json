@@ -1,0 +1,307 @@
+{
+ "topic": "de.row-vs-columnar-vs",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "0d4af006aae8bec2",
+   "takes": [
+    "423a07abfba8df4a774c",
+    "0dcaf2afdc8c3f063850",
+    "e12dcac4320716671f99"
+   ],
+   "duration": 27.494,
+   "lines": [
+    {
+     "text": "Picture a row of a table the ordinary way: every attribute of that one row sitting right next to each other on disk, in order.",
+     "start": 0.15,
+     "end": 9.142
+    },
+    {
+     "text": "Ask for that whole row back and the answer is almost embarrassingly simple. One contiguous slice of bytes, one read, done.",
+     "start": 9.562,
+     "end": 18.518
+    },
+    {
+     "text": "This is the layout nearly every database defaulted to for decades, and on this one question it's obviously the right call.",
+     "start": 18.938,
+     "end": 27.144
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "32834ee4e60cd688",
+   "takes": [
+    "018d451dfb3aa70d38bf",
+    "d998046b6dff2a532cb0",
+    "01fce6c60ef10f481839"
+   ],
+   "duration": 22.529,
+   "lines": [
+    {
+     "text": "Row storage just won that question outright, so it's tempting to assume it's simply the better layout, full stop.",
+     "start": 0.15,
+     "end": 7.375
+    },
+    {
+     "text": "Here's the opposite question: not one whole row, but one single attribute, read across every row in the table.",
+     "start": 7.795,
+     "end": 16.109
+    },
+    {
+     "text": "Does the layout that just won the lookup also win when the access pattern flips around completely?",
+     "start": 16.529,
+     "end": 22.179
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c6e03b732bb4a370",
+   "takes": [
+    "b3726deb5980dfbb019e",
+    "bed3d02dd9c07f96afa1",
+    "2516a522b86bc06505a3"
+   ],
+   "duration": 30.39,
+   "lines": [
+    {
+     "text": "It doesn't, and the reason is almost mechanical once you see it.",
+     "start": 0.15,
+     "end": 4.538
+    },
+    {
+     "text": "A row-major file has no concept of skipping just the attributes you don't want. To get to the next row's value of the one column you care about, a scanner still has to step past every other attribute in between.",
+     "start": 4.958,
+     "end": 22.588
+    },
+    {
+     "text": "That cost doesn't show up when you're reading one row. It shows up the moment you're reading one column, many times over.",
+     "start": 23.008,
+     "end": 30.04
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "d948ceb2bd8e6f3b",
+   "takes": [
+    "b25021374784610b8f22",
+    "0894ea3b9efeac1cdd96",
+    "4ec9c6bb9d8b33c9c3f1"
+   ],
+   "duration": 28.197,
+   "lines": [
+    {
+     "text": "Here's that cost made concrete: ask for one column, across every row in the table, and watch how much of the file actually gets touched.",
+     "start": 0.15,
+     "end": 10.037
+    },
+    {
+     "text": "It isn't a slice of the file. It's the whole thing, because every attribute of every row sits in the path between one value of that column and the next.",
+     "start": 10.457,
+     "end": 21.212
+    },
+    {
+     "text": "The column you didn't ask for still has to travel through memory on its way past you.",
+     "start": 21.633,
+     "end": 27.847
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "0a4d48ea4e789f91",
+   "takes": [
+    "ce97a6bed1b718504f79",
+    "1ab0fb410255fa98fc1d",
+    "85894d419b8d2dcd9bbf"
+   ],
+   "duration": 34.229,
+   "lines": [
+    {
+     "text": "So flip the layout completely: store each attribute in its own separate file, one file per column, nothing interleaved.",
+     "start": 0.15,
+     "end": 8.953
+    },
+    {
+     "text": "Now that same scan opens exactly the one file it needs and nothing else. The win is real and it's large.",
+     "start": 9.373,
+     "end": 19.902
+    },
+    {
+     "text": "But ask for a whole row back now, and you've traded one easy read for several separate ones, each from a different file, that then have to be joined back together into the row you actually wanted.",
+     "start": 20.322,
+     "end": 33.879
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "d88a5f4fbe769496",
+   "takes": [
+    "1ad31e7959b4d3c962e0",
+    "aa136c274161202f7890",
+    "4a6b6db74fe1c3b724b8"
+   ],
+   "duration": 34.382,
+   "lines": [
+    {
+     "text": "So neither extreme is free: one wins the lookup and loses the scan, the other does the reverse.",
+     "start": 0.15,
+     "end": 6.937
+    },
+    {
+     "text": "Here's the compromise a lot of real formats actually ship: keep a row's attributes together on the same page, the way row storage does, but inside that page, group each attribute's own values into their own little region.",
+     "start": 7.357,
+     "end": 24.388
+    },
+    {
+     "text": "A lookup still opens exactly one page, same as before. A scan still skips straight to the region holding the column it wants.",
+     "start": 24.808,
+     "end": 34.032
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "0b9758e2a2835fcc",
+   "takes": [
+    "3affde4483f95c76cffa",
+    "0fd411d7e1768b7a620e",
+    "4933c11cd6bb687dfdf8"
+   ],
+   "duration": 28.441,
+   "lines": [
+    {
+     "text": "Here's the part that's easy to miss: this layout doesn't change how many pages get opened for a scan at all. The reader still has to visit every page the row-major version would have visited.",
+     "start": 0.15,
+     "end": 14.241
+    },
+    {
+     "text": "What changes is how much of each page, once it's open, is actually useful to the scan.",
+     "start": 14.661,
+     "end": 21.273
+    },
+    {
+     "text": "Same number of pages opened. A quarter of each one worth reading. That gap is the entire trick.",
+     "start": 21.693,
+     "end": 28.091
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the part that's easy to miss: this layout doesn't change how many pages get opened for a scan at all. The reader still has to visit every page the row-major version would have visited.",
+     "said": "row major",
+     "heard": "romajor"
+    }
+   ]
+  },
+  "07": {
+   "hash": "406d39697efa65fe",
+   "takes": [
+    "75abe93aefa79e6f68df",
+    "34e97dc116c51ead5155",
+    "ef51640ef67b1b7efc69"
+   ],
+   "duration": 35.504,
+   "lines": [
+    {
+     "text": "This is not a hypothetical compromise invented for a diagram. It's the actual shape of the file format that ended up winning the lakehouse.",
+     "start": 0.15,
+     "end": 10.318
+    },
+    {
+     "text": "A column-oriented file, where the compression and the encoding for one attribute can be tuned completely independently of every other attribute in the table.",
+     "start": 10.738,
+     "end": 21.862
+    },
+    {
+     "text": "That per-column tuning is only possible because the values of one column are already sitting together, grouped, inside the page \u2014 which is exactly the layout the last two steps just measured.",
+     "start": 22.282,
+     "end": 35.154
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "This is not a hypothetical compromise invented for a diagram. It's the actual shape of the file format that ended up winning the lakehouse.",
+     "said": "lakehouse",
+     "heard": "lake house"
+    }
+   ]
+  },
+  "08": {
+   "hash": "bc8e8d5e26d6fc3d",
+   "takes": [
+    "c8bc7c4291b0415b94c1",
+    "893f5007d4797b0094ae",
+    "dbd21da2acf750172ef8"
+   ],
+   "duration": 34.2,
+   "lines": [
+    {
+     "text": "Three layouts, three honest trade-offs: keep rows together and you win the lookup but pay for every scan.",
+     "start": 0.15,
+     "end": 8.138
+    },
+    {
+     "text": "Split by column completely and you win the scan but pay for every lookup, with a join tying the pieces back together.",
+     "start": 8.558,
+     "end": 16.119
+    },
+    {
+     "text": "Group columns inside the page instead of across separate files, and you keep the page count of the first layout with the useful-byte ratio of the second. The next question is what survives when the reader and the writer no longer agree on the schema.",
+     "start": 16.539,
+     "end": 33.85
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
