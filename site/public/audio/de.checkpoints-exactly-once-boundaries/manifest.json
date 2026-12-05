@@ -1,0 +1,313 @@
+{
+ "topic": "de.checkpoints-exactly-once-boundaries",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "d07d3150a1a7c892",
+   "takes": [
+    "9c91931aae884c3216f8",
+    "7e74b7cbf6457e4b4a4a"
+   ],
+   "duration": 13.021,
+   "lines": [
+    {
+     "text": "Getting the right answer once is only half the job.",
+     "start": 0.15,
+     "end": 3.89
+    },
+    {
+     "text": "The other half is what's left standing after something dies partway through computing it. That's what today is actually about.",
+     "start": 4.31,
+     "end": 12.671
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.8,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "21ed191a30337f16",
+   "takes": [
+    "d2cd8edea089191824d8",
+    "bec8e987d2f52e041b6b",
+    "c3c6700570cc9e9493af"
+   ],
+   "duration": 17.172,
+   "lines": [
+    {
+     "text": "Here's the first test of that, done for real.",
+     "start": 0.15,
+     "end": 3.135
+    },
+    {
+     "text": "Kill a batch right after it finishes its own work, but before the log says it finished. Restart from that same saved progress.",
+     "start": 3.555,
+     "end": 12.856
+    },
+    {
+     "text": "Nothing missing. Nothing doubled. At least, not yet.",
+     "start": 13.276,
+     "end": 16.822
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a27b217c8d6c716f",
+   "takes": [
+    "95938173902394f32e6e",
+    "162e3c656b610a10a7a9"
+   ],
+   "duration": 18.417,
+   "lines": [
+    {
+     "text": "Here's a harder version of the same question.",
+     "start": 0.15,
+     "end": 2.709
+    },
+    {
+     "text": "Keep that exact crash and restart, but this time the thing receiving the output only promises it'll get there eventually, maybe more than once. Does the whole pipeline still come out exact?",
+     "start": 3.129,
+     "end": 18.067
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "325473ca8e49da02",
+   "takes": [
+    "39dc680cab37acbb468c"
+   ],
+   "duration": 6.962,
+   "lines": [
+    {
+     "text": "It doesn't. Something that only promises 'eventually, maybe twice' writes it twice.",
+     "start": 0.15,
+     "end": 6.612
+    }
+   ],
+   "lufs": -15.7,
+   "true_peak": -3.4,
+   "wpm": 103,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "2d68f3245ca50a65",
+   "takes": [
+    "66954e5d87602b64eb72",
+    "fcaf76e37bbdeb08362b"
+   ],
+   "duration": 13.06,
+   "lines": [
+    {
+     "text": "It doesn't, and here's exactly where it breaks.",
+     "start": 0.15,
+     "end": 3.074
+    },
+    {
+     "text": "One batch's own row now shows up twice on the receiving end. The replay itself was perfect. What happened after the replay wasn't.",
+     "start": 3.494,
+     "end": 12.71
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "18fffe2b85a5406b",
+   "takes": [
+    "0fe4f8aa9358d5ec97df",
+    "682cf0a1b7aa7bffb423"
+   ],
+   "duration": 14.563,
+   "lines": [
+    {
+     "text": "Here's the line that actually got crossed.",
+     "start": 0.15,
+     "end": 2.46
+    },
+    {
+     "text": "Everything up through replaying the right batch correctly is one system's job, and it did that job. What a receiver does once that batch lands in its lap is a separate job entirely.",
+     "start": 2.88,
+     "end": 14.213
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.1,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "78c7cf238fc56d7c",
+   "takes": [
+    "b87a7a4463628c3dda26",
+    "00dc02a6c773012169e7"
+   ],
+   "duration": 15.687,
+   "lines": [
+    {
+     "text": "One more version, with one thing added back.",
+     "start": 0.15,
+     "end": 2.917
+    },
+    {
+     "text": "Same receiver, same kind of weak promise -- except now it checks a number handed to it each time, and refuses to write anything it's already seen that number for. Exact, this time?",
+     "start": 3.337,
+     "end": 15.337
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.1,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "79d0cd249278164b",
+   "takes": [
+    "58788b54da7ce956e69c"
+   ],
+   "duration": 6.057,
+   "lines": [
+    {
+     "text": "Yes. The same number never gets written twice, no matter how many times it shows up.",
+     "start": 0.15,
+     "end": 5.707
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "84b7632f68e1cf7b",
+   "takes": [
+    "0e9fb3eb76617c71b0e5",
+    "d37b82a9e61db8f87671"
+   ],
+   "duration": 12.79,
+   "lines": [
+    {
+     "text": "Yes, this time.",
+     "start": 0.15,
+     "end": 1.144
+    },
+    {
+     "text": "Same crash, same restart, same weak receiver underneath -- but checking that one number first catches the replay before anything gets written twice.",
+     "start": 1.564,
+     "end": 12.44
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "a8200fb6b9d0ba83",
+   "takes": [
+    "66912c0da8c80f0caeb0",
+    "6f924e0bb0a7f5df0839"
+   ],
+   "duration": 14.755,
+   "lines": [
+    {
+     "text": "Here's why checking that one number is enough.",
+     "start": 0.15,
+     "end": 3.103
+    },
+    {
+     "text": "A replayed batch gets handed back the exact same number it had the first time, never a fresh one. That's the one property a check like this actually needs.",
+     "start": 3.523,
+     "end": 14.405
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "d6a84549471a8136",
+   "takes": [
+    "1144ae2ce93215d9b8d2",
+    "afcf9042dfd67b960039"
+   ],
+   "duration": 14.637,
+   "lines": [
+    {
+     "text": "One more case, and this one doesn't end cleanly.",
+     "start": 0.15,
+     "end": 3.855
+    },
+    {
+     "text": "Change what a running aggregation groups by, then restart it from the same saved progress. It refuses outright, before a single new row gets touched.",
+     "start": 4.275,
+     "end": 14.287
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "2a7c43c08f5b398f",
+   "takes": [
+    "71f23c51e69655c5e837",
+    "469204372d5387b4dfcb"
+   ],
+   "duration": 16.725,
+   "lines": [
+    {
+     "text": "Saved progress, correctly replayed, is only one system's own promise.",
+     "start": 0.15,
+     "end": 5.884
+    },
+    {
+     "text": "Past that promise, it's on the receiver to survive being handed the same thing twice, and on the saved progress itself to still match the question being asked of it.",
+     "start": 6.304,
+     "end": 16.375
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
