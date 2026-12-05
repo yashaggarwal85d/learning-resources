@@ -1,0 +1,243 @@
+{
+ "topic": "de.ingestion-modes-push-vs",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "581b8c763cfc9624",
+   "takes": [
+    "459eb12d33b10b864804",
+    "99093db64e19bdd83557",
+    "ff1fcc8ab9bb676ac092"
+   ],
+   "duration": 22.906,
+   "lines": [
+    {
+     "text": "A team I know calls their dashboard real time. It's an hourly cron job.",
+     "start": 0.15,
+     "end": 5.201
+    },
+    {
+     "text": "Nobody had ever actually put a number on how long one order sits before it shows up.",
+     "start": 5.621,
+     "end": 12.152
+    },
+    {
+     "text": "So I took the exact same stream of orders and ran it through three different ingestion modes, and watched one single row's own delay in each.",
+     "start": 12.572,
+     "end": 22.556
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "705e85010df29c7a",
+   "takes": [
+    "8ca0f2ba79a1598f05ac",
+    "1dc8222ac94acf614e4d",
+    "12f6d2f6060e466dd700"
+   ],
+   "duration": 34.093,
+   "lines": [
+    {
+     "text": "Before the numbers, the vocabulary every one of these modes shares, because you'll need it for the rest of this chapter.",
+     "start": 0.15,
+     "end": 7.339
+    },
+    {
+     "text": "Every pipeline has a source, where the truth lives, a sink, where it lands, and a cursor, the record of how far it's gotten.",
+     "start": 7.759,
+     "end": 16.951
+    },
+    {
+     "text": "And a buffer, where bytes wait their turn. In a pull, the consumer decides when to ask, so the source ends up holding that buffer. Flip to a push, and the source decides when to send, so the consumer has to hold it instead.",
+     "start": 17.371,
+     "end": 33.743
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.6,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "20930a8cc9f7d323",
+   "takes": [
+    "df66e2fc0ebe1d74b3d3",
+    "d433824d6433ac51ee41",
+    "02939b0bf26681cfd069"
+   ],
+   "duration": 18.631,
+   "lines": [
+    {
+     "text": "Here's a question before I show you the measurements.",
+     "start": 0.15,
+     "end": 3.26
+    },
+    {
+     "text": "Batch moves the most rows in a single run, that's not in dispute.",
+     "start": 3.68,
+     "end": 7.911
+    },
+    {
+     "text": "So which mode actually drops the most unplanned load on whatever has to consume it: batch, because of the size of its runs, or streaming?",
+     "start": 8.331,
+     "end": 18.281
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.2222222222222222,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's a question before I show you the measurements.",
+     "said": "heres",
+     "heard": "here is"
+    }
+   ]
+  },
+  "03a": {
+   "hash": "55fd2c7f2166f4a7",
+   "takes": [
+    "852d46161f6cbe50292f",
+    "d7be2754f433b1865107",
+    "d5bc3ed114016d034254"
+   ],
+   "duration": 26.995,
+   "lines": [
+    {
+     "text": "The trap is that batch really does move the most rows at once, so it's tempting to call that the heaviest load.",
+     "start": 0.15,
+     "end": 7.77
+    },
+    {
+     "text": "But batch does that work on a schedule the consumer itself agreed to. It's never a surprise.",
+     "start": 8.19,
+     "end": 14.278
+    },
+    {
+     "text": "Streaming hands the consumer whatever the producer sends, whenever it sends it. No schedule, no shield. That's where an unplanned surge actually comes from.",
+     "start": 14.698,
+     "end": 26.645
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "33473c4a3896aeff",
+   "takes": [
+    "df6645d4195246d5eeb7",
+    "cbec0ca86989fa426713",
+    "131ff787905cba24baee"
+   ],
+   "duration": 35.665,
+   "lines": [
+    {
+     "text": "I generated one fixed stream of three hundred simulated orders and read it three ways: once an hour, once every thirty seconds, and continuously.",
+     "start": 0.15,
+     "end": 12.194
+    },
+    {
+     "text": "The average wait for a single order dropped from thousands of seconds, down to tens of seconds, down to under one second, in that order.",
+     "start": 12.614,
+     "end": 22.501
+    },
+    {
+     "text": "And the size of each delivery dropped the same way: roughly a hundred rows handed over at once under the hourly read, down to well under one row at a time under the continuous read.",
+     "start": 22.921,
+     "end": 35.315
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "3936b31f5f641f9a",
+   "takes": [
+    "75a024c325d46c48ca1f",
+    "f7add6085bd4579ecf4d",
+    "f30e92c39433e8fe7804",
+    "747c8bdea95630643cb2"
+   ],
+   "duration": 38.537,
+   "lines": [
+    {
+     "text": "Same shrinking interval, counted a different way: how many moving parts each mode actually needs.",
+     "start": 0.15,
+     "end": 6.538
+    },
+    {
+     "text": "The hourly read needs exactly one: the scheduled job itself. Nothing watches whether it actually ran.",
+     "start": 6.958,
+     "end": 14.159
+    },
+    {
+     "text": "Add a checkpoint of your last position and you've got the thirty second read, and a new failure: lots of small, separately recorded runs piling up behind you.",
+     "start": 14.579,
+     "end": 25.825
+    },
+    {
+     "text": "Go fully continuous and you need a broker, a consumer, and that consumer's own tracked position, three parts, and the backlog failure we already named has nowhere left to hide.",
+     "start": 26.245,
+     "end": 38.187
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "9266a73f15704869",
+   "takes": [
+    "39d5cafe3f832601aa51",
+    "79e6fb6da8189f723163",
+    "c15e60ac35823b4b51d2"
+   ],
+   "duration": 35.039,
+   "lines": [
+    {
+     "text": "So: four positions in every pipeline, and pull and push decide which side holds the buffer.",
+     "start": 0.15,
+     "end": 7.19
+    },
+    {
+     "text": "Three ways to cut the identical stream, measured, not guessed: thousands of seconds down to under one, a hundred rows at once down to well under one.",
+     "start": 7.61,
+     "end": 19.433
+    },
+    {
+     "text": "And one honest failure mode for each: a late run nobody notices, small runs piling up, or a backlog with nothing to shield it. Pick your mode by which of those three you can actually live with.",
+     "start": 19.853,
+     "end": 34.689
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
