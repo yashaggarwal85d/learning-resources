@@ -1,0 +1,379 @@
+{
+ "topic": "de.data-classification-sensitive-data",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "d29d0db7da0c7fa1",
+   "takes": [
+    "0b2fb7a5eec87f6cd04f",
+    "08d8b92653fb19715970"
+   ],
+   "duration": 12.179,
+   "lines": [
+    {
+     "text": "Picture the shop running its scanner over every structured table it has.",
+     "start": 0.15,
+     "end": 4.741
+    },
+    {
+     "text": "It finds every card number, every email address. Security looks at the report and signs off.",
+     "start": 5.161,
+     "end": 11.829
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "00796f9dabd74cff",
+   "takes": [
+    "53c33a68b16c78a0e02d",
+    "af21a0da30f924bbf654",
+    "4dee46cedd1cb647954a"
+   ],
+   "duration": 31.205,
+   "lines": [
+    {
+     "text": "Then a support agent types something into a free-text note. A phone number, and the last four digits of a card, right in the middle of an ordinary sentence.",
+     "start": 0.15,
+     "end": 10.673
+    },
+    {
+     "text": "That note sits in a nightly export nobody ever pointed a scanner at. So here's what I want you to commit to first.",
+     "start": 11.093,
+     "end": 19.538
+    },
+    {
+     "text": "Does a good enough model classifier close that gap completely, close part of it, or does free text just keep a real, measurable miss rate no matter what you throw at it?",
+     "start": 19.958,
+     "end": 30.855
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "37375ed3a4fc12f9",
+   "takes": [
+    "1484d5b47226c4a8d68c",
+    "56060c0307fe2512550e"
+   ],
+   "duration": 23.265,
+   "lines": [
+    {
+     "text": "No vendor actually claims complete coverage on free text \u2014 Google's own documentation says plainly that its built-in detectors aren't a perfectly accurate detection method.",
+     "start": 0.15,
+     "end": 11.714
+    },
+    {
+     "text": "A model genuinely helps. It just doesn't close the gap all the way, and that honest remainder is a number you have to carry forward, not assume away.",
+     "start": 12.134,
+     "end": 22.915
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "5b91392c1c9290f9",
+   "takes": [
+    "3bb6417a5c4d65a6b562",
+    "87ec95c135253c7b529b",
+    "55e6447b3d2aaaa2139f"
+   ],
+   "duration": 30.885,
+   "lines": [
+    {
+     "text": "Before anything else, there are two separate labels here, and they get confused constantly.",
+     "start": 0.15,
+     "end": 5.415
+    },
+    {
+     "text": "One of them is about handling care \u2014 public, internal, confidential, restricted \u2014 and it's a judgment call your team makes.",
+     "start": 5.835,
+     "end": 14.891
+    },
+    {
+     "text": "The other is about which specific rules kick in \u2014 personal data, health information, payment data \u2014 and that one's a fact about what's actually in the column, not a choice. A column gets both, independently.",
+     "start": 15.311,
+     "end": 30.535
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "357eab773cbd3417",
+   "takes": [
+    "b07cf6943a73854ab6b1",
+    "1cde3aa4d20aba5f2957",
+    "67fd4d6eeef26959bbd9"
+   ],
+   "duration": 32.944,
+   "lines": [
+    {
+     "text": "So how does a machine actually find this stuff in a structured column? Start with the simplest technique.",
+     "start": 0.15,
+     "end": 7.58
+    },
+    {
+     "text": "A regular expression catches a shape \u2014 something that looks like a card number, or an email address.",
+     "start": 8.0,
+     "end": 15.534
+    },
+    {
+     "text": "Add a checksum on top, the same one a real card number carries, and now you're catching a shape that's also internally consistent. Run that on the shop's own structured columns, and you get ninety-one percent precision, with every real instance found.",
+     "start": 15.954,
+     "end": 32.594
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "ad7c5eb667458d72",
+   "takes": [
+    "c1a6237a932186b607df",
+    "4958f18acde3eaf6eab1",
+    "ce26c01b28298501ed00"
+   ],
+   "duration": 30.463,
+   "lines": [
+    {
+     "text": "Every major platform documents its own version of the next step up from pattern matching.",
+     "start": 0.15,
+     "end": 5.776
+    },
+    {
+     "text": "Amazon's Macie adds trained detection on top of its pattern matching. Microsoft's Purview lets you copy a built-in classifier and customize it.",
+     "start": 6.196,
+     "end": 16.501
+    },
+    {
+     "text": "Databricks describes its own engine as an agentic AI system. Google scans by what it calls an info type. Four different names, the same three underlying techniques.",
+     "start": 16.921,
+     "end": 30.113
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.07407407407407407,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Databricks describes its own engine as an agentic AI system. Google scans by what it calls an info type. Four different names, the same three underlying techniques.",
+     "said": "info type",
+     "heard": "infotype"
+    }
+   ]
+  },
+  "06": {
+   "hash": "a967950a1cb7d344",
+   "takes": [
+    "f9385de31e6122d72617",
+    "8a6e0943d2178e8d088b",
+    "1d8467dbf3788622685f"
+   ],
+   "duration": 30.414,
+   "lines": [
+    {
+     "text": "Now, a tag doesn't just sit on one column. It has to travel.",
+     "start": 0.15,
+     "end": 4.31
+    },
+    {
+     "text": "A tag set on an email column should reach every column that's derived from it downstream.",
+     "start": 4.73,
+     "end": 10.406
+    },
+    {
+     "text": "Hash that email, and the tag survives \u2014 it's still personal data, because a hash of a known set of values can be reversed by lookup. But aggregate it into a customer count, and the tag genuinely disappears. There's nothing left about any one person in a count.",
+     "start": 10.826,
+     "end": 30.064
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "4f7c7ea672e97843",
+   "takes": [
+    "c483f46de5392f522f22",
+    "47a49720d14998ab65f0",
+    "bf1cb715608e9ae47385"
+   ],
+   "duration": 24.712,
+   "lines": [
+    {
+     "text": "Now go back to that free-text column and actually measure what the scanner catches.",
+     "start": 0.15,
+     "end": 4.933
+    },
+    {
+     "text": "On the structured columns, it was effectively perfect. Point the exact same scanner at free-text support notes instead, and recall drops to fifty percent.",
+     "start": 5.353,
+     "end": 16.327
+    },
+    {
+     "text": "Three notes out of six, containing a real phone number or a real card reference, come back completely missed.",
+     "start": 16.747,
+     "end": 24.361
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "91eb80d0bd055e7c",
+   "takes": [
+    "f0529b6481d8a7afe404",
+    "7bc56a3a16288a780a4e",
+    "e9673c1ad1b340e1c364"
+   ],
+   "duration": 22.244,
+   "lines": [
+    {
+     "text": "Here's why that miss rate actually matters beyond this one topic.",
+     "start": 0.15,
+     "end": 4.441
+    },
+    {
+     "text": "A masking policy reads a tag. An erasure step reads a tag. An access rule reads a tag.",
+     "start": 4.861,
+     "end": 13.082
+    },
+    {
+     "text": "A missed tag isn't just a missed label sitting there unnoticed. It's one of those policies that silently never ran at all.",
+     "start": 13.502,
+     "end": 21.894
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "f5d7a8eaf906557d",
+   "takes": [
+    "8eb814d5797f4662982d",
+    "d3f545cfad4d01be396b",
+    "b2b9cfa17748ad1466e5"
+   ],
+   "duration": 31.568,
+   "lines": [
+    {
+     "text": "So, putting all of that together.",
+     "start": 0.15,
+     "end": 2.617
+    },
+    {
+     "text": "Two separate labels, not one. Pattern plus checksum for structured data, a model for the rest, each vendor naming its own version of the same three techniques.",
+     "start": 3.037,
+     "end": 15.909
+    },
+    {
+     "text": "A tag follows the lineage graph, surviving a hash and genuinely dying at an aggregate. And free text keeps a real miss rate that every later policy in this chapter has to account for.",
+     "start": 16.329,
+     "end": 31.218
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "43109e890f1f638f",
+   "takes": [
+    "7cada5954697bcad264b",
+    "df180b863958dfab7934",
+    "915d4084579c61fc5b9a"
+   ],
+   "duration": 26.985,
+   "lines": [
+    {
+     "text": "One last calculation, and it's worth doing the arithmetic yourself before I give you the number.",
+     "start": 0.15,
+     "end": 5.786
+    },
+    {
+     "text": "Say a masking policy only protects columns that got tagged. Discovery on free text catches half of what's genuinely out there. And one in five of the shop's columns actually hold something sensitive.",
+     "start": 6.206,
+     "end": 20.962
+    },
+    {
+     "text": "What fraction of all its columns end up both sensitive and completely unprotected?",
+     "start": 21.382,
+     "end": 26.635
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "0c19144ee7edbe92",
+   "takes": [
+    "b4f16d1a155d841462c0",
+    "6b7264ea7306bcfef573"
+   ],
+   "duration": 17.709,
+   "lines": [
+    {
+     "text": "Half of a fifth is still one in ten. Ten percent of every column in that shop is sensitive and was never tagged at all.",
+     "start": 0.15,
+     "end": 8.626
+    },
+    {
+     "text": "That's not a worst case \u2014 it's exactly what a fifty percent discovery recall leaves behind, every single time it runs.",
+     "start": 9.046,
+     "end": 17.359
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
