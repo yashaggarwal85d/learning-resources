@@ -1,0 +1,313 @@
+{
+ "topic": "de.event-time-watermarks-late-data",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "d0945c2efe370bf4",
+   "takes": [
+    "2db81ba45102a20fe3e8",
+    "06b73b3068cd4e861e10"
+   ],
+   "duration": 11.698,
+   "lines": [
+    {
+     "text": "A plan that reruns on a schedule still has to decide what it's allowed to forget.",
+     "start": 0.15,
+     "end": 5.535
+    },
+    {
+     "text": "Here's the rule that draws that line, and bounds how much the engine has to keep around.",
+     "start": 5.955,
+     "end": 11.348
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "2f2abf6c3ac3583b",
+   "takes": [
+    "c81b3555e147d7c31eae",
+    "70713f0137fd0a1b61a2"
+   ],
+   "duration": 15.009,
+   "lines": [
+    {
+     "text": "Here's that rule, built by hand from the data itself.",
+     "start": 0.15,
+     "end": 3.687
+    },
+    {
+     "text": "Take the latest time the engine has ever seen, back off by the delay configured, and that's the exact number Spark reports back, one trigger behind.",
+     "start": 4.107,
+     "end": 14.659
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "896bb4830c3a4b8a",
+   "takes": [
+    "67a0af0afdc036050b9a",
+    "c21499402dca9a7f4c29"
+   ],
+   "duration": 13.923,
+   "lines": [
+    {
+     "text": "Here's a case worth thinking through before the answer comes.",
+     "start": 0.15,
+     "end": 3.386
+    },
+    {
+     "text": "An event shows up after its own moment has passed, but still inside that delay. Does the engine take it in, or has it already moved on?",
+     "start": 3.806,
+     "end": 13.573
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.7,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "de567e94b5635826",
+   "takes": [
+    "09b90eef436aebc48fb8"
+   ],
+   "duration": 7.292,
+   "lines": [
+    {
+     "text": "Taken in. The slot it belongs to hasn't closed yet, even though the event itself is late.",
+     "start": 0.15,
+     "end": 6.942
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -4.8,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "678d54f8a57ec9eb",
+   "takes": [
+    "5908c392a15c344c1599",
+    "9410d3c3168d00f57feb"
+   ],
+   "duration": 9.514,
+   "lines": [
+    {
+     "text": "Taken in, correctly.",
+     "start": 0.15,
+     "end": 1.949
+    },
+    {
+     "text": "Late against the newest thing seen, yes, but the slot that event belongs to is still open for business.",
+     "start": 2.369,
+     "end": 9.164
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 139,
+   "wer": 0.10526315789473684,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Late against the newest thing seen, yes, but the slot that event belongs to is still open for business.",
+     "said": "thing seen",
+     "heard": "things seem"
+    }
+   ]
+  },
+  "05": {
+   "hash": "b4ab857a33858724",
+   "takes": [
+    "034cc8fdd643c5200750",
+    "cc659a130618955e5558"
+   ],
+   "duration": 12.641,
+   "lines": [
+    {
+     "text": "So lateness by itself was never the deciding factor.",
+     "start": 0.15,
+     "end": 4.012
+    },
+    {
+     "text": "What actually decides is whether the slot that event belongs to is still open, or has already been closed out for good.",
+     "start": 4.432,
+     "end": 12.291
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "38a5b560dd9b505a",
+   "takes": [
+    "f8730693d4b949362e97",
+    "d3728525f7caa53509ad"
+   ],
+   "duration": 14.36,
+   "lines": [
+    {
+     "text": "Here's the harder version of the same question.",
+     "start": 0.15,
+     "end": 2.803
+    },
+    {
+     "text": "Send that identical lateness in again, only one round later, after the cutoff has moved past where that slot ends. Taken, or refused this time?",
+     "start": 3.223,
+     "end": 14.01
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "1b500e6f39d64762",
+   "takes": [
+    "851d572873ec92dda160"
+   ],
+   "duration": 6.534,
+   "lines": [
+    {
+     "text": "Refused completely. Nothing about the event changed; the cutoff moved past it instead.",
+     "start": 0.15,
+     "end": 6.184
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "dfbe1728b3093b54",
+   "takes": [
+    "87b35658bfaeb79b6b44",
+    "8a45d45121dbd3461f35"
+   ],
+   "duration": 12.298,
+   "lines": [
+    {
+     "text": "Refused, completely, this time.",
+     "start": 0.15,
+     "end": 2.543
+    },
+    {
+     "text": "Nothing changed about the event between the two attempts. What moved was the cutoff, past the far edge of the slot that would have held it.",
+     "start": 2.963,
+     "end": 11.948
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "b27f56a9c90e30a8",
+   "takes": [
+    "4715e9552edcc6af93b7",
+    "f19b1c7c221bcc970716"
+   ],
+   "duration": 11.187,
+   "lines": [
+    {
+     "text": "So a slot doesn't fade out gradually.",
+     "start": 0.15,
+     "end": 2.342
+    },
+    {
+     "text": "It closes the instant the cutoff passes its own far edge, and there's no partial credit for almost making it in time.",
+     "start": 2.762,
+     "end": 10.837
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "ce8df8ab9f01a33a",
+   "takes": [
+    "e83b504ba4a9a0e5f839",
+    "133607454e8d3285487c"
+   ],
+   "duration": 13.836,
+   "lines": [
+    {
+     "text": "Feed this from several sources at once, and there's a choice to make.",
+     "start": 0.15,
+     "end": 4.522
+    },
+    {
+     "text": "Hold everyone to the slowest source's own pace, or let the fastest one set it and give up some of the slower one's own data.",
+     "start": 4.942,
+     "end": 13.486
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "42d9b634798cdfd4",
+   "takes": [
+    "d0fe4a634a7ca8e6b524",
+    "5bdd50af6a1ec80d324f"
+   ],
+   "duration": 14.151,
+   "lines": [
+    {
+     "text": "One number, built from the newest time seen, minus a delay.",
+     "start": 0.15,
+     "end": 4.032
+    },
+    {
+     "text": "One real cost that comes with it: the engine forgets a slot the moment that number crosses its edge, no matter how close the data came.",
+     "start": 4.452,
+     "end": 13.801
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
