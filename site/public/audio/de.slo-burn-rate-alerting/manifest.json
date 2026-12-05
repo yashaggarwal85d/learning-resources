@@ -1,0 +1,437 @@
+{
+ "topic": "de.slo-burn-rate-alerting",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e4d74f5aa0eb22df",
+   "takes": [
+    "0cfb6644c48caf311e88",
+    "a1f971a6b45a39c9de9b"
+   ],
+   "duration": 13.469,
+   "lines": [
+    {
+     "text": "Picture a table with a freshness target of ninety-nine percent over a rolling thirty days.",
+     "start": 0.15,
+     "end": 6.055
+    },
+    {
+     "text": "Now its source goes stale for a real six hours. That's a genuine incident, not a blip.",
+     "start": 6.475,
+     "end": 13.119
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.0,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "30b253a7c50e4cdc",
+   "takes": [
+    "bcadbcd28ee8836e59e3",
+    "cde9850366a181a61fe7",
+    "2155a000ef8c50ad29a7"
+   ],
+   "duration": 27.261,
+   "lines": [
+    {
+     "text": "Here's what I genuinely want you to commit to, right now, before I show you the actual answer.",
+     "start": 0.15,
+     "end": 7.295
+    },
+    {
+     "text": "Does a reasonable-looking alert catch that six-hour stall in the first five minutes, only after the whole budget's already gone, or not at all?",
+     "start": 7.715,
+     "end": 16.53
+    },
+    {
+     "text": "And separately, does that same alert also go off at four in the morning, every single night, just because the table is waiting on its own normal run?",
+     "start": 17.08,
+     "end": 26.911
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "932ccaec6523cc99",
+   "takes": [
+    "ae69b23cc335b6e7e6b8",
+    "a7a11cfa50c4cd23af1e"
+   ],
+   "duration": 23.204,
+   "lines": [
+    {
+     "text": "A plain fixed threshold genuinely can't tell those two situations apart. Both just look like the data is old.",
+     "start": 0.15,
+     "end": 8.795
+    },
+    {
+     "text": "What actually works is two separate pieces: a multi-window rule that catches the real outage within minutes, and a schedule-aware check that stops it from paging for a gap that was expected all along.",
+     "start": 9.215,
+     "end": 22.854
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "c0aa1eec89bbb898",
+   "takes": [
+    "10448da7e030364b6886",
+    "fde9e5f0d13b48972186",
+    "9d2c2cbf002f04d25191"
+   ],
+   "duration": 27.821,
+   "lines": [
+    {
+     "text": "Before any of the math, there's a principle underneath all of this, and it's worth saying plainly.",
+     "start": 0.15,
+     "end": 6.027
+    },
+    {
+     "text": "Alert on what the person reading the data actually experiences, not on every single internal thing that could have gone wrong along the way.",
+     "start": 6.447,
+     "end": 16.038
+    },
+    {
+     "text": "Because here's the real cost when you don't: every page has to earn the right to interrupt someone, or the next real one gets ignored right along with all the noise.",
+     "start": 16.458,
+     "end": 27.471
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "6b465229f5470315",
+   "takes": [
+    "d1f03ee05c50be76bd32",
+    "6099611b3586823082b6",
+    "8fe52a88f855582ab7a4"
+   ],
+   "duration": 20.717,
+   "lines": [
+    {
+     "text": "So, concretely, how fast is a budget actually being spent?",
+     "start": 0.15,
+     "end": 4.289
+    },
+    {
+     "text": "That's what burn rate measures, relative to the SLO itself.",
+     "start": 4.839,
+     "end": 9.715
+    },
+    {
+     "text": "A burn rate of exactly one means you're on pace to spend the whole thing right at the end of the window. Thirty days out, not a minute sooner.",
+     "start": 10.135,
+     "end": 20.367
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "dddb2688942ef3e9",
+   "takes": [
+    "2d9d963ebcaad86a6d65",
+    "99cd15c860b0fa1a81ae",
+    "f6c0f7b280c0f17105e6"
+   ],
+   "duration": 25.654,
+   "lines": [
+    {
+     "text": "Now watch what a plain fixed threshold actually does with that number.",
+     "start": 0.15,
+     "end": 4.797
+    },
+    {
+     "text": "A complete outage and a barely-noticeable one both trigger the alert after the exact same hour. There's no sense of how bad it actually is baked in anywhere.",
+     "start": 5.217,
+     "end": 15.729
+    },
+    {
+     "text": "And once it does fire, it can keep firing for most of the rest of that long window, long after whatever actually broke is already fixed.",
+     "start": 16.149,
+     "end": 25.304
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "9acdce3d3c2c2ff9",
+   "takes": [
+    "446662d9c2dc39c36e80",
+    "ce59e126dd12d7810d07",
+    "d6c06fc2e26893ee86e5"
+   ],
+   "duration": 18.081,
+   "lines": [
+    {
+     "text": "The fix for that second problem is almost embarrassingly simple once you see it.",
+     "start": 0.15,
+     "end": 5.106
+    },
+    {
+     "text": "Put a much shorter window right next to the long one, sized at roughly a twelfth of it.",
+     "start": 5.526,
+     "end": 11.182
+    },
+    {
+     "text": "Run that same outage through it again, and it clears in minutes this time, not most of a month.",
+     "start": 11.602,
+     "end": 17.731
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "fcb18f27b0f41b38",
+   "takes": [
+    "68ef02236a00204b7263",
+    "b7d2fafe3f8aae5a5b3d",
+    "b3d8f47ff85bacea95df"
+   ],
+   "duration": 33.055,
+   "lines": [
+    {
+     "text": "There are even specific numbers worth memorizing here, because they're a genuinely good starting point.",
+     "start": 0.15,
+     "end": 6.733
+    },
+    {
+     "text": "Two percent of the budget in one hour, five percent in six hours, and that's worth paging someone for. Ten percent over three days is more of a ticket.",
+     "start": 7.153,
+     "end": 18.104
+    },
+    {
+     "text": "But here's the honest catch nobody tells you up front: push the target low enough, and even a complete, full outage can sit under that page threshold and simply never trigger it at all.",
+     "start": 18.524,
+     "end": 32.705
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "4684962c16fa7497",
+   "takes": [
+    "dfae709381e8cf912273",
+    "9247dc9cbb1bfbf2a0a7",
+    "2137ee7d60579aa35c90"
+   ],
+   "duration": 30.092,
+   "lines": [
+    {
+     "text": "One more wrinkle that's specific to data, and the SRE playbook on its own doesn't cover it.",
+     "start": 0.15,
+     "end": 6.486
+    },
+    {
+     "text": "A daily table is supposed to look nearly a full day old, right before it runs. That's not broken, that's just Tuesday.",
+     "start": 6.906,
+     "end": 16.442
+    },
+    {
+     "text": "A fixed age threshold pages for that every single night. Measure the age against when the table is actually expected to run instead, and that false alarm simply stops happening.",
+     "start": 16.862,
+     "end": 29.742
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "41071dfbc17bc588",
+   "takes": [
+    "8fe1d0d34db57e2ea1c5",
+    "589f88881b914a59893a",
+    "19f75b315bf1ae4dd49e"
+   ],
+   "duration": 24.666,
+   "lines": [
+    {
+     "text": "One failure upstream can light up every single signal downstream of it at the exact same moment.",
+     "start": 0.15,
+     "end": 8.016
+    },
+    {
+     "text": "Left alone, that's not one incident, it's ten separate pages for people who all needed the same one piece of information.",
+     "start": 8.436,
+     "end": 17.873
+    },
+    {
+     "text": "Group those into a single page, and send it to whoever actually owns the thing that broke.",
+     "start": 18.293,
+     "end": 24.316
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "9cb229209d0ff11c",
+   "takes": [
+    "2391dcdbb7f9e1dc093e",
+    "e5dcec4887f6be6235df",
+    "72752992d560fc6aceb1"
+   ],
+   "duration": 19.552,
+   "lines": [
+    {
+     "text": "Before any alert ships, run it through one honest question.",
+     "start": 0.15,
+     "end": 4.705
+    },
+    {
+     "text": "Can a person actually do something about this, right now, the moment it fires?",
+     "start": 5.125,
+     "end": 10.899
+    },
+    {
+     "text": "If the answer's no, it isn't a page. It's a ticket for tomorrow, or it's nothing at all.",
+     "start": 11.449,
+     "end": 19.202
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "d3cfcf3e74857df9",
+   "takes": [
+    "12bbe5ec84b812554258",
+    "fd96747cda6fe1632ddd"
+   ],
+   "duration": 27.96,
+   "lines": [
+    {
+     "text": "Put all of that together and here's what a genuinely good alert actually looks like.",
+     "start": 0.15,
+     "end": 5.681
+    },
+    {
+     "text": "It watches the symptom, not every possible cause behind it. It has a short window sitting next to a long one. It knows the schedule, not just a fixed age. One incident gets exactly one page. And nothing pages at all unless someone can actually act on it.",
+     "start": 6.101,
+     "end": 27.61
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "d8f2abdea753baed",
+   "takes": [
+    "61e01f178ab62281dacf",
+    "d856181453320a852067",
+    "71be0f5bc18b20982e89"
+   ],
+   "duration": 25.205,
+   "lines": [
+    {
+     "text": "Last one, and it's the kind of thing that actually happens on a real team.",
+     "start": 0.15,
+     "end": 5.171
+    },
+    {
+     "text": "A nightly freshness alert does its job and correctly catches a real six-hour outage. Then the very next morning, it fires again, for the table's own completely ordinary overnight gap.",
+     "start": 5.591,
+     "end": 18.042
+    },
+    {
+     "text": "What's the one change that actually fixes that, without also making the alert slower to catch the next real outage?",
+     "start": 18.462,
+     "end": 24.855
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12a": {
+   "hash": "3b514ddf6ac85bba",
+   "takes": [
+    "ed117c37fa2f226bf6d6",
+    "7445c7ca73dfcffb433c",
+    "6676a6c98bee53e5cbba"
+   ],
+   "duration": 27.683,
+   "lines": [
+    {
+     "text": "Widening the window looks tempting, but it just trades one problem for another: now the real outage takes longer to catch too.",
+     "start": 0.15,
+     "end": 8.308
+    },
+    {
+     "text": "The actual fix is making the freshness check schedule-aware, so it's comparing age against when the table is supposed to run, not one fixed number.",
+     "start": 8.728,
+     "end": 19.726
+    },
+    {
+     "text": "Do that, and it stays fast on the real outage while finally going quiet on the ordinary nights.",
+     "start": 20.146,
+     "end": 27.333
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
