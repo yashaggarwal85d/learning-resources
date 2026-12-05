@@ -1,0 +1,385 @@
+{
+ "topic": "de.resumable-multi-tb-historical",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "00924c46ae1bc3da",
+   "takes": [
+    "30cabd07fa32a816ce71",
+    "3d65c5fc39dbe5e79e87",
+    "de729d3fc796c9f5c05a"
+   ],
+   "duration": 24.932,
+   "lines": [
+    {
+     "text": "A revenue-logic bug needs a genuinely long stretch of this shop's own history reprocessed.",
+     "start": 0.15,
+     "end": 7.283
+    },
+    {
+     "text": "The first attempt is one single job, and it runs for most of a day, taking the shared warehouse's own concurrency down for the finance team along the way.",
+     "start": 7.703,
+     "end": 18.249
+    },
+    {
+     "text": "That same job dies right near the end, with absolutely nothing checkpointed anywhere.",
+     "start": 18.669,
+     "end": 24.582
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "28328df25a89a9a2",
+   "takes": [
+    "01d58ab2d522b5971aba",
+    "276e7248f2d5167404a1"
+   ],
+   "duration": 17.338,
+   "lines": [
+    {
+     "text": "That one single job actually failed in three genuinely distinct ways, all at once.",
+     "start": 0.15,
+     "end": 7.115
+    },
+    {
+     "text": "What four decisions, made before the very first chunk ever ran, would have turned this into a completely unremarkable week instead?",
+     "start": 7.535,
+     "end": 16.988
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "c0d266fe1582eb10",
+   "takes": [
+    "35e37b2f72f9404b35b4",
+    "102f11174d9484aa656b"
+   ],
+   "duration": 29.643,
+   "lines": [
+    {
+     "text": "Simply reaching for a bigger machine and a longer timeout changes nothing fundamental: that bigger job is still one single unit of work, still dying all at once with nothing saved, and still fighting production for resources, just for a longer stretch now.",
+     "start": 0.15,
+     "end": 18.409
+    },
+    {
+     "text": "Chunking, idempotence, a checkpoint, a throttle, and a shadow table each answer one specific failure this exact job actually hit.",
+     "start": 18.829,
+     "end": 29.293
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 128,
+   "wer": 0.046511627906976744,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Simply reaching for a bigger machine and a longer timeout changes nothing fundamental: that bigger job is still one single unit of work, still dying all at once with nothing saved, and still fighting production for resources, just for a longer stretch now.",
+     "said": "timeout",
+     "heard": "time out"
+    }
+   ]
+  },
+  "03": {
+   "hash": "2ba62ab226adc14d",
+   "takes": [
+    "ff24d19b7b63551e83d7",
+    "3e8e4aa157b64ae9dd2b",
+    "21855681c3ecc9d37db3"
+   ],
+   "duration": 23.462,
+   "lines": [
+    {
+     "text": "A genuinely long stretch of history gets cut into a grid of chunks, each one covering a day or a partition.",
+     "start": 0.15,
+     "end": 8.255
+    },
+    {
+     "text": "Each one of those chunks is kept fully independent of its own neighbors.",
+     "start": 8.675,
+     "end": 13.065
+    },
+    {
+     "text": "The backfill then advances steadily across that whole grid, one chunk at a time, rather than running as one single undifferentiated job.",
+     "start": 13.485,
+     "end": 23.112
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.6,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "92a88dd90fedb7ab",
+   "takes": [
+    "390aa872685622c179d7",
+    "0118ed500e815d899a50",
+    "9c9e5d8261d1c7c6d1bd"
+   ],
+   "duration": 24.707,
+   "lines": [
+    {
+     "text": "A crash stops the backfill cold, somewhere in the middle of its run.",
+     "start": 0.15,
+     "end": 5.03
+    },
+    {
+     "text": "The checkpoint has been quietly tracking every chunk that's already completed, so resuming picks up at the very first incomplete one.",
+     "start": 5.45,
+     "end": 14.726
+    },
+    {
+     "text": "Each chunk overwrites its own output slot in a fully deterministic way, so simply rerunning one never produces a duplicate anywhere.",
+     "start": 15.146,
+     "end": 24.357
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "99506492c583474a",
+   "takes": [
+    "81a3de43cff523365f53",
+    "ea58e7fa1aacf2c3596d",
+    "6b94a1ef80905cf8ca61"
+   ],
+   "duration": 20.061,
+   "lines": [
+    {
+     "text": "A concurrency cap and a rate limit on the source reads both exist specifically to leave real headroom for production.",
+     "start": 0.15,
+     "end": 7.877
+    },
+    {
+     "text": "The actual design question here isn't how many workers the budget happens to allow.",
+     "start": 8.297,
+     "end": 13.627
+    },
+    {
+     "text": "It's genuinely what signal should tell this backfill to slow itself down in the first place.",
+     "start": 14.047,
+     "end": 19.711
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "46406836c49790cd",
+   "takes": [
+    "c8c93266774bf2a5a40f",
+    "a5405cd7b409f2ce181a",
+    "4a43e2e92dc74e9e8893"
+   ],
+   "duration": 18.93,
+   "lines": [
+    {
+     "text": "Production's own latency line starts rising, and the concurrency gauge drops in direct, automatic response to it.",
+     "start": 0.15,
+     "end": 7.566
+    },
+    {
+     "text": "Once that latency line falls back down again, the gauge recovers right along with it, completely on its own.",
+     "start": 7.986,
+     "end": 15.649
+    },
+    {
+     "text": "Nobody has to sit there watching it happen.",
+     "start": 16.069,
+     "end": 18.58
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "9c5d2cb1411879da",
+   "takes": [
+    "76c188b36938abb11376",
+    "1dd1b152e15d30c932fe",
+    "e5a58cd6202871776e21"
+   ],
+   "duration": 24.171,
+   "lines": [
+    {
+     "text": "The backfill's own output fills up a shadow table, sitting quietly beside the live one.",
+     "start": 0.15,
+     "end": 6.609
+    },
+    {
+     "text": "Anyone reading the live table sees absolutely nothing change until one single atomic operation promotes that shadow all at once.",
+     "start": 7.029,
+     "end": 18.619
+    },
+    {
+     "text": "A failed run just gets discarded outright. It's never repaired in place.",
+     "start": 19.039,
+     "end": 23.821
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "c279f795364bfff9",
+   "takes": [
+    "2de7afeeb15977a5bf69",
+    "f1c26e9347acda8b6661",
+    "0fd7fc2d285e33a683bb"
+   ],
+   "duration": 20.09,
+   "lines": [
+    {
+     "text": "Before that swap ever happens, the shadow gets compared against the live table across their overlap.",
+     "start": 0.15,
+     "end": 6.67
+    },
+    {
+     "text": "It also gets checked against an entirely independent recomputation, run on a sample.",
+     "start": 7.09,
+     "end": 13.022
+    },
+    {
+     "text": "That comparison panel has to show only the one change this backfill was actually meant to make, nothing more.",
+     "start": 13.442,
+     "end": 19.74
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "d38ff166fd77c8e7",
+   "takes": [
+    "bc9c40a7e50bd5fded2c",
+    "af3d3102429c7080aaa6",
+    "a304c770ca0836a0b032"
+   ],
+   "duration": 24.603,
+   "lines": [
+    {
+     "text": "History gets cut into chunks that are genuinely independent of each other.",
+     "start": 0.15,
+     "end": 4.499
+    },
+    {
+     "text": "A checkpoint lets any crash resume safely past the first incomplete one.",
+     "start": 4.919,
+     "end": 9.883
+    },
+    {
+     "text": "A throttle reacts directly to production's own live latency. And a shadow table gets promoted by one atomic swap, gated the whole time by a diff that shows only what was actually meant to change.",
+     "start": 10.303,
+     "end": 24.253
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "283e11c1af0cde6f",
+   "takes": [
+    "aa7e75c038eea65ac2f1",
+    "9f451e5a30c0a7070bbc",
+    "ca55ccff73a140328027"
+   ],
+   "duration": 21.195,
+   "lines": [
+    {
+     "text": "One more, to use this for real: a second backfill is already underway, and its own throttle has been switched off by an engineer, specifically to make it finish faster.",
+     "start": 0.15,
+     "end": 12.727
+    },
+    {
+     "text": "Production latency is already climbing, right now, as this happens.",
+     "start": 13.147,
+     "end": 18.327
+    },
+    {
+     "text": "What's genuinely the right move here?",
+     "start": 18.747,
+     "end": 20.845
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "be3783a44327edfe",
+   "takes": [
+    "bd9cf29277229aa50962",
+    "bfbaee28cf3685c08494"
+   ],
+   "duration": 22.222,
+   "lines": [
+    {
+     "text": "Letting it keep running at full speed treats the throttle as if it were some one-time gate, checked only before the run ever started.",
+     "start": 0.15,
+     "end": 8.414
+    },
+    {
+     "text": "The throttle's entire job is to react continuously to production's own live latency, so re-enabling it immediately lets that same signal govern concurrency again, starting right now.",
+     "start": 8.834,
+     "end": 21.872
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -3.0,
+   "wpm": 143,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Letting it keep running at full speed treats the throttle as if it were some one-time gate, checked only before the run ever started.",
+     "said": "gate",
+     "heard": "gait"
+    }
+   ]
+  }
+ }
+}
