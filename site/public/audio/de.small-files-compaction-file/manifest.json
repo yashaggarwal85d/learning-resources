@@ -1,0 +1,357 @@
+{
+ "topic": "de.small-files-compaction-file",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "5ea0cac45b344e87",
+   "takes": [
+    "c1280bfbbe9f8812a665",
+    "eccd8a7317bd5ed9667e"
+   ],
+   "duration": 16.734,
+   "lines": [
+    {
+     "text": "The last topic assumed something quietly, the whole way through: that every file underneath a snapshot stayed a reasonable size.",
+     "start": 0.15,
+     "end": 9.22
+    },
+    {
+     "text": "What happens the moment that assumption breaks? What if the files are small, and there are a lot of them?",
+     "start": 9.64,
+     "end": 16.384
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "bd3b99df655c8c0f",
+   "takes": [
+    "ec43f644eaca0ee16dbf",
+    "7fbc228dfcbbdfba5b88"
+   ],
+   "duration": 21.632,
+   "lines": [
+    {
+     "text": "Picture a streaming job committing one new, small file every time a micro-batch finishes. The total amount of data written doesn't change depending on how it's split up.",
+     "start": 0.15,
+     "end": 11.544
+    },
+    {
+     "text": "So here's the question: does splitting the same data into many small files cost anything, beyond just the bytes themselves?",
+     "start": 11.964,
+     "end": 21.282
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "b39f11175bc64f94",
+   "takes": [
+    "58c1b3854a15f95548c9",
+    "7e70c375f9e5d8317d48"
+   ],
+   "duration": 21.281,
+   "lines": [
+    {
+     "text": "It does, and the cost has nothing to do with how much data is inside those files. It's the count of files itself that's expensive.",
+     "start": 0.15,
+     "end": 9.107
+    },
+    {
+     "text": "Every file a table tracks adds its own fixed overhead \u2014 something has to be recorded about it, and something has to be opened to read it, no matter how little it holds.",
+     "start": 9.527,
+     "end": 20.931
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "57a5abb95e15b4c5",
+   "takes": [
+    "b8ed40ecff730fc1b729",
+    "43e8a88b2e225c5d30ed"
+   ],
+   "duration": 24.456,
+   "lines": [
+    {
+     "text": "This was reproduced directly: a real streaming write pattern, committing one small file after another into the same partition.",
+     "start": 0.15,
+     "end": 9.86
+    },
+    {
+     "text": "The result is exactly what streaming produces in practice \u2014 a lot of separate files, each holding only a sliver of the data, all describing the same slice of the table.",
+     "start": 10.28,
+     "end": 24.106
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "87a325aba973a1bf",
+   "takes": [
+    "bfb1f31b17e84b60c4aa",
+    "5eafdde5ede873e74cac"
+   ],
+   "duration": 22.706,
+   "lines": [
+    {
+     "text": "The format's own documentation names this cost directly, in plain terms: more files means more bookkeeping to track them, and a real penalty just from opening each one.",
+     "start": 0.15,
+     "end": 13.32
+    },
+    {
+     "text": "Notice what's not in that sentence \u2014 nothing about how much data is in those files. The cost is the count.",
+     "start": 13.74,
+     "end": 22.356
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "0ef7a2e0e9af2874",
+   "takes": [
+    "ea15d01bda09206c7229",
+    "f3a6e1b99e9a2e0594fe"
+   ],
+   "duration": 20.703,
+   "lines": [
+    {
+     "text": "And that's exactly what got measured directly: a real record kept per file, and a real, fixed cost charged every time a file has to be opened.",
+     "start": 0.15,
+     "end": 12.196
+    },
+    {
+     "text": "Both of those numbers track the file count precisely, and neither one has anything to do with the size of the data being tracked.",
+     "start": 12.616,
+     "end": 20.354
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "76171094cb4f50d7",
+   "takes": [
+    "1502742b445a8921d457",
+    "3cdd1d47548e9736c516"
+   ],
+   "duration": 24.075,
+   "lines": [
+    {
+     "text": "So what actually fixes this? Taking those same small files' real bytes and repacking them, in order, into a small number of larger files.",
+     "start": 0.15,
+     "end": 10.462
+    },
+    {
+     "text": "This was checked byte for byte: every single byte that went in came back out, in the exact same order, just organized into fewer, bigger files instead of many tiny ones.",
+     "start": 10.882,
+     "end": 23.725
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "20f00e596aa94cef",
+   "takes": [
+    "18e2e0837ea1c7819bc3",
+    "8b7b57749946160a2b37"
+   ],
+   "duration": 21.451,
+   "lines": [
+    {
+     "text": "Here's the payoff, measured directly: both of those costs from before \u2014 the bookkeeping and the open penalty \u2014 fell by exactly the same factor the file count did.",
+     "start": 0.15,
+     "end": 10.943
+    },
+    {
+     "text": "And the data itself never moved an inch. Not one byte was added, removed, or changed. Only how it was packaged.",
+     "start": 11.363,
+     "end": 21.101
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "9e6f37ee3c67c9e6",
+   "takes": [
+    "ca0e44ca2f6cec59ea73",
+    "51babe124216b522de92"
+   ],
+   "duration": 20.555,
+   "lines": [
+    {
+     "text": "One more question, before moving past compaction itself. A streaming job is still actively committing new files to a partition, at the exact moment a compaction job starts rewriting that same partition.",
+     "start": 0.15,
+     "end": 13.633
+    },
+    {
+     "text": "Is running that compaction right now a free action, or does it genuinely conflict with the writer?",
+     "start": 14.053,
+     "end": 20.205
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -3.0,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "37ac3f9d669cf706",
+   "takes": [
+    "0d429028b570f2792792",
+    "cc1203446150e593990a"
+   ],
+   "duration": 21.147,
+   "lines": [
+    {
+     "text": "It's a real conflict, not a free action. A compaction is itself a commit, exactly the same kind of operation a write is.",
+     "start": 0.15,
+     "end": 9.901
+    },
+    {
+     "text": "Running one against a partition that's still actively being written to is a scheduling decision someone has to make deliberately, not something that just happens safely in the background.",
+     "start": 10.321,
+     "end": 20.797
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It's a real conflict, not a free action. A compaction is itself a commit, exactly the same kind of operation a write is.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "09": {
+   "hash": "72d1edb8049f44de",
+   "takes": [
+    "d4b8a686027a510b84cf",
+    "1ccfd60e9bbca7298968"
+   ],
+   "duration": 26.059,
+   "lines": [
+    {
+     "text": "There's a second cost to splitting data into small pieces, and it's a different one: compressing it.",
+     "start": 0.15,
+     "end": 6.51
+    },
+    {
+     "text": "The identical bytes, compressed once as many separate small pieces versus once as a single whole, came out measurably larger split than whole. Splitting data loses the compressor's ability to find patterns across what used to be a single file.",
+     "start": 6.93,
+     "end": 25.709
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "49aaa5d2c8a76613",
+   "takes": [
+    "ecc03aad845db99017ff",
+    "a8bb6c6c4d51a5b7b15c",
+    "fb2f26d579ee9a47fd52"
+   ],
+   "duration": 32.31,
+   "lines": [
+    {
+     "text": "So who actually fixes small files in practice? Two very different answers, straight from the people who built each one.",
+     "start": 0.15,
+     "end": 9.045
+    },
+    {
+     "text": "Some systems do it for you now, continuously, with nobody scheduling anything. Others leave it as a job someone still has to run themselves.",
+     "start": 9.465,
+     "end": 20.418
+    },
+    {
+     "text": "Either way, that job does real work on files a writer might still be actively using \u2014 which makes timing it a genuine decision, not something you get for free.",
+     "start": 20.838,
+     "end": 31.96
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "c348f2d9109e425e",
+   "takes": [
+    "9e60722384bddc02fa6e",
+    "b2375a48d85fd9fe455d"
+   ],
+   "duration": 27.334,
+   "lines": [
+    {
+     "text": "So here's the whole idea in one line. The cost of small files comes from their count, not their contents, and a real repacking collapses that cost without ever touching the data.",
+     "start": 0.15,
+     "end": 14.025
+    },
+    {
+     "text": "Whether that repacking happens automatically or on a schedule someone sets, it's still competing for the same files a writer is using \u2014 and that's the trade-off underneath all of it.",
+     "start": 14.445,
+     "end": 26.984
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
