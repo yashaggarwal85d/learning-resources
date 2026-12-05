@@ -1,0 +1,325 @@
+{
+ "topic": "de.copy-on-write-vs",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b442d2e050faab42",
+   "takes": [
+    "81a166b2a2199c3078fa",
+    "c866e3525edba935c243"
+   ],
+   "duration": 19.972,
+   "lines": [
+    {
+     "text": "Every commit you've watched so far touched a whole file \u2014 adding one, or swapping one out entirely for a newer version.",
+     "start": 0.15,
+     "end": 8.481
+    },
+    {
+     "text": "But what happens when a change only needs to touch a handful of rows buried inside a file that's otherwise still correct? That's today's real question.",
+     "start": 8.901,
+     "end": 19.622
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "b44dfef4f98e50d4",
+   "takes": [
+    "72fb574efeac272db014",
+    "2eff9d87547549c2d36e"
+   ],
+   "duration": 14.887,
+   "lines": [
+    {
+     "text": "Here's the setup. A tiny slice of a table's rows needs updating, and those rows happen to be scattered across nearly every file the table owns.",
+     "start": 0.15,
+     "end": 9.865
+    },
+    {
+     "text": "What's actually the cheapest way to get that change committed?",
+     "start": 10.285,
+     "end": 14.537
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "20b815208bd00734",
+   "takes": [
+    "64826a4a2518eed1d872",
+    "136f7c8f80412408621e"
+   ],
+   "duration": 16.001,
+   "lines": [
+    {
+     "text": "There isn't a single right answer here \u2014 there are two entirely different, both legitimate, strategies in real use.",
+     "start": 0.15,
+     "end": 9.141
+    },
+    {
+     "text": "Neither one is simply better. Each one just moves the expense to a different place in the pipeline.",
+     "start": 9.561,
+     "end": 15.651
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "40aa9f8a1d5a5dfc",
+   "takes": [
+    "53823772e03a2848ad38",
+    "9d156b7049e8c6e10290"
+   ],
+   "duration": 19.879,
+   "lines": [
+    {
+     "text": "Take the first strategy. Any file that holds even a single changed row gets an entirely new version written for it, full stop.",
+     "start": 0.15,
+     "end": 9.966
+    },
+    {
+     "text": "Nothing partial ever gets touched, and nothing like a little patch note gets left behind \u2014 no separate log file exists anywhere.",
+     "start": 10.386,
+     "end": 19.529
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "e117cf6398c6b901",
+   "takes": [
+    "e00d4314dc2b165e9d01",
+    "cdc7b9211faa80e39f3e"
+   ],
+   "duration": 21.659,
+   "lines": [
+    {
+     "text": "This wasn't just asserted \u2014 it was actually run. A change touching about one in every hundred rows was applied for real, scattered across a dozen files.",
+     "start": 0.15,
+     "end": 12.183
+    },
+    {
+     "text": "Every single file holding a changed row got rewritten in full, and the real wall-clock cost of doing that was measured directly.",
+     "start": 12.603,
+     "end": 21.309
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "9dc50206d8da1819",
+   "takes": [
+    "bb7f37a8e279f4f85a3a",
+    "f272c6145f135f37f024"
+   ],
+   "duration": 17.183,
+   "lines": [
+    {
+     "text": "Now here's a fair question worth sitting with. All that expensive rewriting at write time \u2014 does it actually earn something back later, when someone reads the table?",
+     "start": 0.15,
+     "end": 10.614
+    },
+    {
+     "text": "Or is reading just as costly either way, no matter how recently those files were rewritten?",
+     "start": 11.164,
+     "end": 16.833
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 150,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now here's a fair question worth sitting with. All that expensive rewriting at write time \u2014 does it actually earn something back later, when someone reads the table?",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "05a": {
+   "hash": "e8c6724214cc4f09",
+   "takes": [
+    "dc31699b9d251e856f2f",
+    "292decc4908163059804"
+   ],
+   "duration": 20.982,
+   "lines": [
+    {
+     "text": "It absolutely earns something back. Because every file is already guaranteed current, a read never has anything extra to reconcile.",
+     "start": 0.15,
+     "end": 9.993
+    },
+    {
+     "text": "There's no second source to double check, no patch to apply on the way past \u2014 a read just opens the files and trusts them completely.",
+     "start": 10.413,
+     "end": 20.632
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "e052e4ba19a556db",
+   "takes": [
+    "bbeb688d81336fbad2cc",
+    "5ed9c0fab6dbe120ec37"
+   ],
+   "duration": 22.542,
+   "lines": [
+    {
+     "text": "Here's the opposite philosophy entirely. Instead of rewriting anything, the change gets written to its own small separate file, off to the side.",
+     "start": 0.15,
+     "end": 8.787
+    },
+    {
+     "text": "That original file stays frozen, untouched, exactly as it already was \u2014 the new information only gets reconciled with it later, whenever someone actually reads.",
+     "start": 9.207,
+     "end": 22.192
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "77657d75d19c3b60",
+   "takes": [
+    "4630fe56d9044128fd3f",
+    "cbfec0e4a72c65623a99"
+   ],
+   "duration": 22.142,
+   "lines": [
+    {
+     "text": "The exact same one-in-a-hundred change, run for real under this opposite approach, told a very different story.",
+     "start": 0.15,
+     "end": 9.032
+    },
+    {
+     "text": "Writing it cost almost nothing by comparison. But reading afterward got measurably, repeatedly more expensive with every additional round of changes left sitting unreconciled.",
+     "start": 9.452,
+     "end": 21.792
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "9b80abe9fee0f708",
+   "takes": [
+    "8011533c1f5cbf4d6a86",
+    "5011cdc911928249b640"
+   ],
+   "duration": 24.252,
+   "lines": [
+    {
+     "text": "So what clears that growing debt away? A deliberate housekeeping pass that finally folds every one of those little side files back into the originals, for good.",
+     "start": 0.15,
+     "end": 12.0
+    },
+    {
+     "text": "Run for real here too \u2014 after five rounds of deferred changes got folded in at once, that reading cost collapsed right back down to almost nothing.",
+     "start": 12.42,
+     "end": 23.902
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "6f6ff9b06d6915d1",
+   "takes": [
+    "9f3c60d30aaf67065002",
+    "90c1c0b66ec40f1239fb"
+   ],
+   "duration": 24.118,
+   "lines": [
+    {
+     "text": "Here's what's worth noticing: every major table format independently arrived at this identical fork in the road, just dressed up in its own vocabulary.",
+     "start": 0.15,
+     "end": 10.475
+    },
+    {
+     "text": "One vendor calls its side-file approach a deletion vector. Another just names the two whole strategies outright. Underneath the naming, it's the same exact trade, every time.",
+     "start": 10.895,
+     "end": 23.768
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "1fa237b7e9cde816",
+   "takes": [
+    "d0a2062160526b849f84",
+    "e34397b2f9b8a85b388a"
+   ],
+   "duration": 22.905,
+   "lines": [
+    {
+     "text": "So the whole decision boils down to one simple question: pay the cost now, while writing, or hand that bill to whoever reads next?",
+     "start": 0.15,
+     "end": 9.768
+    },
+    {
+     "text": "How often rows change, how scattered those changes are across your files, and how fresh a reader actually needs their data to be \u2014 that's genuinely the entire decision.",
+     "start": 10.318,
+     "end": 22.555
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
