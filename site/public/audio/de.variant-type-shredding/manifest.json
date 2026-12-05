@@ -1,0 +1,349 @@
+{
+ "topic": "de.variant-type-shredding",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e711f53d078cbefb",
+   "takes": [
+    "49e06afb79afc54abae5",
+    "80e7cb4cdc65d84a2d71",
+    "19f0521915644aeefb89"
+   ],
+   "duration": 29.695,
+   "lines": [
+    {
+     "text": "Here are six real events: a few clicks, one scroll, and one record where a field that's usually a number shows up as a string instead.",
+     "start": 0.15,
+     "end": 11.384
+    },
+    {
+     "text": "Four different shapes, one outright type conflict. This is what semi-structured data actually looks like once it leaves a toy example.",
+     "start": 11.804,
+     "end": 20.604
+    },
+    {
+     "text": "The question this topic answers is simple: what do you store this in, so that nothing gets lost and nothing gets slow?",
+     "start": 21.024,
+     "end": 29.345
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "f8847cf72fefd2ac",
+   "takes": [
+    "9a87a7703468aea0791f",
+    "f6ca40581b80791277ba"
+   ],
+   "duration": 16.277,
+   "lines": [
+    {
+     "text": "Suppose you pick one fixed struct: a string column for event type, an int thirty-two column for button ID. That's the shape most of these six records share.",
+     "start": 0.15,
+     "end": 9.837
+    },
+    {
+     "text": "Can that one struct hold every one of the six records, without quietly throwing anything away?",
+     "start": 10.257,
+     "end": 15.927
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 166,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "ff0458df15bb1023",
+   "takes": [
+    "baebfceb090add3f5150",
+    "d7283d3480e6e14b530a"
+   ],
+   "duration": 22.478,
+   "lines": [
+    {
+     "text": "No. A null can stand in for a field that's simply missing, but it can't stand in for a field the struct never had a column for, or a value whose type the column can't represent at all.",
+     "start": 0.15,
+     "end": 14.87
+    },
+    {
+     "text": "Watch what happens to the scroll event, and to the one record where button ID shows up as text.",
+     "start": 15.29,
+     "end": 22.128
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "2879b6d8cb365748",
+   "takes": [
+    "fc6fdbb591d3aafb8709",
+    "a48ac38336af7b41d331",
+    "97eff4590f56712ed5dd"
+   ],
+   "duration": 29.511,
+   "lines": [
+    {
+     "text": "Force all six records into that struct, and the scroll event's only real field, depth percent, has nowhere to go \u2014 there's no column for it.",
+     "start": 0.15,
+     "end": 9.922
+    },
+    {
+     "text": "Worse, the record where button ID is the string \"unknown\" doesn't even get left null. The struct's int thirty-two column simply can't hold it, so it's silently dropped.",
+     "start": 10.342,
+     "end": 22.709
+    },
+    {
+     "text": "Three of the six records lose real data. Nothing in the struct itself tells you that happened.",
+     "start": 23.129,
+     "end": 29.161
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "a62a340c48f8b2a4",
+   "takes": [
+    "a7f54f21b4a7a2016344",
+    "e9ea07d4b274e63e7b91",
+    "86407c9a3bd7ccae6f69"
+   ],
+   "duration": 36.416,
+   "lines": [
+    {
+     "text": "Now the alternative: the Variant binary encoding. A metadata dictionary holding every field name once, plus a per-record value that can be any shape at all.",
+     "start": 0.15,
+     "end": 12.183
+    },
+    {
+     "text": "This topic builds that encoder by hand, straight from the specification's own byte layout \u2014 the header byte, the dictionary offsets, the value's type tag.",
+     "start": 12.603,
+     "end": 23.893
+    },
+    {
+     "text": "Decode every one of the six records back, and every single one matches the original exactly. Nothing silently dropped, because nothing required a fixed schema in the first place.",
+     "start": 24.313,
+     "end": 36.066
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "bd504c65f5541e05",
+   "takes": [
+    "86a774310e218bd3fdd0"
+   ],
+   "duration": 12.087,
+   "lines": [
+    {
+     "text": "Now a different question. Say you want every event where event type equals \"click\". Does answering that mean decoding the entire Variant binary value for all six records?",
+     "start": 0.15,
+     "end": 11.737
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "02b607e68a073726",
+   "takes": [
+    "af71952db2d78aad67ce",
+    "2133f14de5b92c42e059"
+   ],
+   "duration": 23.48,
+   "lines": [
+    {
+     "text": "Not necessarily. If event type is shredded into its own typed Parquet column, a reader can filter on that column directly, the exact same way it filters any ordinary column \u2014 no Variant decoding required.",
+     "start": 0.15,
+     "end": 15.864
+    },
+    {
+     "text": "The catch is that shredding only works field by field, and only when a field's actual type cooperates.",
+     "start": 16.284,
+     "end": 23.13
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "d65f40d421d0eba9",
+   "takes": [
+    "cf47ff3e30baa1d836b4",
+    "556fb63ffc1bd07bc16b",
+    "5bd51455f99383d6b127"
+   ],
+   "duration": 37.796,
+   "lines": [
+    {
+     "text": "Shred event type and button ID into typed columns, field by field, following the specification's own rules for the value and its shredded counterpart.",
+     "start": 0.15,
+     "end": 10.762
+    },
+    {
+     "text": "Three records shred completely, with nothing left over. Two keep a real residual field \u2014 the scroll event's depth percent, and the one extra label field.",
+     "start": 11.182,
+     "end": 22.431
+    },
+    {
+     "text": "And one falls back entirely: button ID as the string \"unknown\" can't go in an int thirty-two column, so it stays in the residual value, exactly as the spec requires.",
+     "start": 22.851,
+     "end": 37.446
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "8169abc529ec9bd5",
+   "takes": [
+    "fb1c6939a21cb0880cb1",
+    "6a7ceefc63cc4ebc437b"
+   ],
+   "duration": 20.886,
+   "lines": [
+    {
+     "text": "Here's the payoff. Event type happens to be a string in every one of these six records, so it's shredded every single time, with nothing left over for that field.",
+     "start": 0.15,
+     "end": 11.254
+    },
+    {
+     "text": "Finding the five click events means reading the typed event type column alone \u2014 zero bytes of the residual Variant value get touched at all.",
+     "start": 11.674,
+     "end": 20.536
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.6,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "63177a16c7b919e2",
+   "takes": [
+    "76284ce96f6270cd315d",
+    "1a9f051a00e7262c2c94"
+   ],
+   "duration": 21.75,
+   "lines": [
+    {
+     "text": "Measured in bytes: two hundred fifty as plain JSON strings, one hundred fifty-five as an unshredded Variant, one hundred twenty-six once event type and button ID are shredded.",
+     "start": 0.15,
+     "end": 12.861
+    },
+    {
+     "text": "Shredding wins on size here, but only modestly \u2014 a fairer comparison needs a bigger dataset to really separate these numbers.",
+     "start": 13.281,
+     "end": 21.4
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.1,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Shredding wins on size here, but only modestly \u2014 a fairer comparison needs a bigger dataset to really separate these numbers.",
+     "said": "dataset",
+     "heard": "data set"
+    }
+   ]
+  },
+  "09": {
+   "hash": "e2a8f504e83d48a2",
+   "takes": [
+    "f15500bc8d6caacf360c",
+    "327cda34d870a7026e6c"
+   ],
+   "duration": 20.985,
+   "lines": [
+    {
+     "text": "That modest size gain isn't really the point. The point is the filter from two steps ago: zero residual bytes read for a typed column's own query.",
+     "start": 0.15,
+     "end": 10.465
+    },
+    {
+     "text": "Shredding earns its keep mostly through pushdown and statistics, the same tools row-group and page skipping use \u2014 not mainly through smaller files.",
+     "start": 10.885,
+     "end": 20.635
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "a9e4f245eb17a8d1",
+   "takes": [
+    "f139f380d682d12d060e",
+    "879a2a96677068606187",
+    "d93eb0e7b0701c8811e1"
+   ],
+   "duration": 37.377,
+   "lines": [
+    {
+     "text": "Step back, and the shape of the lesson is the same one this whole chapter keeps returning to: a fixed schema is fast but brittle, and it drops what it wasn't built for.",
+     "start": 0.15,
+     "end": 12.47
+    },
+    {
+     "text": "A Variant keeps everything, typed or not, at the cost of being opaque until decoded. Shredding is the compromise \u2014 typed speed for the fields that earn it, a residual for the rest.",
+     "start": 12.89,
+     "end": 27.301
+    },
+    {
+     "text": "The rule that makes it safe: shred what's genuinely typed, and never force a schema that quietly throws real data away.",
+     "start": 27.721,
+     "end": 37.026
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
