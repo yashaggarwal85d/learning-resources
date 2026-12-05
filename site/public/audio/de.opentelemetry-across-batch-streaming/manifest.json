@@ -1,0 +1,429 @@
+{
+ "topic": "de.opentelemetry-across-batch-streaming",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "07b41379be129f11",
+   "takes": [
+    "bea7a4e526af39c02828",
+    "146439df4e740b5bdd05",
+    "09c13b992a26794b3a25"
+   ],
+   "duration": 29.265,
+   "lines": [
+    {
+     "text": "One order came out wrong in the warehouse, and three separate systems were involved in getting it there.",
+     "start": 0.15,
+     "end": 6.803
+    },
+    {
+     "text": "A database change, a Kafka topic, a Spark job folding things together. Every single one of them is logging perfectly, on its own terms.",
+     "start": 7.223,
+     "end": 18.159
+    },
+    {
+     "text": "That last part is exactly the trap. Three perfect logs, kept in three separate places, tell you nothing about which hop between them actually broke.",
+     "start": 18.579,
+     "end": 28.915
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "dab98ac5ed4d4c8a",
+   "takes": [
+    "786867e508f138909251",
+    "a8a2a2413a3df3054655"
+   ],
+   "duration": 24.294,
+   "lines": [
+    {
+     "text": "So think about how you'd actually go find that one broken hop, without grepping three separate clusters by hand for the same order id.",
+     "start": 0.15,
+     "end": 9.396
+    },
+    {
+     "text": "Is it one continuous parent-child chain stretching across all three systems? A shared id you search for in each one? Or something else entirely, called a link?",
+     "start": 9.816,
+     "end": 23.944
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So think about how you'd actually go find that one broken hop, without grepping three separate clusters by hand for the same order id.",
+     "said": "id",
+     "heard": "i do"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "467c247c5bb18253",
+   "takes": [
+    "f37b413529c694c23c02",
+    "c3f981c0876e8e947786",
+    "2b7a99a7db92f180a0a0"
+   ],
+   "duration": 35.311,
+   "lines": [
+    {
+     "text": "A parent-child chain can't actually do this. A span only ever gets one parent, and a batch job folding in many Kafka records has many producers behind it, not one.",
+     "start": 0.15,
+     "end": 13.026
+    },
+    {
+     "text": "A shared id gets you partway, but it's still three separate systems to search by hand, which is exactly what you were trying to avoid.",
+     "start": 13.446,
+     "end": 22.265
+    },
+    {
+     "text": "Links are built for precisely this: the one structure that survives a single parent limit, a batch fan-in, and a step that's already nested inside some other span, all three at once.",
+     "start": 22.685,
+     "end": 34.961
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "6fa62e2d4c89f232",
+   "takes": [
+    "b52596292f474ff9bf3c",
+    "d67e4a13e46735652579",
+    "1eab2c8da4886fd94a9d"
+   ],
+   "duration": 27.684,
+   "lines": [
+    {
+     "text": "Before any of that works, you need one thing underneath it: a single way to export every signal, so it ends up wherever it needs to go.",
+     "start": 0.15,
+     "end": 8.603
+    },
+    {
+     "text": "Traces, metrics, logs, a bit of context called baggage. All of it leaves the application the same way, and a separate component called the Collector decides where it actually lands.",
+     "start": 9.023,
+     "end": 22.121
+    },
+    {
+     "text": "That separation is what makes the rest of this topic possible at all.",
+     "start": 22.541,
+     "end": 27.334
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "ea63ef9a63582051",
+   "takes": [
+    "f5fb13270deb4f0d74a7",
+    "7c5e48d9190d619a8390",
+    "969a2b8ca61f4e205dd9"
+   ],
+   "duration": 27.335,
+   "lines": [
+    {
+     "text": "Here's the part that actually crosses the gap between systems: a short, fixed string called traceparent.",
+     "start": 0.15,
+     "end": 8.135
+    },
+    {
+     "text": "A producer writes it straight into the headers of the Kafka record it's sending, because nothing like an HTTP request exists on that hop to carry it automatically.",
+     "start": 8.555,
+     "end": 19.176
+    },
+    {
+     "text": "The consumer reads those same headers back out on the other side. Same string, same trace, unbroken.",
+     "start": 19.596,
+     "end": 26.985
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the part that actually crosses the gap between systems: a short, fixed string called traceparent.",
+     "said": "traceparent",
+     "heard": "trace parent"
+    }
+   ]
+  },
+  "05": {
+   "hash": "ac3a5b8fe4ec5472",
+   "takes": [
+    "64f2a12c5829fc5525a5",
+    "9ab25531f397f1b59ab2",
+    "3329d780dc4edd7496c6"
+   ],
+   "duration": 30.604,
+   "lines": [
+    {
+     "text": "Now try to describe a batch consumer honestly, and a parent-child chain falls apart immediately.",
+     "start": 0.15,
+     "end": 6.903
+    },
+    {
+     "text": "Force five separate producer contexts through one span's parent field, one after another, and watch what actually survives: only the last one you assigned.",
+     "start": 7.323,
+     "end": 18.719
+    },
+    {
+     "text": "Hold those same five as links instead, and every single one makes it through intact. That's the whole reason links exist.",
+     "start": 19.139,
+     "end": 30.254
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "66eb99768cad24a7",
+   "takes": [
+    "dbd2e3fbc219ad383974",
+    "040f57df29b6638f3ddc",
+    "e5fb7f1272ae0bee9030"
+   ],
+   "duration": 25.19,
+   "lines": [
+    {
+     "text": "But links aren't free, and this is where it gets interesting at real scale.",
+     "start": 0.15,
+     "end": 5.273
+    },
+    {
+     "text": "A nightly job folds in a million Kafka records in one pass. The tracing library's own default cap on links per span is one hundred twenty-eight.",
+     "start": 5.693,
+     "end": 16.035
+    },
+    {
+     "text": "Almost all of those million producer contexts get dropped from the trace, on purpose, by design, the moment that cap is hit.",
+     "start": 16.455,
+     "end": 24.84
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "d8ed5967d85e3932",
+   "takes": [
+    "8f83cb23929088de0887",
+    "9b0f26930a18b4c1ba6b",
+    "aba8422db53ced640bfe"
+   ],
+   "duration": 25.214,
+   "lines": [
+    {
+     "text": "One more piece makes a trace from Kafka and a trace from a database actually comparable.",
+     "start": 0.15,
+     "end": 6.773
+    },
+    {
+     "text": "They use the exact same attribute names for things like a destination and a partition.",
+     "start": 7.193,
+     "end": 13.228
+    },
+    {
+     "text": "That shared vocabulary is what lets you query a Kafka span and a database span the same way, instead of learning two different systems' own conventions.",
+     "start": 13.648,
+     "end": 24.864
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "26fbb84d687adfa9",
+   "takes": [
+    "60a7eaf9f4d697bc7718",
+    "87133ef1fc580f07049e",
+    "e3426056dc35808deea0"
+   ],
+   "duration": 32.381,
+   "lines": [
+    {
+     "text": "Now follow the record all the way through, honestly, including the one place it actually breaks.",
+     "start": 0.15,
+     "end": 6.438
+    },
+    {
+     "text": "Three of the four hops carry the trace automatically: Kafka, the Spark aggregate, the warehouse write. The fourth, the original database write itself, does not.",
+     "start": 6.858,
+     "end": 18.655
+    },
+    {
+     "text": "The tooling's own documentation says so directly. Skip passing the trace metadata into that one write, and the id is simply gone from there on, not degraded, gone.",
+     "start": 19.075,
+     "end": 32.031
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.03571428571428571,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The tooling's own documentation says so directly. Skip passing the trace metadata into that one write, and the id is simply gone from there on, not degraded, gone.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "09": {
+   "hash": "9c606410a53af13d",
+   "takes": [
+    "bccafaa4e9a2e8b81602",
+    "fc1535a1c26939db7206",
+    "a66284f94dbaecb1fc38"
+   ],
+   "duration": 25.003,
+   "lines": [
+    {
+     "text": "Last piece, and it's one people genuinely mix up: this is not the same thing as lineage.",
+     "start": 0.15,
+     "end": 7.581
+    },
+    {
+     "text": "One of these tells you what happened during one execution and how long it took. The other tells you which datasets a job actually read and wrote, for one run.",
+     "start": 8.001,
+     "end": 18.55
+    },
+    {
+     "text": "They share exactly one thing, a run identifier, and nothing else about their shape.",
+     "start": 18.971,
+     "end": 24.653
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "ecb329f9ba70c7cf",
+   "takes": [
+    "eacf21c0cd027ef19efe",
+    "5636b7ecff4695f2da91"
+   ],
+   "duration": 26.837,
+   "lines": [
+    {
+     "text": "So here's the whole shape of what a trace actually gives you across a pipeline like this.",
+     "start": 0.15,
+     "end": 6.07
+    },
+    {
+     "text": "A header that crosses a hop nothing else would carry it across. Links, exactly where a single parent genuinely can't exist. One real seam, named honestly instead of glossed over. And two separate standards, answering two separate questions.",
+     "start": 6.49,
+     "end": 26.487
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "4f95fdb17775fc08",
+   "takes": [
+    "b4d0932814ca685b19ca",
+    "823739d00db664bcae27",
+    "e88fcc71d8c0c14f6c59"
+   ],
+   "duration": 26.491,
+   "lines": [
+    {
+     "text": "One more to commit to, because it's the kind of thing that actually trips people up on call.",
+     "start": 0.15,
+     "end": 5.886
+    },
+    {
+     "text": "That same nightly job reads a million Kafka records and writes out a single row. Its consumer span's links are capped at one hundred twenty-eight, same as before.",
+     "start": 6.306,
+     "end": 18.687
+    },
+    {
+     "text": "When someone notices that cap later, does it mean the data for the other producers is wrong, or something else entirely?",
+     "start": 19.107,
+     "end": 26.141
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11a": {
+   "hash": "105ac5fed7b4b52b",
+   "takes": [
+    "2a217df72faab128737c",
+    "9cf0bce279d5c7768072",
+    "6cad50be15f6b626c5d7"
+   ],
+   "duration": 26.538,
+   "lines": [
+    {
+     "text": "The link limit lives in the tracing SDK, not in the data path, so it has no say over what the job actually reads or writes.",
+     "start": 0.15,
+     "end": 9.022
+    },
+    {
+     "text": "The aggregate still folds in every one of those million records exactly as it always did.",
+     "start": 9.442,
+     "end": 16.17
+    },
+    {
+     "text": "What you lose is visibility into where most of those records came from afterward. Not the data. Only the trace's own memory of it.",
+     "start": 16.59,
+     "end": 26.188
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
