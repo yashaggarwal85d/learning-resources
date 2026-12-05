@@ -1,0 +1,415 @@
+{
+ "topic": "de.concurrency-controls-pools-queues",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "74f0cedf142057cc",
+   "takes": [
+    "8f7d3398e2ea08ea6411",
+    "385a3f3bf63fa4c2deba",
+    "c446bdefb961f14558bc",
+    "c0891670a71846228fe7"
+   ],
+   "duration": 30.167,
+   "lines": [
+    {
+     "text": "The shop's extractor that talks to its production database has no protection on it at all.",
+     "start": 0.15,
+     "end": 5.814
+    },
+    {
+     "text": "One particular hour, a backfill and a dynamic fan-out both happen to land at the same time.",
+     "start": 6.234,
+     "end": 13.515
+    },
+    {
+     "text": "Forty separate extraction tasks hit that same database within seconds of each other, and it simply falls over under the load.",
+     "start": 13.935,
+     "end": 22.61
+    },
+    {
+     "text": "Nothing was wrong with any single task. The problem was letting all forty touch the source at once.",
+     "start": 23.03,
+     "end": 29.817
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "77682903c9dd10cc",
+   "takes": [
+    "7a55d83e09fab0b60607",
+    "b2ae54bdefc392173140",
+    "ce89db25dc64f2344426",
+    "fe3dbdcdc44fdae23d2e"
+   ],
+   "duration": 26.601,
+   "lines": [
+    {
+     "text": "Here's the fix, and it's worth seeing run for real rather than just described.",
+     "start": 0.15,
+     "end": 4.957
+    },
+    {
+     "text": "A named bucket with exactly two slots, sitting in front of that same fragile source.",
+     "start": 5.377,
+     "end": 11.439
+    },
+    {
+     "text": "Ten separate tasks are set up to compete for that bucket in one single run.",
+     "start": 11.859,
+     "end": 17.178
+    },
+    {
+     "text": "Reading the real metadata database the whole way through: at no point, ever, are more than two of them running at the same time.",
+     "start": 17.598,
+     "end": 26.251
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a1627b92a4a3d28e",
+   "takes": [
+    "f8e94bd30cd221f59a77",
+    "716890e0c994a5224723",
+    "5841726bfc27904963fb",
+    "81370e891e960514c441"
+   ],
+   "duration": 26.853,
+   "lines": [
+    {
+     "text": "Here's a question worth pausing on before the next reveal.",
+     "start": 0.15,
+     "end": 3.348
+    },
+    {
+     "text": "Two of those ten tasks are explicitly marked as more important than the other eight.",
+     "start": 3.768,
+     "end": 8.953
+    },
+    {
+     "text": "When a slot in that two-slot bucket opens up, does it go to whichever task has simply been sitting there the longest, or does it go to the one marked more important?",
+     "start": 9.373,
+     "end": 21.834
+    },
+    {
+     "text": "Decide which one sounds like the more useful design before I say.",
+     "start": 22.384,
+     "end": 26.503
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "356ab8654b0dc58f",
+   "takes": [
+    "db048cccb5886a1c073e"
+   ],
+   "duration": 13.843,
+   "lines": [
+    {
+     "text": "It goes to whichever waiting task is marked more important, every single time a slot opens up. Arrival order plays no role at all once there's a tie to break for a scarce resource.",
+     "start": 0.15,
+     "end": 13.493
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "81496691a2bb1710",
+   "takes": [
+    "e24903843b5cc8cb76df",
+    "58b5d571268bcde59b9c",
+    "3a491494cb57a45ee909",
+    "f611fe245bc671b63da2"
+   ],
+   "duration": 31.171,
+   "lines": [
+    {
+     "text": "Now watch that play out with exact timing, not just the rule stated.",
+     "start": 0.15,
+     "end": 5.342
+    },
+    {
+     "text": "Both of the more important tasks start within about a second of the run beginning, and both finish within roughly five seconds.",
+     "start": 5.762,
+     "end": 13.48
+    },
+    {
+     "text": "Not one single task from the other eight even starts until after both of those have already finished.",
+     "start": 13.9,
+     "end": 21.217
+    },
+    {
+     "text": "That ordering wasn't a coincidence of how the list happened to be written. It's the scheduler actively choosing who goes first, every time.",
+     "start": 21.637,
+     "end": 30.821
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.07692307692307693,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now watch that play out with exact timing, not just the rule stated.",
+     "said": "rule",
+     "heard": "rules"
+    }
+   ]
+  },
+  "05": {
+   "hash": "b077a8685c9102e0",
+   "takes": [
+    "d68866ffd4a68eafe991",
+    "a1157ac06937816dbe0a",
+    "b6e5fce5ed319034c662",
+    "335c0de0ab5a2ade787f"
+   ],
+   "duration": 37.938,
+   "lines": [
+    {
+     "text": "There's a second, completely different lever worth naming here, even without running it ourselves.",
+     "start": 0.15,
+     "end": 6.82
+    },
+    {
+     "text": "Instead of limiting how many tasks run at once, this one decides which specific machine a given task is even allowed to land on.",
+     "start": 7.24,
+     "end": 15.896
+    },
+    {
+     "text": "Tasks get labeled with a name, and a worker only picks up labeled work matching whatever names it's been told to listen for.",
+     "start": 16.316,
+     "end": 23.589
+    },
+    {
+     "text": "This only exists in setups with more than one kind of worker to choose between, which is why this particular sandbox, running on a single process, has nothing to demonstrate it against directly.",
+     "start": 24.009,
+     "end": 37.588
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "e07b5068e39aba7d",
+   "takes": [
+    "091461ecd3c1236db4ed",
+    "2f0eefc7ea4e790ef1ef",
+    "40a0a4746d0515d87ae0",
+    "10ead8c8ab5592d27ec5"
+   ],
+   "duration": 23.481,
+   "lines": [
+    {
+     "text": "One more scenario worth thinking through carefully.",
+     "start": 0.15,
+     "end": 2.95
+    },
+    {
+     "text": "Picture more important work landing in that same two-slot bucket, over and over, without ever letting up.",
+     "start": 3.37,
+     "end": 10.887
+    },
+    {
+     "text": "What happens to the less important tasks that were already sitting there, patiently waiting their turn?",
+     "start": 11.307,
+     "end": 17.446
+    },
+    {
+     "text": "Take a moment and think about whether patience alone is ever enough.",
+     "start": 17.996,
+     "end": 23.131
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "904f3b077194b1cc",
+   "takes": [
+    "5f27576461292f1bf0f7"
+   ],
+   "duration": 16.938,
+   "lines": [
+    {
+     "text": "It isn't enough. If nothing bounds how long a less important task can be passed over, it can end up waiting forever while more important work keeps cutting in front of it. Nothing in the mechanism itself guarantees it ever gets a turn.",
+     "start": 0.15,
+     "end": 16.587
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "2a64dfc6b68370df",
+   "takes": [
+    "b299423e0cc275673448",
+    "bea53ff4bfa91a8f39c4",
+    "b56aca5a37e0afc02b75",
+    "aecb245ef0bd65e778ef"
+   ],
+   "duration": 39.091,
+   "lines": [
+    {
+     "text": "That's worth sitting with, because it's not a flaw suddenly appearing in a mechanism that was working fine a moment ago.",
+     "start": 0.15,
+     "end": 7.613
+    },
+    {
+     "text": "It's the exact same rule that correctly let the more important tasks go first earlier in this very example.",
+     "start": 8.033,
+     "end": 17.463
+    },
+    {
+     "text": "Give that rule no ceiling at all, and the fairness it produced turns directly into the opposite of fairness.",
+     "start": 17.883,
+     "end": 25.826
+    },
+    {
+     "text": "What actually bounds it is a separate policy, layered deliberately on top: a reservation, or a round robin that guarantees everyone eventually gets a turn.",
+     "start": 26.246,
+     "end": 38.741
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "815978b9e8261807",
+   "takes": [
+    "3bb64b9a218ee4f7bb93",
+    "102b664e305d37778a21",
+    "034ba3f512f28c39f77b",
+    "94075213967ab3a65786"
+   ],
+   "duration": 29.001,
+   "lines": [
+    {
+     "text": "So, pulling all of that together.",
+     "start": 0.15,
+     "end": 2.528
+    },
+    {
+     "text": "A named bucket of slots caps how much work touches a fragile system at once, and that cap has nothing to do with how many workers exist.",
+     "start": 2.948,
+     "end": 12.697
+    },
+    {
+     "text": "When that bucket is full, importance decides who gets in next, not who arrived first.",
+     "start": 13.117,
+     "end": 19.367
+    },
+    {
+     "text": "And running multiple separate teams through one shared setup, kept apart from each other, is a real but still quite new capability.",
+     "start": 19.787,
+     "end": 28.651
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "dc849b183de116c2",
+   "takes": [
+    "b0aa69e2ed95de6f3225",
+    "6fc265dbcffc83d2842b",
+    "e5b4098818f84259d78f",
+    "b4a1abd38130658687ae"
+   ],
+   "duration": 20.623,
+   "lines": [
+    {
+     "text": "Back to where this started.",
+     "start": 0.15,
+     "end": 1.473
+    },
+    {
+     "text": "The fragile source now has its two-slot bucket in place. The exact same backfill and the exact same fan-out land on the same hour again.",
+     "start": 1.893,
+     "end": 12.687
+    },
+    {
+     "text": "Forty tasks still show up wanting to run, same as before.",
+     "start": 13.107,
+     "end": 17.07
+    },
+    {
+     "text": "Does the source go down again this time?",
+     "start": 17.49,
+     "end": 20.273
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "f7214515a50e8d0e",
+   "takes": [
+    "37f9c815e6b214aa72c4"
+   ],
+   "duration": 15.695,
+   "lines": [
+    {
+     "text": "No. All forty tasks still get created, exactly as before, but they can no longer all reach the source at once. The bucket lets exactly two through at a time, and the rest simply wait their turn \u2014 harmlessly, this time.",
+     "start": 0.15,
+     "end": 15.345
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
