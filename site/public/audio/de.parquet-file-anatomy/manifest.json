@@ -1,0 +1,397 @@
+{
+ "topic": "de.parquet-file-anatomy",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1f72817a7a38bf5c",
+   "takes": [
+    "187b1fade6ca7abffcfa",
+    "ea8762cd80e826508082",
+    "709c0f7a553b14c7e1eb"
+   ],
+   "duration": 29.283,
+   "lines": [
+    {
+     "text": "What you're looking at is a real file on disk, assembled one structure at a time, with nothing but a plain text-processing language doing the writing.",
+     "start": 0.15,
+     "end": 10.573
+    },
+    {
+     "text": "No library wrote this. Every byte in it was placed there deliberately, following the format's own published rules.",
+     "start": 10.993,
+     "end": 18.816
+    },
+    {
+     "text": "That's what lets us trust what comes next: every number this reel shows is read back out of these exact bytes, not asserted from memory.",
+     "start": 19.236,
+     "end": 28.933
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7316e743b2e4b27e",
+   "takes": [
+    "9fc39dfc44720ddb667a",
+    "753ac177514946eec2d5",
+    "4b1378523311a849e4f7"
+   ],
+   "duration": 31.169,
+   "lines": [
+    {
+     "text": "Before a reader can make sense of a single row, it needs the schema: the column names, their types, where each one's data actually lives in the file.",
+     "start": 0.15,
+     "end": 11.24
+    },
+    {
+     "text": "So here's the question worth pausing on: does a format like this put that schema at the very front, or does it make you read to the end first?",
+     "start": 11.66,
+     "end": 21.482
+    },
+    {
+     "text": "Think about what each choice would cost a writer that's streaming data out as it's produced, unable to go back and revise what it already wrote.",
+     "start": 22.032,
+     "end": 30.819
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "6cba2eecb9d0a4ec",
+   "takes": [
+    "f9e9f73f02e72f4ed69b",
+    "c695e5e4ab1eb11a8d49",
+    "c262c5a25f8a62f464f9"
+   ],
+   "duration": 29.747,
+   "lines": [
+    {
+     "text": "It's the end, and that's not an accident \u2014 it's forced by how the file gets produced in the first place.",
+     "start": 0.15,
+     "end": 7.288
+    },
+    {
+     "text": "A writer streaming rows out doesn't know the final byte offset of every column chunk until it has actually written every column chunk.",
+     "start": 7.708,
+     "end": 17.538
+    },
+    {
+     "text": "Put the schema first and you'd need to know all of that in advance, or go back and rewrite the start of the file. Put it last, and one forward pass is all it ever takes.",
+     "start": 17.958,
+     "end": 29.397
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "611d5729baedce52",
+   "takes": [
+    "118a7de2fdb200a9b040",
+    "96617055c1a9e4fa9c0a",
+    "94d846262935b90e0ba1"
+   ],
+   "duration": 37.816,
+   "lines": [
+    {
+     "text": "So that's exactly what happens: every row group, every column chunk, every page gets written first, in one unbroken forward pass.",
+     "start": 0.15,
+     "end": 10.528
+    },
+    {
+     "text": "Only once all of that data is down does the format append its footer \u2014 the schema, every offset, every row count \u2014 as the very last thing in the file.",
+     "start": 10.948,
+     "end": 21.519
+    },
+    {
+     "text": "A storage system that can only be appended to, never edited in place, can still produce a file with a table of contents. It just has to put that table of contents at the end instead of the start.",
+     "start": 21.939,
+     "end": 37.466
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "fdc2e250524765bb",
+   "takes": [
+    "c215a8b971caead05b87",
+    "b9fa39adcb3d09d1caf2",
+    "e5007ff2ec20c954927b"
+   ],
+   "duration": 30.791,
+   "lines": [
+    {
+     "text": "Now that the footer exists, we can use it the way any real reader would: to find out what's actually inside this file, without guessing.",
+     "start": 0.15,
+     "end": 9.369
+    },
+    {
+     "text": "It describes two row groups, each one a horizontal slice of the table, and each row group holding one chunk for every one of five columns.",
+     "start": 9.789,
+     "end": 20.567
+    },
+    {
+     "text": "Two rows landed in each group, four rows in the file altogether \u2014 a small table, but the same shape a file with billions of rows would use.",
+     "start": 20.987,
+     "end": 30.441
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "dd2bcbb135809169",
+   "takes": [
+    "473c417d9b6e9fff1953",
+    "fcd24230710ccc56477e",
+    "622e4ef58e057aae122f"
+   ],
+   "duration": 30.548,
+   "lines": [
+    {
+     "text": "One of those five columns is a status field, and across every row in this file it only ever takes one of two words.",
+     "start": 0.15,
+     "end": 7.66
+    },
+    {
+     "text": "So here's the question: when the same short word shows up again and again down a column, does the file actually store that word's full text every single time?",
+     "start": 8.08,
+     "end": 19.837
+    },
+    {
+     "text": "Picture what a format built around columns, not rows, could do differently once it can see the whole column at once before deciding how to write it.",
+     "start": 20.387,
+     "end": 30.198
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "26fb34b32173bb68",
+   "takes": [
+    "08db1c82e58367ffa424",
+    "500e0af7905ea0c2612d",
+    "bc82312430d5caec7be8"
+   ],
+   "duration": 32.274,
+   "lines": [
+    {
+     "text": "It doesn't repeat the text at all \u2014 it writes each distinct value exactly once, in its own small page, and then points to it.",
+     "start": 0.15,
+     "end": 8.782
+    },
+    {
+     "text": "A dictionary page lists the column's unique values a single time. The data page that follows no longer stores text \u2014 it stores a tiny index into that list, one per row.",
+     "start": 9.202,
+     "end": 22.472
+    },
+    {
+     "text": "Seeing the whole column before writing any of it is exactly what makes this possible. A row-at-a-time writer never gets that chance.",
+     "start": 22.892,
+     "end": 31.924
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "add2fe56b2b428dc",
+   "takes": [
+    "db51215182d6003010ef",
+    "9db7c0b51d75d78ba9e7",
+    "7c8172b40d13f2c6cd22"
+   ],
+   "duration": 33.547,
+   "lines": [
+    {
+     "text": "So that's the shape sitting in this file's first row group: a dictionary page holding the handful of distinct words, immediately followed by a data page of small indexes, one per row, pointing back into it.",
+     "start": 0.15,
+     "end": 15.11
+    },
+    {
+     "text": "Four rows, but no row's actual text is written out a fourth time \u2014 only once, in the dictionary, and four short pointers after it.",
+     "start": 15.53,
+     "end": 25.102
+    },
+    {
+     "text": "That's the trade a dictionary makes: a little indirection, in exchange for never paying to store the same value twice.",
+     "start": 25.522,
+     "end": 33.198
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "87b6a68b22b9c645",
+   "takes": [
+    "f938fc43d749c73a8a8c",
+    "e17db866e98b9b01fd68",
+    "633b97dadc0db71ffe13",
+    "b5629c5f140b6671b1b1"
+   ],
+   "duration": 48.374,
+   "lines": [
+    {
+     "text": "Here's something this file can show you that no diagram can: the exact same column, one row group later, written a completely different way.",
+     "start": 0.15,
+     "end": 11.559
+    },
+    {
+     "text": "Open the page header for that second row group's status column and the very first field inside it \u2014 its declared type \u2014 has changed from what the first row group used.",
+     "start": 11.979,
+     "end": 23.079
+    },
+    {
+     "text": "The newer page format keeps one thing separate from everything else: the bookkeeping for how many values and nulls are in the page, apart from the value bytes themselves.",
+     "start": 23.499,
+     "end": 33.526
+    },
+    {
+     "text": "That separation means a reader can learn how many rows a page holds just from its header, without first decompressing a single value \u2014 the older format gives a reader no such shortcut.",
+     "start": 33.946,
+     "end": 48.024
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "9e19fa4f2a507ae1",
+   "takes": [
+    "39e2e6b68bda58086d03",
+    "89dbc4301e655a916d18",
+    "b9a94b46002e119716c4"
+   ],
+   "duration": 50.644,
+   "lines": [
+    {
+     "text": "Now for the column this chapter keeps warning about: a timestamp, stored in a type the format itself calls deprecated, and still found constantly in files written years ago.",
+     "start": 0.15,
+     "end": 13.184
+    },
+    {
+     "text": "Twelve raw bytes in this file encode one instant: part of them count nanoseconds since the start of a day, the rest count which day, in a calendar most engines never show you directly.",
+     "start": 13.604,
+     "end": 26.712
+    },
+    {
+     "text": "Decode those bytes assuming they mean one specific point on the universal clock, and you land exactly on the instant that was actually written. Decode the identical bytes assuming they're a local wall clock reading somewhere on the Pacific coast, and you land several hours away from that same instant.",
+     "start": 27.132,
+     "end": 50.294
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "9fc31cdbfa368c36",
+   "takes": [
+    "bcacca4f958488a0de87",
+    "dbd663fccbfe77b7042e",
+    "a6988df100b0a43c761a"
+   ],
+   "duration": 41.495,
+   "lines": [
+    {
+     "text": "That drift isn't a bug in either piece of decoding math \u2014 both readers did exactly what their assumption told them to do. The bug is that the format gave them nothing to check their assumption against.",
+     "start": 0.15,
+     "end": 14.029
+    },
+    {
+     "text": "The replacement type fixes that by adding one field the old type never had: a flag the writer is required to set, saying outright whether the stored number is a universal instant or a local clock reading.",
+     "start": 14.449,
+     "end": 29.583
+    },
+    {
+     "text": "Nothing about the encoding gets smarter. What changes is that the question stops being an assumption a reader has to bring with it, and becomes a fact already sitting in the file.",
+     "start": 30.003,
+     "end": 41.145
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "9b6b50ee7a7b00ea",
+   "takes": [
+    "827d7c5db849706d8f53",
+    "28d84e2db54f222ad374",
+    "f6e0de83d63577b0f42e"
+   ],
+   "duration": 43.128,
+   "lines": [
+    {
+     "text": "Pull back and the whole file is four layers, nested inside each other: the file holds row groups, a row group holds one chunk per column, and a column chunk holds one or more pages.",
+     "start": 0.15,
+     "end": 12.938
+    },
+    {
+     "text": "Every one of those leaf columns in the footer carries two labels at once: a physical type describing how its bytes are actually laid out, and a logical type describing what those bytes are supposed to mean.",
+     "start": 13.358,
+     "end": 28.063
+    },
+    {
+     "text": "The timestamp column that nearly went wrong is the clearest case for why both labels matter: the same twelve bytes, with no logical type attached, are just numbers a reader has to interpret alone.",
+     "start": 28.483,
+     "end": 42.778
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
