@@ -1,0 +1,415 @@
+{
+ "topic": "de.deferrable-tasks-triggerer",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "eeffd9ddb67e17fe",
+   "takes": [
+    "5202614c58bdb56f11f8",
+    "a2c2fbf3b632f337b3c9",
+    "88b699bf21858d78bea0",
+    "13e3f001b7e9648441a1"
+   ],
+   "duration": 32.743,
+   "lines": [
+    {
+     "text": "Picture a hundred separate sensors, each one set to check for an upstream file every so often, for up to six hours.",
+     "start": 0.15,
+     "end": 9.307
+    },
+    {
+     "text": "Every single one of those checks happens inside a worker process, and that worker stays claimed the entire time.",
+     "start": 9.727,
+     "end": 17.327
+    },
+    {
+     "text": "A hundred sensors means a hundred claimed workers, almost all of them doing nothing but waiting.",
+     "start": 17.747,
+     "end": 25.28
+    },
+    {
+     "text": "From the CPU's point of view, the whole cluster could be asleep, and it would look exactly the same.",
+     "start": 25.7,
+     "end": 32.393
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "dcd91b64272e1349",
+   "takes": [
+    "dec44e99f6f95fde70cb",
+    "86af5e1622c699418189",
+    "dd24905a05c155df9247",
+    "72389742817583aad3f5"
+   ],
+   "duration": 32.025,
+   "lines": [
+    {
+     "text": "Here's the same sensor, run two different ways, measured for real rather than just described.",
+     "start": 0.15,
+     "end": 6.453
+    },
+    {
+     "text": "Twelve copies waiting the same fifteen seconds, set to the ordinary mode that never lets go of its worker.",
+     "start": 6.873,
+     "end": 14.102
+    },
+    {
+     "text": "Twelve more copies, same wait, same operator, set instead to hand its worker back the moment it starts waiting.",
+     "start": 14.522,
+     "end": 22.991
+    },
+    {
+     "text": "Reading the real logs from both runs: the first group held its worker the entire fifteen seconds, every single time.",
+     "start": 23.411,
+     "end": 31.675
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "ad95c6ee0458d382",
+   "takes": [
+    "64eccc662b89f9710f7d",
+    "d1607cae318627e1783f",
+    "bc0877f714fccad2d82f",
+    "44db924b1d2632b184ee"
+   ],
+   "duration": 23.696,
+   "lines": [
+    {
+     "text": "Here's a question worth sitting with before the measured numbers land.",
+     "start": 0.15,
+     "end": 3.941
+    },
+    {
+     "text": "Ten seconds into that same fifteen-second wait, picture both versions of the sensor still running.",
+     "start": 4.361,
+     "end": 10.517
+    },
+    {
+     "text": "Does either one still have a claim on a worker process at that exact moment, or has one already let go?",
+     "start": 10.937,
+     "end": 17.569
+    },
+    {
+     "text": "Decide which one still has something to lose if that worker were needed elsewhere.",
+     "start": 18.119,
+     "end": 23.346
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "7a77486b6a4c3bad",
+   "takes": [
+    "855170f71fc3846fcbc2"
+   ],
+   "duration": 12.058,
+   "lines": [
+    {
+     "text": "The ordinary version is still holding on. The other version let its worker go almost the instant it started waiting, long before the fifteen seconds were anywhere near up.",
+     "start": 0.15,
+     "end": 11.708
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "8b92a8a660845e75",
+   "takes": [
+    "ddf1d77ac2b0061cc74f",
+    "0956ff575b6fc58456ed",
+    "018d3a0697e818b68332",
+    "04aad953f6b5a5b00b62"
+   ],
+   "duration": 33.302,
+   "lines": [
+    {
+     "text": "So where does that handed-back waiting actually go? It doesn't just vanish.",
+     "start": 0.15,
+     "end": 5.332
+    },
+    {
+     "text": "A completely separate process picks it up, built specifically to sit and wait on many things at once.",
+     "start": 5.752,
+     "end": 13.701
+    },
+    {
+     "text": "One single process can hold many of these small waiting jobs side by side, because none of them are doing real work, just watching for something to happen.",
+     "start": 14.121,
+     "end": 23.909
+    },
+    {
+     "text": "And critically, this process scales on its own terms. Add more of it without touching your worker count or your scheduler at all.",
+     "start": 24.329,
+     "end": 32.952
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "62986596f8315690",
+   "takes": [
+    "053a34358ab721217bbe",
+    "ffcadc9b50744511b3e0",
+    "dd3e26b71342c7217483",
+    "7f5f06fbc92f6d4e3643"
+   ],
+   "duration": 27.281,
+   "lines": [
+    {
+     "text": "One more scenario worth thinking through before the next reveal.",
+     "start": 0.15,
+     "end": 4.07
+    },
+    {
+     "text": "Say the thing being handed off to wait also needs to remember something that simply can't be written down and read back later. A lock. A live connection.",
+     "start": 4.49,
+     "end": 14.935
+    },
+    {
+     "text": "So what do you actually think happens once that gets handed off anyway?",
+     "start": 15.355,
+     "end": 19.808
+    },
+    {
+     "text": "Does the system refuse outright and fail loudly right then, or does something quieter happen?",
+     "start": 20.358,
+     "end": 26.931
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "a6f644cc2c0d2b75",
+   "takes": [
+    "87e4b5dc3dfd699d73c5"
+   ],
+   "duration": 16.6,
+   "lines": [
+    {
+     "text": "Nothing refuses it. The handoff succeeds without complaint, and the object that can't survive being written down and read back just... doesn't. The real trouble only shows up later, the moment something tries to actually use it.",
+     "start": 0.15,
+     "end": 16.25
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "5e8597c13343b1e0",
+   "takes": [
+    "e0004e67a5b8019f86f9",
+    "387b43d4cd510c4d0fe6",
+    "5c8c3e3cfe0f07b28466",
+    "ab2c6c0c3fd7e53d49b2"
+   ],
+   "duration": 37.243,
+   "lines": [
+    {
+     "text": "Watch that exact scenario, played out for real rather than just promised.",
+     "start": 0.15,
+     "end": 6.024
+    },
+    {
+     "text": "Take a genuine lock object, the kind of thing a running program uses to guard access to something shared.",
+     "start": 6.444,
+     "end": 13.299
+    },
+    {
+     "text": "Write it down through Airflow's own mechanism for saving this handed-off state, then read it straight back.",
+     "start": 13.719,
+     "end": 22.439
+    },
+    {
+     "text": "No error anywhere in that process. What comes back, though, isn't a lock anymore. It's plain text describing what the lock used to look like, and the moment something tries to use it as a lock, that's where it actually breaks.",
+     "start": 22.859,
+     "end": 36.893
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b957dfc5d442a18b",
+   "takes": [
+    "f1dff95b09ede5ca34c5",
+    "041752bcd40a88b067ec",
+    "9a656e602811fb307ef2",
+    "70c92fc921545f12bb4b"
+   ],
+   "duration": 31.708,
+   "lines": [
+    {
+     "text": "There's a scale question worth naming too, even without pushing this far in the sandbox.",
+     "start": 0.15,
+     "end": 5.862
+    },
+    {
+     "text": "Each one of those separate waiting processes defaults to a firm ceiling on how many waiting jobs it will try to hold open at once, documented at a thousand.",
+     "start": 6.282,
+     "end": 17.406
+    },
+    {
+     "text": "Past that ceiling, on a single process, the extras don't fail. They simply queue and wait their turn to even start waiting.",
+     "start": 17.826,
+     "end": 25.708
+    },
+    {
+     "text": "That number is Airflow's own stated default, not something measured here at that scale.",
+     "start": 26.128,
+     "end": 31.358
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 151,
+   "wer": 0.045454545454545456,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Past that ceiling, on a single process, the extras don't fail. They simply queue and wait their turn to even start waiting.",
+     "said": "queue",
+     "heard": "cue"
+    }
+   ]
+  },
+  "08": {
+   "hash": "027fbe48e8944ece",
+   "takes": [
+    "7c3ef08780bd02dc615b",
+    "09254b9607778802c8d3",
+    "30f526b3e83a71099993",
+    "66351fd4cc0d77f45290"
+   ],
+   "duration": 33.298,
+   "lines": [
+    {
+     "text": "Pulling all of this together.",
+     "start": 0.15,
+     "end": 2.039
+    },
+    {
+     "text": "A named bucket of slots, from earlier in this chapter, caps how many tasks run at the same time.",
+     "start": 2.459,
+     "end": 9.235
+    },
+    {
+     "text": "This mechanism goes further than that. It doesn't just limit who runs \u2014 it gives the worker back completely, while the task itself only sits and waits.",
+     "start": 9.655,
+     "end": 20.455
+    },
+    {
+     "text": "And two newer pieces of Airflow, one for pausing on a human decision and one for watching a missed deadline, both lean on this exact same mechanism rather than building something new.",
+     "start": 20.875,
+     "end": 32.948
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "d3f9beddd47a8fea",
+   "takes": [
+    "b0aa69e2ed95de6f3225",
+    "776130cf3458a8fa5c97",
+    "2e1dbbc7ed61317dc99c",
+    "776bbbb90ebfd4a69a84"
+   ],
+   "duration": 27.4,
+   "lines": [
+    {
+     "text": "Back to where this started.",
+     "start": 0.15,
+     "end": 1.473
+    },
+    {
+     "text": "That same hundred sensors from the very beginning, each waiting up to six hours, switched over to the mode that hands its worker back.",
+     "start": 1.893,
+     "end": 12.295
+    },
+    {
+     "text": "Nothing about the wait itself changes. Each one still waits exactly as long as it did before.",
+     "start": 12.715,
+     "end": 20.109
+    },
+    {
+     "text": "So what happens to the total worker time spent, across all hundred of them, once that switch is made?",
+     "start": 20.529,
+     "end": 27.05
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "42956478e008348f",
+   "takes": [
+    "a1300d2be3555e3b7c3e"
+   ],
+   "duration": 18.178,
+   "lines": [
+    {
+     "text": "It drops by roughly the same enormous share the measured run just showed \u2014 well over ninety percent. The wait doesn't get any shorter. What disappears is the worker time wasted holding a slot for something that was never doing real work in the first place.",
+     "start": 0.15,
+     "end": 17.828
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
