@@ -1,0 +1,319 @@
+{
+ "topic": "de.hidden-partitioning-partition-evolution",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "a811aec370df00a7",
+   "takes": [
+    "cc3996fb920a16c628fd",
+    "9d8c80cf11ece52c50ed"
+   ],
+   "duration": 21.69,
+   "lines": [
+    {
+     "text": "The previous topic ended on a quiet condition: that tree already lets a query skip files by partition without reading them.",
+     "start": 0.15,
+     "end": 7.825
+    },
+    {
+     "text": "But that pruning only happens if the query never has to name the partition itself. This topic is exactly that trick, and how it keeps working even after the table's layout changes.",
+     "start": 8.245,
+     "end": 21.34
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "443616504f78ffa8",
+   "takes": [
+    "4a213d49e6fde472a4cc",
+    "b72e966429424234cd27"
+   ],
+   "duration": 23.061,
+   "lines": [
+    {
+     "text": "Picture a table split into partitions by the date portion of a timestamp column, with the timestamp itself stored at full precision.",
+     "start": 0.15,
+     "end": 8.932
+    },
+    {
+     "text": "A query filters directly on that full timestamp column, never once mentioning the derived date. Does that query still get the benefit of skipping whole partitions, or does it have to scan the entire table?",
+     "start": 9.352,
+     "end": 22.711
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "001a98c258217861",
+   "takes": [
+    "0cbb19e7bacd1f36b8d4",
+    "4ae70df70711ce6d5a1c"
+   ],
+   "duration": 26.093,
+   "lines": [
+    {
+     "text": "It still gets the benefit, and here's the mechanism. The table itself is responsible for turning that timestamp into its derived date, not the person writing the query.",
+     "start": 0.15,
+     "end": 12.45
+    },
+    {
+     "text": "Since the table already knows which column that date came from, it can recognize a filter on the original column and translate it into the same pruning a filter on the derived one would get.",
+     "start": 12.87,
+     "end": 25.743
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "07a2974fabd4e343",
+   "takes": [
+    "ddcde7618667184ae142",
+    "cf76f4bbd49affca2096"
+   ],
+   "duration": 28.418,
+   "lines": [
+    {
+     "text": "Here's that mechanism, reproduced directly. A handful of named rules take a real column and derive a partition value: keep it as is, hash it into buckets, cut it down to a fixed width, or pull out a calendar unit like the day or the hour.",
+     "start": 0.15,
+     "end": 18.443
+    },
+    {
+     "text": "Whichever rule a table uses, the table tracks it internally. A query never has to know the rule exists, let alone repeat it.",
+     "start": 18.863,
+     "end": 28.068
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "1146d44a4b7e1ac2",
+   "takes": [
+    "751bb6b0f591ce06be66",
+    "604177ab23e076dcf1b5"
+   ],
+   "duration": 30.62,
+   "lines": [
+    {
+     "text": "Now the harder question: what happens when that choice of rule needs to change? This was tested directly, on a real table, midway through its life.",
+     "start": 0.15,
+     "end": 11.266
+    },
+    {
+     "text": "It started out partitioned by the day of a timestamp. Partway through, without touching a single row already written, its partitioning was changed to the hour of that same timestamp, combined with a hash of a separate identifier column.",
+     "start": 11.686,
+     "end": 30.27
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "95993f8e138ab0ac",
+   "takes": [
+    "c8ef174c3d542afec924",
+    "4077b3747b2bdc59497d"
+   ],
+   "duration": 20.541,
+   "lines": [
+    {
+     "text": "Checked directly afterward: every file written before that change is still sitting exactly where it was, still labeled with the rule that was in effect when it was written.",
+     "start": 0.15,
+     "end": 12.947
+    },
+    {
+     "text": "Changing how a table partitions its data going forward never reaches backward to touch what's already there.",
+     "start": 13.367,
+     "end": 20.191
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "903e9419c76a393a",
+   "takes": [
+    "2f90c991d47c0b52d3a0",
+    "bdbaab8840c646f926af"
+   ],
+   "duration": 26.082,
+   "lines": [
+    {
+     "text": "So here's the real test. Ask for one specific row by its identifier, a plain column value, naming no partitioning rule of any kind.",
+     "start": 0.15,
+     "end": 10.042
+    },
+    {
+     "text": "That particular row happens to live among the files written before the layout changed, under the old rule. Does the table still manage to skip past every file that can't possibly hold it?",
+     "start": 10.462,
+     "end": 25.732
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "be1e8482d92369b8",
+   "takes": [
+    "d54247de1ed886cc28ed",
+    "22af302a1c5ab1354a60"
+   ],
+   "duration": 29.598,
+   "lines": [
+    {
+     "text": "It does, and this was measured directly rather than assumed. Every single file on disk carries its own label saying which rule was in force when it was written.",
+     "start": 0.15,
+     "end": 12.145
+    },
+    {
+     "text": "So a search doesn't apply one rule table-wide. It checks each file's own label and applies that file's own rule, which is exactly what lets old files and new files both get skipped correctly, at the same time, under two different rules.",
+     "start": 12.565,
+     "end": 29.248
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "0cd8cddfa2527473",
+   "takes": [
+    "b10f498a8b40c0b5695f",
+    "f2ec336a419cfdf330a0"
+   ],
+   "duration": 23.359,
+   "lines": [
+    {
+     "text": "That's confirmed by direct measurement: asking for one row narrows the search down to exactly one file, whether that row lives under the table's original rule or its current one.",
+     "start": 0.15,
+     "end": 12.465
+    },
+    {
+     "text": "A file written under a retired rule is never treated as table-wide stale. Its own label is still consulted, every time.",
+     "start": 12.885,
+     "end": 23.009
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "72d46413c9b0199f",
+   "takes": [
+    "e6803925a677460592bb",
+    "efd26327dad2cc1d2712"
+   ],
+   "duration": 24.515,
+   "lines": [
+    {
+     "text": "One extension of this same idea is worth naming without building it here. So far, every rule has derived its value from a single source column.",
+     "start": 0.15,
+     "end": 9.828
+    },
+    {
+     "text": "A newer revision of this format allows a single derived value to draw from more than one source column at once \u2014 the same underlying mechanism, just fed by several columns instead of one.",
+     "start": 10.248,
+     "end": 24.165
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "cda1281f99642eed",
+   "takes": [
+    "f8e305df9316f53d3311",
+    "42f4a7c0f2e220ef4a8c"
+   ],
+   "duration": 23.59,
+   "lines": [
+    {
+     "text": "One more thing confirmed directly: asking for everything, with no filter at all, still reads every single row correctly, spanning both the old rule and the new one.",
+     "start": 0.15,
+     "end": 14.459
+    },
+    {
+     "text": "The table doesn't care, even slightly, that some of its files were written under a rule that stopped being the default a while ago.",
+     "start": 14.879,
+     "end": 23.24
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "2feb1dc0aedacca4",
+   "takes": [
+    "be4fca6c488994f29faa",
+    "9892439babfc36a6effb"
+   ],
+   "duration": 24.658,
+   "lines": [
+    {
+     "text": "So here's the whole idea in one line. A table derives its own partition values and tracks the rule behind them, so a query only ever has to name a real column.",
+     "start": 0.15,
+     "end": 12.758
+    },
+    {
+     "text": "And when that rule changes, nothing already written gets rewritten \u2014 each file simply keeps carrying the rule it was born under, forever correct under its own terms.",
+     "start": 13.178,
+     "end": 24.308
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
