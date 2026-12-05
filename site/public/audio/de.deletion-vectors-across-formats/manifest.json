@@ -1,0 +1,337 @@
+{
+ "topic": "de.deletion-vectors-across-formats",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "58a36885cca86b4b",
+   "takes": [
+    "a23472e69a45cafd8b66",
+    "f5cb4bdf1bd004884aec"
+   ],
+   "duration": 23.782,
+   "lines": [
+    {
+     "text": "Last topic ended with a small log file holding a deferred change, merged in only when someone reads. That log file deserves its own close look.",
+     "start": 0.15,
+     "end": 11.138
+    },
+    {
+     "text": "Today's question is what's actually inside it, and today it gets built for real, bit by bit, and checked against three real table formats at once.",
+     "start": 11.558,
+     "end": 23.432
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "1d82022372663d08",
+   "takes": [
+    "c58b965a5c50d7ad4c77",
+    "f33f8309416ff0b04f9e"
+   ],
+   "duration": 17.286,
+   "lines": [
+    {
+     "text": "Picture a data file whose rows mostly need to stay exactly as they are, except for a small slice that has to be marked gone, without rewriting a single byte of the file.",
+     "start": 0.15,
+     "end": 13.03
+    },
+    {
+     "text": "What's the leanest possible way to record which rows those are?",
+     "start": 13.45,
+     "end": 16.936
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.4,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "4058c19953d788d5",
+   "takes": [
+    "57fca4fc6d8b4c25ebf7",
+    "98504ab6e8db2da286ba"
+   ],
+   "duration": 16.854,
+   "lines": [
+    {
+     "text": "There's no single leanest answer in the abstract \u2014 it depends entirely on how many rows you're marking.",
+     "start": 0.15,
+     "end": 6.418
+    },
+    {
+     "text": "A plain list and a bitmap trade places as the cheaper option, and the crossover point is exactly what's worth building next.",
+     "start": 6.838,
+     "end": 16.504
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "d15a2d71a3d61788",
+   "takes": [
+    "6e14430af27eec968b39",
+    "95e35864cd00327db722"
+   ],
+   "duration": 18.821,
+   "lines": [
+    {
+     "text": "Here's the actual shape it takes. Picture every row in the file laid out in order, and a single bit sitting beside each one.",
+     "start": 0.15,
+     "end": 9.59
+    },
+    {
+     "text": "A bit flipped on means its row is gone. Nothing about the file itself ever changes \u2014 only this separate strip of bits does.",
+     "start": 10.01,
+     "end": 18.471
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "ed34cdea56196582",
+   "takes": [
+    "ca7e16c527d76ec5b354",
+    "8ef6ebc1053dc1aff96d"
+   ],
+   "duration": 25.711,
+   "lines": [
+    {
+     "text": "This wasn't just described \u2014 it was actually built. A small slice of rows, well under a real fixed threshold the format itself defines, got marked this way for real.",
+     "start": 0.15,
+     "end": 14.295
+    },
+    {
+     "text": "And under that threshold, the honest, cheapest structure turned out to be nothing more than a short, plain list of exactly which positions were marked.",
+     "start": 14.715,
+     "end": 25.361
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "This wasn't just described \u2014 it was actually built. A small slice of rows, well under a real fixed threshold the format itself defines, got marked this way for real.",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  },
+  "05": {
+   "hash": "afb055fbc78e17fc",
+   "takes": [
+    "1b26e0d58443d49e8950",
+    "403716074bcc339763d8"
+   ],
+   "duration": 17.804,
+   "lines": [
+    {
+     "text": "Now push on that same idea harder. Keep marking more and more rows gone, climbing well past wherever that threshold sits.",
+     "start": 0.15,
+     "end": 8.777
+    },
+    {
+     "text": "Does the list just keep stretching forever, one more entry for every additional row, or does something about its shape actually change?",
+     "start": 9.197,
+     "end": 17.454
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "0bd5d42f76b04f50",
+   "takes": [
+    "252d5ec1fef9cd5ea555",
+    "7c3e393e8637b065f459"
+   ],
+   "duration": 17.392,
+   "lines": [
+    {
+     "text": "Something changes, and deliberately so. Past that threshold, a growing list stops being the cheap option at all.",
+     "start": 0.15,
+     "end": 7.825
+    },
+    {
+     "text": "The structure switches to one fixed-size strip of bits instead \u2014 one that costs exactly the same no matter how many more rows get added.",
+     "start": 8.245,
+     "end": 17.042
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "3fc2aed71bbe8aa9",
+   "takes": [
+    "a274e9347fb436e4b7df",
+    "e4595745990bb83c2b21"
+   ],
+   "duration": 21.872,
+   "lines": [
+    {
+     "text": "Also built for real, and past that same threshold this time: the structure really did flip over into one fixed-size strip of bits.",
+     "start": 0.15,
+     "end": 10.471
+    },
+    {
+     "text": "And that's the whole point of the switch \u2014 past a certain density, a bitmap beats a list every single time, by never growing another byte larger.",
+     "start": 10.891,
+     "end": 21.522
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.038461538461538464,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And that's the whole point of the switch \u2014 past a certain density, a bitmap beats a list every single time, by never growing another byte larger.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "07": {
+   "hash": "44c1f185e0ca1cd4",
+   "takes": [
+    "a6a92add73abcb98dbba",
+    "f5e3dd384e8407f48d94"
+   ],
+   "duration": 20.914,
+   "lines": [
+    {
+     "text": "Here's the catch nobody should skip past. Marking a row gone this way costs almost nothing to write \u2014 but it was never actually free.",
+     "start": 0.15,
+     "end": 8.857
+    },
+    {
+     "text": "Every single time anyone reads that file afterward, they now have to check this extra strip of bits against every row, just to know what's still really there.",
+     "start": 9.277,
+     "end": 20.564
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.3,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "d71e855c3bd49acb",
+   "takes": [
+    "45edb6516c62a7e2ef85",
+    "a0fe5f6f6350113d8074"
+   ],
+   "duration": 24.256,
+   "lines": [
+    {
+     "text": "And that extra checking was measured directly, not assumed \u2014 reading the file while honoring those marks really did take noticeably longer than reading it with nothing marked at all.",
+     "start": 0.15,
+     "end": 12.296
+    },
+    {
+     "text": "The fix is a deliberate housekeeping pass that finally rewrites the file for real, dropping every marked row for good \u2014 and once that ran, reading sped right back up.",
+     "start": 12.716,
+     "end": 23.906
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "c31fdfdc880db6d0",
+   "takes": [
+    "c7d9d15a1efb2a81cafe",
+    "c8d76761614c9d03803d"
+   ],
+   "duration": 28.661,
+   "lines": [
+    {
+     "text": "Here's something worth sitting with. Two of the three major table formats agreed on building this exact same bit-strip trick \u2014 not just a similar idea, but literally the same underlying format, on purpose, for compatibility.",
+     "start": 0.15,
+     "end": 15.84
+    },
+    {
+     "text": "The third format never adopted that trick at all. It solves the identical problem by writing a note straight into its own small side file instead \u2014 no bit strip in sight.",
+     "start": 16.26,
+     "end": 28.311
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's something worth sitting with. Two of the three major table formats agreed on building this exact same bit-strip trick \u2014 not just a similar idea, but literally the same underlying format, on purpose, for compatibility.",
+     "said": "bit strip",
+     "heard": "bitstrip"
+    }
+   ]
+  },
+  "10": {
+   "hash": "64ccb93bd42c2bef",
+   "takes": [
+    "d89ea908344e077b9abe",
+    "c04e57fda2fe3f28b477"
+   ],
+   "duration": 17.676,
+   "lines": [
+    {
+     "text": "So here's the whole shape of it. A strip of bits beside a file buys you a delete that costs nothing to write.",
+     "start": 0.15,
+     "end": 7.83
+    },
+    {
+     "text": "But that bargain was never free \u2014 every read pays a little of it back, right up until a deliberate rewrite clears the debt for good.",
+     "start": 8.25,
+     "end": 17.326
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.0,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
