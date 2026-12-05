@@ -1,0 +1,391 @@
+{
+ "topic": "de.schema-evolution-rules-across",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f7282576e7927578",
+   "takes": [
+    "e7f98d37ac0cb3e4b873",
+    "fc06b90815b4d4112b77",
+    "e4a1c3c1401f44376d06"
+   ],
+   "duration": 26.133,
+   "lines": [
+    {
+     "text": "Picture a record that was written back before anybody thought to track which currency an amount was even in.",
+     "start": 0.15,
+     "end": 6.738
+    },
+    {
+     "text": "Months later, the schema grows a new field for exactly that, and a reader built against the new schema opens this old record anyway.",
+     "start": 7.158,
+     "end": 17.432
+    },
+    {
+     "text": "Nothing dramatic happens. The field simply wasn't there, so the reader falls back to whatever default the schema gave it.",
+     "start": 17.852,
+     "end": 25.783
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "93eaa218c8c342b0",
+   "takes": [
+    "a54e767b616d3a362611",
+    "88bb912b58eeb909e87e",
+    "26be6c85b16760d2685c"
+   ],
+   "duration": 29.543,
+   "lines": [
+    {
+     "text": "That default just rescued a missing field without any ceremony at all, which makes it tempting to assume every missing field gets rescued the same way.",
+     "start": 0.15,
+     "end": 9.164
+    },
+    {
+     "text": "Here's a second field the newer schema also wants, something like a discount amount, and this time there's no fallback value written into the schema for it.",
+     "start": 9.584,
+     "end": 20.593
+    },
+    {
+     "text": "Does the reader still get something back here, the way it just did a moment ago, or does the lack of a fallback change everything?",
+     "start": 21.013,
+     "end": 29.193
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "dfa2dde71e68e758",
+   "takes": [
+    "f8e2cfd422db392cd06b",
+    "fd1181cc64d1071ed91a",
+    "759b6f2ffb6d266c7266"
+   ],
+   "duration": 25.051,
+   "lines": [
+    {
+     "text": "It changes everything, and the difference is exactly the fallback value itself.",
+     "start": 0.15,
+     "end": 6.795
+    },
+    {
+     "text": "A default gives the reader somewhere to land when the field simply isn't there. Take that away and there's nothing left to land on.",
+     "start": 7.215,
+     "end": 15.961
+    },
+    {
+     "text": "So the specification doesn't guess, and it doesn't quietly fill in a blank. It treats this as a hard error.",
+     "start": 16.381,
+     "end": 24.701
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "bbbc97e949c60913",
+   "takes": [
+    "4950fb902482b2141417",
+    "63fe4561e04ff440f3e5",
+    "b354f08de4698753c630"
+   ],
+   "duration": 30.665,
+   "lines": [
+    {
+     "text": "Watch what actually happens: the field isn't in the old record, and the newer schema gives the reader no fallback for it either.",
+     "start": 0.15,
+     "end": 8.657
+    },
+    {
+     "text": "This isn't read as empty, or as some placeholder value invented on the spot. The specification's own words are blunt about it: this is an error.",
+     "start": 9.077,
+     "end": 20.895
+    },
+    {
+     "text": "So adding a field safely isn't really about adding the field at all. It's specifically about remembering to give it a default.",
+     "start": 21.315,
+     "end": 30.315
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "438d55da3eb19761",
+   "takes": [
+    "af671425ef81818830d7",
+    "2118cbea523a51c2821e",
+    "e83aaeb51397bfcc9293"
+   ],
+   "duration": 23.47,
+   "lines": [
+    {
+     "text": "Every single thing this topic has shown you up to this point has worked by matching a field to its name.",
+     "start": 0.15,
+     "end": 7.224
+    },
+    {
+     "text": "Here's a format that throws that whole idea out. On the wire, a field isn't identified by what it's called at all.",
+     "start": 7.644,
+     "end": 15.705
+    },
+    {
+     "text": "It's identified purely by a number, and that one difference is about to matter a great deal.",
+     "start": 16.125,
+     "end": 23.12
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "40be02e085e34870",
+   "takes": [
+    "49a5fa1daee453415720",
+    "e126ad94a0649c6b3529",
+    "8906b9bcf59bcaec6d04"
+   ],
+   "duration": 26.058,
+   "lines": [
+    {
+     "text": "Somebody deletes a field, a string holding a customer's name, and nobody bothers to mark its number as off limits.",
+     "start": 0.15,
+     "end": 7.778
+    },
+    {
+     "text": "Later, an entirely different field, this time holding a number, gets handed that very same number purely by coincidence.",
+     "start": 8.198,
+     "end": 17.394
+    },
+    {
+     "text": "So here's the real question: when an old record's bytes for that number get decoded under the brand new definition, what actually happens?",
+     "start": 17.814,
+     "end": 25.708
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "084e9cb7675f2130",
+   "takes": [
+    "2eaa62eaa9baaa3196b8",
+    "149f28184b7867d1f03e",
+    "3b4b4a7d5dbe5703855f"
+   ],
+   "duration": 26.565,
+   "lines": [
+    {
+     "text": "Nothing fails. That's the uncomfortable part.",
+     "start": 0.15,
+     "end": 3.338
+    },
+    {
+     "text": "The format has absolutely no way to tell these two definitions apart from each other. It just takes whatever bytes are sitting at that position and decodes them as whatever type the current definition says they are.",
+     "start": 3.758,
+     "end": 16.629
+    },
+    {
+     "text": "A name's own bytes, read back as a completely different kind of value, and it succeeds. Wrongly, but successfully.",
+     "start": 17.049,
+     "end": 26.215
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "4b7ccdc6fea474b0",
+   "takes": [
+    "5e2600530fafc93eccf2",
+    "da8b194e3c63a6d1be10",
+    "6522b42743942ad8dc89"
+   ],
+   "duration": 28.537,
+   "lines": [
+    {
+     "text": "Take an ordinary name, the bytes it's actually made of, and read those same exact bytes back as a number instead of text.",
+     "start": 0.15,
+     "end": 10.117
+    },
+    {
+     "text": "There's no crash here, no error message, nothing that would ever draw anyone's attention to a problem.",
+     "start": 10.537,
+     "end": 17.808
+    },
+    {
+     "text": "Just an ordinary looking number, sitting in a field, quietly wrong, and nothing about reserving that number up front would have cost anyone anything.",
+     "start": 18.228,
+     "end": 28.187
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "e8f516e418c1b2a5",
+   "takes": [
+    "af9cb31ae28d8b0f445d",
+    "b2191168c127423d40ab",
+    "d127f24ec95fae934235"
+   ],
+   "duration": 28.107,
+   "lines": [
+    {
+     "text": "Here's one single schema change, a column renamed and a brand new one slipped in right in the middle of the others.",
+     "start": 0.15,
+     "end": 8.092
+    },
+    {
+     "text": "Now read that same change back three separate ways: matching columns purely by their name, purely by their position, and purely by a stable identifier.",
+     "start": 8.512,
+     "end": 19.866
+    },
+    {
+     "text": "Three different strategies, one real change behind all of them \u2014 and they are not about to agree with each other.",
+     "start": 20.286,
+     "end": 27.757
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.1,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "40a5c2d9b8bfbe68",
+   "takes": [
+    "845dbb97dda16e5ed004",
+    "53818efcc6e1708d0e0c",
+    "2fb83714953d3fde997a"
+   ],
+   "duration": 29.103,
+   "lines": [
+    {
+     "text": "Slip one new column in anywhere but the very end, and every column after it quietly shifts over by one slot.",
+     "start": 0.15,
+     "end": 7.962
+    },
+    {
+     "text": "A reader matching purely by position has no idea this happened. It just reads whatever used to live in that slot and hands it back with total confidence.",
+     "start": 8.382,
+     "end": 19.319
+    },
+    {
+     "text": "So the brand new column ends up holding somebody else's old number, and the column after that holds yet another value that isn't its own.",
+     "start": 19.739,
+     "end": 28.753
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "7b96ba8dd7c6fba9",
+   "takes": [
+    "c10d7dc547a8696a4fcb",
+    "8ed4f09fdb52b8d96709",
+    "bec80acf5f865b78a581"
+   ],
+   "duration": 27.816,
+   "lines": [
+    {
+     "text": "Now match that exact same renamed, reordered change against a stable identifier instead of a name or a slot number.",
+     "start": 0.15,
+     "end": 8.498
+    },
+    {
+     "text": "Every column that genuinely still exists lands exactly where it should, regardless of what it's called now or where it happens to sit.",
+     "start": 8.918,
+     "end": 19.052
+    },
+    {
+     "text": "Only the column that's truly brand new comes back empty, which is the one case where that's actually the correct answer.",
+     "start": 19.472,
+     "end": 27.466
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "8795a19fbde33538",
+   "takes": [
+    "176d445d3ce535aeb16b",
+    "3b5821256924fe2a3328",
+    "45a4e7f3e16e7c878e92"
+   ],
+   "duration": 38.791,
+   "lines": [
+    {
+     "text": "Three formats, and underneath all of them the exact same requirement shows up in three different costumes.",
+     "start": 0.15,
+     "end": 8.035
+    },
+    {
+     "text": "One trusts a name completely. One matches purely by number, and has to go out of its way to guard that number once a field is gone. One can carry a stable identifier that survives a rename or a reorder without flinching.",
+     "start": 8.455,
+     "end": 26.051
+    },
+    {
+     "text": "Whichever one you're reading, the real question is always the same: what, exactly, is this reader trusting to still mean the same thing it meant when the data was written?",
+     "start": 26.471,
+     "end": 38.441
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.6,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
