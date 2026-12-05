@@ -1,0 +1,367 @@
+{
+ "topic": "de.spill-shuffle-memory-pressure",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "0c664922d34d8eba",
+   "takes": [
+    "dd765f517dc96995f96d",
+    "7ae5151e0e2cf97a5b6e",
+    "5ed9489236c8d5038345"
+   ],
+   "duration": 17.086,
+   "lines": [
+    {
+     "text": "Picture several workers, each about to sort its own piece of the same kind of data.",
+     "start": 0.15,
+     "end": 6.023
+    },
+    {
+     "text": "One of those pieces happens to be far bigger than the rest.",
+     "start": 6.443,
+     "end": 10.262
+    },
+    {
+     "text": "So out of all of them, which one worker is actually going to run out of room first?",
+     "start": 10.682,
+     "end": 16.736
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -3.0,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "440a6d92d68a9283",
+   "takes": [
+    "9ec555c343919c057dc1",
+    "8cfc6eb8b22ea9c673a0",
+    "b92fab66e6167d3dbc1d"
+   ],
+   "duration": 18.85,
+   "lines": [
+    {
+     "text": "Run that sort and watch what actually happens when a worker genuinely runs short.",
+     "start": 0.15,
+     "end": 5.327
+    },
+    {
+     "text": "It doesn't just report one number for what it had to do. It reports two: one accounting for memory, a separate one accounting for disk.",
+     "start": 5.747,
+     "end": 15.538
+    },
+    {
+     "text": "And those two numbers are not the same.",
+     "start": 15.958,
+     "end": 18.5
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "3bde40a7196fbb4f",
+   "takes": [
+    "dc4d6a220a82186d81b9",
+    "59942fdcacf74a64b394"
+   ],
+   "duration": 14.712,
+   "lines": [
+    {
+     "text": "All of these workers are sorting pieces of the same kind of data, but one piece is far bigger than the others.",
+     "start": 0.15,
+     "end": 7.798
+    },
+    {
+     "text": "Out of the whole group, how many of them actually end up needing to write anything out to disk?",
+     "start": 8.218,
+     "end": 14.362
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 167,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Out of the whole group, how many of them actually end up needing to write anything out to disk?",
+     "said": "disk",
+     "heard": "desk"
+    }
+   ]
+  },
+  "03a": {
+   "hash": "3758152ad12b0b5b",
+   "takes": [
+    "fe0f0e71094735aac084"
+   ],
+   "duration": 5.779,
+   "lines": [
+    {
+     "text": "Only the one holding the oversized piece. The rest never come anywhere close to needing it.",
+     "start": 0.15,
+     "end": 5.429
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -3.2,
+   "wpm": 166,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f8c9a80a429d42f1",
+   "takes": [
+    "448ec25e206645311b17",
+    "7135bc430ca452215f6b",
+    "f205b6e52f5e2e9b95d6"
+   ],
+   "duration": 19.328,
+   "lines": [
+    {
+     "text": "Here's exactly what the measurement shows.",
+     "start": 0.15,
+     "end": 2.693
+    },
+    {
+     "text": "Precisely one worker carries the entire burden. The others don't report a smaller amount. They report nothing at all.",
+     "start": 3.113,
+     "end": 10.506
+    },
+    {
+     "text": "Running short of room turns out to be about one worker's own piece, not something every worker experiences together.",
+     "start": 10.926,
+     "end": 18.978
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.0,
+   "wpm": 137,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Running short of room turns out to be about one worker's own piece, not something every worker experiences together.",
+     "said": "piece",
+     "heard": "peace"
+    }
+   ]
+  },
+  "05": {
+   "hash": "1832502b2e06096d",
+   "takes": [
+    "f3fd6de32568fb24e6ad",
+    "4633523f8366959688d8",
+    "dfa891801aaec1a7c7d8"
+   ],
+   "duration": 21.983,
+   "lines": [
+    {
+     "text": "Now look at why the two earlier numbers didn't match.",
+     "start": 0.15,
+     "end": 3.35
+    },
+    {
+     "text": "The one counted as memory includes space rounded up to fixed-size chunks, plus room kept aside for the sorter's own internal bookkeeping.",
+     "start": 3.77,
+     "end": 13.856
+    },
+    {
+     "text": "None of that extra space actually gets written out to disk, which is exactly why the disk number comes in smaller.",
+     "start": 14.276,
+     "end": 21.633
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 147,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The one counted as memory includes space rounded up to fixed-size chunks, plus room kept aside for the sorter's own internal bookkeeping.",
+     "said": "size",
+     "heard": "sized"
+    }
+   ]
+  },
+  "06": {
+   "hash": "097a9fedfe136d87",
+   "takes": [
+    "320fa84792d0e237c934",
+    "3a0c059967e9ffbfd8ee"
+   ],
+   "duration": 14.212,
+   "lines": [
+    {
+     "text": "Here's a different kind of question. Give the entire job four times as much room to work with overall.",
+     "start": 0.15,
+     "end": 7.295
+    },
+    {
+     "text": "Does that one struggling worker's own shortfall shrink by anywhere close to that same amount?",
+     "start": 7.715,
+     "end": 13.862
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "d2d731fbd11f8eec",
+   "takes": [
+    "dac694b5570e563ca002"
+   ],
+   "duration": 3.288,
+   "lines": [
+    {
+     "text": "Hardly at all. It barely changes.",
+     "start": 0.15,
+     "end": 2.938
+    }
+   ],
+   "lufs": -15.8,
+   "true_peak": -2.6,
+   "wpm": 109,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "190604b7432e1fdf",
+   "takes": [
+    "c40368614613efcadd56",
+    "d7be378cd90e6df76f61",
+    "a923c375453f53f8b52c"
+   ],
+   "duration": 18.764,
+   "lines": [
+    {
+     "text": "Here's the measurement, laid out plainly.",
+     "start": 0.15,
+     "end": 2.861
+    },
+    {
+     "text": "The worker that was struggling is still struggling, almost exactly as much as before.",
+     "start": 3.281,
+     "end": 9.83
+    },
+    {
+     "text": "And the workers that were already fine are still exactly as fine as they were, completely untouched either way.",
+     "start": 10.25,
+     "end": 18.413
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.0,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "0fd3e6dd50c024f0",
+   "takes": [
+    "7961643382179a783c05",
+    "ba2e612a67934c4f632c",
+    "772ce7237d772bda28a1"
+   ],
+   "duration": 22.288,
+   "lines": [
+    {
+     "text": "Here's the reasoning behind that result.",
+     "start": 0.15,
+     "end": 2.254
+    },
+    {
+     "text": "That additional room got divided up equally among every worker, whether or not it actually needed any of it.",
+     "start": 2.674,
+     "end": 9.018
+    },
+    {
+     "text": "Only one worker ever needed extra room in the first place, and even after its own share grew, that share still fell well short of what it would actually take to stop running short entirely.",
+     "start": 9.438,
+     "end": 21.938
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "0569ce7db8931032",
+   "takes": [
+    "f9242205b3c773cc38a6",
+    "6a5aed2ee2e33b1321c4",
+    "4f6367c3c82fd0c60912"
+   ],
+   "duration": 18.532,
+   "lines": [
+    {
+     "text": "Put the two full runs next to each other: the version with modest room to work with, and the version with four times as much.",
+     "start": 0.15,
+     "end": 7.969
+    },
+    {
+     "text": "For the worker that matters, the two outcomes land almost on top of each other.",
+     "start": 8.389,
+     "end": 13.144
+    },
+    {
+     "text": "And for everyone else, nothing changed at all, in either direction.",
+     "start": 13.564,
+     "end": 18.182
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.8,
+   "wpm": 165,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "7bb9d93f903921ee",
+   "takes": [
+    "bb7d5b5564e17bbf5eb5",
+    "671fee53488feef214fc"
+   ],
+   "duration": 15.201,
+   "lines": [
+    {
+     "text": "So one moment of running short produces two separate numbers worth reading on their own terms.",
+     "start": 0.15,
+     "end": 6.07
+    },
+    {
+     "text": "And handing out more room evenly across the board is a weak answer to one worker holding on to far more than its own fair share.",
+     "start": 6.49,
+     "end": 14.851
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 166,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
