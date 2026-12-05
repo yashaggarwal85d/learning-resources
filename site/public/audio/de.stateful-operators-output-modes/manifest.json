@@ -1,0 +1,313 @@
+{
+ "topic": "de.stateful-operators-output-modes",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "c03d21fcdfe51ec3",
+   "takes": [
+    "023c7b4c95c84819f86a",
+    "5d89d3bcb79fa3ed1331"
+   ],
+   "duration": 16.369,
+   "lines": [
+    {
+     "text": "That bound you just saw decides how long something waits. It says nothing about what that something actually is.",
+     "start": 0.15,
+     "end": 7.803
+    },
+    {
+     "text": "Here's the answer: running totals, buffered rows waiting on a match, anything a query has to remember across triggers.",
+     "start": 8.223,
+     "end": 16.018
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "06bfec297ea8466b",
+   "takes": [
+    "f6a43d80b6966af9cbae",
+    "2fc8e6206d6749e5e303"
+   ],
+   "duration": 16.354,
+   "lines": [
+    {
+     "text": "There are exactly three ways to let that remembered state out.",
+     "start": 0.15,
+     "end": 3.813
+    },
+    {
+     "text": "Hand over only what's brand new since last time. Hand over only what changed. Or hand over the entire thing, every single time, no matter how big it's gotten.",
+     "start": 4.233,
+     "end": 16.004
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "381ef55d3621ef6a",
+   "takes": [
+    "e87a39f84a288f6b9b68",
+    "ea9d0e7734061c02ee79"
+   ],
+   "duration": 16.112,
+   "lines": [
+    {
+     "text": "Here's a case worth guessing at before the answer comes.",
+     "start": 0.15,
+     "end": 3.564
+    },
+    {
+     "text": "Take a query that matches two streams against each other as they arrive, and ask it to hand over the entire result every time. Does it run, or does it refuse?",
+     "start": 3.984,
+     "end": 15.762
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "9969d1acdf6260a6",
+   "takes": [
+    "85d821630a6bb22cec9c"
+   ],
+   "duration": 7.772,
+   "lines": [
+    {
+     "text": "It refuses, flatly. A match between two streams can never take back what it already said.",
+     "start": 0.15,
+     "end": 7.422
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "2f526be43e8390cd",
+   "takes": [
+    "928861841bd97395a038",
+    "243569ccb4f67ed0dcb8"
+   ],
+   "duration": 12.685,
+   "lines": [
+    {
+     "text": "Refused, and refused immediately, before a single row has even moved.",
+     "start": 0.15,
+     "end": 6.149
+    },
+    {
+     "text": "Not a crash partway through. A flat no, the moment the query is asked to start.",
+     "start": 6.569,
+     "end": 12.335
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -2.4,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "3718ecfd04daa12e",
+   "takes": [
+    "2560324a2a6a3cd6b991",
+    "4c1da433cd43766b8cfe"
+   ],
+   "duration": 15.47,
+   "lines": [
+    {
+     "text": "Here's why that particular combination can never work.",
+     "start": 0.15,
+     "end": 3.171
+    },
+    {
+     "text": "Once this kind of query hands over a matched row, it never goes back and revises it. Handing over the entire thing again and again assumes exactly the opposite.",
+     "start": 3.591,
+     "end": 15.12
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "2d7777e03727423c",
+   "takes": [
+    "1096e091d62e6b1dfd2f",
+    "37edcfcb6640573f02e2"
+   ],
+   "duration": 14.285,
+   "lines": [
+    {
+     "text": "Here's a different case to guess at.",
+     "start": 0.15,
+     "end": 2.467
+    },
+    {
+     "text": "Take that same matching query, and this time give it no sense of how far behind either side is allowed to fall. Does it run, or does it refuse?",
+     "start": 2.887,
+     "end": 13.935
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "aa4dc42d13dfc5ff",
+   "takes": [
+    "f6a99d03b612e5d6c1ad"
+   ],
+   "duration": 6.142,
+   "lines": [
+    {
+     "text": "It runs fine. What's missing isn't permission -- it's any excuse to ever forget anything.",
+     "start": 0.15,
+     "end": 5.792
+    }
+   ],
+   "lufs": -15.8,
+   "true_peak": -2.0,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "2cbb961ed7c051bb",
+   "takes": [
+    "674a761a5f0b33798a34",
+    "ff2b3c1da4b64a155cad"
+   ],
+   "duration": 15.868,
+   "lines": [
+    {
+     "text": "It runs, and keeps running.",
+     "start": 0.15,
+     "end": 2.707
+    },
+    {
+     "text": "But watch what it's quietly holding onto. Measured directly: the amount it remembers only ever goes up, trigger after trigger, with nothing ever let go.",
+     "start": 3.127,
+     "end": 15.518
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 113,
+   "wer": 0.12,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But watch what it's quietly holding onto. Measured directly: the amount it remembers only ever goes up, trigger after trigger, with nothing ever let go.",
+     "said": "onto measured",
+     "heard": "on to measure"
+    }
+   ]
+  },
+  "08": {
+   "hash": "8dfa9c21b89ed6eb",
+   "takes": [
+    "bd3f3174b276b8fb5c16",
+    "9348464200cd0fe9c0a2"
+   ],
+   "duration": 16.539,
+   "lines": [
+    {
+     "text": "Here's exactly why it never actually lets go on its own.",
+     "start": 0.15,
+     "end": 3.775
+    },
+    {
+     "text": "This kind of query keeps a copy of every row from both sides, waiting for its match to show up. Nothing tells it a row has waited long enough to give up on.",
+     "start": 4.195,
+     "end": 16.189
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "864968ba1f224476",
+   "takes": [
+    "2a54492b12ad28ab3cf4",
+    "b0549e9e921e956b2731"
+   ],
+   "duration": 16.559,
+   "lines": [
+    {
+     "text": "Give it that missing piece back, along with a rule for how close in time a match has to be.",
+     "start": 0.15,
+     "end": 6.915
+    },
+    {
+     "text": "Measured: what it remembers climbs for a little while, then holds steady, never climbing past that point again.",
+     "start": 7.335,
+     "end": 16.209
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "0005f8bb21a4a6d1",
+   "takes": [
+    "611851f1a3bbdde00642",
+    "e665aefc600b2e09de16"
+   ],
+   "duration": 14.723,
+   "lines": [
+    {
+     "text": "Three ways to say what a query hands over, each one ruled in or out by the shape of the query itself.",
+     "start": 0.15,
+     "end": 8.315
+    },
+    {
+     "text": "And a separate rule entirely for what it's allowed to keep remembering in the first place.",
+     "start": 8.735,
+     "end": 14.373
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.0,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
