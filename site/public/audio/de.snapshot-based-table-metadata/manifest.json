@@ -1,0 +1,342 @@
+{
+ "topic": "de.snapshot-based-table-metadata",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "838914406f697674",
+   "takes": [
+    "58a0adfb9bc960b29458",
+    "838439d0bb5d43542698"
+   ],
+   "duration": 20.269,
+   "lines": [
+    {
+     "text": "Last time, a directory listing turned out to be a terrible way to define a table \u2014 a reader could catch a write half done, with nothing to say it was wrong.",
+     "start": 0.15,
+     "end": 11.042
+    },
+    {
+     "text": "So replace it with something that can't lie like that: one file that never changes, plus a single pointer to whichever one is current.",
+     "start": 11.462,
+     "end": 19.919
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.03225806451612903,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Last time, a directory listing turned out to be a terrible way to define a table \u2014 a reader could catch a write half done, with nothing to say it was wrong.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "02": {
+   "hash": "0666b9463fc2e4ed",
+   "takes": [
+    "21cbfb0f5a439fad810a",
+    "6102fa8c1883b3b3819b"
+   ],
+   "duration": 15.933,
+   "lines": [
+    {
+     "text": "Here's the puzzle. If that file is never, ever edited once it's written, how does the table's content actually move forward?",
+     "start": 0.15,
+     "end": 9.777
+    },
+    {
+     "text": "Does something quietly patch a few bytes inside it, or does the whole picture work differently?",
+     "start": 10.328,
+     "end": 15.583
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "4a03231437c7f64f",
+   "takes": [
+    "530115ef19f0ae2f75ce",
+    "aacfa3dd58f4ea799c35"
+   ],
+   "duration": 18.352,
+   "lines": [
+    {
+     "text": "Nothing ever gets patched. A brand new file gets written describing the new state, and a pointer swings over to point at it.",
+     "start": 0.15,
+     "end": 8.785
+    },
+    {
+     "text": "The old file just sits there afterward, completely untouched \u2014 nobody ever has a reason to go back and change it.",
+     "start": 9.205,
+     "end": 18.002
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "340014557341ac9a",
+   "takes": [
+    "dd954da503df94d10c90",
+    "2f23526dc11f95db8b87"
+   ],
+   "duration": 19.989,
+   "lines": [
+    {
+     "text": "So what actually goes inside one of these files? Not a list of what changed since last time \u2014 the entire table.",
+     "start": 0.15,
+     "end": 8.617
+    },
+    {
+     "text": "Every single data file that belongs to the table, right now, all in one place, readable start to finish with nothing else to consult.",
+     "start": 9.037,
+     "end": 19.639
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "372096d0d88b34d8",
+   "takes": [
+    "118905eb5c232e2b57c9",
+    "aa9853691f4b8019fecd"
+   ],
+   "duration": 23.839,
+   "lines": [
+    {
+     "text": "And committing a change is almost embarrassingly simple once you see it. Write the new version out completely, then flip exactly one pointer over to it, as one indivisible step.",
+     "start": 0.15,
+     "end": 13.423
+    },
+    {
+     "text": "Nobody ever adds a line to a list or deletes one from it \u2014 a table's version is a fact that gets written once and left alone.",
+     "start": 13.843,
+     "end": 23.489
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.3,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "8b8d29a33be1b8ff",
+   "takes": [
+    "c0e5eead56c53dd6cb92",
+    "a20ec3abc28b46b6c423"
+   ],
+   "duration": 17.076,
+   "lines": [
+    {
+     "text": "Now suppose a reader grabs hold of one particular version and commits to reading only that one.",
+     "start": 0.15,
+     "end": 6.509
+    },
+    {
+     "text": "While it's still working through that data, a completely different writer finishes a brand new commit. Does the reader ever catch wind of that change?",
+     "start": 6.929,
+     "end": 16.726
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "66560a5013b9bb5a",
+   "takes": [
+    "7e7e8cbc6c4eb45aa850",
+    "750c657c5dc491a0b2f7"
+   ],
+   "duration": 13.382,
+   "lines": [
+    {
+     "text": "Never. What it pinned stays exactly what it reads, no matter what else happens to the table in the meantime.",
+     "start": 0.15,
+     "end": 6.665
+    },
+    {
+     "text": "It only sees something different if it deliberately goes back and asks for the current version again.",
+     "start": 7.085,
+     "end": 13.032
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 166,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "2a94e12a0dc0b46a",
+   "takes": [
+    "50b1d2feee0538630976",
+    "f34a6c96c44079e0792e"
+   ],
+   "duration": 21.174,
+   "lines": [
+    {
+     "text": "This was tested directly, not just asserted. A reader grabs a version and reads it. Somewhere else, for real, a second writer finishes a commit.",
+     "start": 0.15,
+     "end": 11.142
+    },
+    {
+     "text": "Go back and read that exact same pinned version again, and it comes back byte for byte identical to the very first read.",
+     "start": 11.562,
+     "end": 20.824
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 136,
+   "wer": 0.08695652173913043,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Go back and read that exact same pinned version again, and it comes back byte for byte identical to the very first read.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Go back and read that exact same pinned version again, and it comes back byte for byte identical to the very first read.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "07": {
+   "hash": "10d8340505ff9c65",
+   "takes": [
+    "05206ff82f4d46f5dce8",
+    "052043ad3411f9a1af7d"
+   ],
+   "duration": 22.538,
+   "lines": [
+    {
+     "text": "Notice what writers get to do before any of this matters: stage their new files with absolutely no coordination, no lock, nothing blocking them.",
+     "start": 0.15,
+     "end": 11.984
+    },
+    {
+     "text": "The only moment any race even exists is the instant of the commit itself \u2014 and losing that race just means trying again.",
+     "start": 12.404,
+     "end": 22.188
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "5d300edbe89fde56",
+   "takes": [
+    "acdf157aff27362988e3",
+    "9e00eb24c7f47e382bf0"
+   ],
+   "duration": 21.728,
+   "lines": [
+    {
+     "text": "So here's that exact race, run for real. Two separate writers both try to claim the very same commit slot, starting from the same base.",
+     "start": 0.15,
+     "end": 10.266
+    },
+    {
+     "text": "One of them genuinely succeeds. The other gets a real failure back immediately, and goes and tries again against whatever just became current.",
+     "start": 10.686,
+     "end": 21.378
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So here's that exact race, run for real. Two separate writers both try to claim the very same commit slot, starting from the same base.",
+     "said": "writers",
+     "heard": "riders"
+    }
+   ]
+  },
+  "09": {
+   "hash": "4093b0a2a9dc1fcb",
+   "takes": [
+    "f470484b96b7314d0c4e",
+    "0030d09f7977c0681936"
+   ],
+   "duration": 21.912,
+   "lines": [
+    {
+     "text": "It's worth knowing this isn't one project's clever trick. A completely separate table format \u2014 Delta \u2014 describes its own history the exact same way.",
+     "start": 0.15,
+     "end": 10.215
+    },
+    {
+     "text": "One single, ordered sequence of versions, and readers that follow a log instead of ever asking a storage system what files happen to be sitting around.",
+     "start": 10.635,
+     "end": 21.562
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "2e6acc58efe31e72",
+   "takes": [
+    "8a601881775866a1eb20",
+    "74683a8fad879a26b29a"
+   ],
+   "duration": 19.34,
+   "lines": [
+    {
+     "text": "Pull it together and the whole design is three ideas. A version, once written, is never touched again.",
+     "start": 0.15,
+     "end": 8.545
+    },
+    {
+     "text": "Advancing to a new version is one indivisible swap. And when two writers go for that same swap at once, precisely one of them gets to win.",
+     "start": 8.965,
+     "end": 18.989
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
