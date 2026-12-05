@@ -1,0 +1,435 @@
+{
+ "topic": "de.orchestrator-architecture-scheduler",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b37935d0f1c0469d",
+   "takes": [
+    "ad7a5117a4496ab5ae79",
+    "e7a21a7ba986899d1092",
+    "373cce3dc2dfb30e541f"
+   ],
+   "duration": 20.222,
+   "lines": [
+    {
+     "text": "One team's deployment goes from a few hundred scheduled workflow files to several thousand, almost overnight.",
+     "start": 0.15,
+     "end": 7.754
+    },
+    {
+     "text": "Nobody expects the scheduler to get twice as slow. It gets a lot worse than that.",
+     "start": 8.174,
+     "end": 14.015
+    },
+    {
+     "text": "To see why, you first have to know what pieces are actually doing the work.",
+     "start": 14.435,
+     "end": 19.872
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "879d382d21d8c6bc",
+   "takes": [
+    "61a5bc252ff8499dc2b6",
+    "dd6fa5908d86b970348c",
+    "3d2f8160386f892e173c",
+    "efcdb3d79819a5876d07",
+    "d8a12307764820fb54d7",
+    "6e19ee68e7632c86964b"
+   ],
+   "duration": 44.078,
+   "lines": [
+    {
+     "text": "A working orchestrator needs four required parts, and only four.",
+     "start": 0.15,
+     "end": 4.663
+    },
+    {
+     "text": "A scheduler, which decides what should run now.",
+     "start": 5.083,
+     "end": 8.073
+    },
+    {
+     "text": "A dag processor, which parses the workflow files and is always its own separate process, so the scheduler never has to run code a workflow author wrote.",
+     "start": 8.493,
+     "end": 19.765
+    },
+    {
+     "text": "An API server, which fronts the user interface and the REST API.",
+     "start": 20.185,
+     "end": 25.357
+    },
+    {
+     "text": "And a metadata database, which holds the state of every run.",
+     "start": 25.777,
+     "end": 30.268
+    },
+    {
+     "text": "Here's the part people get wrong: the executor is not a fifth piece sitting next to these four. It is a setting on the scheduler itself, and it runs inside the scheduler's own process.",
+     "start": 30.688,
+     "end": 43.728
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "5d7632b7205b17c5",
+   "takes": [
+    "9d4bba927c438e4d0ea1",
+    "38ac3e0c4c893a1194d4",
+    "ef5368803815d18b8892",
+    "a236deafb9741384335d"
+   ],
+   "duration": 26.292,
+   "lines": [
+    {
+     "text": "That one setting comes in three common shapes.",
+     "start": 0.15,
+     "end": 3.028
+    },
+    {
+     "text": "The local executor keeps the scheduler and every worker in one process, on one machine.",
+     "start": 3.448,
+     "end": 10.488
+    },
+    {
+     "text": "The celery executor adds a message broker and a pool of long running workers, so tasks run somewhere else entirely.",
+     "start": 10.908,
+     "end": 18.502
+    },
+    {
+     "text": "The kubernetes executor starts a brand new pod for every single task, and tears it down when the task finishes.",
+     "start": 18.922,
+     "end": 25.942
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 144,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The celery executor adds a message broker and a pool of long running workers, so tasks run somewhere else entirely.",
+     "said": "celery",
+     "heard": "salary"
+    }
+   ]
+  },
+  "04": {
+   "hash": "153da37f177f30ae",
+   "takes": [
+    "b0db238869ea37301cde",
+    "41b486a2269eb2e0f46e",
+    "bf298ffd2e6cd587e5e3",
+    "fad6e25d0a789440b803"
+   ],
+   "duration": 20.383,
+   "lines": [
+    {
+     "text": "Here's a question before I tell you the answer.",
+     "start": 0.15,
+     "end": 3.407
+    },
+    {
+     "text": "Two scheduler processes point at the same metadata database at the same time.",
+     "start": 3.827,
+     "end": 9.718
+    },
+    {
+     "text": "Does any task ever get claimed, and scheduled, by both of them?",
+     "start": 10.138,
+     "end": 14.13
+    },
+    {
+     "text": "Go ahead and think about it for a second before I reveal the answer.",
+     "start": 14.68,
+     "end": 20.033
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04a": {
+   "hash": "1b99d2c147cf7eaa",
+   "takes": [
+    "1e0aca21f5f4667bec78"
+   ],
+   "duration": 12.622,
+   "lines": [
+    {
+     "text": "No. A row lock that skips a row instead of waiting for it means a second scheduler simply moves on to the next available row, so no task is ever claimed twice.",
+     "start": 0.15,
+     "end": 12.272
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "e87e149100b77266",
+   "takes": [
+    "d7433bc30c2ab58f17c4",
+    "1f86750dd73b09f878eb",
+    "6c755324afddeaf8b3b9",
+    "5eb72ef483a949e9dc15"
+   ],
+   "duration": 32.161,
+   "lines": [
+    {
+     "text": "Here is that guarantee, run for real, not just described.",
+     "start": 0.15,
+     "end": 4.221
+    },
+    {
+     "text": "Two separate scheduler threads, ten real rows in one shared queue table, each thread racing the other to claim the next row.",
+     "start": 4.641,
+     "end": 13.894
+    },
+    {
+     "text": "Every single run split those ten rows cleanly between the two threads, with zero rows claimed twice.",
+     "start": 14.314,
+     "end": 20.906
+    },
+    {
+     "text": "The trick is that the lock only has to survive from the moment a row is claimed to the moment that claim is committed. It doesn't need to hold for the whole task.",
+     "start": 21.326,
+     "end": 31.811
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "ae5edbd4bb124e4a",
+   "takes": [
+    "0440a4ac0227015fd48e",
+    "1cd5ec7f9ba3004352b2",
+    "563bee727d5d0abfbf9d",
+    "c4ef4927d377c4da5963",
+    "1f5ed718fd10937f1d43"
+   ],
+   "duration": 33.103,
+   "lines": [
+    {
+     "text": "Now the parsing cost itself, also measured directly, not estimated.",
+     "start": 0.15,
+     "end": 5.767
+    },
+    {
+     "text": "A real dag processor, parsing a few hundred workflow files, took well under a second.",
+     "start": 6.187,
+     "end": 12.397
+    },
+    {
+     "text": "The same processor, parsing a thousand files, took a couple of seconds.",
+     "start": 12.817,
+     "end": 17.754
+    },
+    {
+     "text": "And parsing five thousand files took around ten seconds.",
+     "start": 18.174,
+     "end": 22.272
+    },
+    {
+     "text": "Notice what stayed almost constant: the cost per file. What grew was simply the total, in direct proportion to how many files there were.",
+     "start": 22.692,
+     "end": 32.753
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "ecf171bf07c98700",
+   "takes": [
+    "6a0c0f31ea31bf121336",
+    "8c9ba1c9e4dfc1bca727",
+    "84d2035945709c79e5d1",
+    "0bba164f91e5ff2ef654",
+    "8b3595149768a13cbaa4"
+   ],
+   "duration": 46.601,
+   "lines": [
+    {
+     "text": "So why does that matter more than it sounds like it should?",
+     "start": 0.15,
+     "end": 3.987
+    },
+    {
+     "text": "Every single state change, for every task, is a write the metadata database has to absorb.",
+     "start": 4.537,
+     "end": 10.543
+    },
+    {
+     "text": "That database is very often the thing that actually strains first, long before the scheduler process's own processor usage looks like a problem.",
+     "start": 10.963,
+     "end": 20.689
+    },
+    {
+     "text": "A dashboard that shows a healthy, idle looking scheduler can still be sitting on top of a database that is quietly falling behind.",
+     "start": 21.109,
+     "end": 30.822
+    },
+    {
+     "text": "One more fact worth carrying forward: airflow two is on a documented path to end of life in April of twenty twenty six, well before airflow three's own current line even has an end date set.",
+     "start": 31.242,
+     "end": 46.251
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Every single state change, for every task, is a write the metadata database has to absorb.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "One more fact worth carrying forward: airflow two is on a documented path to end of life in April of twenty twenty six, well before airflow three's own current line even has an end date set.",
+     "said": "threes",
+     "heard": "three s"
+    }
+   ]
+  },
+  "08": {
+   "hash": "45b3a6d6a763f2d3",
+   "takes": [
+    "bd33136c6d76eeafda0c",
+    "7069e19a211b60d3092c",
+    "b5c1e35b799facb13772",
+    "dfd43e97c7420a40bbb5"
+   ],
+   "duration": 29.14,
+   "lines": [
+    {
+     "text": "So: four required parts, with the executor living inside the scheduler, not beside it.",
+     "start": 0.15,
+     "end": 7.284
+    },
+    {
+     "text": "Three executor shapes, trading one process for more isolation and more moving parts.",
+     "start": 7.704,
+     "end": 13.96
+    },
+    {
+     "text": "One coordination trick, a lock that skips instead of waiting, measured with zero double claims.",
+     "start": 14.38,
+     "end": 20.763
+    },
+    {
+     "text": "And one real cost curve: parsing time that grows with every file, not a fixed cost paid once.",
+     "start": 21.183,
+     "end": 28.79
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "d504bd5c1f69433d",
+   "takes": [
+    "16451492305140bf02a1",
+    "4ddd7b048701bed4ebd0",
+    "d313cb695a688cb28d21",
+    "dd5cfce4b20e5fa73e6f"
+   ],
+   "duration": 15.932,
+   "lines": [
+    {
+     "text": "One more scenario before we move on.",
+     "start": 0.15,
+     "end": 2.463
+    },
+    {
+     "text": "After a migration, a deployment's workflow file count jumps overnight. Not one individual workflow actually changed.",
+     "start": 2.883,
+     "end": 11.279
+    },
+    {
+     "text": "What's the first thing worth profiling?",
+     "start": 11.699,
+     "end": 14.093
+    },
+    {
+     "text": "Give it a second.",
+     "start": 14.643,
+     "end": 15.582
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "42edc85a2820da5d",
+   "takes": [
+    "3f32318cd0263eba5918"
+   ],
+   "duration": 14.947,
+   "lines": [
+    {
+     "text": "Parsing cost and metadata-database writes, not the scheduler process's own CPU \u2014 exactly what the last two measurements already showed, since both of those scale directly with file count.",
+     "start": 0.15,
+     "end": 14.597
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 116,
+   "wer": 0.06896551724137931,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Parsing cost and metadata-database writes, not the scheduler process's own CPU \u2014 exactly what the last two measurements already showed, since both of those scale directly with file count.",
+     "said": "writes",
+     "heard": "rights"
+    },
+    {
+     "line": "Parsing cost and metadata-database writes, not the scheduler process's own CPU \u2014 exactly what the last two measurements already showed, since both of those scale directly with file count.",
+     "said": "scale",
+     "heard": "scaled"
+    }
+   ]
+  }
+ }
+}
