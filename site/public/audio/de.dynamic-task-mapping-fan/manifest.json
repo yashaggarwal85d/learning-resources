@@ -1,0 +1,409 @@
+{
+ "topic": "de.dynamic-task-mapping-fan",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "bdd02667ea1866f8",
+   "takes": [
+    "03f9d498d5384d558132",
+    "2b942a32c9d8ead22399",
+    "f5cb65914f5ea95fc6f6",
+    "56d303d861757aa6b1ce"
+   ],
+   "duration": 30.442,
+   "lines": [
+    {
+     "text": "An engineer writes a task meant to process one file from a partner.",
+     "start": 0.15,
+     "end": 4.405
+    },
+    {
+     "text": "Today, that partner's drop folder happens to contain eleven thousand small files.",
+     "start": 4.825,
+     "end": 10.927
+    },
+    {
+     "text": "The scheduler that was comfortably handling a few hundred tasks an hour now has to schedule eleven thousand of them in a single run.",
+     "start": 11.347,
+     "end": 20.418
+    },
+    {
+     "text": "Every other workflow sharing that same scheduler slows to a crawl, and nobody wrote a single line of code asking for that.",
+     "start": 20.838,
+     "end": 30.092
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "5f5f11a4801a58a6",
+   "takes": [
+    "c4c4cd935e4756126d77",
+    "372526e95d31cf195200",
+    "0c6284a04deb118bc2db",
+    "4081f65058cff827dbf8"
+   ],
+   "duration": 34.002,
+   "lines": [
+    {
+     "text": "Here's the mechanism that makes that possible, and it's worth separating from an ordinary loop.",
+     "start": 0.15,
+     "end": 6.486
+    },
+    {
+     "text": "A plain for loop in a workflow's own definition has to know, the moment that definition is written, exactly how many times it runs.",
+     "start": 6.906,
+     "end": 15.454
+    },
+    {
+     "text": "This is different. The number of tasks gets decided the moment the workflow actually executes, based on whatever it discovers right then.",
+     "start": 15.874,
+     "end": 25.287
+    },
+    {
+     "text": "Five files show up this run, so five task instances get created. Nobody wrote five into the code anywhere.",
+     "start": 25.707,
+     "end": 33.652
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "155a36f25bef7ea1",
+   "takes": [
+    "5006883b5650aac24c7d",
+    "0a8e50a683539e435e16",
+    "89fc906775765b6538bb",
+    "c0d600c7f20ff3006a2a"
+   ],
+   "duration": 23.86,
+   "lines": [
+    {
+     "text": "So here's a question worth sitting with before the next reveal.",
+     "start": 0.15,
+     "end": 3.706
+    },
+    {
+     "text": "Suppose someone maps a task over more files than the orchestrator is willing to allow at once.",
+     "start": 4.126,
+     "end": 9.584
+    },
+    {
+     "text": "Does it quietly go ahead and process whatever fits, ignoring the rest, or does the entire run simply refuse to start?",
+     "start": 10.004,
+     "end": 18.863
+    },
+    {
+     "text": "Take a moment and decide which one sounds more honest.",
+     "start": 19.413,
+     "end": 23.51
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "2de872236da439eb",
+   "takes": [
+    "e573599d972ae6730684"
+   ],
+   "duration": 15.933,
+   "lines": [
+    {
+     "text": "It refuses outright. The orchestrator has no principled way to decide which files to drop and which to keep, so rather than guess, it fails the whole run loudly, right at the point where the list was handed off.",
+     "start": 0.15,
+     "end": 15.583
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "4d83368bcb8de72c",
+   "takes": [
+    "52d3025b6ab3a33e3080",
+    "3455991e6abc69284f5c",
+    "c3410d5251296c4331d5",
+    "73276b2faadaaa873611"
+   ],
+   "duration": 31.467,
+   "lines": [
+    {
+     "text": "Now watch exactly where that line sits.",
+     "start": 0.15,
+     "end": 2.759
+    },
+    {
+     "text": "One thousand twenty four discovered files, mapped and run: every single one succeeds without complaint.",
+     "start": 3.179,
+     "end": 11.193
+    },
+    {
+     "text": "Add one more file to that folder and run it again: the entire run fails, with the orchestrator's own real error naming precisely what went wrong.",
+     "start": 11.613,
+     "end": 22.8
+    },
+    {
+     "text": "That boundary isn't approximate or fuzzy. It is one single file, measured directly against a real install.",
+     "start": 23.22,
+     "end": 31.117
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "c7ae6303202b8f4d",
+   "takes": [
+    "c98d301980761c961270",
+    "b916d6fe0b384d2aa03e",
+    "0d57634febfd47f3cb9e",
+    "6d4fa1c010d8a3dceaf2"
+   ],
+   "duration": 36.522,
+   "lines": [
+    {
+     "text": "Numbers alone don't convey what that actually costs in time, so here it is measured directly.",
+     "start": 0.15,
+     "end": 6.308
+    },
+    {
+     "text": "The identical workflow, timed end to end, at four different file counts: a small handful, a modest batch, a few hundred, and right at the boundary just revealed.",
+     "start": 6.728,
+     "end": 18.903
+    },
+    {
+     "text": "Every one of those runs took longer than the last, and not by a little. The jump from the smallest batch to the largest is dramatic.",
+     "start": 19.323,
+     "end": 28.801
+    },
+    {
+     "text": "This is pure scheduling cost. None of it is the actual work of touching a single file's contents.",
+     "start": 29.221,
+     "end": 36.172
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.6,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "cb52e941a19f2d9c",
+   "takes": [
+    "6452015ca77a109419d3",
+    "f732533f13ccedb91e83",
+    "ca29267dc80bd7e64905",
+    "c880103ef1b2aa50ac5f"
+   ],
+   "duration": 36.351,
+   "lines": [
+    {
+     "text": "Here's the alternative, and it changes which layer pays that cost.",
+     "start": 0.15,
+     "end": 4.486
+    },
+    {
+     "text": "Take the exact same pile of files, but instead of handing one to each of thousands of separate orchestrator tasks, hand the whole pile to one engine job.",
+     "start": 4.906,
+     "end": 15.06
+    },
+    {
+     "text": "That engine splits the work into pieces internally, on its own, inside a single task the orchestrator only has to schedule once.",
+     "start": 15.48,
+     "end": 26.237
+    },
+    {
+     "text": "The scheduling overhead that was climbing a moment ago effectively disappears, because the orchestrator is no longer the thing doing the splitting.",
+     "start": 26.657,
+     "end": 36.001
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b43c6d9256899386",
+   "takes": [
+    "0a0787ec6ad13698dadc",
+    "a4c027a1123b0727e599",
+    "0ce05594b2dd0b2ba350",
+    "26dae2eaf113841aa62f"
+   ],
+   "duration": 27.639,
+   "lines": [
+    {
+     "text": "So gather all of that together.",
+     "start": 0.15,
+     "end": 2.222
+    },
+    {
+     "text": "A workflow decides how many tasks it needs the moment it actually runs, not when someone writes it.",
+     "start": 2.642,
+     "end": 9.034
+    },
+    {
+     "text": "Cross the orchestrator's own ceiling, and nothing gets quietly trimmed. The whole run refuses outright.",
+     "start": 9.454,
+     "end": 16.969
+    },
+    {
+     "text": "And asking an orchestrator to schedule thousands of individual tasks costs far more than asking one engine to split that same work internally.",
+     "start": 17.389,
+     "end": 27.289
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "6d9bbc23133df3d7",
+   "takes": [
+    "abe89fe743e584396b0a",
+    "2487d523abe3a56d0afa",
+    "5fd8760b73ccd0848bd2",
+    "0e00914228bc90f675c7"
+   ],
+   "duration": 24.177,
+   "lines": [
+    {
+     "text": "One more case worth thinking through before moving on.",
+     "start": 0.15,
+     "end": 3.268
+    },
+    {
+     "text": "Some run, the partner simply sends nothing. The drop folder is completely empty.",
+     "start": 3.688,
+     "end": 9.106
+    },
+    {
+     "text": "A task mapped over that empty list \u2014 does it fail, since it has no input to work with, or something else entirely?",
+     "start": 9.526,
+     "end": 17.109
+    },
+    {
+     "text": "Think about which outcome actually matches what happened: nothing went wrong, there was just nothing to do.",
+     "start": 17.659,
+     "end": 23.827
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08a": {
+   "hash": "aff2970194dd2021",
+   "takes": [
+    "6a16a18b69aae6457f52"
+   ],
+   "duration": 16.429,
+   "lines": [
+    {
+     "text": "Neither failure nor forcing it to run once on nothing. No task instances get created at all, and the mapped task is simply marked skipped \u2014 the orchestrator's honest way of saying there was genuinely no work this time.",
+     "start": 0.15,
+     "end": 16.079
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "585f707c0c8330e1",
+   "takes": [
+    "86103c017fbba3950c42",
+    "e8b364897cde05aac6f4",
+    "5dbbb5cd5eb899dd4fac",
+    "6f3f90019a8ec763926b"
+   ],
+   "duration": 24.616,
+   "lines": [
+    {
+     "text": "One last thing left completely open by everything shown so far.",
+     "start": 0.15,
+     "end": 3.743
+    },
+    {
+     "text": "A fan-out can put thousands of task instances in front of a scheduler, all wanting to start at the exact same moment.",
+     "start": 4.163,
+     "end": 13.986
+    },
+    {
+     "text": "Nothing about expand or partial says how many of those get to actually run together.",
+     "start": 14.406,
+     "end": 19.959
+    },
+    {
+     "text": "Does the scheduler just let every one of them loose at once?",
+     "start": 20.379,
+     "end": 24.266
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "2b8a1f835e0de16e",
+   "takes": [
+    "6c5fac274d3155e45661"
+   ],
+   "duration": 20.099,
+   "lines": [
+    {
+     "text": "No, and it shouldn't. Left unbounded, thousands of task instances trying to run simultaneously would starve every other workflow sharing that same scheduler and database. Something else has to decide how many run together, which is exactly where this leads next.",
+     "start": 0.15,
+     "end": 19.749
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
