@@ -1,0 +1,420 @@
+{
+ "topic": "de.partitioned-log-segments-indexes",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f9c433b0eb7a14b0",
+   "takes": [
+    "7a98e3fd84ec4fef7e0d",
+    "fec75f84818061a87187",
+    "d95e0b3a76da4e0575af"
+   ],
+   "duration": 24.884,
+   "lines": [
+    {
+     "text": "A toy log, hundreds of records deep, with nothing sorted for lookup.",
+     "start": 0.15,
+     "end": 5.709
+    },
+    {
+     "text": "Reading one near the end by starting from the very beginning touches almost every record on the way there.",
+     "start": 6.129,
+     "end": 12.337
+    },
+    {
+     "text": "Reading that exact same record a second way touches only a handful. Nothing about the data changed between the two. What changed is how it was found.",
+     "start": 12.757,
+     "end": 24.534
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "f5f1615c490c1a83",
+   "takes": [
+    "af6e3fd38d0d99dad3a5",
+    "9bd05c34f901f07f7738",
+    "5ad49ac3fe03a9b2d1c6"
+   ],
+   "duration": 22.511,
+   "lines": [
+    {
+     "text": "Worth being precise about what a partition actually is, before going further.",
+     "start": 0.15,
+     "end": 5.178
+    },
+    {
+     "text": "It isn't some abstract queue sitting in memory somewhere. It's a folder of ordinary files, sitting on a real disk.",
+     "start": 5.598,
+     "end": 14.019
+    },
+    {
+     "text": "One of those files is still being written to. Every other one is finished, and nothing in it will ever change again.",
+     "start": 14.439,
+     "end": 22.161
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "1de558443750fb4a",
+   "takes": [
+    "4d13e9b7cbbe7fc531a7",
+    "9cea6d3a509fd2d8c3ed",
+    "582b4b122713a152de51"
+   ],
+   "duration": 20.488,
+   "lines": [
+    {
+     "text": "Worth reasoning through before the reveal settles it.",
+     "start": 0.15,
+     "end": 3.184
+    },
+    {
+     "text": "The file currently being written to has just reached its size limit.",
+     "start": 3.604,
+     "end": 7.452
+    },
+    {
+     "text": "The next record still has to land somewhere. Does the write simply wait? Does something old get thrown away to make room? Or does something else happen entirely?",
+     "start": 7.872,
+     "end": 20.138
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.8,
+   "wpm": 141,
+   "wer": 0.03571428571428571,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The next record still has to land somewhere. Does the write simply wait? Does something old get thrown away to make room? Or does something else happen entirely?",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "03a": {
+   "hash": "e48f22212f83c546",
+   "takes": [
+    "ecbbd5ce26ac733534c8",
+    "c26f0ddecccc62b53369",
+    "1146ea436eb5861e0aff"
+   ],
+   "duration": 25.61,
+   "lines": [
+    {
+     "text": "A new file opens, and the write lands there instead.",
+     "start": 0.15,
+     "end": 3.749
+    },
+    {
+     "text": "A size limit on one file isn't a ceiling on the whole partition. It's just the point where that file stops growing and a fresh one starts.",
+     "start": 4.17,
+     "end": 14.237
+    },
+    {
+     "text": "Throwing away an old file is a completely different decision, made on its own schedule, never triggered just because the newest file happened to fill up.",
+     "start": 14.657,
+     "end": 25.26
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.1,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A new file opens, and the write lands there instead.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "04": {
+   "hash": "6d6878768daf75e3",
+   "takes": [
+    "d4d622ab184c69f02ba8",
+    "d95d3faa2f6badb9443a",
+    "23e256d05bea90d7394d"
+   ],
+   "duration": 22.718,
+   "lines": [
+    {
+     "text": "Here's that happening for real, not just argued for.",
+     "start": 0.15,
+     "end": 3.897
+    },
+    {
+     "text": "Records keep landing, one after another, and the file currently open keeps growing with them.",
+     "start": 4.317,
+     "end": 10.949
+    },
+    {
+     "text": "The moment it crosses its real configured limit, a new file opens, and it happens again, more than once, over the course of one ordinary run.",
+     "start": 11.369,
+     "end": 22.368
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "186f61ec30e36097",
+   "takes": [
+    "98ad9001ecdfdc36b6e0",
+    "3b889eafd9da54fa967d",
+    "ad3439b9d33005d1499a"
+   ],
+   "duration": 28.922,
+   "lines": [
+    {
+     "text": "Every one of those records landed somewhere in a log file. A second, much smaller file sits beside it, and it's worth asking what that one actually tracks.",
+     "start": 0.15,
+     "end": 10.13
+    },
+    {
+     "text": "It doesn't name a byte position for every single record \u2014 that would make it almost as large as the log itself.",
+     "start": 10.55,
+     "end": 17.263
+    },
+    {
+     "text": "It only checks in every so often. A handful of checkpoints is enough to get a search close, and a short walk forward from there finds the exact record.",
+     "start": 17.683,
+     "end": 28.572
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "7990236877d464e0",
+   "takes": [
+    "1a75d7a017ecab298a89",
+    "eb3de3699380638f92d8",
+    "6f9f60423a1f5e6364de"
+   ],
+   "duration": 13.972,
+   "lines": [
+    {
+     "text": "Worth asking directly, before trusting it any further.",
+     "start": 0.15,
+     "end": 3.584
+    },
+    {
+     "text": "That index only checks in occasionally, not on every record.",
+     "start": 4.004,
+     "end": 7.849
+    },
+    {
+     "text": "Does skipping most records like that risk a seek ever coming back with the wrong one?",
+     "start": 8.269,
+     "end": 13.622
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.2,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "a5a63554addb0d8a",
+   "takes": [
+    "0d00358d7d616e42240e",
+    "37ee598ef5e3b1ee895d"
+   ],
+   "duration": 14.482,
+   "lines": [
+    {
+     "text": "Never. The index only narrows a search down to roughly the right spot.",
+     "start": 0.15,
+     "end": 5.747
+    },
+    {
+     "text": "A short, exact scan from there always finds the one record actually asked for, every single time.",
+     "start": 6.167,
+     "end": 14.132
+    }
+   ],
+   "lufs": -15.8,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "198f121b861f0fb4",
+   "takes": [
+    "aea132d8e23223b0c3a3",
+    "3994e645c4656b05d501",
+    "c02e048344a557d8fc47"
+   ],
+   "duration": 37.276,
+   "lines": [
+    {
+     "text": "One more piece of the picture is worth opening: what actually happens when bytes travel from that disk to whoever's reading them.",
+     "start": 0.15,
+     "end": 8.526
+    },
+    {
+     "text": "The ordinary way means copying the same bytes back and forth between the operating system and the program reading them, more than once, before a single byte ever reaches the network.",
+     "start": 8.946,
+     "end": 22.032
+    },
+    {
+     "text": "The real design skips most of that. The operating system already keeps a copy of recently read data in its own memory, and a single call hands that exact copy straight to the network, with nothing extra in between.",
+     "start": 22.452,
+     "end": 36.926
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "5d2d50cea34b1a83",
+   "takes": [
+    "12cfc532f64d05a62779",
+    "7a6eb321c60df8619ab6",
+    "f96946b3f4d99297ee5c"
+   ],
+   "duration": 31.735,
+   "lines": [
+    {
+     "text": "One more question worth asking directly: who actually remembers how far a reader has gotten through a partition?",
+     "start": 0.15,
+     "end": 7.247
+    },
+    {
+     "text": "Not the system holding the data. The reader keeps that number itself, entirely on its own side.",
+     "start": 7.797,
+     "end": 14.701
+    },
+    {
+     "text": "Which means a reader can step that number backward on purpose and read something it already read before, and nothing about the underlying files has to know, or care, that it happened \u2014 checked directly, byte for byte, before and after.",
+     "start": 15.121,
+     "end": 31.385
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Which means a reader can step that number backward on purpose and read something it already read before, and nothing about the underlying files has to know, or care, that it happened \u2014 checked directly, byte for byte, before and after.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "Which means a reader can step that number backward on purpose and read something it already read before, and nothing about the underlying files has to know, or care, that it happened \u2014 checked directly, byte for byte, before and after.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "09": {
+   "hash": "1a9b814b19a115de",
+   "takes": [
+    "e1d571ebed3b641bef7e",
+    "115dae55c819af5ef1e0",
+    "2b7ad6cd6e0e0fa16f3b"
+   ],
+   "duration": 30.806,
+   "lines": [
+    {
+     "text": "Every number shown so far came from one real run, happening just now, not a diagram drawn ahead of time.",
+     "start": 0.15,
+     "end": 7.677
+    },
+    {
+     "text": "The size at which a file actually rolled, and how many checkpoints a sparse file ended up holding against how many records actually exist.",
+     "start": 8.097,
+     "end": 18.551
+    },
+    {
+     "text": "How many records each kind of search actually had to look at to find the identical one, and a reader stepping backward, checked to change nothing at all.",
+     "start": 18.971,
+     "end": 30.456
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "7f1e9a1eb72de3d4",
+   "takes": [
+    "cd2fa177f7ef89acefd8",
+    "0693b3f2d4f12500c6d8",
+    "246941225338aa8a2915",
+    "76e2dfea77a6e47c318d",
+    "b918a6f0b8d6f1106341"
+   ],
+   "duration": 32.275,
+   "lines": [
+    {
+     "text": "A partition, then, is nothing more mysterious than files on a disk, one of them still growing.",
+     "start": 0.15,
+     "end": 6.963
+    },
+    {
+     "text": "A size limit that starts a fresh file rather than blocking anything.",
+     "start": 7.383,
+     "end": 11.629
+    },
+    {
+     "text": "A small index that checks in occasionally and still finds anything quickly.",
+     "start": 12.049,
+     "end": 17.432
+    },
+    {
+     "text": "A read path that hands over memory the system already had sitting ready, with almost nothing copied twice.",
+     "start": 17.852,
+     "end": 25.633
+    },
+    {
+     "text": "And a reader's own position, which belongs to the reader alone, and nobody else.",
+     "start": 26.053,
+     "end": 31.925
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.7,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
