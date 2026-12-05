@@ -1,0 +1,293 @@
+{
+ "topic": "de.data-layout-sorting-z",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "56df4d31453a5d5d",
+   "takes": [
+    "e7fe2414709f55fcced1",
+    "1e084e5dbc8bafe43c6d"
+   ],
+   "duration": 20.179,
+   "lines": [
+    {
+     "text": "The last topic was about what it costs to leave files small, and what repacking them buys back. But repacking files bigger doesn't answer a separate question.",
+     "start": 0.15,
+     "end": 10.105
+    },
+    {
+     "text": "Once a file is a reasonable size, are the rows sitting inside it actually arranged so a statistic can tell a query anything useful at all?",
+     "start": 10.525,
+     "end": 19.829
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "42c3edd6b0a860de",
+   "takes": [
+    "82de3fa5f605706d08cd",
+    "618833d92c44bbbabc24"
+   ],
+   "duration": 20.115,
+   "lines": [
+    {
+     "text": "Picture a table whose files are sorted by just one column. A query comes in filtering on that column and a second, completely different column, both at once.",
+     "start": 0.15,
+     "end": 11.71
+    },
+    {
+     "text": "Does the existing sort on that first column help this two-column query prune files fully, or only partly?",
+     "start": 12.13,
+     "end": 19.765
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "f8dea1608ccc0187",
+   "takes": [
+    "2f79a2dc486821d5c436",
+    "e1e35a4ee74a4af2ea0c"
+   ],
+   "duration": 19.546,
+   "lines": [
+    {
+     "text": "Only partly, and here's why. A single sort order has exactly one leading column it's organized around.",
+     "start": 0.15,
+     "end": 7.186
+    },
+    {
+     "text": "That sort genuinely helps on its own column. But rows that happen to share that first column's value can still scatter wildly across the second column, inside the very same file.",
+     "start": 7.606,
+     "end": 19.195
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a5df125328dd9519",
+   "takes": [
+    "c9255c076dc8f16f07ef",
+    "339b287eb2f264e1045c"
+   ],
+   "duration": 29.705,
+   "lines": [
+    {
+     "text": "This was reproduced directly: the exact same dataset, laid out three completely different real ways on disk.",
+     "start": 0.15,
+     "end": 8.46
+    },
+    {
+     "text": "One arrangement in plain arrival order, one sorted along a single column, and one using a real space-filling curve that weaves both columns together. Same underlying data, every single time \u2014 only its physical arrangement changes.",
+     "start": 8.88,
+     "end": 29.355
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 107,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "332b98c1dd81e486",
+   "takes": [
+    "6f10762a84702ed32e20",
+    "f41dd4412e2886a04679"
+   ],
+   "duration": 24.939,
+   "lines": [
+    {
+     "text": "And for each of those three arrangements, the actual boundaries of every group of rows were computed directly off the real data, nothing assumed.",
+     "start": 0.15,
+     "end": 9.638
+    },
+    {
+     "text": "Here's what stands out: under the single-column sort, every group's boundary lines up perfectly with one value of that first column \u2014 but spans the entire range of the second column, start to finish.",
+     "start": 10.058,
+     "end": 24.589
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "62c91501e98e3b21",
+   "takes": [
+    "e78bc0108dd48f8ae20e",
+    "faabe9d29612291cbbd5"
+   ],
+   "duration": 28.231,
+   "lines": [
+    {
+     "text": "Now take one identical query, filtering on both columns at once, and run it against all three arrangements for real.",
+     "start": 0.15,
+     "end": 8.268
+    },
+    {
+     "text": "Plain arrival order has to check essentially everything. The single-column sort narrows things down, but only along the column it was built around. The space-filling curve narrows things down to barely anything at all \u2014 because it was built to respect both columns together, not just one.",
+     "start": 8.688,
+     "end": 27.881
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "5923984d2439a452",
+   "takes": [
+    "5d60dd18f14ffb68e566",
+    "a3df8e01d8c19edd09a9"
+   ],
+   "duration": 21.223,
+   "lines": [
+    {
+     "text": "New data keeps showing up in a table that's already been organized this way. When that table gets reorganized again to absorb it, here's the question.",
+     "start": 0.15,
+     "end": 11.704
+    },
+    {
+     "text": "Does reorganizing rewrite the entire table from scratch every single time, or only the part that actually needs to change?",
+     "start": 12.124,
+     "end": 20.873
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "128e32b62a03b29b",
+   "takes": [
+    "4ccd887949ab404286ab",
+    "1c2d2aa870a15b5b0f5d"
+   ],
+   "duration": 18.56,
+   "lines": [
+    {
+     "text": "Only the part that needs to change, and the people who built this feature say so directly, in their own words.",
+     "start": 0.15,
+     "end": 7.99
+    },
+    {
+     "text": "Data that's already sitting in the right place stays exactly where it is. Only the new arrivals, and whatever they land next to, actually get touched.",
+     "start": 8.41,
+     "end": 18.21
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "b1f761448fe3c220",
+   "takes": [
+    "9b4668d4ff8eb5dfc33b",
+    "d0de197c8a4d31fb706f"
+   ],
+   "duration": 23.118,
+   "lines": [
+    {
+     "text": "Three completely different table formats, three completely different names for this same idea, straight from each one's own documentation.",
+     "start": 0.15,
+     "end": 10.836
+    },
+    {
+     "text": "Strip away the branding, and all three are doing the exact same thing: arranging rows on disk to match the columns a query is actually going to filter on.",
+     "start": 11.256,
+     "end": 22.768
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "50c12d9eb3f385cc",
+   "takes": [
+    "2301a6ff9931677bf3e5",
+    "b2f232cb3fd5f98408bc"
+   ],
+   "duration": 30.851,
+   "lines": [
+    {
+     "text": "So this was checked directly, by actually counting which rows get rewritten. A fresh batch of new rows, landing entirely inside one group that was already organized.",
+     "start": 0.15,
+     "end": 12.144
+    },
+    {
+     "text": "Reorganizing just that one piece touches only the rows in that group, plus the new arrivals. Reorganizing the whole table from scratch touches every single row that exists \u2014 a dramatically larger amount of work for the exact same new data.",
+     "start": 12.564,
+     "end": 30.5
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "0de5709657048556",
+   "takes": [
+    "d67fd9a9fbd144ef6c2d",
+    "3a2100be1d6853fb48cb"
+   ],
+   "duration": 26.585,
+   "lines": [
+    {
+     "text": "So here's the whole idea in one line. A plain single-column sort only ever helps the column it was built around.",
+     "start": 0.15,
+     "end": 8.174
+    },
+    {
+     "text": "A real space-filling curve gives a query that filters on several columns at once genuine help on every one of them simultaneously. And keeping that arrangement up to date doesn't have to mean redoing everything \u2014 it can mean touching only what actually changed.",
+     "start": 8.594,
+     "end": 26.235
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
