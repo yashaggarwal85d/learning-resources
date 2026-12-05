@@ -1,0 +1,385 @@
+{
+ "topic": "de.envelope-encryption-kms-key",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "88f4b16071f23978",
+   "takes": [
+    "909cb826b4f7d6cf2295",
+    "5541d57444a7c82d4e9d"
+   ],
+   "duration": 13.679,
+   "lines": [
+    {
+     "text": "Picture a data key for last quarter's customer files, sitting right there in a log line where it never should have been.",
+     "start": 0.15,
+     "end": 7.476
+    },
+    {
+     "text": "Security takes a look and says, we rotate our keys every year, so this is fine.",
+     "start": 7.896,
+     "end": 13.329
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 167,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "18058287c8505ed1",
+   "takes": [
+    "8279ec775fcfd813c4c8",
+    "e155358e5ce3a60acd2d"
+   ],
+   "duration": 21.996,
+   "lines": [
+    {
+     "text": "At the same time, over in legal, someone wants one specific customer's data gone. Not just deleted \u2014 truly unrecoverable, everywhere, backups included.",
+     "start": 0.15,
+     "end": 12.204
+    },
+    {
+     "text": "So before I tell you anything else, which operation actually closes that leak? And separately, which one grants legal's request?",
+     "start": 12.624,
+     "end": 21.646
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 115,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "0ad86a2800f5f6cc",
+   "takes": [
+    "bad9242cd05c84ab8081",
+    "5e7ad5089d41c1df3f1d"
+   ],
+   "duration": 24.235,
+   "lines": [
+    {
+     "text": "Spinning the key forward does nothing for a key that's already out in the wild \u2014 it only changes the wrapping, not the thing that leaked.",
+     "start": 0.15,
+     "end": 8.789
+    },
+    {
+     "text": "What actually closes the leak is encrypting under a brand new key. And what legal is really asking for is the other operation entirely: destroying a key outright.",
+     "start": 9.209,
+     "end": 23.885
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "d993b4e09163ade6",
+   "takes": [
+    "1c84d33ccb99c3fa6a4f",
+    "e0df8070f7686493691c",
+    "4388088c5a479fd5fb51"
+   ],
+   "duration": 23.867,
+   "lines": [
+    {
+     "text": "So let's build the picture properly, piece by piece.",
+     "start": 0.15,
+     "end": 3.445
+    },
+    {
+     "text": "One key does the actual work, encrypting the data itself, right where it lives.",
+     "start": 3.865,
+     "end": 9.594
+    },
+    {
+     "text": "A second key, sitting up in the key management service, never touches that data at all. Its whole job is wrapping and unwrapping the first key. That's genuinely the only thing the service ever sees.",
+     "start": 10.014,
+     "end": 23.517
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "417c456e0143f7be",
+   "takes": [
+    "ee1462bb12ce4d819ec5",
+    "e192c8ad91074bb75664",
+    "b7301d36fcc287b72261"
+   ],
+   "duration": 29.561,
+   "lines": [
+    {
+     "text": "Now here's where people get tripped up, and it's worth being precise about.",
+     "start": 0.15,
+     "end": 4.716
+    },
+    {
+     "text": "Spin that second key forward, and every key underneath it gets re-wrapped. Not one byte of the actual data moves.",
+     "start": 5.136,
+     "end": 13.827
+    },
+    {
+     "text": "But say one of those first keys gets out. Spinning the second key forward changes nothing about that. The only real fix is a fresh key and encrypting everything that was sitting under the old one, block by block.",
+     "start": 14.247,
+     "end": 29.211
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 148,
+   "wer": 0.09523809523809523,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Spin that second key forward, and every key underneath it gets re-wrapped. Not one byte of the actual data moves.",
+     "said": "re wrapped",
+     "heard": "rewrapped"
+    }
+   ]
+  },
+  "05": {
+   "hash": "63ce6cca37547f5e",
+   "takes": [
+    "6fdb806a77682f6bac7b",
+    "d8ce50d4b0916456cd37",
+    "cf8ee462306ffd238f63"
+   ],
+   "duration": 26.152,
+   "lines": [
+    {
+     "text": "Who actually holds that second key matters more than people think.",
+     "start": 0.15,
+     "end": 4.373
+    },
+    {
+     "text": "Let your provider manage it, and you've handed over the most control for the least hassle.",
+     "start": 4.793,
+     "end": 10.508
+    },
+    {
+     "text": "Hold it entirely yourself, outside your provider altogether, and you've taken back the most control there is. But now, if your own key system goes down, so does your provider's ability to touch your data at all.",
+     "start": 10.928,
+     "end": 25.802
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "7ab9b846672e5738",
+   "takes": [
+    "9a9f280bea59acfc8319",
+    "46a641239508b0391a00",
+    "79b5b38e261cee8f05e5"
+   ],
+   "duration": 28.832,
+   "lines": [
+    {
+     "text": "Here's a distinction that trips people up constantly, and it's worth saying plainly.",
+     "start": 0.15,
+     "end": 5.253
+    },
+    {
+     "text": "A secure connection between two systems \u2014 that's a completely separate job from protecting data sitting on a disk.",
+     "start": 5.673,
+     "end": 13.658
+    },
+    {
+     "text": "Read the actual standard, and its own stated goal is just a secure channel between two parties talking to each other. Once the data's written down somewhere, that channel has nothing more to say about it.",
+     "start": 14.078,
+     "end": 28.482
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 139,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Read the actual standard, and its own stated goal is just a secure channel between two parties talking to each other. Once the data's written down somewhere, that channel has nothing more to say about it.",
+     "said": "datas",
+     "heard": "data is"
+    }
+   ]
+  },
+  "07": {
+   "hash": "1ad490aa10c9c1d0",
+   "takes": [
+    "00d6eeaf50806e14bef3",
+    "f3e6a05c2b970c46e666",
+    "cdaf833bfdca0ca71111"
+   ],
+   "duration": 33.841,
+   "lines": [
+    {
+     "text": "This same idea shows up down at the level of an actual file format, not just at the service layer.",
+     "start": 0.15,
+     "end": 7.096
+    },
+    {
+     "text": "One major table format encrypts and tamper-proofs its data, its deletes, and its manifests before any of it ever reaches storage.",
+     "start": 7.516,
+     "end": 17.564
+    },
+    {
+     "text": "A widely used columnar file format does something strikingly similar \u2014 wrapping a file's own key under a master key, sometimes down to individual columns. Same underlying shape, one layer further down.",
+     "start": 17.984,
+     "end": 33.491
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "907c7bf84a424007",
+   "takes": [
+    "873ad59eb3d678dde18f",
+    "ef7befb0ea95b3a3b62d",
+    "73f0ee8d335143564be5"
+   ],
+   "duration": 29.197,
+   "lines": [
+    {
+     "text": "Now for the move that actually makes something unrecoverable, on purpose.",
+     "start": 0.15,
+     "end": 5.35
+    },
+    {
+     "text": "Destroy the key that protected a piece of data, and that data becomes unreadable everywhere it exists, instantly, without touching a single byte of it directly.",
+     "start": 5.77,
+     "end": 16.483
+    },
+    {
+     "text": "But here's the catch worth remembering: you only erase what that particular key protected. Nothing more, and nothing less. The key's own reach is the erasure's own reach.",
+     "start": 16.903,
+     "end": 28.847
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 134,
+   "wer": 0.038461538461538464,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Destroy the key that protected a piece of data, and that data becomes unreadable everywhere it exists, instantly, without touching a single byte of it directly.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "09": {
+   "hash": "b438dfc3b3f72e20",
+   "takes": [
+    "3bb64b9a218ee4f7bb93",
+    "1a522efceb123589e6d1",
+    "8dadb267638c5e3a21e5"
+   ],
+   "duration": 32.132,
+   "lines": [
+    {
+     "text": "So, pulling all of that together.",
+     "start": 0.15,
+     "end": 2.528
+    },
+    {
+     "text": "One key does the real work; a second key just wraps it, and that's genuinely all the service ever sees. Spinning a key forward doesn't fix a key that's already leaked \u2014 only fresh encryption does.",
+     "start": 2.948,
+     "end": 17.073
+    },
+    {
+     "text": "Holding more control costs you more exposure if that control goes down. A secure channel guards the wire, never the disk. And destroying a key erases exactly, and only, what it protected.",
+     "start": 17.493,
+     "end": 31.782
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "8dbd888c9161b21b",
+   "takes": [
+    "90c7ba9ba10851516972",
+    "f1efdf5936c4fa682c91",
+    "1cedc712fff0f7648778"
+   ],
+   "duration": 19.828,
+   "lines": [
+    {
+     "text": "One last scenario, and I want you to work through it before I say anything.",
+     "start": 0.15,
+     "end": 4.977
+    },
+    {
+     "text": "A key for some customer data leaks out through a log line. Since then, the key above it has been spun forward twice.",
+     "start": 5.397,
+     "end": 13.456
+    },
+    {
+     "text": "Is that customer's data still exposed, or did those two rotations already take care of it?",
+     "start": 13.876,
+     "end": 19.478
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "226e53df64864a19",
+   "takes": [
+    "0d802d6e6f0b7625e78c",
+    "22f9b0285a8e626c058f"
+   ],
+   "duration": 24.227,
+   "lines": [
+    {
+     "text": "Still exposed, completely. Spinning the upper key forward only changes which key wraps the leaked one \u2014 the leaked key itself never changes, and it still opens every single block it ever touched.",
+     "start": 0.15,
+     "end": 15.022
+    },
+    {
+     "text": "The only thing that actually closes this is encrypting all of that data again, under a key that was never compromised in the first place.",
+     "start": 15.442,
+     "end": 23.877
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
