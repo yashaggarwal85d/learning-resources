@@ -1,0 +1,360 @@
+{
+ "topic": "de.optimistic-commits-conflict-resolution",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "36216eb5cb169361",
+   "takes": [
+    "cf044bdc0df88af8a7bb",
+    "e014b678647271997044"
+   ],
+   "duration": 25.989,
+   "lines": [
+    {
+     "text": "Last time, two writers raced for the same pointer swap, and exactly one of them won \u2014 a clean, atomic decision with no ambiguity about who got there first.",
+     "start": 0.15,
+     "end": 12.091
+    },
+    {
+     "text": "But winning the swap was never the whole story. Somebody lost that race too, and losing is where today's real question starts: what is that loser actually supposed to do next?",
+     "start": 12.511,
+     "end": 25.639
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "fc7af0ae14742c19",
+   "takes": [
+    "dc1657a8d0d9c61f5f9d",
+    "bf7178a061b924eec326"
+   ],
+   "duration": 22.903,
+   "lines": [
+    {
+     "text": "Here's the trap worth noticing. It's tempting to think the answer is always the same \u2014 just try again, right? But think about what the loser is actually holding.",
+     "start": 0.15,
+     "end": 11.293
+    },
+    {
+     "text": "It staged a change against a version of the table that's no longer current. Whether trying again is even safe depends entirely on what that change was trying to do.",
+     "start": 11.713,
+     "end": 22.553
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "7bcf9b329620cecd",
+   "takes": [
+    "339fc72c9f681227d2d7",
+    "fe486ddccaad6df52915"
+   ],
+   "duration": 20.94,
+   "lines": [
+    {
+     "text": "It depends on the operation. The rulebook isn't one blanket policy \u2014 it's a specific condition attached to each kind of write.",
+     "start": 0.15,
+     "end": 9.54
+    },
+    {
+     "text": "What decides whether a commit can succeed is exactly what decides how much concurrency you get \u2014 that's the whole idea of an isolation level, hiding in plain sight.",
+     "start": 9.96,
+     "end": 20.59
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It depends on the operation. The rulebook isn't one blanket policy \u2014 it's a specific condition attached to each kind of write.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "03": {
+   "hash": "8c6b21e2c8fda800",
+   "takes": [
+    "c130606fbf2b65d74bb0",
+    "ac9b22a0cb642f2dc6a3"
+   ],
+   "duration": 23.805,
+   "lines": [
+    {
+     "text": "Picture the choreography underneath every one of these writes. First, a writer looks at whatever's current. Then it quietly builds its new files off on the side, touching nothing shared.",
+     "start": 0.15,
+     "end": 13.628
+    },
+    {
+     "text": "Only at the very last moment does it step up and ask to be the new current version \u2014 and that's the one instant where a conflict can even be noticed.",
+     "start": 14.048,
+     "end": 23.455
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.03333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture the choreography underneath every one of these writes. First, a writer looks at whatever's current. Then it quietly builds its new files off on the side, touching nothing shared.",
+     "said": "writes",
+     "heard": "rites"
+    }
+   ]
+  },
+  "04": {
+   "hash": "19b0a8ec5f49b29f",
+   "takes": [
+    "ccc38032c264f0f1488f",
+    "c0ff3605fe0daa3a8919",
+    "ea41fc97c0ee1946b558",
+    "e33bcb9dcab4ac9dfc1a"
+   ],
+   "duration": 37.913,
+   "lines": [
+    {
+     "text": "Now split writes into two families and watch how differently they behave when they lose that last step.",
+     "start": 0.15,
+     "end": 6.553
+    },
+    {
+     "text": "One family has genuinely nothing to double-check \u2014 it can just try again blindly. The other has to go back and ask a very specific question: are the exact files I touched still sitting there?",
+     "start": 6.973,
+     "end": 21.399
+    },
+    {
+     "text": "Adding something new never steps on anyone's toes, so there's no real risk in simply reattempting it.",
+     "start": 21.949,
+     "end": 28.59
+    },
+    {
+     "text": "Taking something away is different \u2014 you can't safely remove a thing that somebody else may have already removed out from under you.",
+     "start": 29.01,
+     "end": 37.563
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.11764705882352941,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now split writes into two families and watch how differently they behave when they lose that last step.",
+     "said": "writes",
+     "heard": "rights"
+    },
+    {
+     "line": "Adding something new never steps on anyone's toes, so there's no real risk in simply reattempting it.",
+     "said": "reattempting",
+     "heard": "re attempting"
+    }
+   ]
+  },
+  "05": {
+   "hash": "36ad0e07e243b60a",
+   "takes": [
+    "ea66f25c322929267518",
+    "cb6198fa368540c21cfa"
+   ],
+   "duration": 17.379,
+   "lines": [
+    {
+     "text": "Try this one yourself before the reveal. Two writers each want to add a different new piece to the table, both starting from the same place.",
+     "start": 0.15,
+     "end": 9.754
+    },
+    {
+     "text": "One of them loses the race for that first commit slot. Does the loser have any real chance of still succeeding?",
+     "start": 10.174,
+     "end": 17.029
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "a3153098d481f79c",
+   "takes": [
+    "9b3e628b79bf4036fa59",
+    "20bb62eb7ca881cd23af"
+   ],
+   "duration": 22.533,
+   "lines": [
+    {
+     "text": "Yes, and it's not even close \u2014 there's nothing standing in the way. The loser just points its same proposed addition at wherever the table ended up, and tries once more.",
+     "start": 0.15,
+     "end": 13.103
+    },
+    {
+     "text": "Since adding something never conflicts with another addition, that second attempt isn't a hopeful guess \u2014 it's guaranteed to land.",
+     "start": 13.523,
+     "end": 22.183
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "8650c4257c68a75e",
+   "takes": [
+    "5c6b3e6daca2bf366085",
+    "9b60ac406407eb538ef4"
+   ],
+   "duration": 26.81,
+   "lines": [
+    {
+     "text": "No hand-waving here \u2014 this ran for real, twice, on disk. Writer A and writer B both prepare a brand new file, both starting from the same base version.",
+     "start": 0.15,
+     "end": 13.202
+    },
+    {
+     "text": "A gets there first and wins outright. B loses, checks what actually changed, realizes nothing it cares about moved, repoints its attempt, and lands cleanly on the very next try.",
+     "start": 13.622,
+     "end": 26.46
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "8f1cd8d0ddd35e03",
+   "takes": [
+    "e258494709386334550b",
+    "4a31c9902c109cda21ab"
+   ],
+   "duration": 29.14,
+   "lines": [
+    {
+     "text": "Now flip the scenario to the harder case and run it for real again. Two writers this time both try to remove the exact same piece of the table, from the exact same starting point.",
+     "start": 0.15,
+     "end": 15.01
+    },
+    {
+     "text": "One wins and the piece is gone. The other loses, goes to double-check its target \u2014 and finds it already missing. There is no safe way forward, so it simply stops, permanently, by design.",
+     "start": 15.43,
+     "end": 28.79
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "11661d825f42d4c8",
+   "takes": [
+    "5a945095bc75b5dcda30",
+    "957da54034ccf7935402"
+   ],
+   "duration": 24.95,
+   "lines": [
+    {
+     "text": "It turns out this split between the two families isn't some private insight of one project. Delta's own client code literally names them as separate error types you catch in your application.",
+     "start": 0.15,
+     "end": 12.35
+    },
+    {
+     "text": "One exception fires when somebody else slipped in a new file you were reading. A different, more specific exception fires when somebody else already removed the very thing you were about to touch.",
+     "start": 12.77,
+     "end": 24.6
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "40345d65eda4fda9",
+   "takes": [
+    "9c4d0b5adb3e2eaf2db2",
+    "83183998767072e97fea"
+   ],
+   "duration": 28.364,
+   "lines": [
+    {
+     "text": "Step back and the deeper point is almost philosophical. There's no single universal answer to how strict a table's guarantees are \u2014 the format doesn't hand that to you.",
+     "start": 0.15,
+     "end": 11.238
+    },
+    {
+     "text": "A writer that only double-checks its own narrow slice of files gets to run alongside far more concurrent work. A writer that insists nothing anywhere in the table has moved gets stronger guarantees, but pays for them in how often it has to wait its turn.",
+     "start": 11.658,
+     "end": 28.014
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 159,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "6e0c1391c19bb191",
+   "takes": [
+    "ae36d46dae8af379a316",
+    "45c71247f34a9c694f66",
+    "872fb90d63fdfb5d720f"
+   ],
+   "duration": 31.173,
+   "lines": [
+    {
+     "text": "So here's the shape underneath everything you just watched. Stage freely, with zero coordination \u2014 that part was already true from last time.",
+     "start": 0.15,
+     "end": 10.759
+    },
+    {
+     "text": "What's new is the fork at commit time: an addition can always try again without a second thought, but a removal has to prove its target still exists, or walk away for good.",
+     "start": 11.179,
+     "end": 23.061
+    },
+    {
+     "text": "And whichever of those checks you choose to run is, quietly, the entire definition of your isolation level.",
+     "start": 23.481,
+     "end": 30.823
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
