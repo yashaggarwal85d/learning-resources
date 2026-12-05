@@ -1,0 +1,325 @@
+{
+ "topic": "de.pipelined-mpp-staged-batch",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "86619c8aa714c021",
+   "takes": [
+    "ba8b141d2a7a65eb7b3a",
+    "976e0cc70cedac194d76"
+   ],
+   "duration": 21.852,
+   "lines": [
+    {
+     "text": "Every topic in this chapter so far has assumed one way of running a distributed job.",
+     "start": 0.15,
+     "end": 6.395
+    },
+    {
+     "text": "Cut the work at every shuffle, write each piece's output down before moving on, and recover from a failure by redoing just the piece that failed. This closing topic steps outside that habit, to say plainly what it isn't.",
+     "start": 6.815,
+     "end": 21.502
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "4b99b6d4dffd7995",
+   "takes": [
+    "3ea44db07a657e88c60b",
+    "31ddad40b23a6d9d1571"
+   ],
+   "duration": 18.154,
+   "lines": [
+    {
+     "text": "That habit is a trade, not a given.",
+     "start": 0.15,
+     "end": 2.757
+    },
+    {
+     "text": "Writing every piece's output down before continuing is what makes recovering from a failure cheap. An engine that never stops to write anything down can move faster, but it gives something up to do it.",
+     "start": 3.177,
+     "end": 17.803
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "f5e3127a30f11f76",
+   "takes": [
+    "5dfd61441a4fa6ad45e6",
+    "6b5a21b0608358b354fa"
+   ],
+   "duration": 15.95,
+   "lines": [
+    {
+     "text": "Here's a question worth sitting with before the answer comes.",
+     "start": 0.15,
+     "end": 3.475
+    },
+    {
+     "text": "Take the exact same per-row computation. Run it as one big batch at a time, versus one row at a time, in a plain loop. Which comes out faster, per row?",
+     "start": 3.895,
+     "end": 15.6
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "a2de44f658dd49e2",
+   "takes": [
+    "51fe48465f86bb3a70c3"
+   ],
+   "duration": 8.73,
+   "lines": [
+    {
+     "text": "The batched version. Doing many rows in one call beats paying a loop's own overhead on every single row.",
+     "start": 0.15,
+     "end": 8.38
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 131,
+   "wer": 0.10526315789473684,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The batched version. Doing many rows in one call beats paying a loop's own overhead on every single row.",
+     "said": "loops own",
+     "heard": "loop zone"
+    }
+   ]
+  },
+  "04": {
+   "hash": "c817ad4346efb951",
+   "takes": [
+    "136badae6569cef066d2",
+    "127033f7ca2c65d153b4"
+   ],
+   "duration": 18.413,
+   "lines": [
+    {
+     "text": "Faster in large batches, and by a real margin, measured directly rather than assumed.",
+     "start": 0.15,
+     "end": 6.801
+    },
+    {
+     "text": "The same per-row work, done many rows at a time, comes out meaningfully faster per row than the identical work done one row at a time in a loop.",
+     "start": 7.221,
+     "end": 18.062
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "cc1b732570463140",
+   "takes": [
+    "6b67dce87ec81793cbb8",
+    "c973d15fba798d3343bc"
+   ],
+   "duration": 23.593,
+   "lines": [
+    {
+     "text": "That speed has a cost, and it's the same cost this whole chapter has been quietly paying to avoid.",
+     "start": 0.15,
+     "end": 6.923
+    },
+    {
+     "text": "An engine that never stops to write a piece down has nothing to retry from if a single piece fails. One system that defaults to exactly this behavior says so plainly: by default, one failed piece of work fails the whole job.",
+     "start": 7.343,
+     "end": 23.243
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "7237e8a711c878b8",
+   "takes": [
+    "583d0d310798d892a948",
+    "c239f1053f64e120568e"
+   ],
+   "duration": 18.13,
+   "lines": [
+    {
+     "text": "A different question, same shape.",
+     "start": 0.15,
+     "end": 2.72
+    },
+    {
+     "text": "One pipeline uses each row's result the moment it's produced, then throws it away. The other keeps every row's result around until the very end. As the number of rows climbs, whose memory use actually grows?",
+     "start": 3.14,
+     "end": 17.78
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "a03402d53936a2c8",
+   "takes": [
+    "e1aa414f5a34243ef1d7"
+   ],
+   "duration": 11.213,
+   "lines": [
+    {
+     "text": "The one that keeps every result around. Using a result immediately and discarding it costs almost nothing extra as the row count climbs; holding on to all of them does.",
+     "start": 0.15,
+     "end": 10.863
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.0,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "2e1fbebbf66c7e98",
+   "takes": [
+    "2a2aba7852dbbb84ee50",
+    "fcab2714dbe399a5ecf7"
+   ],
+   "duration": 16.628,
+   "lines": [
+    {
+     "text": "That's exactly what measuring it directly shows.",
+     "start": 0.15,
+     "end": 3.62
+    },
+    {
+     "text": "Across a huge jump in row count, the pipeline that keeps every result in memory grows right along with it. The one that uses each result immediately and moves on barely grows at all.",
+     "start": 4.04,
+     "end": 16.278
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "b20035345fe92913",
+   "takes": [
+    "679053aa1edeb258632a",
+    "f13736321ea24d95ce7f"
+   ],
+   "duration": 26.422,
+   "lines": [
+    {
+     "text": "There's a way to buy back some of what the fast, write-nothing-down approach gives up, without going back to writing everything down constantly.",
+     "start": 0.15,
+     "end": 9.905
+    },
+    {
+     "text": "One system built on that fast approach added an option that, on purpose, spools its in-flight data to storage anyway -- so a failed piece of work can be retried from what's already been saved, instead of failing the whole job.",
+     "start": 10.325,
+     "end": 26.072
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "b8a9cfbd209d22e5",
+   "takes": [
+    "5dbb420fe40009d89336",
+    "d8894b3893ad638ec4c0",
+    "e76cc1e4a2fd16b9bd23"
+   ],
+   "duration": 29.224,
+   "lines": [
+    {
+     "text": "Three real systems, three different places to pay the same underlying cost.",
+     "start": 0.15,
+     "end": 5.313
+    },
+    {
+     "text": "One writes every piece down for recoverability, and pays for that in speed. Another keeps everything moving for speed, and risks the whole job on one failure.",
+     "start": 5.733,
+     "end": 17.235
+    },
+    {
+     "text": "A third moves data through step by step, bounding how much it ever has to hold onto, without ever writing entire pieces down the way the first one does.",
+     "start": 17.655,
+     "end": 28.874
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.06896551724137931,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A third moves data through step by step, bounding how much it ever has to hold onto, without ever writing entire pieces down the way the first one does.",
+     "said": "onto",
+     "heard": "on to"
+    }
+   ]
+  },
+  "10": {
+   "hash": "9080e874167d6a6a",
+   "takes": [
+    "d9c1753614a02ebc4f2c",
+    "94e48039b53e62a86260"
+   ],
+   "duration": 12.222,
+   "lines": [
+    {
+     "text": "One chapter spent on a single way of running a distributed job.",
+     "start": 0.15,
+     "end": 4.817
+    },
+    {
+     "text": "Now it has two neighbors, each built around giving up something different to get what it gets.",
+     "start": 5.237,
+     "end": 11.872
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
