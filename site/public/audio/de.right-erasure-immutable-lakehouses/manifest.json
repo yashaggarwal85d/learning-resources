@@ -1,0 +1,393 @@
+{
+ "topic": "de.right-erasure-immutable-lakehouses",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b71b5b6f42bc67f3",
+   "takes": [
+    "68150f7d24e3bae5764d",
+    "6625ce56a8279032f32a"
+   ],
+   "duration": 29.233,
+   "lines": [
+    {
+     "text": "Somebody exercises their right to be forgotten. The delete runs, and every query you try comes back clean.",
+     "start": 0.15,
+     "end": 8.401
+    },
+    {
+     "text": "A month later an auditor goes looking anyway, and finds the same name sitting in three places at once: the lakehouse table, a message log, and last night's backup. One of those three a plain delete statement can actually reach. The other two need something else entirely.",
+     "start": 8.821,
+     "end": 28.883
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0425531914893617,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A month later an auditor goes looking anyway, and finds the same name sitting in three places at once: the lakehouse table, a message log, and last night's backup. One of those three a plain delete statement can actually reach. The other two need something else entirely.",
+     "said": "lakehouse",
+     "heard": "lake house"
+    }
+   ]
+  },
+  "02": {
+   "hash": "7f7c3d6b64bb0388",
+   "takes": [
+    "fbeb214a61ca0b82dfe9",
+    "e37f597792877c6458d4",
+    "8a78d06e383d97116751"
+   ],
+   "duration": 24.869,
+   "lines": [
+    {
+     "text": "Here's the part that trips people up about a table built on snapshots.",
+     "start": 0.15,
+     "end": 4.245
+    },
+    {
+     "text": "A delete never edits anything in place. It writes a brand new snapshot that simply says this row is gone now.",
+     "start": 4.665,
+     "end": 13.491
+    },
+    {
+     "text": "The snapshot that existed one moment earlier is still sitting there, still pointing at the exact same file, which nothing has touched at all.",
+     "start": 13.911,
+     "end": 24.519
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "8abfe6f780fd622a",
+   "takes": [
+    "99e41b38ca56510231dd",
+    "8b394d86083c0665d80f"
+   ],
+   "duration": 12.761,
+   "lines": [
+    {
+     "text": "Work this one out before I say it.",
+     "start": 0.15,
+     "end": 2.703
+    },
+    {
+     "text": "Go back and query the snapshot that existed the instant before that delete ran. Does it still hand back the row that just got supposedly erased?",
+     "start": 3.123,
+     "end": 12.411
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "a515c9ab337718e1",
+   "takes": [
+    "96a335a6d1fd94e07e3e",
+    "528e4b52a347fdef970d"
+   ],
+   "duration": 11.647,
+   "lines": [
+    {
+     "text": "It does. That old snapshot was never touched by the delete at all.",
+     "start": 0.15,
+     "end": 4.303
+    },
+    {
+     "text": "It still references the same file, which still physically holds the row exactly as it was.",
+     "start": 4.723,
+     "end": 11.297
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "323fe63d07c30276",
+   "takes": [
+    "228010b471cc9119efe8",
+    "663d27ba46105fb0c626"
+   ],
+   "duration": 18.176,
+   "lines": [
+    {
+     "text": "And that's exactly what measuring it shows.",
+     "start": 0.15,
+     "end": 2.884
+    },
+    {
+     "text": "Query the table the normal way, and the row is gone, just as it should be. Query that earlier snapshot by its own identifier, and the row comes right back, completely untouched.",
+     "start": 3.304,
+     "end": 17.826
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "395598f77947cd83",
+   "takes": [
+    "1cc718553cd6c840e8db",
+    "be5b9efcfec2904258ea",
+    "02112c93d95cf235efbe"
+   ],
+   "duration": 30.654,
+   "lines": [
+    {
+     "text": "So erasure takes two more steps the delete alone never did.",
+     "start": 0.15,
+     "end": 3.799
+    },
+    {
+     "text": "Expiring the old snapshots clears them out of the metadata, so nobody can time-travel back to them anymore. Compacting then rewrites the actual file, leaving out anything no surviving snapshot still needs.",
+     "start": 4.219,
+     "end": 18.977
+    },
+    {
+     "text": "Neither of those happens by itself. Left alone, a real system will quietly hold onto that file for roughly a week before it even considers removing it.",
+     "start": 19.397,
+     "end": 30.304
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "038fbf229a0ef5bd",
+   "takes": [
+    "16e480da37f1153869ef",
+    "530ce8bc2b2252106e1c"
+   ],
+   "duration": 16.82,
+   "lines": [
+    {
+     "text": "New system, same kind of question. Think it through first.",
+     "start": 0.15,
+     "end": 3.742
+    },
+    {
+     "text": "A tombstone record gets written specifically to erase somebody's value out of a compacted log. Does writing that tombstone also erase the fact that a deletion ever happened?",
+     "start": 4.162,
+     "end": 16.47
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.3,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "dd357ed8aec77882",
+   "takes": [
+    "456b85b02f41193d9b93",
+    "60e193ce5beb0dd4350e"
+   ],
+   "duration": 18.005,
+   "lines": [
+    {
+     "text": "No. The tombstone is its own record, sitting right there in the log.",
+     "start": 0.15,
+     "end": 4.787
+    },
+    {
+     "text": "It gets kept around for its own separate stretch of time before a later cleanup sweeps it out too, so the value disappearing and the tombstone disappearing are two different moments.",
+     "start": 5.207,
+     "end": 17.655
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "4e3506b4be254230",
+   "takes": [
+    "2c820bd138f8da83ed84",
+    "c0d9cbacef33876f95a8"
+   ],
+   "duration": 21.579,
+   "lines": [
+    {
+     "text": "Measuring it confirms that split exactly.",
+     "start": 0.15,
+     "end": 3.002
+    },
+    {
+     "text": "The instant after the tombstone gets written, the value is already gone, but the tombstone record itself is still sitting right there. Only once its own configured window has fully run out does a later cleanup actually remove it too.",
+     "start": 3.422,
+     "end": 21.229
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "b6a2d52b9b57fdd2",
+   "takes": [
+    "ba1869719412c1f20d9c",
+    "de93e352f711a044271b"
+   ],
+   "duration": 23.829,
+   "lines": [
+    {
+     "text": "Which creates a real gap for anyone reading slowly.",
+     "start": 0.15,
+     "end": 3.467
+    },
+    {
+     "text": "A reader that falls behind by more than that window, then finally scans from the very start, never even sees the tombstone. No value, and no sign a deletion ever happened \u2014 which is exactly how a backup taken before anyone touched the key can keep quietly holding the data.",
+     "start": 3.887,
+     "end": 23.479
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "067ed328cf1ab6bd",
+   "takes": [
+    "d97c83e9f5c4c953c65c",
+    "c89b05bd8510392af8b2",
+    "77e0de8b88dcbf9c0854",
+    "d1723b1efeb411536414"
+   ],
+   "duration": 37.968,
+   "lines": [
+    {
+     "text": "One mechanism closes every single gap at once, and it's worth seeing measured directly.",
+     "start": 0.15,
+     "end": 6.613
+    },
+    {
+     "text": "Encrypt a person's data everywhere it lives \u2014 the table, the log, and a backup taken well before any of this starts \u2014 each under that one person's own key.",
+     "start": 7.033,
+     "end": 19.011
+    },
+    {
+     "text": "Delete that single key, and all three copies go unreadable in the same instant, without rewriting a single byte of any of them.",
+     "start": 19.431,
+     "end": 28.791
+    },
+    {
+     "text": "Somebody else's data, sitting in those exact same copies under a key nobody deleted, stays perfectly readable.",
+     "start": 29.211,
+     "end": 37.618
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "0224389b616f4048",
+   "takes": [
+    "1a2f9227183107859142",
+    "3babb780652ee9a7236d",
+    "e1bd9ab0e94e5b40e968"
+   ],
+   "duration": 32.819,
+   "lines": [
+    {
+     "text": "None of this means anything to an auditor unless it can actually be shown.",
+     "start": 0.15,
+     "end": 5.306
+    },
+    {
+     "text": "The evidence is the table's snapshot list after expiry, the physical file listing, and the key store's own record that a key was deleted \u2014 plus running the search again and watching it come back empty.",
+     "start": 5.726,
+     "end": 19.5
+    },
+    {
+     "text": "Writing the retention rule itself down as versioned, checkable configuration is what turns a vague promise about deleting data after some number of days into something a reviewer can actually verify.",
+     "start": 19.92,
+     "end": 32.469
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.02857142857142857,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The evidence is the table's snapshot list after expiry, the physical file listing, and the key store's own record that a key was deleted \u2014 plus running the search again and watching it come back empty.",
+     "said": "tables",
+     "heard": "table"
+    }
+   ]
+  },
+  "11": {
+   "hash": "e943ddf89bae0ca3",
+   "takes": [
+    "3b76bbdc0dbad97132bd",
+    "e055edd4b66915cad139",
+    "45b5071233f4daf49f6c"
+   ],
+   "duration": 27.619,
+   "lines": [
+    {
+     "text": "So here's the full shape of what just happened.",
+     "start": 0.15,
+     "end": 3.024
+    },
+    {
+     "text": "A delete on its own leaves the earlier snapshot standing exactly where it was. Expiring and compacting is what finally erases the file. A tombstone hides a value well before the log forgets the tombstone itself ever existed.",
+     "start": 3.444,
+     "end": 20.359
+    },
+    {
+     "text": "And one deleted key reaches every single copy at once \u2014 measured, not assumed.",
+     "start": 20.779,
+     "end": 27.269
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
