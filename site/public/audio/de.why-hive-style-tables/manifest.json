@@ -1,0 +1,353 @@
+{
+ "topic": "de.why-hive-style-tables",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "d3cd4e6f169f54f3",
+   "takes": [
+    "13b9c4d5eb001cf36fac",
+    "9b0fd1de62fe7fdd7069"
+   ],
+   "duration": 21.892,
+   "lines": [
+    {
+     "text": "Think about what a query engine actually does when you ask it for a Hive table. It doesn't open a ledger and read a committed version number.",
+     "start": 0.15,
+     "end": 8.989
+    },
+    {
+     "text": "It walks a folder tree and asks the file system, what's here right now? Whatever answer comes back, that's the table. This topic shows exactly where that habit breaks.",
+     "start": 9.409,
+     "end": 21.542
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "9e9c2a1efd27de27",
+   "takes": [
+    "e86be2aa6cc9001c06e3",
+    "b3719bf056f326ddcd8f"
+   ],
+   "duration": 17.016,
+   "lines": [
+    {
+     "text": "Picture someone running an insert. Before Hive can put that row anywhere, it needs to know which sub-folder it belongs in.",
+     "start": 0.15,
+     "end": 8.006
+    },
+    {
+     "text": "Who decides that folder \u2014 does the engine work it out from the data itself, or does a human just type it in and hope?",
+     "start": 8.426,
+     "end": 16.666
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.5,
+   "wpm": 162,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture someone running an insert. Before Hive can put that row anywhere, it needs to know which sub-folder it belongs in.",
+     "said": "sub folder",
+     "heard": "subfolder"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "900bac9defb64ad4",
+   "takes": [
+    "2f74a22f61078d14b352",
+    "3f71fdf38463b53a900a"
+   ],
+   "duration": 16.377,
+   "lines": [
+    {
+     "text": "The human types it in, and Hive takes their word for it. There's no cross-check against the row.",
+     "start": 0.15,
+     "end": 6.499
+    },
+    {
+     "text": "Type the date in the wrong format, or pull it from the wrong column, and nothing fails. You just get a quietly wrong answer later.",
+     "start": 6.919,
+     "end": 16.027
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -3.0,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "f82436a7d20db5ed",
+   "takes": [
+    "6c1bcbd1a97b0e2bde13",
+    "14f2922d2bc36b462566"
+   ],
+   "duration": 21.057,
+   "lines": [
+    {
+     "text": "This comes straight from Hive's own documentation, almost unchanged in decades. One table, two partition columns, and the storage layout is the column values themselves, folded into a file path.",
+     "start": 0.15,
+     "end": 12.939
+    },
+    {
+     "text": "There's no translation layer, no lookup \u2014 the path on disk and the partition key are the same string.",
+     "start": 13.359,
+     "end": 20.707
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "015c0f83d7626c40",
+   "takes": [
+    "8ddeebdca5412e7e659a",
+    "8448b2a81cd4d1c055ca"
+   ],
+   "duration": 20.533,
+   "lines": [
+    {
+     "text": "Here's the part that surprises people: Hive's catalog of tables doesn't watch the file system. It has no idea when a file shows up or disappears underneath it.",
+     "start": 0.15,
+     "end": 11.185
+    },
+    {
+     "text": "So the catalog and the disk can simply disagree, for as long as nobody runs the command that forces them back in sync.",
+     "start": 11.605,
+     "end": 20.183
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "245a7f8939b69048",
+   "takes": [
+    "466291c82964c17abfa4",
+    "695ff7c68701c757cfbf"
+   ],
+   "duration": 16.805,
+   "lines": [
+    {
+     "text": "Now imagine a write that needs to touch two of these folders at once \u2014 today's data and yesterday's correction, say.",
+     "start": 0.15,
+     "end": 8.462
+    },
+    {
+     "text": "If someone reads the table halfway through that write, do they see a consistent picture, or can they catch it between folders?",
+     "start": 8.882,
+     "end": 16.455
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.05,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now imagine a write that needs to touch two of these folders at once \u2014 today's data and yesterday's correction, say.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "If someone reads the table halfway through that write, do they see a consistent picture, or can they catch it between folders?",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "05a": {
+   "hash": "61ebf565ee851376",
+   "takes": [
+    "4f0a23916e5d65ff8f26",
+    "c7a8d7901ea794fd5840"
+   ],
+   "duration": 19.66,
+   "lines": [
+    {
+     "text": "They can absolutely catch it between folders. Before Hive had real transactions, a guarantee of atomicity never crossed a partition boundary.",
+     "start": 0.15,
+     "end": 10.538
+    },
+    {
+     "text": "Two folders in one logical write were always two separate, unrelated events as far as the storage was concerned.",
+     "start": 10.958,
+     "end": 19.31
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 122,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Two folders in one logical write were always two separate, unrelated events as far as the storage was concerned.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "06": {
+   "hash": "db9efb15ebe052b4",
+   "takes": [
+    "9e437a6d39fe6f0abfa6",
+    "278355f511f24609daf3"
+   ],
+   "duration": 20.298,
+   "lines": [
+    {
+     "text": "So this topic built that exact scenario and caught it happening. One folder finishes first, completely.",
+     "start": 0.15,
+     "end": 7.707
+    },
+    {
+     "text": "Then, right as the second folder is only halfway populated, a listing of the whole table is taken \u2014 and it comes back showing precisely that: one finished, one half done.",
+     "start": 8.127,
+     "end": 19.948
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "838aa642dc968300",
+   "takes": [
+    "fed06894580ffc8eff30",
+    "1467ce2d55784e22d6ad"
+   ],
+   "duration": 23.49,
+   "lines": [
+    {
+     "text": "That isn't a contrived edge case either. It's the very reason Hive's own project added transactional support in the first place.",
+     "start": 0.15,
+     "end": 9.761
+    },
+    {
+     "text": "Tools streaming data in continuously were handing readers exactly this kind of half-finished view, and burying the file-tracking service under a mountain of tiny files besides.",
+     "start": 10.181,
+     "end": 23.14
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "09356aeff7bb870d",
+   "takes": [
+    "4425369fea38ebd23f76",
+    "72c0bb80c15629856d88"
+   ],
+   "duration": 22.995,
+   "lines": [
+    {
+     "text": "There's a second cost hiding in all this, separate from correctness: just asking what files exist gets slower as there are more of them.",
+     "start": 0.15,
+     "end": 10.592
+    },
+    {
+     "text": "Time a real listing call at a small file count, then a much larger one, and the gap is obvious \u2014 and a full catalog resync pays that same tax, at table scale.",
+     "start": 11.012,
+     "end": 22.645
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "2d917fc46377265f",
+   "takes": [
+    "8c7b5d33226fd075b427",
+    "b2d19ade135879fdab47"
+   ],
+   "duration": 23.313,
+   "lines": [
+    {
+     "text": "Step back and every one of these \u2014 the untrusted partition value, the catalog going stale, the missing atomicity, the slowing listing \u2014 comes from a single design decision.",
+     "start": 0.15,
+     "end": 13.35
+    },
+    {
+     "text": "Nobody ever wrote down what the table's state actually was. The table's state was defined as whatever a directory listing happened to say.",
+     "start": 13.77,
+     "end": 22.963
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.08695652173913043,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Nobody ever wrote down what the table's state actually was. The table's state was defined as whatever a directory listing happened to say.",
+     "said": "tables",
+     "heard": "table"
+    },
+    {
+     "line": "Nobody ever wrote down what the table's state actually was. The table's state was defined as whatever a directory listing happened to say.",
+     "said": "tables",
+     "heard": "table"
+    }
+   ]
+  },
+  "10": {
+   "hash": "cc6f71397c85f385",
+   "takes": [
+    "45413bf64443d6419ada",
+    "cb360e615b873835b3c9"
+   ],
+   "duration": 22.004,
+   "lines": [
+    {
+     "text": "So here's the shape of the whole problem, pulled together. Partitions are just named folders, trusted without question.",
+     "start": 0.15,
+     "end": 8.601
+    },
+    {
+     "text": "A multi-folder write is never one atomic event. And listing gets more expensive the bigger the table gets. Every modern format exists to replace that listing with something explicit instead.",
+     "start": 9.021,
+     "end": 21.654
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.7,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
