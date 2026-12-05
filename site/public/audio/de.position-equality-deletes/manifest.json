@@ -1,0 +1,325 @@
+{
+ "topic": "de.position-equality-deletes",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e4aa7f44fd5c9322",
+   "takes": [
+    "5d828d1a8cb52131b422",
+    "2de9c1199aa3287c778e"
+   ],
+   "duration": 20.95,
+   "lines": [
+    {
+     "text": "Last time, a table learned to skip entire files without the query ever naming how they were laid out.",
+     "start": 0.15,
+     "end": 7.258
+    },
+    {
+     "text": "But skipping a whole file is the coarsest kind of delete there is. Sooner or later, something inside one surviving file has to go, without rewriting that file at all.",
+     "start": 7.678,
+     "end": 20.599
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "ade7b487be9c292b",
+   "takes": [
+    "ec518798e26e8411a171",
+    "728ecbb39b165bf1039e"
+   ],
+   "duration": 28.157,
+   "lines": [
+    {
+     "text": "Picture a streaming system that's told to replace one existing row with a new version, the instant it arrives, without ever reading the file that row currently lives in.",
+     "start": 0.15,
+     "end": 12.543
+    },
+    {
+     "text": "It knows the row's identifying value. It has no idea what position that row sits at inside its file, because it never opened the file to look. What can it possibly write down to mark that row deleted?",
+     "start": 12.963,
+     "end": 27.807
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "500e1a25772df064",
+   "takes": [
+    "00d43b5dde08ed908148",
+    "4bebfe3502885cb8325f"
+   ],
+   "duration": 24.186,
+   "lines": [
+    {
+     "text": "It writes down the value itself, not a position. A delete file can simply say, this column equals this value, wherever it turns up.",
+     "start": 0.15,
+     "end": 11.026
+    },
+    {
+     "text": "That's a fundamentally different kind of delete than naming a file and a row number. It shifts the burden from the writer, who doesn't know positions, onto whoever reads the file later.",
+     "start": 11.446,
+     "end": 23.837
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "bfd3ee754f6e89b6",
+   "takes": [
+    "bbd12ac61632925c6ac9",
+    "352cfd044ec2c4e81c83"
+   ],
+   "duration": 22.77,
+   "lines": [
+    {
+     "text": "That exact kind of delete was built here, for real, against a real table. One file now carries two entries, each saying plainly: this identifying value is gone.",
+     "start": 0.15,
+     "end": 14.454
+    },
+    {
+     "text": "Nothing about where those matching rows actually sit was recorded. Only the values that disqualify them.",
+     "start": 14.874,
+     "end": 22.42
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "d21648630fc8da76",
+   "takes": [
+    "20826ed2ef19b5460235",
+    "e1d12476b2492787473a"
+   ],
+   "duration": 24.393,
+   "lines": [
+    {
+     "text": "The other kind of delete was also built and committed here, the ordinary way: a file and a row position, nothing more. And reading it back worked immediately, with no extra effort.",
+     "start": 0.15,
+     "end": 13.948
+    },
+    {
+     "text": "The table's own built-in reading path picked it up, located those exact row positions, and skipped them, cleanly, the first time it was asked.",
+     "start": 14.368,
+     "end": 24.043
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "9471cd61c9a10b33",
+   "takes": [
+    "d753d0c5adf57cd51221",
+    "1be457c70818074d9030"
+   ],
+   "duration": 23.146,
+   "lines": [
+    {
+     "text": "So one of these deletes is a pure address lookup: go straight to a known position, skip it, done. The other one only has a value to go on.",
+     "start": 0.15,
+     "end": 10.07
+    },
+    {
+     "text": "What does actually reading that second kind cost, compared to the first, once someone has to turn a bare value into a real decision about real rows?",
+     "start": 10.49,
+     "end": 22.796
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "What does actually reading that second kind cost, compared to the first, once someone has to turn a bare value into a real decision about real rows?",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  },
+  "05a": {
+   "hash": "969581df1db1695d",
+   "takes": [
+    "16c4996dfe4984262b46",
+    "fa7b530b4f701072bded"
+   ],
+   "duration": 23.128,
+   "lines": [
+    {
+     "text": "It costs far more, and this was measured directly rather than assumed. Every single row's own value in that file had to be pulled out and checked against the delete's value.",
+     "start": 0.15,
+     "end": 12.087
+    },
+    {
+     "text": "A position-based delete never does that. It never even looks at what a row contains. It just knows which positions to skip and skips them.",
+     "start": 12.507,
+     "end": 22.778
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "bb52029452657fc6",
+   "takes": [
+    "cb3155b8b2817ba9fc37",
+    "bfb57eace1b9b4c5c92e"
+   ],
+   "duration": 25.246,
+   "lines": [
+    {
+     "text": "That gap was measured exactly, not estimated. Reading the value-based delete correctly required examining every single row's value in that file and comparing each one.",
+     "start": 0.15,
+     "end": 14.608
+    },
+    {
+     "text": "The position-based delete, over the same ten rows, examined zero values. It simply knew which two positions to leave out.",
+     "start": 15.028,
+     "end": 24.896
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 112,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "2482fcf09d6b4cd5",
+   "takes": [
+    "c670a4f0b192e23dd803",
+    "f763b444af3b6b6b86c1"
+   ],
+   "duration": 30.643,
+   "lines": [
+    {
+     "text": "Here's something worth being upfront about. The table library used throughout this chapter will happily write that value-based delete. It refuses outright to read one back through its normal path.",
+     "start": 0.15,
+     "end": 13.022
+    },
+    {
+     "text": "That's a real, acknowledged gap in this particular piece of software, not a flaw in the delete itself. The comparison above was carried out by hand, reading both files directly and matching them exactly the way its own reading path is supposed to.",
+     "start": 13.442,
+     "end": 30.293
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "18482a5ea399152b",
+   "takes": [
+    "bc22abcb250bb7c5dceb",
+    "46d7d87407b88fba2736"
+   ],
+   "duration": 25.255,
+   "lines": [
+    {
+     "text": "Knowing that cost now explains a real design decision made further along in this format's own evolution. The address-based delete, the cheap one, gets replaced entirely by something cheaper still.",
+     "start": 0.15,
+     "end": 15.03
+    },
+    {
+     "text": "That replacement is a plain bitmap of positions, already built and shown earlier in this chapter, attached directly to the one file it concerns.",
+     "start": 15.45,
+     "end": 24.905
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.7,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "1f667a1f4f3f7ff8",
+   "takes": [
+    "ae888c1985b8bb4dac50",
+    "297ebce75e8b53b6bb65"
+   ],
+   "duration": 25.478,
+   "lines": [
+    {
+     "text": "And the value-based delete, the expensive one measured just now, eventually gets banned outright from being newly written at all, in a later draft of this same format.",
+     "start": 0.15,
+     "end": 12.479
+    },
+    {
+     "text": "That's not a style preference. It's a direct response to the exact cost just measured: checking every single row's value, every time, to act on one deleted value.",
+     "start": 12.899,
+     "end": 25.128
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "be4760944738bbdd",
+   "takes": [
+    "d2de9232c60eaeec2569",
+    "cb8fcf2e1c8c90ea5456"
+   ],
+   "duration": 23.374,
+   "lines": [
+    {
+     "text": "So here's the whole shape of it. One kind of delete is a direct lookup by position. The other is a full comparison against every row's own value.",
+     "start": 0.15,
+     "end": 11.052
+    },
+    {
+     "text": "That gap in cost is exactly why the format eventually replaces the cheap one with something cheaper, and eventually forbids writing the expensive one at all.",
+     "start": 11.472,
+     "end": 23.024
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
