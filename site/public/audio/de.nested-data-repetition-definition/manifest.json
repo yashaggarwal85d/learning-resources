@@ -1,0 +1,403 @@
+{
+ "topic": "de.nested-data-repetition-definition",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1bcf87c8bbae6b36",
+   "takes": [
+    "e0dde44df041316b09ff",
+    "df3903b277d853c41e1a",
+    "813a788d79477d9abf17"
+   ],
+   "duration": 37.392,
+   "lines": [
+    {
+     "text": "What you're looking at is a small set of nested records, flattened by hand into two plain columns, and then rebuilt back into their original shape.",
+     "start": 0.15,
+     "end": 10.58
+    },
+    {
+     "text": "One of those records has several items inside it, one has none at all, and one has exactly one \u2014 deliberately, so every edge case this topic cares about actually shows up.",
+     "start": 11.0,
+     "end": 24.584
+    },
+    {
+     "text": "Both directions of that process, flattening and rebuilding, are checked against each other directly: what comes back out has to match what went in, exactly.",
+     "start": 25.005,
+     "end": 37.042
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "8fd630be6733dffc",
+   "takes": [
+    "72b16483361bf0cdccbf",
+    "6e60cdcea53279869f8b",
+    "0be2b8b29aa5d10b03fa"
+   ],
+   "duration": 37.349,
+   "lines": [
+    {
+     "text": "Picture scanning that flattened column top to bottom, one value after another, with no sign anywhere of where one original record ends and the next begins.",
+     "start": 0.15,
+     "end": 11.893
+    },
+    {
+     "text": "Here's the question: one of those original records has an empty list inside it. When that record gets flattened, does it leave any trace in the column at all, or does it just disappear?",
+     "start": 12.313,
+     "end": 25.349
+    },
+    {
+     "text": "Think about what a reader scanning only that flat column would need in order to notice a record was ever there, if that record contributed no actual values of its own.",
+     "start": 25.899,
+     "end": 36.999
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "483d091dcd5bbe55",
+   "takes": [
+    "24e6cbd3b18791cbf6d8",
+    "bab292df65cd8c5128fc",
+    "64b408aa6abdd054a709"
+   ],
+   "duration": 29.343,
+   "lines": [
+    {
+     "text": "It leaves exactly one trace behind: a single marker entry, even though the record itself contributed nothing else to the column.",
+     "start": 0.15,
+     "end": 7.692
+    },
+    {
+     "text": "Without that marker, a reader would have no way to tell 'this record had an empty list' apart from 'this record doesn't exist at all' or 'more values are still coming.'",
+     "start": 8.112,
+     "end": 19.648
+    },
+    {
+     "text": "That single entry is doing real work: it's the only thing standing between an empty list and a completely invisible record.",
+     "start": 20.068,
+     "end": 28.993
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "f540e75a0c08172f",
+   "takes": [
+    "0e5286cb109115a245db",
+    "2e3085ee0a1146b87119",
+    "938577204dbd51a6bdfd"
+   ],
+   "duration": 37.06,
+   "lines": [
+    {
+     "text": "Here's how a reader actually tells those records apart in that flat column: every value carries a small number alongside it, separate from the value itself.",
+     "start": 0.15,
+     "end": 10.155
+    },
+    {
+     "text": "Most of the time that number stays at its lowest setting, which simply means 'this is the start of a fresh record.' It only changes when the same repeating field fires again within the same record.",
+     "start": 10.575,
+     "end": 24.91
+    },
+    {
+     "text": "So scanning down the column, a jump back to that lowest number is the one and only signal a record boundary has been crossed \u2014 nothing else in the stream says so directly.",
+     "start": 25.33,
+     "end": 36.71
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "b89613479e65fec5",
+   "takes": [
+    "60d71175a16bf2c41444",
+    "bdcac6dcf86b37d0cb2d",
+    "9526cf3729749933b316",
+    "5e8c89c2763300e21a4e"
+   ],
+   "duration": 47.503,
+   "lines": [
+    {
+     "text": "Now look specifically at the record with the empty list, and what its one marker entry actually carries alongside it.",
+     "start": 0.15,
+     "end": 7.572
+    },
+    {
+     "text": "That marker's own accompanying number is set even lower than the number used for 'a field that's simply missing one level deep' \u2014 it's as low as that number ever goes.",
+     "start": 7.992,
+     "end": 18.756
+    },
+    {
+     "text": "That distinction matters: a list that exists but happens to be empty isn't the same fact as a field that was never written at all, and a reader needs to be able to tell those two apart.",
+     "start": 19.176,
+     "end": 31.787
+    },
+    {
+     "text": "Remember this whenever a nested field surprises you by producing output for a record that seemingly has nothing in it: an empty list still writes something, specifically to say 'empty,' not 'absent.'",
+     "start": 32.207,
+     "end": 47.153
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "f20933da768507b3",
+   "takes": [
+    "2b49e29708dd7e9dde17",
+    "bfffad2c2db85e600e2d",
+    "2a507d79e2f91aafc74b"
+   ],
+   "duration": 37.825,
+   "lines": [
+    {
+     "text": "Now make the picture one level more complicated: a second field, sitting inside those same list items, that can itself be missing independently of whether the item exists at all.",
+     "start": 0.15,
+     "end": 12.498
+    },
+    {
+     "text": "Here's the question worth sitting with: how many different settings does that small accompanying number need, now that there are two separate things that could each be missing?",
+     "start": 12.918,
+     "end": 22.772
+    },
+    {
+     "text": "Count what actually has to be distinguished: the surrounding list could be empty, an item inside it could exist without this particular field filled in, or the field could be filled in completely.",
+     "start": 23.322,
+     "end": 37.475
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "3fd791e7899d65c3",
+   "takes": [
+    "ac97869c2698dbab2978",
+    "892a1b4392ae8f760800",
+    "d71f26563bb0b39c29f4"
+   ],
+   "duration": 38.453,
+   "lines": [
+    {
+     "text": "It needs three distinct settings, one for each of those genuinely different situations, not just a single yes-or-no flag.",
+     "start": 0.15,
+     "end": 10.171
+    },
+    {
+     "text": "The highest setting means both the item and this field inside it are fully present. One step down means the item exists but this particular field was left out. The lowest means there was no item there in the first place.",
+     "start": 10.591,
+     "end": 25.982
+    },
+    {
+     "text": "Every additional field in a value's path that could be left out, whether because it repeats or because it's simply optional, adds one more setting that number has to be able to represent.",
+     "start": 26.402,
+     "end": 38.103
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "fc0bed648ea1d082",
+   "takes": [
+    "a3dc901c7704a0fcfe0f",
+    "a66a066d7e560591fa93",
+    "43f13b4b79163d1ed76f"
+   ],
+   "duration": 42.032,
+   "lines": [
+    {
+     "text": "Walk that same flattened column again, now watching only this second field's accompanying number as it changes from one entry to the next.",
+     "start": 0.15,
+     "end": 9.991
+    },
+    {
+     "text": "The highest value appears whenever both the surrounding item and this field are genuinely present. One step down shows up when the item is there but this field itself was left blank. And the very lowest shows up exactly where the empty-list marker from before sits.",
+     "start": 10.411,
+     "end": 28.322
+    },
+    {
+     "text": "One single number, attached to one single value, is carrying the presence or absence of two completely different ancestors at once \u2014 nothing else in the file needs to say more.",
+     "start": 28.742,
+     "end": 41.681
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "ae6c31e24868d74a",
+   "takes": [
+    "d3697d9354a45f44fa6d",
+    "a52ef1197f7a6aa3dfd0",
+    "0a9e46b38f56d22ac98e"
+   ],
+   "duration": 44.404,
+   "lines": [
+    {
+     "text": "Put both of those accompanying numbers back together, side by side, and reconstructing the original records turns out to need surprisingly little extra machinery.",
+     "start": 0.15,
+     "end": 12.222
+    },
+    {
+     "text": "A reader walks both flattened columns at the same pace, one entry at a time, and the very first number \u2014 the one that marks a fresh record \u2014 is the only signal it needs to know when to close off the record it's building and start a new one.",
+     "start": 12.642,
+     "end": 30.371
+    },
+    {
+     "text": "There's no tree to walk and no recursive structure to rebuild by hand; a flat scan, watching one small number, is enough to recover exactly what nested record each value belonged to.",
+     "start": 30.791,
+     "end": 44.054
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "4e197d00dc19e150",
+   "takes": [
+    "aa97106bf1eac3a59c7e",
+    "7b151dee89191b48b5ff",
+    "bd7c1dc352239f4b3a98"
+   ],
+   "duration": 49.742,
+   "lines": [
+    {
+     "text": "A completely different format solves the exact same problem in a noticeably different way: instead of one shared pair of numbers riding alongside every value, it keeps one separate pair of buffers for each level of nesting.",
+     "start": 0.15,
+     "end": 17.811
+    },
+    {
+     "text": "For a list field specifically, that pair is a running count of how many items came before each record, plus a separate flag saying whether the list itself is present at all.",
+     "start": 18.231,
+     "end": 30.816
+    },
+    {
+     "text": "Read two consecutive entries from that running count and subtract one from the other, and what falls out is exactly how many items belonged to that particular record \u2014 the same fact the other format's numbers were carrying, just arranged differently.",
+     "start": 31.236,
+     "end": 49.392
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "b493fda8ce657508",
+   "takes": [
+    "a835e1b173575111601f",
+    "b7010425ee241aad4318",
+    "ee0c398832972b495833",
+    "50220209122cf7a553c4"
+   ],
+   "duration": 46.653,
+   "lines": [
+    {
+     "text": "A third format takes a third approach to the same underlying problem, and it's worth seeing all three side by side rather than picking only one.",
+     "start": 0.15,
+     "end": 9.124
+    },
+    {
+     "text": "Instead of a running count, it stores the item count for each record directly, plus that same separate presence flag for the list field.",
+     "start": 9.544,
+     "end": 18.672
+    },
+    {
+     "text": "Compare that direct count against the running-count version from a moment ago, record by record, and they land on exactly the same numbers \u2014 two different storage choices describing one identical fact.",
+     "start": 19.092,
+     "end": 33.378
+    },
+    {
+     "text": "Whichever of these three a file actually uses, the underlying information a reader needs to reconstruct nesting never actually changes, only where that information gets written down.",
+     "start": 33.798,
+     "end": 46.303
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "cf91798489cc7692",
+   "takes": [
+    "e7749e3b67bc95f5c6ad",
+    "a53031b12b8a47887a69",
+    "18578b29c0092132c9e6"
+   ],
+   "duration": 50.876,
+   "lines": [
+    {
+     "text": "Step back from any one format and the real pattern becomes visible: three completely different storage layouts, and all three end up encoding the exact same underlying fact about where structure lives.",
+     "start": 0.15,
+     "end": 14.785
+    },
+    {
+     "text": "One keeps a single shared pair of numbers riding alongside every leaf value, no matter how deep that value sits. The other two instead keep a separate small buffer for every individual level of nesting a schema happens to have.",
+     "start": 15.205,
+     "end": 32.032
+    },
+    {
+     "text": "Either way, nesting isn't free: a record with an empty list still has to contribute something to every field that would have lived inside it, purely to say that nothing was there \u2014 real work a flat, unnested record never has to do at all.",
+     "start": 32.452,
+     "end": 50.526
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
