@@ -1,0 +1,379 @@
+{
+ "topic": "de.concurrent-writer-lakehouse-time",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "15870f9f95001f91",
+   "takes": [
+    "3f242fe598225e3abad8",
+    "2dd858a44b1cf136264d",
+    "c69d2a2482ce9e1a776b"
+   ],
+   "duration": 29.456,
+   "lines": [
+    {
+     "text": "This shop's compaction job and its own CDC merge keep rewriting the exact same partitions, and every few nights the two of them collide with a straightforward commit conflict.",
+     "start": 0.15,
+     "end": 12.942
+    },
+    {
+     "text": "Completely separately, an auditor asks for this table exactly as it stood many months back.",
+     "start": 13.362,
+     "end": 20.954
+    },
+    {
+     "text": "That particular snapshot had already been expired, on schedule, specifically to satisfy an erasure policy.",
+     "start": 21.375,
+     "end": 29.106
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "cb3011d3fd840355",
+   "takes": [
+    "22cfa0878c0116d0ac6c",
+    "f76647aef96844edb2a6"
+   ],
+   "duration": 19.59,
+   "lines": [
+    {
+     "text": "One of these problems is purely about two writers touching the exact same files. The other is about one snapshot surviving a routine expiry sweep.",
+     "start": 0.15,
+     "end": 10.943
+    },
+    {
+     "text": "Is there genuinely one single decision, made just once, that would have prevented both of these from ever happening?",
+     "start": 11.363,
+     "end": 19.24
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "891c7db7b5937a77",
+   "takes": [
+    "4f4a98c7bc7e52905d3b",
+    "af09ba16a633b7ab8fcb"
+   ],
+   "duration": 31.462,
+   "lines": [
+    {
+     "text": "Giving every writer a faster retry loop doesn't actually change which files any of them touch \u2014 it just repeats that identical collision over and over until one side finally gives up.",
+     "start": 0.15,
+     "end": 13.415
+    },
+    {
+     "text": "Laying writers out on disjoint partitions removes the collision at its actual root, and giving the audited snapshot its own retention class and its own tag removes just that one snapshot from the sweep, without touching anything else around it.",
+     "start": 13.835,
+     "end": 31.112
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "0894236346bf2612",
+   "takes": [
+    "74b86c839c964fccd3c5",
+    "ee72c85128089cd79c18",
+    "5580b5268bf7f5e82b70"
+   ],
+   "duration": 24.589,
+   "lines": [
+    {
+     "text": "The CDC merge, a backfill job, and compaction each eventually try to swap one single shared metadata pointer.",
+     "start": 0.15,
+     "end": 9.985
+    },
+    {
+     "text": "That swap either lands cleanly, in full, or it simply doesn't happen at all.",
+     "start": 10.405,
+     "end": 16.042
+    },
+    {
+     "text": "There's no such thing as a partial commit here, and no corrupted middle state for any other writer to accidentally stumble into.",
+     "start": 16.462,
+     "end": 24.239
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "7c53fe8c4efbbbf6",
+   "takes": [
+    "fea9d7a7d4e92651b2ef",
+    "4a23c9b5664eb0042156",
+    "85584f9fce6d838b376d"
+   ],
+   "duration": 20.631,
+   "lines": [
+    {
+     "text": "The CDC merge and compaction both touch the same partitions, so naturally they collide.",
+     "start": 0.15,
+     "end": 6.182
+    },
+    {
+     "text": "Moving compaction over onto a genuinely disjoint set of partitions removes that collision completely.",
+     "start": 6.602,
+     "end": 12.751
+    },
+    {
+     "text": "Not because anything retries any faster, but because the two writers simply never fight over the same files anymore.",
+     "start": 13.171,
+     "end": 20.282
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "a9a96242f6d9b60f",
+   "takes": [
+    "a027505c0d883ac8c6c1",
+    "109fcf9889c367cb6072",
+    "7944b0f0080979c4a0da"
+   ],
+   "duration": 29.871,
+   "lines": [
+    {
+     "text": "A new column gets added, but only under one stated review gate that every writer has to pass through first.",
+     "start": 0.15,
+     "end": 7.605
+    },
+    {
+     "text": "Every writer still running the old schema keeps right on absorbing that change, instead of breaking the moment whichever commit happens to land next.",
+     "start": 8.025,
+     "end": 18.465
+    },
+    {
+     "text": "Who's even allowed to change the schema, and exactly how, gets written down in advance. It's never simply a default every writer quietly assumes.",
+     "start": 18.885,
+     "end": 29.521
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "922c8a9ccea9da48",
+   "takes": [
+    "e2c7b1e27061c72d308f",
+    "bed4585c6f4a44951697",
+    "f6f0a6d94f58c981c409"
+   ],
+   "duration": 27.505,
+   "lines": [
+    {
+     "text": "An expiry line sweeps steadily across the whole snapshot chain, clearing out old history to satisfy this shop's own erasure policy.",
+     "start": 0.15,
+     "end": 9.612
+    },
+    {
+     "text": "One legal-hold tag pins a single snapshot ahead of that sweep, well before it ever arrives.",
+     "start": 10.032,
+     "end": 16.895
+    },
+    {
+     "text": "That one tagged snapshot survives completely intact, while every other snapshot around it gets cleared right on its usual schedule.",
+     "start": 17.315,
+     "end": 27.155
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "07c0737b32a8bc25",
+   "takes": [
+    "b6625c9288f113533b8e",
+    "df828a3c8cb7040b6971"
+   ],
+   "duration": 24.242,
+   "lines": [
+    {
+     "text": "Compaction, snapshot expiry, and orphan-file removal each attempt that exact same pointer swap the ingest writers are also trying to make.",
+     "start": 0.15,
+     "end": 12.124
+    },
+    {
+     "text": "Treat any one of those as mere background housekeeping, safely outside the picture, and it can quietly starve the very ingest it was supposed to be keeping tidy for.",
+     "start": 12.544,
+     "end": 23.892
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "065ba0111b73e095",
+   "takes": [
+    "95e08d5598c752d1c46b",
+    "062a75321cafedaf79c9",
+    "b4e464792117d514a1c1"
+   ],
+   "duration": 25.222,
+   "lines": [
+    {
+     "text": "A maintenance window gets sized, and timed, directly against how fast this shop's own ingest stream is actually growing.",
+     "start": 0.15,
+     "end": 9.33
+    },
+    {
+     "text": "That way a compaction run never once overlaps the writers it would otherwise end up starving.",
+     "start": 9.75,
+     "end": 15.664
+    },
+    {
+     "text": "The schedule itself is the real design decision here, never simply a job left to fire whenever it happens to fire.",
+     "start": 16.084,
+     "end": 24.872
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0625,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That way a compaction run never once overlaps the writers it would otherwise end up starving.",
+     "said": "writers",
+     "heard": "riders"
+    }
+   ]
+  },
+  "09": {
+   "hash": "7febae03be6df251",
+   "takes": [
+    "fbaed020b997df978e7f",
+    "801acf91874ac01d7f90",
+    "74e1536c11d041acd2eb"
+   ],
+   "duration": 33.264,
+   "lines": [
+    {
+     "text": "Every single commit, across every writer, comes down to one atomic swap.",
+     "start": 0.15,
+     "end": 6.242
+    },
+    {
+     "text": "Writers get laid out on disjoint partitions specifically so conflicts between them stay genuinely rare.",
+     "start": 6.662,
+     "end": 14.118
+    },
+    {
+     "text": "A schema-evolution policy gets written down ahead of time. A retention policy and a legal-hold tag sit side by side without ever touching each other. And maintenance finally gets a schedule timed clear of the ingest it would otherwise starve.",
+     "start": 14.538,
+     "end": 32.914
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 124,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Every single commit, across every writer, comes down to one atomic swap.",
+     "said": "writer",
+     "heard": "rider"
+    }
+   ]
+  },
+  "10": {
+   "hash": "88425b0a1bceda71",
+   "takes": [
+    "0514a630e491ccbac883",
+    "d71cd13f6ea4ff1004b2",
+    "7dd8a6473af35eed9455"
+   ],
+   "duration": 17.334,
+   "lines": [
+    {
+     "text": "One more, to use this for real: a second CDC connector starts up, backfilling orders from one entirely different region.",
+     "start": 0.15,
+     "end": 8.414
+    },
+    {
+     "text": "It lands on the exact same partitions the existing compaction job is already using.",
+     "start": 8.834,
+     "end": 14.1
+    },
+    {
+     "text": "What's genuinely the right first move here?",
+     "start": 14.52,
+     "end": 16.984
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.5,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "81a1e15861749a48",
+   "takes": [
+    "2f0515f9d354a8f4401c",
+    "c21b913457188d5e77fd"
+   ],
+   "duration": 24.667,
+   "lines": [
+    {
+     "text": "Simply letting it run and waiting to see whether conflicts actually show up treats this topic's own established method as something optional, rather than something to actually follow.",
+     "start": 0.15,
+     "end": 10.783
+    },
+    {
+     "text": "The same disjoint-partitioning check that already fixed the compaction-versus-merge collision applies just as directly here, run before this new writer ever makes its first commit, not after.",
+     "start": 11.203,
+     "end": 24.317
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
