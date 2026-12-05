@@ -1,0 +1,272 @@
+{
+ "topic": "de.failure-domains-regions-zones",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "361ce7735f5ead6f",
+   "takes": [
+    "1d68590b8f7ab359328f",
+    "95cc46a3831020f774ae",
+    "031e0b6efc8210b56134",
+    "57266fb8498a1b42e95d"
+   ],
+   "duration": 34.502,
+   "lines": [
+    {
+     "text": "Here is the asymmetry that matters. One zone in a cloud provider's network goes dark.",
+     "start": 0.15,
+     "end": 6.569
+    },
+    {
+     "text": "A single-zone database answers nothing for the whole length of that outage.",
+     "start": 6.989,
+     "end": 11.727
+    },
+    {
+     "text": "Right beside it, an object store and a streaming cluster never even notice. Nobody touched a setting during the outage itself.",
+     "start": 12.447,
+     "end": 21.84
+    },
+    {
+     "text": "The outcome was decided weeks earlier, by how each of those three services was built and configured. That decision is this whole refresher.",
+     "start": 22.26,
+     "end": 34.152
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "260c16c5787dc075",
+   "takes": [
+    "0be8f46a9a006468567e",
+    "464385713eaa7587a829",
+    "d729b3cfb06a6aea8a5a"
+   ],
+   "duration": 19.001,
+   "lines": [
+    {
+     "text": "Try this one before I answer it. The zone holding all three of these just failed.",
+     "start": 0.15,
+     "end": 5.761
+    },
+    {
+     "text": "A block volume, a database pinned to one zone, and a bucket in a regional object store.",
+     "start": 6.181,
+     "end": 12.989
+    },
+    {
+     "text": "Which one keeps answering reads the instant after the failure?",
+     "start": 13.709,
+     "end": 18.651
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "5a6c6fa834423aab",
+   "takes": [
+    "7baf7672330b3d92c78e",
+    "ce6e407d18d21ac71c4b",
+    "979051c237348a969cc1"
+   ],
+   "duration": 31.732,
+   "lines": [
+    {
+     "text": "The object store. It is a regional service, and the provider already keeps copies of that data outside the zone that just failed.",
+     "start": 0.15,
+     "end": 8.551
+    },
+    {
+     "text": "The block volume and the single-zone database both live in exactly one zone, so they go down with it.",
+     "start": 8.971,
+     "end": 16.087
+    },
+    {
+     "text": "Notice the trap: all three were drawn next to the same failed zone. Being drawn there is not the same as being hosted there, and that confusion is the one this refresher exists to clear up.",
+     "start": 16.507,
+     "end": 31.382
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "b0d8f64224646169",
+   "takes": [
+    "e2568810918ac9136fe7",
+    "2be6932a1a939afb9dae",
+    "e9c302edf805c3cde3b7",
+    "cac6a629d9d5c1691d3f"
+   ],
+   "duration": 67.758,
+   "lines": [
+    {
+     "text": "Here is the habit of mind that matters more than any single fact on this screen. Never ask whether the cloud, in general, protects you from a zone failure. Ask it one service at a time.",
+     "start": 0.15,
+     "end": 14.137
+    },
+    {
+     "text": "Some answers are a fact about the product, fixed from the start, and no setting changes them. Other answers are a choice somebody has to actually make, usually by ticking a box on a pricing tier, and the box is unticked by default more often than people expect.",
+     "start": 14.557,
+     "end": 34.694
+    },
+    {
+     "text": "The dangerous case is not the service that is obviously fragile. It is the service that looks like it should be safe, that most people assume is safe, and that was quietly left on its cheaper, single-zone setting.",
+     "start": 35.414,
+     "end": 51.005
+    },
+    {
+     "text": "What should reassure you instead is that this is not folklore specific to one company. Open the documentation of any major cloud provider, and the same three-way split appears, independently confirmed, almost word for word.",
+     "start": 51.425,
+     "end": 67.408
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "3f06ee4077611d34",
+   "takes": [
+    "a06d85c7ab5c0239d430",
+    "49753c3d7f18f00bd557",
+    "6829aa7e789f6a4cad9d",
+    "88a46ff20d3151cf0909"
+   ],
+   "duration": 43.28,
+   "lines": [
+    {
+     "text": "Now put a price on that safety. Spreading a database across zones means every write gets copied to another zone, over the network, continuously.",
+     "start": 0.15,
+     "end": 10.336
+    },
+    {
+     "text": "That copying is metered. Every gigabyte that crosses a zone boundary for replication is billed, in each direction.",
+     "start": 10.756,
+     "end": 18.64
+    },
+    {
+     "text": "Picture five hundred gigabytes replicated each way, every single day. At one cent per gigabyte each direction, that is ten dollars a day, on top of whatever the storage and compute already cost.",
+     "start": 19.361,
+     "end": 34.849
+    },
+    {
+     "text": "Multiply that by a month, and redundancy has quietly become its own line item, not a free upgrade.",
+     "start": 35.269,
+     "end": 42.93
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now put a price on that safety. Spreading a database across zones means every write gets copied to another zone, over the network, continuously.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "That copying is metered. Every gigabyte that crosses a zone boundary for replication is billed, in each direction.",
+     "said": "billed",
+     "heard": "built"
+    }
+   ]
+  },
+  "05": {
+   "hash": "0253cb4c39d63332",
+   "takes": [
+    "c7932f5886edc4729b4c",
+    "dc5ca449583a1e01adad",
+    "f24779c5c5966376eacc",
+    "1eb0ed4ff32c9c597011"
+   ],
+   "duration": 41.263,
+   "lines": [
+    {
+     "text": "Now shrink the blast radius even further than a zone. Cut the whole system into many small, independent cells, say twenty of them.",
+     "start": 0.15,
+     "end": 10.226
+    },
+    {
+     "text": "Each cell has its own full copy of the application and its own storage, and a routing layer sends every customer to exactly one cell.",
+     "start": 10.646,
+     "end": 20.246
+    },
+    {
+     "text": "A bad software deploy inside one cell stays inside that cell. With twenty even cells, one bad cell reaches about five percent of customers, not every customer.",
+     "start": 20.966,
+     "end": 33.167
+    },
+    {
+     "text": "That is strictly smaller than losing a whole region, and it costs more to build and operate than a single shared system would.",
+     "start": 33.587,
+     "end": 40.913
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "07532149d9cce11e",
+   "takes": [
+    "19e70728d70e1c24a05e",
+    "62a8a1fc8bd1d71ef519",
+    "63157bd38991c168d38d",
+    "ee84938b409a7d908104"
+   ],
+   "duration": 48.191,
+   "lines": [
+    {
+     "text": "Three things to carry forward. Zonal, regional, or spread across zones by configuration: that is a property of the specific service, and you check it, you do not assume it.",
+     "start": 0.15,
+     "end": 10.557
+    },
+    {
+     "text": "Spreading data across zones for safety shows up on the bill, every gigabyte, every direction.",
+     "start": 10.977,
+     "end": 17.652
+    },
+    {
+     "text": "And a cell bounds a failure to a slice of customers, well below the whole region.",
+     "start": 18.072,
+     "end": 23.509
+    },
+    {
+     "text": "One habit to take with you: before you hand any service your availability, go find its own documented answer to exactly which failure it promises to survive. Next, we ask the harder version of that question for storage itself: what does a read actually see the instant after a write?",
+     "start": 24.229,
+     "end": 47.841
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}

@@ -43,6 +43,9 @@ def norm(s, lang="en", years=False):
     # generic hyphen strip below throws it away, or an algebraic line never matches ("n minus one" vs "n 1").
     s = re.sub(r"([a-z])-(\d)", r"\1 minus \2", s)
     s = re.sub(r"(\d),(\d)", r"\1\2", s)
+    # Whisper transcribes a spoken "ten dollars" back as "$10": expand the symbol to the word before the
+    # generic punctuation strip below throws the "$" away and silently drops "dollars" from the hypothesis.
+    s = re.sub(r"\$(\d+(?:\.\d+)?)", r"\1 dollars", s)
     s = re.sub(r"\b(\d+)(st|nd|rd|th)\b", lambda m: " " + num2words(int(m.group(1)), to="ordinal") + " ", s)
     def spell(m):
         t = m.group()
