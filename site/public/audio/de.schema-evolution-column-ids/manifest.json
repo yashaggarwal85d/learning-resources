@@ -1,0 +1,330 @@
+{
+ "topic": "de.schema-evolution-column-ids",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "8e83b4933617e691",
+   "takes": [
+    "59320a7e4b8a62370b1d",
+    "fab7d12a05b4b49307ef"
+   ],
+   "duration": 21.61,
+   "lines": [
+    {
+     "text": "A row surviving inside its own file is one thing. A whole column surviving across an entire table, through a rename or a reorder, is a much bigger ask.",
+     "start": 0.15,
+     "end": 11.339
+    },
+    {
+     "text": "That's an old problem resurfacing at a new altitude, and today it finally gets a real fix, built and checked directly.",
+     "start": 11.759,
+     "end": 21.26
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "ef72417e50ca9f75",
+   "takes": [
+    "f354df61e0ccca38ca7c",
+    "dce44feefc2b29f46e27"
+   ],
+   "duration": 21.202,
+   "lines": [
+    {
+     "text": "Picture a schema change that does two things at once: an existing column gets a new name, and a brand new column gets slotted in right before it.",
+     "start": 0.15,
+     "end": 10.056
+    },
+    {
+     "text": "If whatever reads that table afterward still trusts each column's position in the file to tell it what's what, does the data come back correctly, or not?",
+     "start": 10.476,
+     "end": 20.852
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.6,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "ae6051d8fe8231bc",
+   "takes": [
+    "59a29b17893a360c12de",
+    "a4c24fbc2c0cd4b61582"
+   ],
+   "duration": 17.531,
+   "lines": [
+    {
+     "text": "Not even close. The moment that new column gets inserted anywhere but the very end, position stops meaning anything reliable.",
+     "start": 0.15,
+     "end": 8.498
+    },
+    {
+     "text": "Every column sitting after the insertion point quietly starts holding some other column's real value instead of its own.",
+     "start": 8.918,
+     "end": 17.181
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "e817075d0723e8a8",
+   "takes": [
+    "055b8e0f57b73505042a",
+    "ff11dfd04def67e88082"
+   ],
+   "duration": 25.701,
+   "lines": [
+    {
+     "text": "And this was checked directly, not just asserted. A real table on disk, renamed and reordered the exact same way, read back by trusting position alone.",
+     "start": 0.15,
+     "end": 13.102
+    },
+    {
+     "text": "Exactly as feared \u2014 the newly inserted column silently inherited the next column's actual value, and every column after that slid one slot out of place.",
+     "start": 13.522,
+     "end": 25.351
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "a293f5e48ec9be7a",
+   "takes": [
+    "81a358569fd7f80655c4",
+    "5c966a9cb691658999c0"
+   ],
+   "duration": 21.312,
+   "lines": [
+    {
+     "text": "Here's the real fix, straight from the format's own rules. Every column gets a permanent identity assigned to it once, the moment it's created, and that identity never changes again.",
+     "start": 0.15,
+     "end": 12.846
+    },
+    {
+     "text": "A rename is free to change what a column is called. It is never allowed to touch that permanent identity underneath.",
+     "start": 13.266,
+     "end": 20.962
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.6,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "48f8f704b6051fb3",
+   "takes": [
+    "61684c5cedbef6da90ba",
+    "0d6ae76192927cada668"
+   ],
+   "duration": 20.801,
+   "lines": [
+    {
+     "text": "Checked again, on that very same file, this time trusting that permanent identity instead of position.",
+     "start": 0.15,
+     "end": 8.343
+    },
+    {
+     "text": "The renamed column resolved correctly, with its real original data intact. And the genuinely new column, exactly as it should, came back reporting nothing there yet.",
+     "start": 8.763,
+     "end": 20.451
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "0d4b8516d89f331a",
+   "takes": [
+    "c0ecf17f0f8ee5d1b178",
+    "8cff729f70606736dff1"
+   ],
+   "duration": 20.24,
+   "lines": [
+    {
+     "text": "Now flip to a format whose files carry ordinary column names instead of that permanent identity scheme. How could a rename possibly avoid rewriting such a file?",
+     "start": 0.15,
+     "end": 12.63
+    },
+    {
+     "text": "Does it just always pay the cost of a full rewrite every time, or is there some other trick available?",
+     "start": 13.18,
+     "end": 19.89
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "c5fcb41e4a09f498",
+   "takes": [
+    "a94a5049f7ce16bb04c2",
+    "52e83f6ca2c0c4ba8dab"
+   ],
+   "duration": 23.798,
+   "lines": [
+    {
+     "text": "There's another trick, and it's the more interesting answer. A separate, stable internal name gets tracked in the table's own metadata, apart from whatever name a person actually sees and uses.",
+     "start": 0.15,
+     "end": 14.972
+    },
+    {
+     "text": "A rename only has to update that metadata record. The underlying file itself never has to move or change at all.",
+     "start": 15.392,
+     "end": 23.448
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "0ed63a4588274e1e",
+   "takes": [
+    "73d82c2dc80bf381eb3b",
+    "a51b13e8242b5c00fb1f"
+   ],
+   "duration": 23.623,
+   "lines": [
+    {
+     "text": "But first, the honest baseline, also checked for real. Without that separate stable internal name in place, the file's own column name really is the only name there is.",
+     "start": 0.15,
+     "end": 14.303
+    },
+    {
+     "text": "So renaming a column under that setup genuinely does force a real rewrite of the file \u2014 confirmed directly, not assumed.",
+     "start": 14.723,
+     "end": 23.273
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.7,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "4c807100e19765b0",
+   "takes": [
+    "0896377e81c01eb44276",
+    "65a326368680fee0460a"
+   ],
+   "duration": 23.617,
+   "lines": [
+    {
+     "text": "Now with that separate stable name actually turned on, checked the same way. The documentation promises renaming shouldn't require touching the underlying file at all.",
+     "start": 0.15,
+     "end": 12.247
+    },
+    {
+     "text": "And it held up byte for byte \u2014 the file that came out the other side was completely, provably identical to the one that went in.",
+     "start": 12.667,
+     "end": 23.267
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.08,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And it held up byte for byte \u2014 the file that came out the other side was completely, provably identical to the one that went in.",
+     "said": "byte",
+     "heard": "bite"
+    },
+    {
+     "line": "And it held up byte for byte \u2014 the file that came out the other side was completely, provably identical to the one that went in.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "09": {
+   "hash": "f9c0b31f8dc0ad4c",
+   "takes": [
+    "4824f201c72f18c3ee97",
+    "77c15118779d72cff6cd"
+   ],
+   "duration": 20.957,
+   "lines": [
+    {
+     "text": "Here's what makes this worth remembering. That same permanent-identity trick isn't just about surviving a rename.",
+     "start": 0.15,
+     "end": 8.594
+    },
+    {
+     "text": "It's exactly what also lets a table safely grow a brand new column, widen a type without breaking old readers, or let a nested structure evolve underneath everyone's feet.",
+     "start": 9.014,
+     "end": 20.607
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "b0d9b74583251660",
+   "takes": [
+    "fa7027d831e080927aea",
+    "fb068f9497af829111ce"
+   ],
+   "duration": 24.123,
+   "lines": [
+    {
+     "text": "So here's the whole idea in one line. A permanent identity, not a name and not a position, is what actually lets a column survive change.",
+     "start": 0.15,
+     "end": 9.809
+    },
+    {
+     "text": "Every trick in this topic \u2014 surviving a rename, a reorder, a new type, a nested structure \u2014 ultimately traces back to that one same guarantee.",
+     "start": 10.229,
+     "end": 23.773
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.0,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
