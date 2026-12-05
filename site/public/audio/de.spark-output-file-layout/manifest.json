@@ -1,0 +1,390 @@
+{
+ "topic": "de.spark-output-file-layout",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7b67292cd550386b",
+   "takes": [
+    "e139e946db1a763d9cb6",
+    "2e10472d2ad10f26f655",
+    "f74f07b28caeb76345f8"
+   ],
+   "duration": 20.511,
+   "lines": [
+    {
+     "text": "Take the exact same table, written out to the exact same place, split by the exact same column.",
+     "start": 0.15,
+     "end": 9.349
+    },
+    {
+     "text": "Change nothing else at all except how many parallel workers did the writing.",
+     "start": 9.769,
+     "end": 14.642
+    },
+    {
+     "text": "The question worth sitting with is how many separate pieces land on disk at the end.",
+     "start": 15.062,
+     "end": 20.161
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 137,
+   "wer": 0.07692307692307693,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Change nothing else at all except how many parallel workers did the writing.",
+     "said": "change",
+     "heard": "changed"
+    }
+   ]
+  },
+  "02": {
+   "hash": "5765c668faf4e548",
+   "takes": [
+    "12554aa564434f494fe7",
+    "b0c54098d525ce2c5dd2",
+    "4527a4f30ebcf4ff6668"
+   ],
+   "duration": 25.681,
+   "lines": [
+    {
+     "text": "Run that write at a few different worker counts and watch what happens to the piece count each time.",
+     "start": 0.15,
+     "end": 6.399
+    },
+    {
+     "text": "It scales in perfect lockstep: double the workers, and the piece count doubles right along with it.",
+     "start": 6.819,
+     "end": 13.428
+    },
+    {
+     "text": "The rule underneath it is plain: the number of pieces written is however many workers ran, multiplied by however many distinct values of that column each one touched.",
+     "start": 13.848,
+     "end": 25.332
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Run that write at a few different worker counts and watch what happens to the piece count each time.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "03": {
+   "hash": "24d71d537b5b2f40",
+   "takes": [
+    "9e9b0fd6b3e7e43ccab0",
+    "e532da98e0cda4beca57"
+   ],
+   "duration": 17.117,
+   "lines": [
+    {
+     "text": "Suppose the real complaint isn't too many pieces, but pieces that are each too large on their own.",
+     "start": 0.15,
+     "end": 8.207
+    },
+    {
+     "text": "Is there a way to put a ceiling directly on one piece's own size, without touching how many workers did the writing at all?",
+     "start": 8.627,
+     "end": 16.768
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.7,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "6bc03b764fa95017",
+   "takes": [
+    "8c3bfc9c6a961d1c95dc"
+   ],
+   "duration": 9.187,
+   "lines": [
+    {
+     "text": "There is. A write-time setting lets you cap how many rows go into any single piece, completely separately from the worker count.",
+     "start": 0.15,
+     "end": 8.837
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -3.0,
+   "wpm": 150,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "There is. A write-time setting lets you cap how many rows go into any single piece, completely separately from the worker count.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "04": {
+   "hash": "88b33447928e769d",
+   "takes": [
+    "43e2dc4bece73dc3222c",
+    "ce3792aab5269bf01f23",
+    "b62e2a4e91ec750a6fce"
+   ],
+   "duration": 19.746,
+   "lines": [
+    {
+     "text": "Turn that cap on, leave the worker count exactly where it was, and run the same write again.",
+     "start": 0.15,
+     "end": 6.051
+    },
+    {
+     "text": "The piece count jumps up on its own, with no change to parallelism behind it at all.",
+     "start": 6.471,
+     "end": 12.188
+    },
+    {
+     "text": "Read every single piece back afterward, and not one of them ever goes over the ceiling that was set.",
+     "start": 12.608,
+     "end": 19.396
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 164,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Turn that cap on, leave the worker count exactly where it was, and run the same write again.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "The piece count jumps up on its own, with no change to parallelism behind it at all.",
+     "said": "piece",
+     "heard": "peace"
+    }
+   ]
+  },
+  "05": {
+   "hash": "ae63bd0ebf147a4e",
+   "takes": [
+    "2a3c5aee584109266e46",
+    "2c58f5f8b04386e3b64c",
+    "6565b6875d710b8dec27"
+   ],
+   "duration": 20.603,
+   "lines": [
+    {
+     "text": "Sit with what actually happened there for a moment.",
+     "start": 0.15,
+     "end": 3.014
+    },
+    {
+     "text": "The job still ran with exactly the same number of workers as before; nothing about how the work got divided up changed.",
+     "start": 3.434,
+     "end": 11.859
+    },
+    {
+     "text": "The cap only steps in afterward, deciding how many separate pieces one worker's own share gets split across on its way to disk.",
+     "start": 12.279,
+     "end": 20.253
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "cec34f02e4c6fde7",
+   "takes": [
+    "38ac35aa0aa65f09590f",
+    "d6bee5081e5330f6cb45"
+   ],
+   "duration": 15.772,
+   "lines": [
+    {
+     "text": "Now flip to the opposite complaint: a write that produced far too many small pieces, and a hint that promises to fix it.",
+     "start": 0.15,
+     "end": 8.981
+    },
+    {
+     "text": "Leave the engine's own runtime re-optimization turned off, and apply that hint anyway.",
+     "start": 9.401,
+     "end": 15.422
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now flip to the opposite complaint: a write that produced far too many small pieces, and a hint that promises to fix it.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "28b4835467bedaad",
+   "takes": [
+    "318ef2b1bfe5497ab317"
+   ],
+   "duration": 9.793,
+   "lines": [
+    {
+     "text": "Nothing changes. That hint only means something once the engine's runtime re-optimization is actually switched on to carry it out.",
+     "start": 0.15,
+     "end": 9.443
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "4a4c134e919cb3f0",
+   "takes": [
+    "adb05c3b9f167e99c6e8",
+    "0427866761e29c6056bf"
+   ],
+   "duration": 14.93,
+   "lines": [
+    {
+     "text": "Measure it directly: the piece count comes out identical whether the hint is present or missing entirely.",
+     "start": 0.15,
+     "end": 7.182
+    },
+    {
+     "text": "Without that runtime machinery switched on, the hint has nowhere to act and simply gets ignored.",
+     "start": 7.602,
+     "end": 14.58
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "13f536ed24c51d40",
+   "takes": [
+    "7ed6ffac9343814fbe70",
+    "b5cc102a2dab667fa881",
+    "b1659d6382bdf7dc8f4e"
+   ],
+   "duration": 25.642,
+   "lines": [
+    {
+     "text": "Switch that runtime re-optimization on, and the exact same hint suddenly has real teeth.",
+     "start": 0.15,
+     "end": 6.874
+    },
+    {
+     "text": "On its own, it folds the write's workers down to a far smaller number before anything ever touches disk.",
+     "start": 7.294,
+     "end": 15.13
+    },
+    {
+     "text": "Name the split column inside the hint itself, and it goes one step further, landing on exactly one piece for every distinct value of that column.",
+     "start": 15.55,
+     "end": 25.292
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "On its own, it folds the write's workers down to a far smaller number before anything ever touches disk.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "09": {
+   "hash": "5817cded787550cc",
+   "takes": [
+    "7a5101d7e5f4ee99a9f3",
+    "25c05f91de58e1d9a24b",
+    "89637314461ad408415e"
+   ],
+   "duration": 27.524,
+   "lines": [
+    {
+     "text": "Line all three versions of the same write up side by side.",
+     "start": 0.15,
+     "end": 4.169
+    },
+    {
+     "text": "No hint at all gives the largest piece count. The plain hint, with the right engine setting on, cuts it down sharply. Naming the column inside the hint cuts it down again, further still.",
+     "start": 4.589,
+     "end": 17.4
+    },
+    {
+     "text": "Same table, same job, same data \u2014 three very different outcomes, decided entirely by a hint and one switch.",
+     "start": 17.82,
+     "end": 27.174
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "4970028b0e62d337",
+   "takes": [
+    "7dc06037e5284b4ea7d5",
+    "e03b0ca06c14ffa4a15a"
+   ],
+   "duration": 34.323,
+   "lines": [
+    {
+     "text": "So the piece count a write produces isn't arbitrary: by default, it's simply however many workers ran, multiplied by however many distinct values of the split column got touched.",
+     "start": 0.15,
+     "end": 13.006
+    },
+    {
+     "text": "Two separate levers exist to override that default on purpose: one caps a single piece's own size and never touches the worker count at all, and the other reshapes the worker count itself, but only once the engine's runtime re-optimization is there to carry it out.",
+     "start": 13.426,
+     "end": 33.973
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So the piece count a write produces isn't arbitrary: by default, it's simply however many workers ran, multiplied by however many distinct values of the split column got touched.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  }
+ }
+}
