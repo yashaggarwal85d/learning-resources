@@ -1,0 +1,439 @@
+{
+ "topic": "de.columnar-encodings-dictionary-rle",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "cccc83c7de1674e8",
+   "takes": [
+    "feae801e1edfa32cc618",
+    "922d93ff4c1e8241abe4",
+    "9aa481c944682a91b1e0"
+   ],
+   "duration": 31.727,
+   "lines": [
+    {
+     "text": "What you're looking at is one set of rows, encoded five separate ways, each one a different bet about what the underlying values look like.",
+     "start": 0.15,
+     "end": 9.853
+    },
+    {
+     "text": "A warehouse zone column shrinks dramatically. A shipment id column shrinks even further. Neither shrinkage comes from the same trick.",
+     "start": 10.273,
+     "end": 20.072
+    },
+    {
+     "text": "That's the real lesson here: there's no single best encoding. Each one wins only when the data actually has the shape it was built to exploit.",
+     "start": 20.492,
+     "end": 31.377
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "856f15729972d537",
+   "takes": [
+    "cf1f649123ae9eadec67",
+    "9e773d92a868392b18ee",
+    "d85e01c1c90e102f3dc2"
+   ],
+   "duration": 28.474,
+   "lines": [
+    {
+     "text": "Picture a column that only ever holds a handful of distinct short codes, repeated over and over down every row.",
+     "start": 0.15,
+     "end": 8.751
+    },
+    {
+     "text": "Here's the question worth pausing on: does a columnar format actually write that short text out again, every single time it repeats?",
+     "start": 9.171,
+     "end": 18.593
+    },
+    {
+     "text": "Think about what becomes possible once a writer can see an entire column's worth of values before deciding how to lay any of them out.",
+     "start": 19.143,
+     "end": 28.124
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.1,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture a column that only ever holds a handful of distinct short codes, repeated over and over down every row.",
+     "said": "short codes",
+     "heard": "shortcodes"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "13249bd8af5bb7ce",
+   "takes": [
+    "dcd8d3e56e613657ba17",
+    "4355e139447e352992b1",
+    "6b69c176a110e7c5808b"
+   ],
+   "duration": 36.268,
+   "lines": [
+    {
+     "text": "It doesn't repeat the text at all \u2014 it writes each distinct value exactly once, in a small page, and points to it from everywhere else.",
+     "start": 0.15,
+     "end": 11.342
+    },
+    {
+     "text": "A dictionary page lists the column's unique values a single time. The page that follows no longer stores text \u2014 it stores a tiny index into that list, one per row.",
+     "start": 11.762,
+     "end": 25.599
+    },
+    {
+     "text": "That's only possible because a column-oriented writer can look at the whole column before committing to an encoding, something a row-at-a-time writer never gets to do.",
+     "start": 26.019,
+     "end": 35.918
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a659995351da3593",
+   "takes": [
+    "262031362427c6ed91ff",
+    "cf6d569ee4955a8abc32",
+    "098664b73535dc02d182"
+   ],
+   "duration": 33.958,
+   "lines": [
+    {
+     "text": "So that's exactly the shape sitting in this column: a dictionary page holding the handful of distinct codes, followed by a page of small packed indexes, one per row.",
+     "start": 0.15,
+     "end": 12.849
+    },
+    {
+     "text": "Those indexes aren't stored as separate bytes each \u2014 they're packed together at whatever bit width the dictionary actually needs, run together as one dense block.",
+     "start": 13.269,
+     "end": 23.817
+    },
+    {
+     "text": "Put a dictionary page and a tightly packed index page side by side, and most of what used to be repeated text has simply disappeared.",
+     "start": 24.237,
+     "end": 33.608
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "01039a784a4670f3",
+   "takes": [
+    "19d5d18c0600fdc36cf7",
+    "15da1ca18a99c0aa6fa8",
+    "f5bf5e5877f5d4dcad71",
+    "06a27da6bdf327da3f01"
+   ],
+   "duration": 41.173,
+   "lines": [
+    {
+     "text": "Now run that same trick on a column where almost nothing repeats \u2014 every value in it is genuinely unique.",
+     "start": 0.15,
+     "end": 7.953
+    },
+    {
+     "text": "A dictionary built from a column like that would end up about as large as the column itself, because there would be almost nothing left to deduplicate.",
+     "start": 8.373,
+     "end": 18.672
+    },
+    {
+     "text": "So the format doesn't force the trick through regardless: past a real size or cardinality limit, it falls straight back to the plain encoding instead.",
+     "start": 19.092,
+     "end": 29.012
+    },
+    {
+     "text": "Remember that whenever a column surprises you by not shrinking: a dictionary with as many entries as rows was never going to help in the first place.",
+     "start": 29.432,
+     "end": 40.823
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "ed9dd9d6c9a15203",
+   "takes": [
+    "c5acf1bf22b433bde2db",
+    "55a0d2b9c7b0d2f3ad6f",
+    "ea84239e07a1bd2053d8"
+   ],
+   "duration": 35.139,
+   "lines": [
+    {
+     "text": "The packed-index trick you just saw has a narrower job than it might seem \u2014 it isn't a general-purpose encoding for arbitrary columns.",
+     "start": 0.15,
+     "end": 8.644
+    },
+    {
+     "text": "It's reserved for exactly three things: the structural levels that describe nesting and nulls, dictionary indices themselves, and boolean values used as an alternative to writing them out plainly.",
+     "start": 9.064,
+     "end": 23.187
+    },
+    {
+     "text": "And within a page, it commits to one fixed width for every value in that page, because those three uses all tend to stay within a narrow, predictable range.",
+     "start": 23.607,
+     "end": 34.789
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "70b63c311c82bbbf",
+   "takes": [
+    "e4a610bf8065005a7309",
+    "563f0d1465231b2e16c3",
+    "7ab995b99aa58969748f"
+   ],
+   "duration": 30.333,
+   "lines": [
+    {
+     "text": "Now picture a very different column: an identifier that climbs steadily upward, where each row's value is only a hair larger than the one before it.",
+     "start": 0.15,
+     "end": 10.621
+    },
+    {
+     "text": "Here's the question: given values that close together, does a format do better widening its encoding, or narrowing it down to just the gaps between them?",
+     "start": 11.041,
+     "end": 21.707
+    },
+    {
+     "text": "Consider what a difference between two nearly identical numbers actually looks like next to either number on its own.",
+     "start": 22.257,
+     "end": 29.983
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "fc224dcd11a29c80",
+   "takes": [
+    "dd095947bf3cef194568",
+    "c458a3cd5a9cae2cd3fb",
+    "573d8178876e44ca97bf"
+   ],
+   "duration": 32.078,
+   "lines": [
+    {
+     "text": "Narrowing wins, and wins by a lot \u2014 the differences between consecutive values are tiny compared to the values themselves.",
+     "start": 0.15,
+     "end": 9.719
+    },
+    {
+     "text": "Store the first value in full, then store only the small gap to each value after it, and most of what used to be large numbers becomes almost nothing.",
+     "start": 10.139,
+     "end": 20.316
+    },
+    {
+     "text": "That's the entire idea: a sequence of mostly-similar numbers compresses far better once you stop storing the numbers and start storing how little they changed.",
+     "start": 20.736,
+     "end": 31.728
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "d8f75b553121d5e7",
+   "takes": [
+    "a5b587344a467e6b6eae",
+    "560cee6684d0763a09cd",
+    "ed18e0ce616c73886bf8",
+    "7d820dab21d90b533326"
+   ],
+   "duration": 44.757,
+   "lines": [
+    {
+     "text": "Here's that idea done properly, the way a real writer does it rather than the shortened version used just to explain the concept.",
+     "start": 0.15,
+     "end": 8.88
+    },
+    {
+     "text": "Values get grouped into a block, and within that block, into several smaller miniblocks, each one choosing its own tightest possible width for just its own gaps.",
+     "start": 9.3,
+     "end": 20.844
+    },
+    {
+     "text": "One more step squeezes it further: the smallest gap in a block gets subtracted from every other gap in that block first, so nothing stored is ever negative or larger than it has to be.",
+     "start": 21.264,
+     "end": 33.462
+    },
+    {
+     "text": "Run that whole pipeline on a steadily climbing identifier column and the shrinkage is dramatic \u2014 most of what used to be full-width numbers is simply gone.",
+     "start": 33.882,
+     "end": 44.407
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.07407407407407407,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Values get grouped into a block, and within that block, into several smaller miniblocks, each one choosing its own tightest possible width for just its own gaps.",
+     "said": "miniblocks",
+     "heard": "mini blocks"
+    }
+   ]
+  },
+  "08": {
+   "hash": "139bc051c66274e1",
+   "takes": [
+    "b23d913388cd849ae6c5",
+    "d054625df001b140e032",
+    "07397c9475f36c201113",
+    "17e60f3b81f4f2d8e435"
+   ],
+   "duration": 41.452,
+   "lines": [
+    {
+     "text": "Two more encodings exist for two very different reasons, and it's worth not confusing what each one is actually betting on.",
+     "start": 0.15,
+     "end": 8.667
+    },
+    {
+     "text": "One targets text that tends to share a leading chunk with whatever came right before it \u2014 think of values sorted alphabetically, where neighboring entries often start the same way.",
+     "start": 9.087,
+     "end": 22.125
+    },
+    {
+     "text": "It stores only how much of the previous entry's beginning a new entry reuses, plus whatever's genuinely new after that shared part.",
+     "start": 22.545,
+     "end": 31.338
+    },
+    {
+     "text": "The other targets numbers with a fixed byte width, and it isn't trying to shrink anything by itself at all \u2014 it just rearranges which bytes sit next to which.",
+     "start": 31.758,
+     "end": 41.102
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.034482758620689655,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The other targets numbers with a fixed byte width, and it isn't trying to shrink anything by itself at all \u2014 it just rearranges which bytes sit next to which.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "09": {
+   "hash": "9204d38c4d2eae5a",
+   "takes": [
+    "32e52879f35406bcf7b9",
+    "45e74432ae2988ba3e22",
+    "76611a0a34b3fda341a3",
+    "d3edb8a2798b66b849ae"
+   ],
+   "duration": 51.505,
+   "lines": [
+    {
+     "text": "That rearranging encoding deserves a closer look, because on its own it changes nothing about the total size \u2014 the same number of bytes goes in as comes out.",
+     "start": 0.15,
+     "end": 11.146
+    },
+    {
+     "text": "What it actually does is take every value's first byte and group them all together, then every value's second byte, and so on, instead of keeping each value's bytes together.",
+     "start": 11.566,
+     "end": 25.145
+    },
+    {
+     "text": "Numbers in a real column often agree closely in their higher-order bytes while differing mostly in their lower-order ones, and that rearrangement is what lets a general compressor finally see that pattern.",
+     "start": 25.565,
+     "end": 39.31
+    },
+    {
+     "text": "Run a general-purpose compressor on the plain version and then on the rearranged version of the same column, and the rearranged one comes out noticeably smaller every time.",
+     "start": 39.73,
+     "end": 51.155
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "4e27ae7c6d8a447b",
+   "takes": [
+    "8114fe879c963c93db72",
+    "821b1937f3d3230162b8",
+    "87097bf08083993c3977",
+    "52d2ec4ab2b885089cbd"
+   ],
+   "duration": 48.912,
+   "lines": [
+    {
+     "text": "Pull all five of these apart and each one is making a different wager about what the data in front of it actually looks like.",
+     "start": 0.15,
+     "end": 9.266
+    },
+    {
+     "text": "Dictionary encoding wagers that values repeat; the packed-index trick wagers that a value's range stays small and narrow across a whole page.",
+     "start": 9.686,
+     "end": 20.046
+    },
+    {
+     "text": "The two encodings built around closeness wager that neighboring values, whether numbers or strings, resemble each other; the byte-rearranging one wagers only on what a compressor can do once it sees the right pattern.",
+     "start": 20.466,
+     "end": 35.666
+    },
+    {
+     "text": "None of those wagers are free guesses \u2014 every one of them is checked against the data first, and the one trick every format keeps in reserve is simply storing the value as it is when no wager pays off.",
+     "start": 36.086,
+     "end": 48.562
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
