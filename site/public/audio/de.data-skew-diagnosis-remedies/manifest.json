@@ -1,0 +1,480 @@
+{
+ "topic": "de.data-skew-diagnosis-remedies",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "a78b03fb43644887",
+   "takes": [
+    "fbb2c30b83c415bde101",
+    "cc9f6e089846cdeb8755",
+    "c1ef8cd736c2bd7678a3"
+   ],
+   "duration": 20.477,
+   "lines": [
+    {
+     "text": "Picture a thousand keys sharing a shuffle. Nine hundred ninety-nine of them split ten million rows between them.",
+     "start": 0.15,
+     "end": 7.982
+    },
+    {
+     "text": "One key alone carries twenty million, more than all the rest put together.",
+     "start": 8.402,
+     "end": 13.713
+    },
+    {
+     "text": "Whichever task lands that one key is not going to finish at the same time as everyone else.",
+     "start": 14.133,
+     "end": 20.127
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "8e7acce7b0ec6c62",
+   "takes": [
+    "b0fe4447786ee47ffb17",
+    "bfc5e5bf724212a75676",
+    "b321744d65ec4b1f4818"
+   ],
+   "duration": 29.395,
+   "lines": [
+    {
+     "text": "Here's how you'd actually catch that, without ever opening the raw data.",
+     "start": 0.15,
+     "end": 4.776
+    },
+    {
+     "text": "Line up every task in that stage by how many bytes it read off the shuffle, and by how long it ran. One task sits far above the rest on both counts: twelve times the typical bytes, about four times the typical duration.",
+     "start": 5.196,
+     "end": 22.402
+    },
+    {
+     "text": "That's the whole diagnosis. One stage, one straggler, two ratios.",
+     "start": 22.822,
+     "end": 29.045
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "651b335d91c6a87f",
+   "takes": [
+    "c06a1e2f93a9d7436afc",
+    "9282ed6fc91d816f5062",
+    "6508d7591d799bee9700"
+   ],
+   "duration": 19.492,
+   "lines": [
+    {
+     "text": "Spark already has a feature built for exactly this: splitting a skewed shuffle partition into smaller pieces once it knows the partition is too big.",
+     "start": 0.15,
+     "end": 9.83
+    },
+    {
+     "text": "So turn it on, leave every setting at its default, and watch what happens to that twelve-times gap.",
+     "start": 10.25,
+     "end": 17.687
+    },
+    {
+     "text": "Does it close?",
+     "start": 18.107,
+     "end": 19.142
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03a": {
+   "hash": "5c583d17e32710af",
+   "takes": [
+    "9655f608a55aa8c71ecd"
+   ],
+   "duration": 10.409,
+   "lines": [
+    {
+     "text": "It doesn't move at all. The feature decides 'skewed' against a size it was given once, and this partition never crosses that line.",
+     "start": 0.15,
+     "end": 10.059
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f746007be1d89419",
+   "takes": [
+    "9523a37d9e8a2cb72e8d",
+    "2887d63cf8f03a19fc9c",
+    "7c0e700b56055e059e6e"
+   ],
+   "duration": 21.714,
+   "lines": [
+    {
+     "text": "Here's the number it's actually checking against: two hundred fifty-six megabytes, out of the box.",
+     "start": 0.15,
+     "end": 7.186
+    },
+    {
+     "text": "This partition, measured directly, comes in under that at roughly a hundred fifty-five.",
+     "start": 7.606,
+     "end": 13.419
+    },
+    {
+     "text": "By the rule's own arithmetic, nothing here qualifies as skewed, no matter how lopsided the row counts actually are.",
+     "start": 13.839,
+     "end": 21.364
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.0,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "77d7e03257017ae2",
+   "takes": [
+    "7eae64600f8ec5f73472",
+    "330c93035326a1f5448c",
+    "b7208a9c9460df166fc5"
+   ],
+   "duration": 23.401,
+   "lines": [
+    {
+     "text": "Nudge that same number down to match the scale of this particular job, and the picture flips.",
+     "start": 0.15,
+     "end": 6.917
+    },
+    {
+     "text": "Now the partition does clear the bar, and the same splitting logic cuts it into pieces that run side by side instead of one task carrying the whole thing.",
+     "start": 7.337,
+     "end": 18.039
+    },
+    {
+     "text": "The twelve-times gap on bytes comes down to something close to even.",
+     "start": 18.459,
+     "end": 23.051
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "b5d3e0090e3907b5",
+   "takes": [
+    "1ddb1fa6670d8e0185e4",
+    "36d206c2778b7bba783d"
+   ],
+   "duration": 17.202,
+   "lines": [
+    {
+     "text": "Set that config aside entirely and reach for something cruder: just hand every task its own full copy of the small table.",
+     "start": 0.15,
+     "end": 10.31
+    },
+    {
+     "text": "No shuffle, no matching partition to balance. Does that get rid of the skew just as well?",
+     "start": 10.73,
+     "end": 16.852
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "e6e9aff918247e0c",
+   "takes": [
+    "315d7f0f9bb598234fe8"
+   ],
+   "duration": 11.14,
+   "lines": [
+    {
+     "text": "Yes, and for a more basic reason than tuning a threshold: a shuffle is what skew lives in, and this plan simply doesn't have one on the big table's side anymore.",
+     "start": 0.15,
+     "end": 10.79
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 167,
+   "wer": 0.06451612903225806,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Yes, and for a more basic reason than tuning a threshold: a shuffle is what skew lives in, and this plan simply doesn't have one on the big table's side anymore.",
+     "said": "skew",
+     "heard": "sku"
+    },
+    {
+     "line": "Yes, and for a more basic reason than tuning a threshold: a shuffle is what skew lives in, and this plan simply doesn't have one on the big table's side anymore.",
+     "said": "tables",
+     "heard": "table"
+    }
+   ]
+  },
+  "07": {
+   "hash": "8cb164784b98921d",
+   "takes": [
+    "ab68220fe9ea345d0893",
+    "db07e0bd5f7fea956a1e",
+    "06dd75ec0409a1871f58"
+   ],
+   "duration": 17.954,
+   "lines": [
+    {
+     "text": "Check the actual plan, and there's no sort-merge join, no shuffled hash join, no exchange on the big side at all.",
+     "start": 0.15,
+     "end": 8.663
+    },
+    {
+     "text": "A broadcast hash join is the only strategy left in it.",
+     "start": 9.083,
+     "end": 12.721
+    },
+    {
+     "text": "You can't have an uneven shuffle partition when there's no shuffle to be uneven.",
+     "start": 13.141,
+     "end": 17.604
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "399a8b87173d6cf2",
+   "takes": [
+    "58fae8ed21aeebfd676b",
+    "385bab84b576521b016a",
+    "07031b652383fa9f32c5"
+   ],
+   "duration": 24.683,
+   "lines": [
+    {
+     "text": "That trick has one requirement: the whole small table has to fit in memory, everywhere.",
+     "start": 0.15,
+     "end": 6.463
+    },
+    {
+     "text": "When it doesn't, you can still get the same win for just the rows that matter: pull out only the ones matching your hot keys, broadcast that tiny slice, and shuffle everything else exactly as before.",
+     "start": 6.883,
+     "end": 19.83
+    },
+    {
+     "text": "The expensive part never had to be the whole table to begin with.",
+     "start": 20.25,
+     "end": 24.333
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "When it doesn't, you can still get the same win for just the rows that matter: pull out only the ones matching your hot keys, broadcast that tiny slice, and shuffle everything else exactly as before.",
+     "said": "hot keys",
+     "heard": "hotkeys"
+    }
+   ]
+  },
+  "09": {
+   "hash": "0a184b4f77bcc852",
+   "takes": [
+    "350206a417019a991278",
+    "63bfb327bf411ba27381",
+    "efaf3c42f4223d6cf4c3"
+   ],
+   "duration": 26.295,
+   "lines": [
+    {
+     "text": "Salting is the older version of this idea, and it's worth being honest about what it costs.",
+     "start": 0.15,
+     "end": 5.702
+    },
+    {
+     "text": "It does cut the gap, down to about three times instead of twelve. But that's worse than what the tuned split managed, and the price is that the small table now gets copied several times over, so the total bytes moving across the network actually go up.",
+     "start": 6.122,
+     "end": 22.934
+    },
+    {
+     "text": "It's a real improvement, not a free one.",
+     "start": 23.354,
+     "end": 25.945
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 164,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "efa626a371201cc0",
+   "takes": [
+    "828ba86c2744669135c4",
+    "6c7d9e761cf1e3646a3a",
+    "f11e178ec2ec7aac096f"
+   ],
+   "duration": 28.733,
+   "lines": [
+    {
+     "text": "Now change the question entirely. Stop joining anything, and just group that same lopsided key by a plain sum.",
+     "start": 0.15,
+     "end": 8.036
+    },
+    {
+     "text": "Look at what each task actually hands off to the shuffle. The task holding the hot key writes next to nothing, fifty-nine bytes. A task juggling hundreds of ordinary keys writes over twelve thousand.",
+     "start": 8.456,
+     "end": 22.771
+    },
+    {
+     "text": "The key everyone would have guessed was the problem turns out to be the cheap one.",
+     "start": 23.191,
+     "end": 28.383
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "11": {
+   "hash": "12de660cae5d52f3",
+   "takes": [
+    "05c71517b80f3d5f864c",
+    "994ecb5be5de173c6cff",
+    "efb71f4dfc5cb4622076"
+   ],
+   "duration": 34.928,
+   "lines": [
+    {
+     "text": "Swap that sum for something that can't collapse early the same way, a running list of every value instead.",
+     "start": 0.15,
+     "end": 7.119
+    },
+    {
+     "text": "Now the hot key's full twenty million rows land in a single task, and that task takes well over ten times as long as a typical one.",
+     "start": 7.539,
+     "end": 18.174
+    },
+    {
+     "text": "And here's the catch: go look at the rule doing the splitting from earlier, and it only ever matches a sort-merge or shuffled-hash join. An aggregation was never something it could reach, by its own source code's own pattern match.",
+     "start": 18.594,
+     "end": 34.578
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "12": {
+   "hash": "1b5750669b6ec274",
+   "takes": [
+    "bf35bb899d8d0c59c959",
+    "09d70dea322626d0f11f",
+    "e7ec661de876a2e10d91"
+   ],
+   "duration": 31.2,
+   "lines": [
+    {
+     "text": "The fix reuses the same salting idea, but for a different reason this time: not to shrink an oversized partition, but to stop one task from ever holding an entire key's worth of rows.",
+     "start": 0.15,
+     "end": 13.056
+    },
+    {
+     "text": "Tag the key with a random salt, do a first pass that only has to handle one salted slice at a time, then do a second pass that drops the salt and finishes the real grouping.",
+     "start": 13.476,
+     "end": 25.53
+    },
+    {
+     "text": "That well-over-ten-times gap comes down to around two and a half.",
+     "start": 25.951,
+     "end": 30.85
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "13": {
+   "hash": "a5ef3fe955070577",
+   "takes": [
+    "960c6a0f25df6107b56b",
+    "36a47499330bcc088348",
+    "2cb549232b5a7b0c40e7"
+   ],
+   "duration": 34.998,
+   "lines": [
+    {
+     "text": "Two ratios tell you something's wrong before you ever look at a single row of data.",
+     "start": 0.15,
+     "end": 5.3
+    },
+    {
+     "text": "For a join, there's an order worth trying: let the split rule handle it if it can, broadcast if the small side fits, isolate the hot rows if it doesn't, and only reach for salting last, knowing what it costs.",
+     "start": 5.72,
+     "end": 21.355
+    },
+    {
+     "text": "For anything that was never a join to begin with, none of that ladder's first step was ever going to apply \u2014 that's not a gap in the ladder, it's just not what the ladder was built for.",
+     "start": 21.775,
+     "end": 34.648
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 159,
+   "wer": 0.025,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "For a join, there's an order worth trying: let the split rule handle it if it can, broadcast if the small side fits, isolate the hot rows if it doesn't, and only reach for salting last, knowing what it costs.",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  }
+ }
+}
