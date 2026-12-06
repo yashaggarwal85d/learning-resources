@@ -1,0 +1,373 @@
+{
+ "topic": "de.delta-lake-4-x",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "538e4bf27d0f025a",
+   "takes": [
+    "2b6da49c5962cb3c9086",
+    "b90cb73b73fafd92049f"
+   ],
+   "duration": 17.326,
+   "lines": [
+    {
+     "text": "We ended the last topic with a protocol fully described, as it stands today.",
+     "start": 0.15,
+     "end": 4.94
+    },
+    {
+     "text": "This topic closes that arc with two more pieces: the release line that actually ships it, and the one library built to read it correctly, running right here.",
+     "start": 5.36,
+     "end": 16.976
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "8f39c5253949a3fc",
+   "takes": [
+    "5c486c6300dfce8f6052",
+    "029daa99f5b388ce72ab"
+   ],
+   "duration": 13.442,
+   "lines": [
+    {
+     "text": "Four very different engines want to read the same Delta table.",
+     "start": 0.15,
+     "end": 3.915
+    },
+    {
+     "text": "Does each one have to study the protocol from scratch and build its own reader, or is there something they can all share instead?",
+     "start": 4.335,
+     "end": 13.092
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "febd4f07b768a8ea",
+   "takes": [
+    "3c59d4bc415479b1c811",
+    "243ba6410a5167d1de05"
+   ],
+   "duration": 13.791,
+   "lines": [
+    {
+     "text": "Think about what happens the moment the protocol adds a new feature.",
+     "start": 0.15,
+     "end": 5.03
+    },
+    {
+     "text": "If five engines each hand wrote their own reader, all five would need separate patches, on five different schedules.",
+     "start": 5.45,
+     "end": 13.441
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "857d6f3af7325037",
+   "takes": [
+    "c034a926556858b90472",
+    "f95c653fd59d12909df7"
+   ],
+   "duration": 15.477,
+   "lines": [
+    {
+     "text": "That shared thing exists, and it is called Delta Kernel.",
+     "start": 0.15,
+     "end": 4.71
+    },
+    {
+     "text": "It is a library that owns the protocol itself, so a connecting engine only calls a small, stable API and never has to understand the format underneath.",
+     "start": 5.13,
+     "end": 15.127
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "fa0283795ee2aac4",
+   "takes": [
+    "224559951e44740eefee",
+    "0d89fc98e3ecd2efab2f",
+    "e486d8a3657b207de5ed",
+    "6182191bc1a1af62ba1d"
+   ],
+   "duration": 31.738,
+   "lines": [
+    {
+     "text": "Now here is a name worth separating out carefully.",
+     "start": 0.15,
+     "end": 3.06
+    },
+    {
+     "text": "The tool this script uses directly is called delta-rs, and it is not a piece of Kernel at all.",
+     "start": 3.48,
+     "end": 9.795
+    },
+    {
+     "text": "It is its own complete, independent implementation of the same protocol, and the package running in this script is built straight on top of it.",
+     "start": 10.215,
+     "end": 19.597
+    },
+    {
+     "text": "Watch what it just did: wrote a real table to disk, appended a second version, and we are reading its own commit log back, in its own words.",
+     "start": 20.017,
+     "end": 31.389
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "767220b24077b133",
+   "takes": [
+    "9c92ba042cea4815f95b",
+    "d8e81b74f328dcaa0592",
+    "5385f2bab671f5f94fc8"
+   ],
+   "duration": 18.418,
+   "lines": [
+    {
+     "text": "One more question before we move on.",
+     "start": 0.15,
+     "end": 2.467
+    },
+    {
+     "text": "This table has already advanced to its second version on disk.",
+     "start": 2.887,
+     "end": 6.614
+    },
+    {
+     "text": "With nothing but this one library, no cluster, no separate tracking service, can it still hand us back exactly what the table looked like one version earlier?",
+     "start": 7.034,
+     "end": 18.068
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "9178d77efef8e970",
+   "takes": [
+    "476bf430a7cfe6208798",
+    "44d94d6476e9d746bc39"
+   ],
+   "duration": 12.05,
+   "lines": [
+    {
+     "text": "Picture a history book that only prints its newest edition.",
+     "start": 0.15,
+     "end": 3.923
+    },
+    {
+     "text": "That is not what this format is. Every version ever committed stays addressable by its own number, forever.",
+     "start": 4.343,
+     "end": 11.7
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "16a1cc6e15f2e097",
+   "takes": [
+    "890c7a65817c9dd8aacb",
+    "1cc7aff7774ffdac6835",
+    "4e91e7a7eb5270978ef4"
+   ],
+   "duration": 19.665,
+   "lines": [
+    {
+     "text": "It can, and it just did.",
+     "start": 0.15,
+     "end": 2.32
+    },
+    {
+     "text": "We asked for the version before the append, by number alone, and got back exactly the row count from before that write happened.",
+     "start": 2.74,
+     "end": 11.267
+    },
+    {
+     "text": "That is not a Spark trick. It is a property of the format itself, so any correct reader gets it for free.",
+     "start": 11.687,
+     "end": 19.315
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.0,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "603a2a3dc233721e",
+   "takes": [
+    "869a926d74a24c4affa3",
+    "09ccf0c259e6db24f244",
+    "d405758efa663e732a7e"
+   ],
+   "duration": 20.302,
+   "lines": [
+    {
+     "text": "Here is something sharper still.",
+     "start": 0.15,
+     "end": 2.21
+    },
+    {
+     "text": "A single real call just switched on two features entirely by itself: deletion vectors, and row tracking.",
+     "start": 2.63,
+     "end": 10.432
+    },
+    {
+     "text": "Watch the table's own protocol numbers change in response, and a real list of which features are now required to read and write this table.",
+     "start": 10.852,
+     "end": 19.952
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "a6e5a7bead542272",
+   "takes": [
+    "940e24df1cbea8eeb64f",
+    "5d019f678a535986ad0c"
+   ],
+   "duration": 20.395,
+   "lines": [
+    {
+     "text": "That same switch works for a feature we met much earlier in this chapter: the variant type.",
+     "start": 0.15,
+     "end": 6.752
+    },
+    {
+     "text": "Two more features land through this exact mechanism too, string collation rules and geospatial columns, and both arrived in the shared kernel library, not in any one engine.",
+     "start": 7.172,
+     "end": 20.045
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "7199855d8fbacb4e",
+   "takes": [
+    "89947fe5f9d1f25d3b01",
+    "54991c5ae7ba3c43aed3",
+    "6184c4e5457c6c5fec2d",
+    "01ac20888a1047223026"
+   ],
+   "duration": 32.156,
+   "lines": [
+    {
+     "text": "Let's put real numbers on the current release line, because a few of them are easy to get wrong.",
+     "start": 0.15,
+     "end": 6.189
+    },
+    {
+     "text": "The current major release is tested against three recent Spark releases in a row.",
+     "start": 6.609,
+     "end": 12.28
+    },
+    {
+     "text": "Type widening has had full support since the very start of this major version.",
+     "start": 12.7,
+     "end": 17.449
+    },
+    {
+     "text": "But variant shredding is a case worth slowing down on: as of the latest minor release, it is still marked as a preview feature, not the finished thing a casual read of the syllabus might suggest.",
+     "start": 17.869,
+     "end": 31.806
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "c20975d20cef957d",
+   "takes": [
+    "a236b3113e0f7e40e8b3",
+    "ea63740e319c8b734117",
+    "b13ab326b42dfec69365",
+    "2e1d6c03796d23ded1ec"
+   ],
+   "duration": 37.848,
+   "lines": [
+    {
+     "text": "So here is where this chapter's Delta arc actually lands.",
+     "start": 0.15,
+     "end": 4.07
+    },
+    {
+     "text": "One shared library owns the protocol so engines do not reinvent it. A separate, independent implementation is what this very script just used, for real.",
+     "start": 4.49,
+     "end": 16.831
+    },
+    {
+     "text": "And the current release line keeps shipping real, versioned features, not vague promises.",
+     "start": 17.251,
+     "end": 24.554
+    },
+    {
+     "text": "Both Iceberg and Delta now stand as complete, real arcs in this course. What sits above either one, so more than one engine can even find the same table, is next.",
+     "start": 24.974,
+     "end": 37.498
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
