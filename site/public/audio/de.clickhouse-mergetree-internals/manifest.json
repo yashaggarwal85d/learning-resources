@@ -1,0 +1,397 @@
+{
+ "topic": "de.clickhouse-mergetree-internals",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1bf41f496224f341",
+   "takes": [
+    "3e0a6ef9be7d133eae34",
+    "5363780c9821c73ee98b",
+    "bb011bbd2ad738846e34"
+   ],
+   "duration": 9.258,
+   "lines": [
+    {
+     "text": "The last engine never stored a single byte itself.",
+     "start": 0.15,
+     "end": 3.533
+    },
+    {
+     "text": "This one does.",
+     "start": 3.953,
+     "end": 4.915
+    },
+    {
+     "text": "Everything from here is about what that choice actually buys you.",
+     "start": 5.335,
+     "end": 8.908
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.1111111111111111,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The last engine never stored a single byte itself.",
+     "said": "byte",
+     "heard": "bite"
+    }
+   ]
+  },
+  "02": {
+   "hash": "116a1d8c018280f7",
+   "takes": [
+    "e0ab0c3b8fd902fb980f",
+    "57b5a5928a33b273161f",
+    "a3785de78a09664a473e"
+   ],
+   "duration": 15.995,
+   "lines": [
+    {
+     "text": "Two batches of data land on the same table, one right after the other.",
+     "start": 0.15,
+     "end": 4.621
+    },
+    {
+     "text": "Does the engine open up what's already there and grow it in place?",
+     "start": 5.041,
+     "end": 9.193
+    },
+    {
+     "text": "Or does it actually just go ahead and set the new batch down beside the old one instead?",
+     "start": 9.743,
+     "end": 15.646
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -3.0,
+   "wpm": 169,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "64265b51947d7077",
+   "takes": [
+    "81999d59cd8f717c79b4",
+    "cfcb2cc3fd30bb99b1f0"
+   ],
+   "duration": 9.215,
+   "lines": [
+    {
+     "text": "It genuinely just sets it right down beside the old one.",
+     "start": 0.15,
+     "end": 4.23
+    },
+    {
+     "text": "Each batch becomes its own separate, untouched file.",
+     "start": 4.65,
+     "end": 8.865
+    }
+   ],
+   "lufs": -15.9,
+   "true_peak": -2.4,
+   "wpm": 124,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "48d8e5ddb5ef33f3",
+   "takes": [
+    "bf6834a71bc2f1232a63",
+    "dbd5a4bf05c1c2332fa6",
+    "0ffcd426149fe64d1288"
+   ],
+   "duration": 18.671,
+   "lines": [
+    {
+     "text": "Two batches, two separate files, neither one ever rewritten in place.",
+     "start": 0.15,
+     "end": 6.027
+    },
+    {
+     "text": "Ask the engine to tidy up, and it reads both, writes a fresh combined file, and retires the old pair.",
+     "start": 6.447,
+     "end": 13.864
+    },
+    {
+     "text": "Count the rows before and after that cleanup: identical.",
+     "start": 14.284,
+     "end": 18.321
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f7ab1308fd08ef74",
+   "takes": [
+    "1b4ff4135364833726e7",
+    "24021e0712351fbc7442",
+    "70b948f25ffbd2c03470"
+   ],
+   "duration": 16.9,
+   "lines": [
+    {
+     "text": "Here's the payoff for sorting a table by time.",
+     "start": 0.15,
+     "end": 3.07
+    },
+    {
+     "text": "Go ahead and ask for just a single hour out of a much bigger stretch of actual data.",
+     "start": 3.49,
+     "end": 9.283
+    },
+    {
+     "text": "The engine doesn't scan the stretch. It jumps straight to the one small slice that could possibly match.",
+     "start": 9.703,
+     "end": 16.55
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 160,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "106a288fb3850238",
+   "takes": [
+    "629a1a8ee19239477d61",
+    "53b26462121d324eca18",
+    "5fa6a0a19126cc1f59b2"
+   ],
+   "duration": 10.768,
+   "lines": [
+    {
+     "text": "Now filter on something the table was never sorted by.",
+     "start": 0.15,
+     "end": 3.342
+    },
+    {
+     "text": "Intuition says that column gets a full scan, no shortcuts available.",
+     "start": 3.762,
+     "end": 8.219
+    },
+    {
+     "text": "Is intuition right here?",
+     "start": 8.639,
+     "end": 10.418
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "85a2b8ba1a02691d",
+   "takes": [
+    "12f9269709fe56730f79",
+    "4c16b8b6fc1afb10eaf5"
+   ],
+   "duration": 5.936,
+   "lines": [
+    {
+     "text": "No.",
+     "start": 0.15,
+     "end": 0.624
+    },
+    {
+     "text": "A separate structure, built just for that column, skips most of the work anyway.",
+     "start": 1.044,
+     "end": 5.586
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "2701774d52ae42e7",
+   "takes": [
+    "2420d2b60283c61012d1",
+    "1bfa969b68486e079dff",
+    "ef345eb6fcd7267134a8"
+   ],
+   "duration": 15.788,
+   "lines": [
+    {
+     "text": "That separate structure just remembers the low and high value seen in each chunk.",
+     "start": 0.15,
+     "end": 5.774
+    },
+    {
+     "text": "Nothing fancy, and it still throws out most chunks without reading a single row from them.",
+     "start": 6.194,
+     "end": 12.041
+    },
+    {
+     "text": "Sort order was never the only way in.",
+     "start": 12.461,
+     "end": 15.438
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "80e2b8e430049c39",
+   "takes": [
+    "523704d3b94c11dbe531",
+    "95a803b6a02381a37216",
+    "7eb23bfb153215ae9cba"
+   ],
+   "duration": 16.634,
+   "lines": [
+    {
+     "text": "Set up a second table that only ever holds a running total.",
+     "start": 0.15,
+     "end": 4.328
+    },
+    {
+     "text": "Now write new rows into the first table and walk away -- no further command issued.",
+     "start": 4.748,
+     "end": 10.346
+    },
+    {
+     "text": "The running total updates itself, because writing into the first table is the trigger.",
+     "start": 10.766,
+     "end": 16.284
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "49f49bb37054ca2d",
+   "takes": [
+    "623b65f9d2f953064802",
+    "8e57201c2005d1839ce3",
+    "da0687d6a1a798c5329b"
+   ],
+   "duration": 16.202,
+   "lines": [
+    {
+     "text": "Write the same identifying key twice, with two different payloads.",
+     "start": 0.15,
+     "end": 5.072
+    },
+    {
+     "text": "Ask for it back right away, before any cleanup runs: both versions answer.",
+     "start": 5.492,
+     "end": 10.21
+    },
+    {
+     "text": "Only once a cleanup pass actually runs does one of them quietly disappear.",
+     "start": 10.63,
+     "end": 15.852
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "2172e82bde82de98",
+   "takes": [
+    "2f7a3d903587fe6439a3",
+    "09431581503b1e3007d3",
+    "49004a19a959772f5393"
+   ],
+   "duration": 14.707,
+   "lines": [
+    {
+     "text": "Ask to remove some rows, and the count drops the moment you ask.",
+     "start": 0.15,
+     "end": 4.26
+    },
+    {
+     "text": "But nothing on disk got smaller yet -- those rows are stamped, not erased.",
+     "start": 4.68,
+     "end": 9.416
+    },
+    {
+     "text": "The real rewrite only happens the next time a cleanup pass touches that data.",
+     "start": 9.836,
+     "end": 14.357
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.1,
+   "wpm": 163,
+   "wer": 0.07692307692307693,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Ask to remove some rows, and the count drops the moment you ask.",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  },
+  "10": {
+   "hash": "5043bdd5f02d160a",
+   "takes": [
+    "2de487afcf7b7762005b",
+    "38d94dc26e7080abbdac",
+    "f76fee72213c6f49ed39"
+   ],
+   "duration": 22.517,
+   "lines": [
+    {
+     "text": "Files that never get edited, two separate ways of skipping data nobody needs, a table that updates itself on write, versions that survive until cleanup decides otherwise.",
+     "start": 0.15,
+     "end": 13.023
+    },
+    {
+     "text": "All of that from owning the storage directly.",
+     "start": 13.443,
+     "end": 16.715
+    },
+    {
+     "text": "One more engine still to see: what happens with no server running at all?",
+     "start": 17.135,
+     "end": 22.167
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 131,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Files that never get edited, two separate ways of skipping data nobody needs, a table that updates itself on write, versions that survive until cleanup decides otherwise.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  }
+ }
+}
