@@ -1,0 +1,391 @@
+{
+ "topic": "de.catalogs-as-commit-coordinators",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "a0ff191a4e2f0e9b",
+   "takes": [
+    "11b7858c759082ba297d",
+    "45ed9756d7522f6fba19"
+   ],
+   "duration": 15.066,
+   "lines": [
+    {
+     "text": "Both table formats we just finished are now complete arcs, and each one commits by moving one atomic pointer.",
+     "start": 0.15,
+     "end": 7.263
+    },
+    {
+     "text": "This step asks where that pointer actually lives, and builds the thing that owns it, right here, for real.",
+     "start": 7.683,
+     "end": 14.716
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "4dbb144f8dd89420",
+   "takes": [
+    "9606c3f84cc440f78445",
+    "a2f80a32eb473c2cd448",
+    "acb6acfd6bd299fa7398"
+   ],
+   "duration": 15.094,
+   "lines": [
+    {
+     "text": "Here's an easy assumption to make.",
+     "start": 0.15,
+     "end": 2.683
+    },
+    {
+     "text": "A catalog obviously has to track which metadata file is current for a table.",
+     "start": 3.103,
+     "end": 7.981
+    },
+    {
+     "text": "Is that the entire job, or is there more hiding underneath that one obvious piece?",
+     "start": 8.401,
+     "end": 14.744
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "592178a79f16163b",
+   "takes": [
+    "8da181ee9020292bc10a",
+    "7949019a0cd9a4df60c5"
+   ],
+   "duration": 14.017,
+   "lines": [
+    {
+     "text": "Think about everything a table actually needs besides knowing its own current state.",
+     "start": 0.15,
+     "end": 4.963
+    },
+    {
+     "text": "Who is allowed to change it, how a reader even gets permission to touch the files, and where a table lives among thousands of others.",
+     "start": 5.383,
+     "end": 13.667
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "96a14382e5b41eff",
+   "takes": [
+    "1c58e49c003f1ca762d7",
+    "c7c0daa71aa9164567dd"
+   ],
+   "duration": 20.286,
+   "lines": [
+    {
+     "text": "There is more, and it breaks into four distinct, real jobs.",
+     "start": 0.15,
+     "end": 5.56
+    },
+    {
+     "text": "Keeping tables organized by name, moving the current-metadata pointer safely, deciding who is allowed to touch a table, and handing out the credentials a reader or writer actually needs.",
+     "start": 5.98,
+     "end": 19.936
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.4,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "edefa29ef1671de7",
+   "takes": [
+    "bfe60cc31f7181e7b2b3",
+    "1c0142206e2da91c5860",
+    "f38090d79dbee565a14a",
+    "0d75166e315b455f2709"
+   ],
+   "duration": 29.835,
+   "lines": [
+    {
+     "text": "Let's build the pointer move first, because it is the one piece that has already appeared, over and over, earlier in this chapter.",
+     "start": 0.15,
+     "end": 8.143
+    },
+    {
+     "text": "A table gets registered with its very first pointer.",
+     "start": 8.563,
+     "end": 12.371
+    },
+    {
+     "text": "Then two engines race to move it to the next version, using the identical compare-and-swap we've leaned on since far earlier in this chapter.",
+     "start": 12.791,
+     "end": 21.892
+    },
+    {
+     "text": "One of them wins outright. The other hits a real conflict and has to retry against whatever actually won.",
+     "start": 22.312,
+     "end": 29.485
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "2c18db23e76f380c",
+   "takes": [
+    "73e9eea986de87eed676",
+    "2dda07511377970f7f6b",
+    "c4892e9d54400dd5ec1a"
+   ],
+   "duration": 13.229,
+   "lines": [
+    {
+     "text": "Now a sharper question.",
+     "start": 0.15,
+     "end": 1.419
+    },
+    {
+     "text": "Someone without permission tries to move that same pointer.",
+     "start": 1.839,
+     "end": 5.268
+    },
+    {
+     "text": "Does their attempt reach the compare-and-swap step and fail there, or does something stop them before it ever gets that far?",
+     "start": 5.688,
+     "end": 12.879
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "3fc11b8b8a3066d1",
+   "takes": [
+    "3929777442aeb95e7abf",
+    "b2ba2b7a4cc232edcae3"
+   ],
+   "duration": 12.435,
+   "lines": [
+    {
+     "text": "If the rejection only happened at the compare-and-swap, an attacker could still probe the table's current state just by trying.",
+     "start": 0.15,
+     "end": 8.198
+    },
+    {
+     "text": "A real catalog refuses to even let that attempt begin.",
+     "start": 8.618,
+     "end": 12.085
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "b9fb01bbdcb1f2ad",
+   "takes": [
+    "eb738d0a23d6957d0959",
+    "72f453887fdeead34f48",
+    "fef9f80f55326bf1644d"
+   ],
+   "duration": 21.889,
+   "lines": [
+    {
+     "text": "It genuinely never even gets that far, and we can actually go ahead and prove it.",
+     "start": 0.15,
+     "end": 5.985
+    },
+    {
+     "text": "The unauthorized request is turned away before the compare-and-swap step runs at all, not after it fails there.",
+     "start": 6.405,
+     "end": 14.529
+    },
+    {
+     "text": "That is a meaningfully stronger guarantee than simply rejecting a bad write once it's already in flight.",
+     "start": 14.949,
+     "end": 21.539
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That is a meaningfully stronger guarantee than simply rejecting a bad write once it's already in flight.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "07": {
+   "hash": "0136d00f85abbe53",
+   "takes": [
+    "09d1778c12d843240e18",
+    "97f0f7c2e4bf92202686",
+    "637881404a877eb84e8a"
+   ],
+   "duration": 19.306,
+   "lines": [
+    {
+     "text": "Here's the fourth job, and it's the one people forget exists.",
+     "start": 0.15,
+     "end": 4.288
+    },
+    {
+     "text": "A principal with real access gets handed back a real, time-limited credential, scoped to exactly one table's own storage location, nothing broader.",
+     "start": 4.708,
+     "end": 15.454
+    },
+    {
+     "text": "Nobody without access gets one at all.",
+     "start": 15.874,
+     "end": 18.956
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "03370d7c6dabb191",
+   "takes": [
+    "20d01ae667e3ebdf2069",
+    "81cb75ded21c6deaae6a",
+    "598937db770076fd8b4c",
+    "e747544c19bb7b94aec7"
+   ],
+   "duration": 32.9,
+   "lines": [
+    {
+     "text": "Now the options teams actually reach for, and exactly where each one falls short.",
+     "start": 0.15,
+     "end": 6.049
+    },
+    {
+     "text": "One classic metastore does grant real privileges, but its own tokens only prove who you are to the metastore itself, never to the storage layer underneath.",
+     "start": 6.469,
+     "end": 15.929
+    },
+    {
+     "text": "A major cloud catalog needs an entirely separate service bolted on before it can hand out fine-grained access or real credentials.",
+     "start": 16.349,
+     "end": 25.482
+    },
+    {
+     "text": "And the simplest option of all is really just one compare-and-swap row in an ordinary database table.",
+     "start": 25.902,
+     "end": 32.55
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "5def5abf48cfd85e",
+   "takes": [
+    "2a3addc83ff5467b5757",
+    "c9dc090fa6885fbeff75",
+    "faa592b9b2dc6583341f"
+   ],
+   "duration": 22.607,
+   "lines": [
+    {
+     "text": "Put those gaps together and a pattern falls out immediately.",
+     "start": 0.15,
+     "end": 4.538
+    },
+    {
+     "text": "Lock-in to whichever engine owns that metastore, no path to real credentials without bolting something else on, and a footprint that assumes one account and one region by default.",
+     "start": 4.958,
+     "end": 16.882
+    },
+    {
+     "text": "Three concrete limits, not a vague complaint about legacy tools.",
+     "start": 17.302,
+     "end": 22.257
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "4afe80c76ad4f815",
+   "takes": [
+    "6a6218c768c9d08e7e6a",
+    "264e18e71d4da61e94ae",
+    "0b504d3500083b248816",
+    "29691be3191e62c5d4a1"
+   ],
+   "duration": 32.872,
+   "lines": [
+    {
+     "text": "So here's where a catalog actually stands.",
+     "start": 0.15,
+     "end": 3.825
+    },
+    {
+     "text": "A small one, built entirely from scratch, can do every one of those four real jobs correctly.",
+     "start": 4.245,
+     "end": 11.476
+    },
+    {
+     "text": "The legacy options each miss at least one, for reasons we can point to directly rather than assume.",
+     "start": 11.896,
+     "end": 18.152
+    },
+    {
+     "text": "Proving the idea with something minimal is one thing. A real, shared protocol that lets five different engines agree on how to talk to any catalog at all is the next, much bigger step.",
+     "start": 18.572,
+     "end": 32.522
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
