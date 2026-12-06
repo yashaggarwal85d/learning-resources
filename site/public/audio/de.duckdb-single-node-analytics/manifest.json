@@ -1,0 +1,391 @@
+{
+ "topic": "de.duckdb-single-node-analytics",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "80aacefc032e0e55",
+   "takes": [
+    "680e66cb5a93038a1a94",
+    "d9a61747bb28372377b5",
+    "036426e1f667892c98cf"
+   ],
+   "duration": 14.475,
+   "lines": [
+    {
+     "text": "A separate server process is still a system somebody has to run and keep alive.",
+     "start": 0.15,
+     "end": 6.307
+    },
+    {
+     "text": "What if the engine running your query was just... the process you're already in?",
+     "start": 6.727,
+     "end": 12.01
+    },
+    {
+     "text": "That's where this one goes.",
+     "start": 12.56,
+     "end": 14.125
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "55cfe01c49e7379f",
+   "takes": [
+    "9600845826e23837a070",
+    "67ea52fa2dccbdc0a07f",
+    "826e020786ea4e9b0e2b"
+   ],
+   "duration": 16.5,
+   "lines": [
+    {
+     "text": "A table already sits in memory, in the exact same process as the engine.",
+     "start": 0.15,
+     "end": 5.254
+    },
+    {
+     "text": "Before SQL can touch it, does that table need to be written out and reloaded first?",
+     "start": 5.674,
+     "end": 10.996
+    },
+    {
+     "text": "Or can the engine just reach into it, right where it already lives?",
+     "start": 11.546,
+     "end": 16.15
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d6c403cb26138543",
+   "takes": [
+    "cad6edaec8b4e2ddd882",
+    "0407b45d8f71857ed28b"
+   ],
+   "duration": 5.029,
+   "lines": [
+    {
+     "text": "It reaches right in.",
+     "start": 0.15,
+     "end": 1.505
+    },
+    {
+     "text": "Nothing gets written out or reloaded first.",
+     "start": 1.925,
+     "end": 4.679
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "e54c8e1c9dd8bc3e",
+   "takes": [
+    "1139f2a7d2e5811cce22",
+    "03d36c356f9e21bb6e57",
+    "b30b9b9a0670cef8eb06"
+   ],
+   "duration": 16.777,
+   "lines": [
+    {
+     "text": "Ask for a sum over that in-memory table, and the answer comes back correctly.",
+     "start": 0.15,
+     "end": 5.145
+    },
+    {
+     "text": "Same thing again, a different kind of in-memory table this time.",
+     "start": 5.565,
+     "end": 9.78
+    },
+    {
+     "text": "No conversion step ran in between either time -- the engine just read what was already there.",
+     "start": 10.2,
+     "end": 16.427
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "86db306f19fdc6b8",
+   "takes": [
+    "80a82b3c4fe6c585ae14",
+    "0e5f42817eb69c29d671",
+    "684a051454171a9d714a"
+   ],
+   "duration": 14.757,
+   "lines": [
+    {
+     "text": "Values get processed in batches here, not one at a time.",
+     "start": 0.15,
+     "end": 3.748
+    },
+    {
+     "text": "Hand the same question to four workers instead of one, and time how long each takes.",
+     "start": 4.168,
+     "end": 9.307
+    },
+    {
+     "text": "Four comes back well ahead of one -- the batches split cleanly across them.",
+     "start": 9.727,
+     "end": 14.407
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 163,
+   "wer": 0.15384615384615385,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Four comes back well ahead of one -- the batches split cleanly across them.",
+     "said": "batches",
+     "heard": "batch is"
+    }
+   ]
+  },
+  "05": {
+   "hash": "9f5f19dbeb0d4d73",
+   "takes": [
+    "f782649fa7078830a9cb",
+    "81c0c6e1455405768dd4",
+    "b1f73bdc1e3fd2c6f0f9"
+   ],
+   "duration": 14.879,
+   "lines": [
+    {
+     "text": "Now cap how much memory the engine's allowed to use, and ask it to sort more than that.",
+     "start": 0.15,
+     "end": 6.707
+    },
+    {
+     "text": "Does it refuse, or does it find somewhere else to put the overflow?",
+     "start": 7.127,
+     "end": 11.537
+    },
+    {
+     "text": "Watch the disk, not the error log.",
+     "start": 12.087,
+     "end": 14.529
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "2d27ff16d80202ae",
+   "takes": [
+    "f6278dfecf1474009c46",
+    "5c57b7a1088651ba8db9"
+   ],
+   "duration": 6.049,
+   "lines": [
+    {
+     "text": "It finds somewhere else.",
+     "start": 0.15,
+     "end": 1.366
+    },
+    {
+     "text": "The overflow spills to disk, and the sort keeps going.",
+     "start": 1.786,
+     "end": 5.699
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "19448f151b8ae0d8",
+   "takes": [
+    "64d2b3aa5854b813af16",
+    "cc6125cee2f5bad0994c",
+    "dc86620e9b523b6ae8e4"
+   ],
+   "duration": 13.923,
+   "lines": [
+    {
+     "text": "New files actually appear on disk the moment memory runs out.",
+     "start": 0.15,
+     "end": 4.293
+    },
+    {
+     "text": "The sort still finishes, under the cap the whole time.",
+     "start": 4.713,
+     "end": 7.96
+    },
+    {
+     "text": "Count the rows at the end, and every single one is still there.",
+     "start": 8.38,
+     "end": 13.573
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "f3b284d90729047a",
+   "takes": [
+    "94370c0c1ad029dae33d",
+    "f1b58980f9eb1d842cc5",
+    "49d191564620944ff129"
+   ],
+   "duration": 16.667,
+   "lines": [
+    {
+     "text": "A table built by another tool entirely sits on this machine, no server attached to it.",
+     "start": 0.15,
+     "end": 6.648
+    },
+    {
+     "text": "Point this engine straight at it and ask a narrow question.",
+     "start": 7.068,
+     "end": 10.529
+    },
+    {
+     "text": "The plan it produces shows the narrowing happened before most of the file was ever touched.",
+     "start": 10.949,
+     "end": 16.317
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "b6122d8d98085103",
+   "takes": [
+    "a3b4875964805f5c4636",
+    "3e562ed2456c4e442251",
+    "7345e84549aaac127e12"
+   ],
+   "duration": 15.269,
+   "lines": [
+    {
+     "text": "Swap that table for one built by a completely different storage project.",
+     "start": 0.15,
+     "end": 4.31
+    },
+    {
+     "text": "Same narrow question, same direct connection, no in-between service of any kind.",
+     "start": 4.73,
+     "end": 11.41
+    },
+    {
+     "text": "The right rows come back again, just as directly.",
+     "start": 11.83,
+     "end": 14.919
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.4,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "0097d27a07c19f2b",
+   "takes": [
+    "4e19de5ede512e1f4ed7",
+    "32f18b639ea8ff8be490",
+    "8ffb6737842eae73c77b"
+   ],
+   "duration": 19.201,
+   "lines": [
+    {
+     "text": "This time the catalog that tracks table versions isn't a separate service at all.",
+     "start": 0.15,
+     "end": 5.327
+    },
+    {
+     "text": "It's rows in an ordinary table, sitting right next to the data.",
+     "start": 5.747,
+     "end": 10.22
+    },
+    {
+     "text": "Write to the table twice, and two separate, queryable versions exist afterward -- recorded as plain rows.",
+     "start": 10.64,
+     "end": 18.851
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It's rows in an ordinary table, sitting right next to the data.",
+     "said": "rows",
+     "heard": "rose"
+    }
+   ]
+  },
+  "10": {
+   "hash": "f2af654fc7cedd63",
+   "takes": [
+    "b58aa34471123d128099",
+    "b47ef6ae27af5ddbbe74",
+    "ee80d9fcdd43ef9a5e7f"
+   ],
+   "duration": 20.562,
+   "lines": [
+    {
+     "text": "No service to start, no cluster to keep alive, and it still reads every format this chapter built.",
+     "start": 0.15,
+     "end": 6.937
+    },
+    {
+     "text": "Batches processed together, work split across workers, overflow handled without failing.",
+     "start": 7.357,
+     "end": 13.79
+    },
+    {
+     "text": "One sandbox left that can't run any of this directly at all. That one's next.",
+     "start": 14.21,
+     "end": 20.212
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
