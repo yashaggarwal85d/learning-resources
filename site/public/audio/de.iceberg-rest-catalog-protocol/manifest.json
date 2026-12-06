@@ -1,0 +1,385 @@
+{
+ "topic": "de.iceberg-rest-catalog-protocol",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "fe47eaf01b447283",
+   "takes": [
+    "c28bc56fd2aebefbee9b",
+    "42cd7977e60b481bcc34",
+    "5b4b89f8c6378f77be46"
+   ],
+   "duration": 24.686,
+   "lines": [
+    {
+     "text": "A small catalog built from scratch just proved every real job a catalog needs to do actually works.",
+     "start": 0.15,
+     "end": 8.622
+    },
+    {
+     "text": "But proving an idea once isn't the same as everyone agreeing on how to talk to it.",
+     "start": 9.042,
+     "end": 14.95
+    },
+    {
+     "text": "This step builds the real, shared protocol that lets any engine speak to any catalog, over real HTTP, right here.",
+     "start": 15.37,
+     "end": 24.336
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "b78441795fdfdb98",
+   "takes": [
+    "58074733ee46687cd419",
+    "be676be4f90aea7da666",
+    "e8425741cf39bbf6387a"
+   ],
+   "duration": 20.639,
+   "lines": [
+    {
+     "text": "Picture a brand-new client meeting this catalog for the very first time.",
+     "start": 0.15,
+     "end": 4.701
+    },
+    {
+     "text": "It already has some config of its own, assumptions about where things live and how to behave.",
+     "start": 5.121,
+     "end": 11.803
+    },
+    {
+     "text": "Does it just start firing off requests using those assumptions, or does something have to happen before any of that?",
+     "start": 12.223,
+     "end": 20.289
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "9f8bc65cdd886f0b",
+   "takes": [
+    "1c451a42b9176dd9db4d",
+    "79658bc37fd35c62003b"
+   ],
+   "duration": 13.244,
+   "lines": [
+    {
+     "text": "Think about what could go wrong if the client just guessed.",
+     "start": 0.15,
+     "end": 3.676
+    },
+    {
+     "text": "Its own assumptions might not match what this particular server actually expects or where it actually wants things stored.",
+     "start": 4.096,
+     "end": 12.894
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "ed7befdd8b9c46f0",
+   "takes": [
+    "cd2fdef8ddafea109b11",
+    "dc00124a7ea469355953",
+    "bcf018559e861024277b"
+   ],
+   "duration": 23.291,
+   "lines": [
+    {
+     "text": "Something happens first, and it's a real call with a real answer.",
+     "start": 0.15,
+     "end": 4.26
+    },
+    {
+     "text": "The client asks for configuration, and the server hands back values the client has to layer onto its own.",
+     "start": 4.68,
+     "end": 11.95
+    },
+    {
+     "text": "Its own defaults come first, then whatever the client already set, and the server's own overrides win last, replacing anything underneath them.",
+     "start": 12.37,
+     "end": 22.941
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "7e5b0e03ce7a68ba",
+   "takes": [
+    "65722d78181386d057df",
+    "c5133af694e6132155c5",
+    "ecae2e86c7df3e7b9750"
+   ],
+   "duration": 27.027,
+   "lines": [
+    {
+     "text": "With that settled, a real load works exactly the way any query engine would expect, fetching a table's current state over the wire.",
+     "start": 0.15,
+     "end": 8.484
+    },
+    {
+     "text": "Then the interesting part: two engines read that same table at the same moment and both try to commit.",
+     "start": 8.904,
+     "end": 17.694
+    },
+    {
+     "text": "Each one states, as part of its own request, the exact state it saw when it read -- a real condition the server has to check.",
+     "start": 18.114,
+     "end": 26.677
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.7,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "ca281516c678636a",
+   "takes": [
+    "3180950268ac8fae6a83",
+    "12e18ff8201e5f24b577",
+    "f05354549b32f50f3267"
+   ],
+   "duration": 17.233,
+   "lines": [
+    {
+     "text": "Here's the sharper question.",
+     "start": 0.15,
+     "end": 1.595
+    },
+    {
+     "text": "Time passes, and one of those two engines' stated condition no longer matches what the server actually holds.",
+     "start": 2.015,
+     "end": 10.516
+    },
+    {
+     "text": "Does the server just go ahead and accept that commit anyway, or does it refuse it?",
+     "start": 10.936,
+     "end": 16.883
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "d5b1d3e916564e3f",
+   "takes": [
+    "6c387e20725150c7efc8",
+    "277ea0aadab99f081d64"
+   ],
+   "duration": 14.551,
+   "lines": [
+    {
+     "text": "If the server accepted it anyway, two engines could silently stomp on each other's changes.",
+     "start": 0.15,
+     "end": 5.975
+    },
+    {
+     "text": "A protocol serious about correctness has to check that condition and refuse the commit when it no longer holds.",
+     "start": 6.395,
+     "end": 14.201
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "8b68ff48d90c69a9",
+   "takes": [
+    "87b7ffcdffcabf085d5e",
+    "36fed90d067dc76415e7",
+    "cc6ab5824b8dbcbce0ed"
+   ],
+   "duration": 20.218,
+   "lines": [
+    {
+     "text": "It refuses it, and it tells you exactly why.",
+     "start": 0.15,
+     "end": 3.722
+    },
+    {
+     "text": "The losing engine gets back a real rejection naming the precise condition that no longer matched, not some generic failure.",
+     "start": 4.142,
+     "end": 13.368
+    },
+    {
+     "text": "So it reloads the table, sees the real current state, and retries -- this time it succeeds.",
+     "start": 13.788,
+     "end": 19.868
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "772687728707483b",
+   "takes": [
+    "401c15461d1e9f80d39f",
+    "f80d45cf0ec5d2d903a3",
+    "7d84fab92e8575c6a461"
+   ],
+   "duration": 24.9,
+   "lines": [
+    {
+     "text": "Now, a handful of real protocol features this script doesn't build, only names and sources honestly.",
+     "start": 0.15,
+     "end": 7.192
+    },
+    {
+     "text": "One lets several tables commit together as a single atomic step, instead of one table at a time.",
+     "start": 7.612,
+     "end": 14.095
+    },
+    {
+     "text": "Two more endpoints exist for registering an already-written table and for listing an entirely separate kind of object the protocol supports, called a view.",
+     "start": 14.515,
+     "end": 24.55
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "756583c4dc2f10d3",
+   "takes": [
+    "de014bdbe887b0b381f3",
+    "701b48f71671fbd48ef3",
+    "cf9a800088d9fa44877a"
+   ],
+   "duration": 25.859,
+   "lines": [
+    {
+     "text": "One more real feature, named precisely rather than faked: how a client gets temporary access to the actual storage underneath a table.",
+     "start": 0.15,
+     "end": 10.234
+    },
+    {
+     "text": "The client signals which mechanisms it can handle, and the server decides whether to hand any of them back.",
+     "start": 10.654,
+     "end": 17.469
+    },
+    {
+     "text": "This sandbox genuinely can't issue real temporary cloud access, so this piece stays sourced, not built.",
+     "start": 17.889,
+     "end": 25.509
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "0aaff3acc3e72388",
+   "takes": [
+    "ef222182041800c84c57",
+    "4eef93a92985215e18da",
+    "3d58c45a4784896ec111"
+   ],
+   "duration": 27.461,
+   "lines": [
+    {
+     "text": "Two more pieces worth naming before we close this out.",
+     "start": 0.15,
+     "end": 3.43
+    },
+    {
+     "text": "Newer catalogs can now plan a scan on the server's own side instead of leaving every engine to work it out alone, and the protocol has its own format for sharing reusable functions across engines.",
+     "start": 3.85,
+     "end": 16.802
+    },
+    {
+     "text": "Meanwhile the protocol's own original way of handing out login tokens is being phased out, in favor of letting a dedicated identity system handle that instead.",
+     "start": 17.222,
+     "end": 27.111
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "cc0307f3de56620f",
+   "takes": [
+    "c3ff17759370d08661c8",
+    "b0c38db657602c3d51b1",
+    "2ac3d50a7ee7fe331c81",
+    "6941f47430884f4c5af2"
+   ],
+   "duration": 36.591,
+   "lines": [
+    {
+     "text": "So here's where this leaves things.",
+     "start": 0.15,
+     "end": 2.204
+    },
+    {
+     "text": "A real catalog, speaking a real slice of the real shared protocol -- negotiating its config, loading a table, and committing with a condition the server actually checks.",
+     "start": 2.624,
+     "end": 16.82
+    },
+    {
+     "text": "Every mechanism this whole section needed now genuinely exists, built or carefully sourced.",
+     "start": 17.24,
+     "end": 23.817
+    },
+    {
+     "text": "What's left isn't a new mechanism at all. It's the practical choice every one of these pieces was really in service of: which format, and which catalog, do you actually reach for?",
+     "start": 24.237,
+     "end": 36.241
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
