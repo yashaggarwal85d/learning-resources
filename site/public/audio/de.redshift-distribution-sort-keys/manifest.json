@@ -1,0 +1,379 @@
+{
+ "topic": "de.redshift-distribution-sort-keys",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "53ee6361528f00b7",
+   "takes": [
+    "4ba113da2a4ac85c7f61",
+    "18b7f5b564cf97e5d7a1",
+    "bd730405bb63b49251ac"
+   ],
+   "duration": 18.119,
+   "lines": [
+    {
+     "text": "Two platforms in a row have now split storage away from compute, and stitched the two back together over a network.",
+     "start": 0.15,
+     "end": 7.952
+    },
+    {
+     "text": "This one grew up a completely different way.",
+     "start": 8.372,
+     "end": 10.948
+    },
+    {
+     "text": "It never split those two apart in the first place -- it ties them to the same machines from the start.",
+     "start": 11.368,
+     "end": 17.769
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7a0c0034fe23b87c",
+   "takes": [
+    "a8594322584bbdf139ab",
+    "6855594825c7e556dc42",
+    "3fc6f970c6c4abbabd16"
+   ],
+   "duration": 14.134,
+   "lines": [
+    {
+     "text": "Picture a cluster of machines, and one table you need spread across all of them.",
+     "start": 0.15,
+     "end": 5.707
+    },
+    {
+     "text": "Does every single machine end up holding its own full copy of that table?",
+     "start": 6.127,
+     "end": 10.921
+    },
+    {
+     "text": "Guess before the next slide answers it.",
+     "start": 11.471,
+     "end": 13.784
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "fa1cbdc28ed6f227",
+   "takes": [
+    "756effac74f9784e85de",
+    "c1b53bcce9c0dbc0b29e"
+   ],
+   "duration": 7.236,
+   "lines": [
+    {
+     "text": "No, not a full copy on every machine.",
+     "start": 0.15,
+     "end": 3.104
+    },
+    {
+     "text": "The rows get split up and spread across them instead.",
+     "start": 3.524,
+     "end": 6.886
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -3.2,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "7375b2e4050c593d",
+   "takes": [
+    "89e09dff88af883a9260",
+    "003ca3cef56c76d4f4a6",
+    "b6d10427697198eaae9c"
+   ],
+   "duration": 22.068,
+   "lines": [
+    {
+     "text": "One machine out front takes every incoming question and figures out how to answer it.",
+     "start": 0.15,
+     "end": 6.135
+    },
+    {
+     "text": "The machines doing the actual work sit behind it, and each one of those is itself cut into smaller pieces.",
+     "start": 6.555,
+     "end": 14.244
+    },
+    {
+     "text": "A row of the table lands on exactly one of those pieces, chosen by a rule you pick ahead of time.",
+     "start": 14.664,
+     "end": 21.718
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "0a975831745ea342",
+   "takes": [
+    "e2b5ef41693e219b885e",
+    "78921abb876efe2e366c",
+    "dad4ae88569c7ecbe6f2"
+   ],
+   "duration": 24.609,
+   "lines": [
+    {
+     "text": "That placement rule comes in a handful of different flavors, each scattering rows a different way.",
+     "start": 0.15,
+     "end": 6.371
+    },
+    {
+     "text": "Pick wrong, and two tables that need to be joined end up sitting on completely different machines.",
+     "start": 6.791,
+     "end": 13.903
+    },
+    {
+     "text": "Fixing that mismatch mid-query means physically moving data across the network -- and that move is often the most expensive part of the whole plan.",
+     "start": 14.323,
+     "end": 24.259
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "cc4927220124485a",
+   "takes": [
+    "1909edaa315cf02b926c",
+    "711f185c8b1eb66058a8",
+    "2134bec0c7bb62927c99"
+   ],
+   "duration": 24.624,
+   "lines": [
+    {
+     "text": "Within one of those pieces, rows can also be kept in a chosen order, not just scattered randomly.",
+     "start": 0.15,
+     "end": 7.975
+    },
+    {
+     "text": "The system quietly remembers the lowest and highest value sitting in each small chunk of storage.",
+     "start": 8.395,
+     "end": 15.422
+    },
+    {
+     "text": "A question asking for a narrow range can then skip straight past entire chunks it already knows can't contain the answer.",
+     "start": 15.842,
+     "end": 24.274
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "dd5816a48de1b7ef",
+   "takes": [
+    "956093872c99dff3d9d6",
+    "4543cfc193499e2473da",
+    "3fc6f970c6c4abbabd16"
+   ],
+   "duration": 20.631,
+   "lines": [
+    {
+     "text": "The last two platforms you saw both kept storage and compute as two separate, independently-growing things.",
+     "start": 0.15,
+     "end": 7.626
+    },
+    {
+     "text": "Here, where machines and their work have always been tied together from the start, does growing one side still force you to grow the other?",
+     "start": 8.046,
+     "end": 17.418
+    },
+    {
+     "text": "Guess before the next slide answers it.",
+     "start": 17.968,
+     "end": 20.281
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "918c2230b9f51a52",
+   "takes": [
+    "4c603e84c8c251b080a1",
+    "04814dddcdb4ef952118"
+   ],
+   "duration": 9.016,
+   "lines": [
+    {
+     "text": "No, it doesn't have to force that anymore.",
+     "start": 0.15,
+     "end": 2.994
+    },
+    {
+     "text": "A newer design here pulls those two apart too, just by a different route.",
+     "start": 3.414,
+     "end": 8.666
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "71f77faa7514e5de",
+   "takes": [
+    "2c8d7d1dee946e9add6d",
+    "77b5c6dfbe22b256a54a",
+    "75ee03097f58fb8bd56a"
+   ],
+   "duration": 20.946,
+   "lines": [
+    {
+     "text": "One newer option still gives you machines, but backs their storage with something durable and separate underneath.",
+     "start": 0.15,
+     "end": 7.946
+    },
+    {
+     "text": "A step beyond that removes the machines from the picture for you entirely.",
+     "start": 8.366,
+     "end": 14.274
+    },
+    {
+     "text": "You're billed for raw computing power alone, with no machine count to decide on at all.",
+     "start": 14.694,
+     "end": 20.596
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.8,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "6ac7dc294718632c",
+   "takes": [
+    "2c77bef3658c0f78dce9",
+    "284ef6812d50d14c547c",
+    "53e5dbbc9806633a624c"
+   ],
+   "duration": 24.563,
+   "lines": [
+    {
+     "text": "Left alone, this system watches how busy incoming questions are and adjusts how many it runs side by side on its own.",
+     "start": 0.15,
+     "end": 8.692
+    },
+    {
+     "text": "When even that isn't enough and work would start backing up in a line, it reaches for a second, temporary set of machines automatically.",
+     "start": 9.112,
+     "end": 18.532
+    },
+    {
+     "text": "Nobody has to notice the slowdown or ask for that extra capacity by hand.",
+     "start": 18.952,
+     "end": 24.213
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "00a31cb1fb756a21",
+   "takes": [
+    "8376e75006ac8c7a8b6a",
+    "ba746cace76a244b4060",
+    "59f8ba4af2fdcf4a26fb"
+   ],
+   "duration": 26.85,
+   "lines": [
+    {
+     "text": "Files sitting in an entirely separate storage system, never loaded in here at all, can still be queried directly, right where they already live.",
+     "start": 0.15,
+     "end": 10.118
+    },
+    {
+     "text": "Meanwhile, back inside this system's own tables, nobody has to hand-pick how rows get placed or ordered.",
+     "start": 10.538,
+     "end": 19.04
+    },
+    {
+     "text": "It keeps watching real questions as they run and adjusts both of those choices by itself.",
+     "start": 19.46,
+     "end": 26.5
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "09f2fe0f84a2dbea",
+   "takes": [
+    "87336104777c2a29c55e",
+    "e628885fe08de55298da",
+    "4bad724796900888d36e"
+   ],
+   "duration": 34.05,
+   "lines": [
+    {
+     "text": "This platform tied machines and their work together from day one, instead of splitting them the way the last two did.",
+     "start": 0.15,
+     "end": 7.868
+    },
+    {
+     "text": "Even so, placement rules, ordering within a chunk, skipping chunks by range, and two separate newer paths to pulling storage and compute apart again all showed up here too.",
+     "start": 8.288,
+     "end": 22.1
+    },
+    {
+     "text": "Three very different platforms, three very different starting points -- and one practical question is still left: which one, and when.",
+     "start": 22.52,
+     "end": 33.7
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
