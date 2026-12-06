@@ -1,0 +1,403 @@
+{
+ "topic": "de.delta-commit-protocol-catalog",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "46d29f458b7fc065",
+   "takes": [
+    "e279b6bd5d45e936d131",
+    "72f32c503476e8a6c61d"
+   ],
+   "duration": 21.467,
+   "lines": [
+    {
+     "text": "Last time, we ended on a rule: a JSON entry in the log is only a commit once it's written atomically as the next version number.",
+     "start": 0.15,
+     "end": 9.577
+    },
+    {
+     "text": "Today we build exactly that, for real \u2014 reusing the same conditional-write primitive we already built, now doing the one job Delta actually asks of it.",
+     "start": 9.997,
+     "end": 21.117
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.038461538461538464,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Today we build exactly that, for real \u2014 reusing the same conditional-write primitive we already built, now doing the one job Delta actually asks of it.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "02": {
+   "hash": "b2e1a9a3f03cf002",
+   "takes": [
+    "22bfdd1c20f2e88b6b2b",
+    "f93aa3e79ab3ff66a943"
+   ],
+   "duration": 18.066,
+   "lines": [
+    {
+     "text": "Picture two writers racing to commit the same next version. The first writer's commit lands first.",
+     "start": 0.15,
+     "end": 7.716
+    },
+    {
+     "text": "What happens to writer B? Does it overwrite A's result, merge with it somehow, or get turned away entirely?",
+     "start": 8.136,
+     "end": 17.716
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.0,
+   "wpm": 116,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture two writers racing to commit the same next version. The first writer's commit lands first.",
+     "said": "writers",
+     "heard": "riders"
+    },
+    {
+     "line": "Picture two writers racing to commit the same next version. The first writer's commit lands first.",
+     "said": "writers",
+     "heard": "riders"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "9befce07619511e8",
+   "takes": [
+    "6de2813e57b09b8e49d9",
+    "1095260d7bafc618d93e"
+   ],
+   "duration": 21.596,
+   "lines": [
+    {
+     "text": "It gets rejected outright. A commit here is a single atomic write of one specific file name \u2014 there's no way for two different writers to both occupy it.",
+     "start": 0.15,
+     "end": 11.066
+    },
+    {
+     "text": "So the race has exactly one winner, decided by whichever write physically lands first, not by anything either writer can control after the fact.",
+     "start": 11.486,
+     "end": 21.246
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So the race has exactly one winner, decided by whichever write physically lands first, not by anything either writer can control after the fact.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "So the race has exactly one winner, decided by whichever write physically lands first, not by anything either writer can control after the fact.",
+     "said": "writer",
+     "heard": "rider"
+    }
+   ]
+  },
+  "03": {
+   "hash": "a8e530b17c0d04f8",
+   "takes": [
+    "b30a92b0857830e02500",
+    "f2665e046f4a3420a825"
+   ],
+   "duration": 22.332,
+   "lines": [
+    {
+     "text": "Here's the real write: a conditional PUT with If-None-Match, targeting the exact file the next version has to live at.",
+     "start": 0.15,
+     "end": 8.763
+    },
+    {
+     "text": "Writer A's write succeeds. Writer B sends the identical request a moment later and gets back a real precondition-failed error, not a timeout, not a merge.",
+     "start": 9.183,
+     "end": 21.982
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.09090909090909091,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's the real write: a conditional PUT with If-None-Match, targeting the exact file the next version has to live at.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "Here's the real write: a conditional PUT with If-None-Match, targeting the exact file the next version has to live at.",
+     "said": "put",
+     "heard": "putt"
+    },
+    {
+     "line": "Writer A's write succeeds. Writer B sends the identical request a moment later and gets back a real precondition-failed error, not a timeout, not a merge.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "04": {
+   "hash": "77f7732da45a3b86",
+   "takes": [
+    "0e345c49eeecfed67e92",
+    "3721ca4e672c66ceafb3"
+   ],
+   "duration": 21.305,
+   "lines": [
+    {
+     "text": "So writer B lost the race. What does it actually have to check before trying again?",
+     "start": 0.15,
+     "end": 6.505
+    },
+    {
+     "text": "Because its operation was an append, the answer is nothing \u2014 an append never conflicts with anything that came before it, so it just re-aims at the new tip and wins the very next version instead.",
+     "start": 7.055,
+     "end": 20.955
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "b843a77f67926d5c",
+   "takes": [
+    "39218162ade8835e9508",
+    "ae9707bd11553915d435"
+   ],
+   "duration": 22.211,
+   "lines": [
+    {
+     "text": "Now change the operation. A concurrent insert lands first, at version three. A delete that started before that insert, and never saw it, tries to commit right after.",
+     "start": 0.15,
+     "end": 12.46
+    },
+    {
+     "text": "Under the default isolation level on Databricks, does that delete get to commit, or does it get turned back as a conflict?",
+     "start": 12.88,
+     "end": 21.861
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "e5c3d1ac5c7f4d72",
+   "takes": [
+    "d78a18fcbfbe499499de",
+    "f80ea54fe7c79aecf357"
+   ],
+   "duration": 20.513,
+   "lines": [
+    {
+     "text": "It commits. That default level only requires that writes line up in some valid order \u2014 it doesn't require the delete to have seen everything that happened before it.",
+     "start": 0.15,
+     "end": 11.268
+    },
+    {
+     "text": "So the system is free to treat the insert as if it logically happened after the delete, even though the log says otherwise.",
+     "start": 11.688,
+     "end": 20.163
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.03571428571428571,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It commits. That default level only requires that writes line up in some valid order \u2014 it doesn't require the delete to have seen everything that happened before it.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "06": {
+   "hash": "36bf504a1e4e0447",
+   "takes": [
+    "d185556ee9fb0a8a5935",
+    "f4cf074ea90a2d8f3d11"
+   ],
+   "duration": 37.034,
+   "lines": [
+    {
+     "text": "That default is called WriteSerializable, and it never even looks at a blind insert's new files: the delete commits, because the two operations can still be arranged into some valid order.",
+     "start": 0.15,
+     "end": 13.018
+    },
+    {
+     "text": "The stronger level, Serializable, does look. It asks whether the insert added anything the delete should have read \u2014 and here the new file sits outside the delete's condition, so the delete commits under Serializable too. Open-source Delta on Spark, by the way, only offers this stronger level.",
+     "start": 13.438,
+     "end": 36.684
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.06451612903225806,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That default is called WriteSerializable, and it never even looks at a blind insert's new files: the delete commits, because the two operations can still be arranged into some valid order.",
+     "said": "writeserializable",
+     "heard": "write serializable"
+    }
+   ]
+  },
+  "07": {
+   "hash": "e4df0b06675112b7",
+   "takes": [
+    "ca7129fb8992ddedff0b",
+    "a18ad0450a3ea5ed026e"
+   ],
+   "duration": 28.529,
+   "lines": [
+    {
+     "text": "Push it further: make the insert's new row one that the delete's condition would have matched.",
+     "start": 0.15,
+     "end": 6.208
+    },
+    {
+     "text": "Write Serializable still lets the delete through, by that same ordering trick, and the new row survives. Serializable refuses, because replaying the log in order would have deleted that row \u2014 a reader would see a table state the log itself never actually produced.",
+     "start": 6.628,
+     "end": 28.179
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 124,
+   "wer": 0.023255813953488372,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Write Serializable still lets the delete through, by that same ordering trick, and the new row survives. Serializable refuses, because replaying the log in order would have deleted that row \u2014 a reader would see a table state the log itself never actually produced.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "08": {
+   "hash": "5abfd3c6b7e01f21",
+   "takes": [
+    "c51498e485b577a05139",
+    "542adeba3c73cae75b47"
+   ],
+   "duration": 26.281,
+   "lines": [
+    {
+     "text": "So why did any of this ever need a separate coordinating service in the first place?",
+     "start": 0.15,
+     "end": 5.321
+    },
+    {
+     "text": "Because for years, plain object storage had no conditional write at all \u2014 two writers could both successfully publish the same version number, and nothing on the storage side would ever notice or stop it. That's the exact gap Delta's DynamoDB-based coordinator was built to close.",
+     "start": 5.871,
+     "end": 25.931
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "6104269e08da8dfb",
+   "takes": [
+    "1adface87476ed578fd8",
+    "3726381a2dee761fd310"
+   ],
+   "duration": 31.015,
+   "lines": [
+    {
+     "text": "Once a real conditional write existed, Delta didn't stop there \u2014 it moved the whole question of truth into the catalog itself.",
+     "start": 0.15,
+     "end": 9.528
+    },
+    {
+     "text": "Twenty twenty-five's preview makes the catalog the arbiter of whether a commit succeeded. One release then hands it the commit itself, and the next hands it everything else a table can do \u2014 not a bigger lock, but one place that finally answers for the whole table.",
+     "start": 9.948,
+     "end": 30.665
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 132,
+   "wer": 0.047619047619047616,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Once a real conditional write existed, Delta didn't stop there \u2014 it moved the whole question of truth into the catalog itself.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "Twenty twenty-five's preview makes the catalog the arbiter of whether a commit succeeded. One release then hands it the commit itself, and the next hands it everything else a table can do \u2014 not a bigger lock, but one place that finally answers for the whole table.",
+     "said": "fives",
+     "heard": "five s"
+    }
+   ]
+  },
+  "10": {
+   "hash": "54bb30eb44cfc9b7",
+   "takes": [
+    "004acafacf662dbfe751",
+    "a3d4d94c4fe64b270f0f"
+   ],
+   "duration": 20.772,
+   "lines": [
+    {
+     "text": "So: a commit is one atomic, winner-take-all write of the next version. An isolation level decides whether a write that never saw another one is still allowed to stand.",
+     "start": 0.15,
+     "end": 11.348
+    },
+    {
+     "text": "And a catalog-managed table is what happens when a storage system stops trusting any single file to settle that question by itself.",
+     "start": 11.768,
+     "end": 20.422
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.06451612903225806,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So: a commit is one atomic, winner-take-all write of the next version. An isolation level decides whether a write that never saw another one is still allowed to stand.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "So: a commit is one atomic, winner-take-all write of the next version. An isolation level decides whether a write that never saw another one is still allowed to stand.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  }
+ }
+}
