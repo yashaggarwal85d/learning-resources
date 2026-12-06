@@ -1,0 +1,337 @@
+{
+ "topic": "de.delta-transaction-log",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "7c943c644883341b",
+   "takes": [
+    "5b5c459b7d0283925ab7",
+    "c46aad37a970cef8996b"
+   ],
+   "duration": 29.039,
+   "lines": [
+    {
+     "text": "One format's answer to this whole problem was a tree of metadata files, traced by hand a few topics back. Here's a second, genuinely different answer to the exact same problem.",
+     "start": 0.15,
+     "end": 12.533
+    },
+    {
+     "text": "Same job: an ordered, trustworthy history of everything that ever happened to a table. Completely different shape: not a tree of files pointing at each other, but a plain, ordered sequence of JSON entries.",
+     "start": 12.953,
+     "end": 28.689
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "0035fc4f02c41d3a",
+   "takes": [
+    "135df213a8c51c78383c",
+    "c168a13620933a941781"
+   ],
+   "duration": 25.277,
+   "lines": [
+    {
+     "text": "Picture five of those JSON entries, sitting right there on disk, each one just a diff against whatever came before it. Nothing has been read yet.",
+     "start": 0.15,
+     "end": 10.124
+    },
+    {
+     "text": "To know, right now, exactly which files belong to this table \u2014 not which files existed at some point, which ones belong to it this instant \u2014 how much of that do you actually have to go read?",
+     "start": 10.544,
+     "end": 24.927
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "4602b850db75bfa5",
+   "takes": [
+    "2000d5db6fe65e9bc594",
+    "dfba9f7fa9a78a9e9037"
+   ],
+   "duration": 19.482,
+   "lines": [
+    {
+     "text": "All of it, in order, from the very first entry. Each one is only a diff against the version before it, never the whole picture on its own.",
+     "start": 0.15,
+     "end": 9.703
+    },
+    {
+     "text": "So there's no shortcut yet. Reconstructing the present means replaying the entire past, one ordered entry at a time.",
+     "start": 10.123,
+     "end": 19.132
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "9a2367c02481d3ae",
+   "takes": [
+    "21e7d888cf804f13eaf8",
+    "f76c0272766bc013537a"
+   ],
+   "duration": 26.212,
+   "lines": [
+    {
+     "text": "Here are those five entries, genuinely written to disk in this sandbox, each one following the format's own naming rule to the letter: the next version number, padded out to twenty digits.",
+     "start": 0.15,
+     "end": 13.958
+    },
+    {
+     "text": "Plain newline-delimited JSON. One line, one action. Nothing clever, nothing binary \u2014 just an ordered stack of small, readable facts.",
+     "start": 14.378,
+     "end": 25.862
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.1,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Plain newline-delimited JSON. One line, one action. Nothing clever, nothing binary \u2014 just an ordered stack of small, readable facts.",
+     "said": "newline",
+     "heard": "new line"
+    }
+   ]
+  },
+  "04": {
+   "hash": "245551ba9f43a094",
+   "takes": [
+    "8b6a4804b2dabed75368",
+    "1defe85bd5168e8a4b23"
+   ],
+   "duration": 35.362,
+   "lines": [
+    {
+     "text": "Those five files were just replayed by hand, genuinely, reading nothing but what's sitting on disk. Every add, every remove, every metadata and protocol change, folded together in order.",
+     "start": 0.15,
+     "end": 15.959
+    },
+    {
+     "text": "The answer that falls out: four files genuinely live right now, nine rows between them. And one file that existed briefly in the middle of that history and was later removed? Correctly absent. Gone, because its removal was replayed too.",
+     "start": 16.379,
+     "end": 35.012
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 117,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "2e9288b06fc6763f",
+   "takes": [
+    "f6fd3cadfadd9b2fddbe",
+    "154db2bdeb577abbe49b"
+   ],
+   "duration": 22.511,
+   "lines": [
+    {
+     "text": "Now a real checkpoint gets written, genuinely, at version two \u2014 a complete, already-reconciled snapshot of everything up through that point.",
+     "start": 0.15,
+     "end": 10.136
+    },
+    {
+     "text": "Knowing that exists now: to get to version four's state, is replaying all the way from version zero still the only option, or has something real actually changed?",
+     "start": 10.556,
+     "end": 22.161
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 131,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Knowing that exists now: to get to version four's state, is replaying all the way from version zero still the only option, or has something real actually changed?",
+     "said": "fours",
+     "heard": "four s"
+    }
+   ]
+  },
+  "05a": {
+   "hash": "10240770614803da",
+   "takes": [
+    "8fff39f1769bce2fbb95",
+    "8f29c708e81386b703c4"
+   ],
+   "duration": 23.354,
+   "lines": [
+    {
+     "text": "Something real has changed. A checkpoint already is the fully reconciled state as of its version \u2014 there's no reason to walk through history that's already been folded into it.",
+     "start": 0.15,
+     "end": 12.213
+    },
+    {
+     "text": "From here on, a reader can start at that checkpoint and only replay whatever's newer than it. The earliest history becomes work nobody has to redo.",
+     "start": 12.633,
+     "end": 23.004
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "f85593f8074a600b",
+   "takes": [
+    "f615c909724dc9ec8277",
+    "062775208fa602783fd5"
+   ],
+   "duration": 29.705,
+   "lines": [
+    {
+     "text": "That checkpoint isn't just claimed here \u2014 it's a real file, genuine columnar Parquet, written to disk. And it was checked, directly, against an entirely separate, from-scratch replay of the same three versions.",
+     "start": 0.15,
+     "end": 17.529
+    },
+    {
+     "text": "The two agree exactly. Which is exactly the property a checkpoint has to have to be trustworthy at all: it has to equal a full replay, just arrived at faster.",
+     "start": 17.949,
+     "end": 29.355
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "d04d9a73a1904abe",
+   "takes": [
+    "7972320bf1b42eb52c6f",
+    "0a1e2ad106a71814453d"
+   ],
+   "duration": 32.058,
+   "lines": [
+    {
+     "text": "That shortcut was taken for real, right here: start from the version-two checkpoint, replay only versions three and four on top of it, and compare the result to a full replay from the very beginning.",
+     "start": 0.15,
+     "end": 16.295
+    },
+    {
+     "text": "Identical file set, either way. And the small pointer file that makes this findable in practice \u2014 the one naming which checkpoint to start from \u2014 was written for real too, so nothing here depends on listing the whole directory.",
+     "start": 16.715,
+     "end": 31.708
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "cdb7d96a39058013",
+   "takes": [
+    "8ee62a5e7b93a632be20",
+    "1b9bb60a8d783e2172c8"
+   ],
+   "duration": 33.202,
+   "lines": [
+    {
+     "text": "Two more real files, both built the same honest way: compute something independently, then check it against a ground truth instead of just asserting it.",
+     "start": 0.15,
+     "end": 10.357
+    },
+    {
+     "text": "A compacted file covering two commits at once, checked against reading those same two commits directly \u2014 they match. And an integrity file whose numbers \u2014 how many files, how many total bytes \u2014 are computed straight from the real reconciled state, not typed in by hand.",
+     "start": 10.777,
+     "end": 32.852
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "70dd21c32b96cef6",
+   "takes": [
+    "887bf3a07ee10da2d071",
+    "e2045f15075fdf50f795"
+   ],
+   "duration": 36.571,
+   "lines": [
+    {
+     "text": "One more real change, sitting right in this same history: version zero's own protocol entry speaks in plain numbers only \u2014 nothing but a minimum reader version, a minimum writer version.",
+     "start": 0.15,
+     "end": 15.497
+    },
+    {
+     "text": "After a real upgrade, genuinely applied at version three, that exact same idea \u2014 what a client has to support to touch this table safely \u2014 gets said a completely different way: as an explicit, named list of capabilities instead of a bare number.",
+     "start": 15.917,
+     "end": 36.221
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 118,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "One more real change, sitting right in this same history: version zero's own protocol entry speaks in plain numbers only \u2014 nothing but a minimum reader version, a minimum writer version.",
+     "said": "zeros",
+     "heard": "zero s"
+    }
+   ]
+  },
+  "10": {
+   "hash": "cc5f13d5d6a70374",
+   "takes": [
+    "d0bd178aaf41e2d1d7b6",
+    "ce5919d314756bd45041"
+   ],
+   "duration": 41.117,
+   "lines": [
+    {
+     "text": "So: an ordered JSON log is the whole truth, replayable from nothing but itself. A checkpoint is that truth, already folded down, so nobody has to start from zero. Compaction and an integrity file sit on top, both optional, both checked against ground truth here rather than assumed.",
+     "start": 0.15,
+     "end": 22.197
+    },
+    {
+     "text": "And what a client has to support to touch this table safely is moving away from a bare number, toward an explicit, named list. One JSON entry becomes a real commit only once it's written atomically \u2014 exactly where this story goes next.",
+     "start": 22.617,
+     "end": 40.767
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
