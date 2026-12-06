@@ -1,0 +1,319 @@
+{
+ "topic": "de.delta-dml-execution-merge",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "b9d53b9d4f01817e",
+   "takes": [
+    "82b700b32dbed3a8a43b",
+    "47a582dbaddde79d0ad6"
+   ],
+   "duration": 18.241,
+   "lines": [
+    {
+     "text": "Last time, we ended on a simple observation: a commit protocol only matters because of the operations that actually produce commits.",
+     "start": 0.15,
+     "end": 10.181
+    },
+    {
+     "text": "So today we look at Delta's own DML, starting with the operation that does the most work by far \u2014 MERGE.",
+     "start": 10.601,
+     "end": 17.891
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "d82250792d3b6266",
+   "takes": [
+    "1e222f30e4b5fc832cd6",
+    "420d935dad09954c0337"
+   ],
+   "duration": 17.223,
+   "lines": [
+    {
+     "text": "Here's the setup. A MERGE statement matches eleven rows out of a thousand sitting in one file.",
+     "start": 0.15,
+     "end": 7.184
+    },
+    {
+     "text": "With deletion vectors turned off, how much of that file do you think actually gets rewritten \u2014 just those eleven rows, or the whole thing?",
+     "start": 7.604,
+     "end": 16.873
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "1db4817908f4fe9f",
+   "takes": [
+    "ab905b7dac3914e96ec7",
+    "eb1d430ea6b3b1b81003"
+   ],
+   "duration": 17.288,
+   "lines": [
+    {
+     "text": "The whole file. Delta tables work by rewriting whole data files, not individual rows inside them.",
+     "start": 0.15,
+     "end": 7.563
+    },
+    {
+     "text": "So MERGE has to locate the file by its row range, then rewrite every single row in it, whether that row matched the condition or not.",
+     "start": 7.983,
+     "end": 16.938
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "cefdef0a95e4d549",
+   "takes": [
+    "e3d7b54f21a73f2ba8f0",
+    "2c5547f875e3e6a73c34"
+   ],
+   "duration": 18.022,
+   "lines": [
+    {
+     "text": "And that's exactly what happens here, for real: rewriting a thousand-row file to change eleven of them costs about seventeen and a half kilobytes written.",
+     "start": 0.15,
+     "end": 10.545
+    },
+    {
+     "text": "Nothing about that file's contents mattered for finding it \u2014 only which row IDs it was known to contain.",
+     "start": 10.965,
+     "end": 17.672
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "762bbe19a8877630",
+   "takes": [
+    "c0f9623eb0cd26c2abb7",
+    "508cc1927932c2ae30cc"
+   ],
+   "duration": 25.204,
+   "lines": [
+    {
+     "text": "Turn deletion vectors on, and the picture changes completely. The old file is never touched.",
+     "start": 0.15,
+     "end": 7.646
+    },
+    {
+     "text": "Instead, a real bitmap marks the old versions of the matched rows as gone, and a tiny new file holds only the rows that actually changed \u2014 roughly seventy times less data written for the same update.",
+     "start": 8.066,
+     "end": 24.854
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 121,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "eb1e97fc3e888569",
+   "takes": [
+    "980ddaadd8f8cb52d728",
+    "ea391e76dcd7d4fe223f"
+   ],
+   "duration": 21.829,
+   "lines": [
+    {
+     "text": "Now a trickier case. A MERGE reads the table and plans to rewrite file one. Before it can commit, a concurrent compaction job finishes first and removes that exact file.",
+     "start": 0.15,
+     "end": 13.81
+    },
+    {
+     "text": "Does the MERGE's commit just go through anyway, fail outright, or get some kind of chance to recover?",
+     "start": 14.23,
+     "end": 21.479
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "15b0394243ad26d1",
+   "takes": [
+    "2f04e2b064b58d22acdb",
+    "36c85a6a883d1cf9f836"
+   ],
+   "duration": 17.189,
+   "lines": [
+    {
+     "text": "It gets a chance to recover \u2014 but only after a real conflict. MERGE and compaction are explicitly allowed to collide under Delta's own rules.",
+     "start": 0.15,
+     "end": 10.512
+    },
+    {
+     "text": "So the commit is rejected, not silently accepted and not silently dropped.",
+     "start": 10.932,
+     "end": 16.839
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.0,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "2bb291d60c701609",
+   "takes": [
+    "8f0e146a2cafe52b7e36",
+    "fcfb4b7f528f36814036"
+   ],
+   "duration": 26.919,
+   "lines": [
+    {
+     "text": "That's the real shape of it: the conflict fires because the file MERGE planned to touch is exactly the file compaction just removed \u2014 the precise pair Delta's documentation calls out by name.",
+     "start": 0.15,
+     "end": 14.681
+    },
+    {
+     "text": "From there, the MERGE simply re-reads the current state, finds the compacted replacement, reapplies the same condition, and commits cleanly on the next attempt.",
+     "start": 15.101,
+     "end": 26.569
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "fbd08c5e1afca455",
+   "takes": [
+    "33a3b8abd2eb7db9d397",
+    "ad515d07043479de3459"
+   ],
+   "duration": 25.801,
+   "lines": [
+    {
+     "text": "Here's where row identity gets interesting. Take one specific row, then rewrite it into a brand new file at a brand new position.",
+     "start": 0.15,
+     "end": 9.002
+    },
+    {
+     "text": "Its materialized ID \u2014 the one deliberately carried along through the rewrite \u2014 comes out exactly the same as before. But the other kind, computed fresh from nothing but file and position, comes out as a completely different number.",
+     "start": 9.422,
+     "end": 25.451
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "c7fc77889a7ebf88",
+   "takes": [
+    "54d9919182ad5b75f823",
+    "d2b8347a619bf2ab08ff"
+   ],
+   "duration": 26.412,
+   "lines": [
+    {
+     "text": "That split exists on purpose. A freshly computed ID costs nothing to store, but it's only trustworthy within a single version \u2014 perfect for something like matching rows against themselves in one pass.",
+     "start": 0.15,
+     "end": 15.216
+    },
+    {
+     "text": "A materialized ID costs real storage to carry forward, but it's the only one that still means the same row after that row has physically moved.",
+     "start": 15.636,
+     "end": 26.062
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "53e1e4150346069d",
+   "takes": [
+    "22bb4242fd366af2c137",
+    "540e13757b30b9baa708"
+   ],
+   "duration": 30.823,
+   "lines": [
+    {
+     "text": "Two more pieces round this out, named here rather than rebuilt. Low-shuffle merge is a real engine's own internal optimization \u2014 it keeps unmatched rows out of the expensive rewrite path entirely, which isn't something this sandbox has the machinery to reproduce.",
+     "start": 0.15,
+     "end": 18.934
+    },
+    {
+     "text": "And the outbound stream of everything MERGE just changed already has a home: that's Change Data Feed, built for real several topics back.",
+     "start": 19.354,
+     "end": 30.473
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "d1a608aa0f3d791d",
+   "takes": [
+    "892e6407c9270394c6f6",
+    "1460f377e9e58ac88a15"
+   ],
+   "duration": 22.331,
+   "lines": [
+    {
+     "text": "So: MERGE finds the files a condition touches, then rewrites them either completely or just where something actually changed.",
+     "start": 0.15,
+     "end": 10.609
+    },
+    {
+     "text": "A collision with a concurrent job gets caught and retried rather than silently lost, and a row keeps the identity that matters even after the file underneath it has changed.",
+     "start": 11.029,
+     "end": 21.981
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
