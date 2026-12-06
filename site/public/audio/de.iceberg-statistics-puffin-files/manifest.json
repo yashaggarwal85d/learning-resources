@@ -1,0 +1,325 @@
+{
+ "topic": "de.iceberg-statistics-puffin-files",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e5eb079418f9aea8",
+   "takes": [
+    "d68380e42fc9f5d32e88",
+    "9093a8fde440ca14b72c"
+   ],
+   "duration": 22.519,
+   "lines": [
+    {
+     "text": "A few topics back, a per-file record of column metrics was read straight out of this format's metadata tree \u2014 a minimum value, a maximum value, a count of rows, treated as simple facts about the file.",
+     "start": 0.15,
+     "end": 16.16
+    },
+    {
+     "text": "Those facts aren't always as exact as they looked. Here's the part that got glossed over.",
+     "start": 16.58,
+     "end": 22.169
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "3c2caf953285486a",
+   "takes": [
+    "24df4240ff46826cfe4d",
+    "c83d11c513ecb96d55dd"
+   ],
+   "duration": 28.424,
+   "lines": [
+    {
+     "text": "Picture a column holding a genuinely long piece of text, far longer than a typical identifier. That value gets written into a file, and this format still has to record a minimum and maximum for that column, in the metadata.",
+     "start": 0.15,
+     "end": 16.283
+    },
+    {
+     "text": "Does it store that long value in full, however long it happens to be? Or does it cut it down to a fixed length, at the cost of no longer being the literal value?",
+     "start": 16.703,
+     "end": 28.074
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d1a2a08cbf77eebe",
+   "takes": [
+    "054946291265fc5bb2a9",
+    "a41f82b70a5d2c218082"
+   ],
+   "duration": 28.107,
+   "lines": [
+    {
+     "text": "It cuts it down. There's a fixed limit on how much of a text or binary value gets kept as a bound, and past that limit, what's stored stops being the literal minimum or maximum.",
+     "start": 0.15,
+     "end": 16.066
+    },
+    {
+     "text": "It becomes a safe range instead \u2014 close enough to rule out files during planning, but not a value anyone should trust as the literal smallest or largest thing in the column.",
+     "start": 16.486,
+     "end": 27.757
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "5e2afb44c21a2d6e",
+   "takes": [
+    "d16c07019da42aec5556",
+    "95f1bc18cd586ccb7065"
+   ],
+   "duration": 28.035,
+   "lines": [
+    {
+     "text": "That's exactly what happened here, with real values written by this chapter's own library. One value two hundred bytes long, another just over forty \u2014 both stored as bounds of exactly sixteen bytes.",
+     "start": 0.15,
+     "end": 15.964
+    },
+    {
+     "text": "The upper one isn't even a truncated copy of the real value. Its final byte is nudged up by one, specifically so it still sorts above the real value it's standing in for.",
+     "start": 16.384,
+     "end": 27.685
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "50f4ee367ef49357",
+   "takes": [
+    "952fea16e80666f6a078",
+    "48e59fff0dd162cdb73a"
+   ],
+   "duration": 27.068,
+   "lines": [
+    {
+     "text": "And that's not an implementation quirk, either. The specification says this outright: bounds on text and binary columns are never treated as exact, precisely because they might have been cut short when they were written.",
+     "start": 0.15,
+     "end": 14.303
+    },
+    {
+     "text": "A bound in this format's metadata is a safe range a planner can lean on to skip files. It was never a promise of the literal smallest or largest value.",
+     "start": 14.723,
+     "end": 26.718
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A bound in this format's metadata is a safe range a planner can lean on to skip files. It was never a promise of the literal smallest or largest value.",
+     "said": "a bound",
+     "heard": "abound"
+    }
+   ]
+  },
+  "05": {
+   "hash": "4347f058f131f22a",
+   "takes": [
+    "6bb33de279c57dc81fa3",
+    "ff695ed5b61c46f8aecb"
+   ],
+   "duration": 28.672,
+   "lines": [
+    {
+     "text": "So if per-file statistics are this limited \u2014 scattered across many small metadata records, each one potentially imprecise \u2014 where does a query planner actually get something like a real distinct-value count across an entire table?",
+     "start": 0.15,
+     "end": 17.667
+    },
+    {
+     "text": "Does it open every single file and count the exact values by hand, every time a query needs that number? Or does something else entirely handle it?",
+     "start": 18.217,
+     "end": 28.322
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05a": {
+   "hash": "e5fdea39d6db2012",
+   "takes": [
+    "c0fc6db21eb5ac3a9ede",
+    "32dc22f6a78b8df2e5ca"
+   ],
+   "duration": 30.707,
+   "lines": [
+    {
+     "text": "Something else entirely. A separate kind of file exists specifically to hold statistics at the level of the whole table, not any one piece of it \u2014 including a compact, pre-built summary structure for estimating how many distinct values a column holds.",
+     "start": 0.15,
+     "end": 19.571
+    },
+    {
+     "text": "That summary isn't exact, and it isn't meant to be. It trades a small, known margin of error for never having to scan the table just to answer that one question.",
+     "start": 19.991,
+     "end": 30.357
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "4ad824d62a3fd579",
+   "takes": [
+    "915b69806f4e534774b7",
+    "d8385be0268ccdbc959c"
+   ],
+   "duration": 40.395,
+   "lines": [
+    {
+     "text": "That exact kind of file was built here, for real, matching the file format's specification byte for byte \u2014 the right opening marker, the summary structure itself, and a closing section describing exactly what's inside and where to find it.",
+     "start": 0.15,
+     "end": 18.745
+    },
+    {
+     "text": "Inside it sits a real distinct-value-estimating structure, built from scratch in this sandbox, and the whole file was then registered against the table using this library's own genuine, public mechanism for attaching statistics \u2014 not a workaround, the real thing.",
+     "start": 19.165,
+     "end": 40.045
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "479f3f9112430e83",
+   "takes": [
+    "abff72a9acb168a886b6",
+    "44277aa50136b11680a2"
+   ],
+   "duration": 29.547,
+   "lines": [
+    {
+     "text": "Then it was read back completely independently, parsing the raw bytes of that file by hand, because this particular library has no built-in way to read that summary structure back out once it's written.",
+     "start": 0.15,
+     "end": 13.265
+    },
+    {
+     "text": "The estimate that came out of it was checked directly against the table's actual, exactly-counted distinct value count. The two were close \u2014 not identical, which is exactly what a space-saving summary like this is supposed to produce.",
+     "start": 13.685,
+     "end": 29.197
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.8,
+   "wpm": 150,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "5d2f9e736cc7af2a",
+   "takes": [
+    "16e7ade6220ae60c668d",
+    "0b78a908a4941be59114"
+   ],
+   "duration": 24.776,
+   "lines": [
+    {
+     "text": "One more file type worth naming here, though it wasn't built in this sandbox: the same whole-table statistics idea exists one level down, scoped to a single partition instead of the entire table.",
+     "start": 0.15,
+     "end": 14.339
+    },
+    {
+     "text": "It follows its own, separate specification, and just like the table-level version, a reader is free to simply ignore it if it isn't there.",
+     "start": 14.759,
+     "end": 24.426
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "19a46682b0b9181d",
+   "takes": [
+    "0d7c22fa41ead48d2cb7",
+    "2623f33b3099ee642def"
+   ],
+   "duration": 38.697,
+   "lines": [
+    {
+     "text": "Here's why any of this actually matters beyond being a nice-to-have. A real query engine's cost-based planner \u2014 the part deciding which order to perform joins in \u2014 leans directly on exactly these kinds of statistics to estimate which plan will be cheapest.",
+     "start": 0.15,
+     "end": 18.448
+    },
+    {
+     "text": "When those statistics are missing, or simply can't be computed, that engine falls back to a noticeably weaker planning strategy. And when the statistics are present but wrong, the risk isn't just a slightly worse plan \u2014 it's a genuinely bad one, built on a bad estimate.",
+     "start": 18.868,
+     "end": 38.347
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "b51bce357fb9a199",
+   "takes": [
+    "7b51961585e8af5f6488",
+    "244ed650d8c262cbfd44"
+   ],
+   "duration": 35.494,
+   "lines": [
+    {
+     "text": "So the full picture is this. Per-file statistics were already sitting in this format's metadata tree, but capped and sometimes truncated. A dedicated file type carries the whole-table picture instead, built and verified here from first principles.",
+     "start": 0.15,
+     "end": 19.475
+    },
+    {
+     "text": "The same idea repeats one level down, at the partition level. And none of it is decoration \u2014 a real query planner's choice of join order depends on these numbers being there, and being right.",
+     "start": 19.895,
+     "end": 35.144
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
