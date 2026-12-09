@@ -25,10 +25,14 @@ def git(*args, cwd, check=True):
 
 
 def keys_of(spec):
-    """Cache keys of every take one narration.json script can use (its lines and answers, as common.clips reads them)."""
+    """Cache keys of every take one narration.json script can use (its lines and answers, as common.clips reads them).
+    A branch's script may still have an old-shaped answer (a string instead of a list of lines); treat it as one line."""
     keys = set()
     for step in spec["steps"]:
-        for x in step["lines"] + (step.get("answer") or []):
+        answer = step.get("answer") or []
+        if isinstance(answer, str):
+            answer = [answer]
+        for x in step["lines"] + answer:
             s = spoken(x)
             if s:
                 lang, line = s
