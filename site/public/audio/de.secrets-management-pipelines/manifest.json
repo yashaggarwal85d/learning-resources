@@ -1,0 +1,305 @@
+{
+ "topic": "de.secrets-management-pipelines",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1525553ce91258a6",
+   "takes": [
+    "86a2c58e17b09ec786e1",
+    "2503aaa115c0bc94f70b"
+   ],
+   "duration": 22.259,
+   "lines": [
+    {
+     "text": "Picture a password rotation that does the obvious thing: write the new value, and kill the old one in the same breath.",
+     "start": 0.15,
+     "end": 8.028
+    },
+    {
+     "text": "Every pipeline run that was holding that old password mid-request has no warning at all. It just starts failing, seconds later, scattered across whatever batch happened to be in flight at that exact moment.",
+     "start": 8.748,
+     "end": 21.91
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 154,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "0755ed992e94d619",
+   "takes": [
+    "dcdc2a89584911c381c4",
+    "53ab8f5c1bb8166c9d91"
+   ],
+   "duration": 16.963,
+   "lines": [
+    {
+     "text": "Pause and think about this before I answer it. That script did two separate things back to back: mint a new credential, then kill the old one.",
+     "start": 0.15,
+     "end": 8.958
+    },
+    {
+     "text": "Which one of those two steps is actually the problem, and what single change removes it without giving up rotation altogether?",
+     "start": 9.378,
+     "end": 16.613
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 170,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "e8d381e93c785789",
+   "takes": [
+    "82df0897e160f0b07ea5",
+    "006c861e3d690b14addb"
+   ],
+   "duration": 18.814,
+   "lines": [
+    {
+     "text": "Killing the old credential the instant the new one exists is the problem, not rotation itself.",
+     "start": 0.15,
+     "end": 6.486
+    },
+    {
+     "text": "Let both stay valid at once for a while. Nothing in flight on the old one ever has to notice a rotation happened, and the old one only gets cut once nothing is using it anymore.",
+     "start": 6.906,
+     "end": 18.464
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 166,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "20d74932c3eb05c8",
+   "takes": [
+    "4185a0f74c5a25e01c80",
+    "607374827dede98bbdb0"
+   ],
+   "duration": 29.49,
+   "lines": [
+    {
+     "text": "Here's what you're actually paying for when you use a managed secret store instead of an environment variable. It's not the string itself \u2014 a config file can hold a string for free.",
+     "start": 0.15,
+     "end": 12.117
+    },
+    {
+     "text": "You're paying for three things a config file can never give you: a log of exactly who read that value and when, a way to roll a leaked value back to the last good one, and a gate that decides who gets to read it at all.",
+     "start": 12.537,
+     "end": 29.14
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "fd718bd1c5504e3c",
+   "takes": [
+    "1e9843f8642fe834ce34",
+    "5341814425ddf106ff09"
+   ],
+   "duration": 31.949,
+   "lines": [
+    {
+     "text": "Think of the naive rotation as replacing a lock on a door while someone's key is already in it mid-turn. There was only ever one lock, so the moment it changes, that key stops working, no matter where it happened to be in its turn.",
+     "start": 0.15,
+     "end": 15.133
+    },
+    {
+     "text": "The fix adds a second lock instead, sitting right next to the first, that opens the same door. Both locks work at once. The old one only comes off the door once you've actually checked that nobody's still turning that key.",
+     "start": 15.853,
+     "end": 31.599
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 163,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "a0d41d374ad18ed1",
+   "takes": [
+    "72dd53f5500bce06e995",
+    "d2cbf0278949e64cb729"
+   ],
+   "duration": 27.464,
+   "lines": [
+    {
+     "text": "A dynamic credential doesn't need anyone to remember it exists. It's handed a clock the moment it's born, and that clock is the only thing deciding when it stops working.",
+     "start": 0.15,
+     "end": 11.084
+    },
+    {
+     "text": "Nobody has to notice it, nobody has to log in and revoke it, nobody has to be on call for it. The same connection attempt that worked a minute ago quietly fails this time, because its own lease ran out underneath it.",
+     "start": 11.504,
+     "end": 27.114
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 157,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "b89f73e66abfa2aa",
+   "takes": [
+    "7f7ea64be170a75c296e",
+    "947a04cdd19ebc438cdd"
+   ],
+   "duration": 30.905,
+   "lines": [
+    {
+     "text": "An orchestrator's metastore is not a vault. It's an ordinary database, and whoever can query that database can read whatever got typed into a connection string there, in plain sight.",
+     "start": 0.15,
+     "end": 12.794
+    },
+    {
+     "text": "A secrets backend fixes this by changing when the lookup happens, not just where the secret is stored. The real store gets asked fresh at the moment a task actually runs, and that lookup happens before the metastore is even allowed to answer.",
+     "start": 13.214,
+     "end": 30.556
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "30963c787fb62123",
+   "takes": [
+    "859da1bab16daeb96526",
+    "9c936f2214aa90da507c",
+    "3019b02b1b840bed6522"
+   ],
+   "duration": 32.218,
+   "lines": [
+    {
+     "text": "These three mistakes look alike, but they don't fail alike, which is exactly why one fix for one of them doesn't cover the others.",
+     "start": 0.15,
+     "end": 8.109
+    },
+    {
+     "text": "Bake a secret into an image layer, and it ships to every machine that ever pulls that image, forever. Paste it into a notebook cell, and it rides out in that cell's own saved output, not the code.",
+     "start": 8.529,
+     "end": 24.277
+    },
+    {
+     "text": "Write it straight into a pipeline's code, and it's still sitting in that code's history long after the line itself gets deleted.",
+     "start": 24.697,
+     "end": 31.868
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.02631578947368421,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Bake a secret into an image layer, and it ships to every machine that ever pulls that image, forever. Paste it into a notebook cell, and it rides out in that cell's own saved output, not the code.",
+     "said": "saved",
+     "heard": "save"
+    }
+   ]
+  },
+  "08": {
+   "hash": "7162a559bbe15209",
+   "takes": [
+    "d48cf70d1c8f5e0047ff",
+    "80bed69632265bd9e8fd"
+   ],
+   "duration": 34.146,
+   "lines": [
+    {
+     "text": "So here's the whole shape of it. A secret store earns its keep on access control, an audit trail, and the ability to roll back \u2014 never on being a fancier place to type a string.",
+     "start": 0.15,
+     "end": 14.676
+    },
+    {
+     "text": "Rotate by adding, never by overwriting. Let a credential's own clock do the revoking when it can. And remember a secret doesn't go away just because you deleted the one line you noticed \u2014 it can still be riding along on a surface you weren't looking at.",
+     "start": 15.396,
+     "end": 33.796
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.6,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "24f16989da1b8cfb",
+   "takes": [
+    "88dc46aea128b7116b1a",
+    "d8902a3078b09f5d9162"
+   ],
+   "duration": 22.71,
+   "lines": [
+    {
+     "text": "One more to work out yourself. A rotation script creates the second role, waits a fixed amount of time, then kills the first role's login \u2014 and one long-running batch job that was still mid-run on the old role gets cut off right in the middle.",
+     "start": 0.15,
+     "end": 16.227
+    },
+    {
+     "text": "Did the dual-credential idea itself just fail, or did something else go wrong?",
+     "start": 16.647,
+     "end": 22.36
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "143cb6ddffe1cf6f",
+   "takes": [
+    "747e08731cff83d7e5e9",
+    "0b02d22cb7677ddd2a4f"
+   ],
+   "duration": 19.641,
+   "lines": [
+    {
+     "text": "The idea didn't fail \u2014 the window was measured wrong.",
+     "start": 0.15,
+     "end": 4.376
+    },
+    {
+     "text": "\"Overlap until everything has moved\" means checking that the old credential actually has zero active connections left, not guessing a delay and hoping it was long enough to outlast every job that might still be running on it.",
+     "start": 4.796,
+     "end": 19.291
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
