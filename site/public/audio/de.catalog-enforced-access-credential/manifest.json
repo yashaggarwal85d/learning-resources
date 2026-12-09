@@ -1,0 +1,275 @@
+{
+ "topic": "de.catalog-enforced-access-credential",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "c5a3a2f66d02f095",
+   "takes": [
+    "fb256c56d59cb3caefc2",
+    "1b79f269bea43b1a30ee"
+   ],
+   "duration": 26.969,
+   "lines": [
+    {
+     "text": "Watch where the credential actually comes from, not what the engine is doing with it. Most teams only ever hand out scoped, temporary credentials through the catalog, so every mask just works, invisibly.",
+     "start": 0.15,
+     "end": 15.63
+    },
+    {
+     "text": "The moment one engine gets handed the underlying storage role directly, it stops asking the catalog anything. It was never told the mask exists, so there's nothing for it to disobey.",
+     "start": 16.05,
+     "end": 26.619
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.03225806451612903,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The moment one engine gets handed the underlying storage role directly, it stops asking the catalog anything. It was never told the mask exists, so there's nothing for it to disobey.",
+     "said": "role",
+     "heard": "roll"
+    }
+   ]
+  },
+  "02": {
+   "hash": "c9210a80d591c94b",
+   "takes": [
+    "4ac5f5166c19765bbaed"
+   ],
+   "duration": 16.495,
+   "lines": [
+    {
+     "text": "Before I tell you, notice what's actually constant here: the files, the table, the query. The only thing that changes between an engine that obeys the mask and one that doesn't is which door it walked through to reach the bytes.",
+     "start": 0.15,
+     "end": 16.145
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "1b9a3276f7fde32b",
+   "takes": [
+    "ebbce1e0a442b18bdc42",
+    "99b8f24c6e5988dfa813"
+   ],
+   "duration": 23.001,
+   "lines": [
+    {
+     "text": "The masked engines went through the catalog and got a credential scoped to this query. The one that skipped it is holding a bucket-wide key that predates the catalog entirely.",
+     "start": 0.15,
+     "end": 11.063
+    },
+    {
+     "text": "A policy enforced by the catalog can only bind a read that actually passes through the catalog. That's not a bug anyone can patch \u2014 it's what 'enforced by the catalog' means.",
+     "start": 11.483,
+     "end": 22.651
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "df2fb284c0b0ee93",
+   "takes": [
+    "aaa01d350e46d96a3305",
+    "be92b2e49512254a6866"
+   ],
+   "duration": 29.068,
+   "lines": [
+    {
+     "text": "Don't memorize five product names. Memorize the shape underneath them: ask, check, hand back something scoped, never a master key. Once you can draw that from memory, every vendor's own catalog is just a relabeling exercise.",
+     "start": 0.15,
+     "end": 18.036
+    },
+    {
+     "text": "Lake Formation calls this flow by that exact phrase, which is the tell that every other vendor copied the same idea rather than inventing a competing one.",
+     "start": 18.456,
+     "end": 28.718
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "1cc0509ddc1c1658",
+   "takes": [
+    "cffa62b7e9ab67434ca3",
+    "34303f87662e84af58c4"
+   ],
+   "duration": 26.767,
+   "lines": [
+    {
+     "text": "A row filter never touches the query you wrote \u2014 it rewrites what the database actually runs underneath it, silently narrowing the rows before your code ever sees them.",
+     "start": 0.15,
+     "end": 11.356
+    },
+    {
+     "text": "A column mask works one layer later: the row already came back, and the value gets swapped for nothing right before it reaches you. Building both against a real database here, not faking the output.",
+     "start": 11.776,
+     "end": 26.418
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "c6e06badc410b455",
+   "takes": [
+    "c12c38d064d17b9cc224",
+    "acb38a13d16d6af34f4f"
+   ],
+   "duration": 28.259,
+   "lines": [
+    {
+     "text": "Here's the part worth sitting with: this isn't a proprietary feature bolted onto one vendor's catalog. It's written into an open specification that any catalog can implement, Iceberg's own REST protocol.",
+     "start": 0.15,
+     "end": 15.708
+    },
+    {
+     "text": "So the same credential-scoping idea you just saw inside one vendor's product also exists as a documented field any client can check for, before it ever asks for anything else.",
+     "start": 16.128,
+     "end": 27.909
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "436ff00ad70157f5",
+   "takes": [
+    "624ed61251dcced36ee2",
+    "34e0edc68be826413bbd"
+   ],
+   "duration": 30.662,
+   "lines": [
+    {
+     "text": "Think about what breaks if you grant permissions table by table instead: every new table someone creates needs a human to remember to re-grant it. Tag the table once, and a policy against that tag keeps applying, with nobody doing anything on the day the new table shows up.",
+     "start": 0.15,
+     "end": 21.782
+    },
+    {
+     "text": "That convenience cuts both ways \u2014 mistag a table, and it silently inherits every grant that tag carries.",
+     "start": 22.202,
+     "end": 30.312
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "0f7a4ca3865338e2",
+   "takes": [
+    "5c58bf240cb3ec1dd5e2"
+   ],
+   "duration": 22.206,
+   "lines": [
+    {
+     "text": "This is the moment to trust the numbers over the argument: the same table, the same policy, two real connections. One sees two rows with salary blanked out. The other sees all four rows, salaries included, because nothing it holds was ever checked by the catalog at all.",
+     "start": 0.15,
+     "end": 21.856
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.3,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "3bfe0a9063a0dc67",
+   "takes": [
+    "c3e77950ef5c8cdb81a0"
+   ],
+   "duration": 19.582,
+   "lines": [
+    {
+     "text": "If you remember one sentence from this: the mechanism is older than any of its five names, and expect to meet a sixth one eventually. The policy lives in the catalog, not the files \u2014 which is exactly why a credential that skips the catalog skips the policy too.",
+     "start": 0.15,
+     "end": 19.232
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "9d1702fe00e2ce12",
+   "takes": [
+    "963168225affad52c858"
+   ],
+   "duration": 17.065,
+   "lines": [
+    {
+     "text": "Before I answer, ask yourself what the team actually changed. They removed one identity. Did they remove the thing that let any identity skip the catalog in the first place, or just the one example that happened to get noticed?",
+     "start": 0.15,
+     "end": 16.715
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "22b83bbcc0e4f7df",
+   "takes": [
+    "63e905d8596fecf38dc8",
+    "81ec0649e1624a7578ac"
+   ],
+   "duration": 22.171,
+   "lines": [
+    {
+     "text": "Just the example. Nothing about deleting that account touches the actual defect, which is that some credential existed that never had to go through the catalog's check at all.",
+     "start": 0.15,
+     "end": 10.854
+    },
+    {
+     "text": "The next engineer who needs broad access for an unrelated reason can recreate the identical gap, with a different name attached to it, the very next day.",
+     "start": 11.274,
+     "end": 21.821
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
