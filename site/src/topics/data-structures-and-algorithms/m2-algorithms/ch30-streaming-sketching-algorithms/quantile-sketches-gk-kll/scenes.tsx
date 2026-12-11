@@ -87,15 +87,16 @@ export function GKSpaceCost({ t }: StepCtx) {
   const kMeasured = easeOut(seg(t, 1.1, 1.8));
   return (
     <Svg label="A bound bar of 300 tuples beside a much shorter measured bar of 39 tuples, for GK at epsilon 0.02 on a 20,000-item stream.">
-      <T x={300} y={26} s={13} a="middle" f={C.latte}>ε = 0.02, n = 20,000 — the formula's bound vs. the sketch's own measured count</T>
+      <T x={300} y={24} s={13} a="middle" f={C.latte}>ε = 0.02, n = 20,000</T>
+      <T x={300} y={44} s={13} a="middle" f={C.latte}>the formula's bound vs. the sketch's own measured count</T>
       <T x={80} y={110} s={13} f={C.latte}>bound: O(ε⁻¹ log(εn))</T>
       <Bar x={80} y={120} w={bound * scale * kBound} h={28} full={bound * scale} fill={C.taupe} />
       <T x={80 + bound * scale * kBound + 14} y={140} s={15} f={C.crema}>{Math.round(bound * kBound)}</T>
       <T x={80} y={200} s={13} f={C.latte}>measured tuple count (this run)</T>
       <Bar x={80} y={210} w={measured * scale * kMeasured} h={28} full={bound * scale} fill={C.caramel} />
       <T x={80 + measured * scale * kMeasured + 14} y={230} s={15} f={C.crema}>{Math.round(measured * kMeasured)}</T>
-      <T x={300} y={290} s={14} a="middle" f={C.caramel} o={easeOut(seg(t, 2.0, 2.3))}>
-        this stream's real behaviour sits far under GK's own worst case
+      <T x={300} y={280} s={14} a="middle" f={C.caramel} o={easeOut(seg(t, 2.0, 2.3))}>
+        real behaviour sits far under GK's own worst case
       </T>
     </Svg>
   );
@@ -134,10 +135,13 @@ export function KLLCompactorCascade({ t }: StepCtx) {
       })}
       <Draw pts={[[320, 148], [320, 110]]} t={t} from={compactAt + 0.3} to={compactAt + 0.6} stroke={C.caramel} w={2} />
       <T x={300} y={280} s={13} a="middle" f={C.caramel} o={easeOut(seg(t, compactAt + 0.7, compactAt + 1.0))}>
-        full buffer → coin-flip keeps every other element, halves, hands survivors up
+        full buffer → coin-flip keeps every other, halves, hands survivors up
       </T>
-      <T x={300} y={310} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.1, 2.4))}>
-        can this beat any deterministic algorithm's space, for the same guarantee?
+      <T x={300} y={305} s={13} a="middle" f={C.latte} o={easeOut(seg(t, 2.1, 2.4))}>
+        can randomization beat any deterministic algorithm's space,
+      </T>
+      <T x={300} y={323} s={13} a="middle" f={C.latte} o={easeOut(seg(t, 2.1, 2.4))}>
+        for the same guarantee?
       </T>
     </Svg>
   );
@@ -190,15 +194,15 @@ export function DDSketchBuckets({ t }: StepCtx) {
             <T x={x + w / 2} y={120 + h / 2 + 5} s={13} a="middle" f={b.tail ? C.cherryText : C.roast}>
               {b.lo}–{b.hi}
             </T>
-            <T x={x + w / 2} y={175} s={13} a="middle" f={C.taupe}>±α of midpoint</T>
           </g>
         );
       })}
-      <T x={300} y={230} s={14} a="middle" f={C.caramel} o={easeOut(seg(t, 1.9, 2.2))}>
-        p50 est 18.18 (true 17.88, 1.66% off) — p99.9 est 567.16 (true 576.14, 1.56% off)
+      <T x={300} y={180} s={13} a="middle" f={C.taupe} o={easeOut(seg(t, 1.6, 1.9))}>every bucket: ±α of its own midpoint</T>
+      <T x={300} y={225} s={14} a="middle" f={C.caramel} o={easeOut(seg(t, 1.9, 2.2))}>
+        p50 off by 1.66%, p99.9 off by 1.56%
       </T>
-      <T x={300} y={260} s={13} a="middle" f={C.latte} o={easeOut(seg(t, 2.3, 2.6))}>
-        the same relative error at both marks — the right promise for a latency tail
+      <T x={300} y={255} s={13} a="middle" f={C.latte} o={easeOut(seg(t, 2.3, 2.6))}>
+        the same relative error at both marks — the right promise for a tail
       </T>
     </Svg>
   );
@@ -234,28 +238,30 @@ export function TDigestCentroids({ t }: StepCtx) {
 
 export function MergeabilityCompared({ t }: StepCtx) {
   const panels = [
-    { name: 'GK', note: 'one-way mergeable', color: C.cherryText },
-    { name: 'KLL', note: 'merges cleanly', color: C.caramel },
-    { name: 'DDSketch', note: 'exact bucket sum', color: C.caramel },
-    { name: 't-digest', note: 'weakly preserves order', color: C.cherryText },
+    { name: 'GK', note: 'one-way', color: C.cherryText },
+    { name: 'KLL', note: 'clean', color: C.caramel },
+    { name: 'DDSketch', note: 'exact sum', color: C.caramel },
+    { name: 't-digest', note: 'weak order', color: C.cherryText },
   ];
   return (
     <Svg label="Four small panels, one per structure, each naming how it merges: GK one-way, KLL and DDSketch cleanly, t-digest only weakly." h={360}>
       <T x={300} y={26} s={13} a="middle" f={C.latte}>four structures, four merge rules</T>
       {panels.map((p, i) => {
         const reveal = easeOut(seg(t, 0.2 + i * 0.35, 0.5 + i * 0.35));
-        const x = 60 + i * 125;
+        const x = 45 + i * 135;
         return (
           <g key={i} opacity={reveal}>
-            <rect x={x} y={90} width={100} height={130} rx={8} fill={C.roast} stroke={C.mocha} strokeWidth={1} />
-            <T x={x + 50} y={130} s={15} a="middle" f={C.crema}>{p.name}</T>
-            <T x={x + 50} y={170} s={13} a="middle" w={400} f={p.color}>{p.note.split(' ')[0]}</T>
-            <T x={x + 50} y={188} s={13} a="middle" w={400} f={p.color}>{p.note.split(' ').slice(1).join(' ')}</T>
+            <rect x={x} y={90} width={110} height={110} rx={8} fill={C.roast} stroke={C.mocha} strokeWidth={1} />
+            <T x={x + 55} y={130} s={15} a="middle" f={C.crema}>{p.name}</T>
+            <T x={x + 55} y={160} s={13} a="middle" f={p.color}>{p.note}</T>
           </g>
         );
       })}
-      <T x={300} y={280} s={14} a="middle" f={C.caramel} o={easeOut(seg(t, 1.8, 2.1))}>
-        DDSketch and KLL merge cleanly; GK and t-digest each pay a mergeability cost
+      <T x={300} y={240} s={13} a="middle" f={C.caramel} o={easeOut(seg(t, 1.8, 2.1))}>
+        DDSketch and KLL merge cleanly
+      </T>
+      <T x={300} y={260} s={13} a="middle" f={C.caramel} o={easeOut(seg(t, 1.8, 2.1))}>
+        GK and t-digest each pay a mergeability cost
       </T>
     </Svg>
   );
@@ -275,8 +281,11 @@ export function QuantileRecapNext({ t }: StepCtx) {
       <circle cx={255} cy={230} r={50} fill="none" stroke={C.caramel} strokeWidth={2} opacity={easeOut(seg(t, 2.1, 2.5))} />
       <circle cx={345} cy={230} r={50} fill="none" stroke={C.caramel} strokeWidth={2} opacity={easeOut(seg(t, 2.1, 2.5))} />
       <T x={300} y={236} s={22} a="middle" f={C.caramel} o={easeOut(seg(t, 2.5, 2.8))}>?</T>
-      <T x={300} y={310} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 2.9))}>
-        every sketch so far answers a question about one stream — next, about pairs
+      <T x={300} y={305} s={13} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 2.9))}>
+        every sketch so far answers a question about one stream —
+      </T>
+      <T x={300} y={323} s={13} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 2.9))}>
+        next, about pairs
       </T>
     </Svg>
   );
