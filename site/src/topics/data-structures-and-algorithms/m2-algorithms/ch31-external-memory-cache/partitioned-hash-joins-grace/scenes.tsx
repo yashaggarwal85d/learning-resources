@@ -189,9 +189,11 @@ export function PartitionOverflowSplit({ t }: StepCtx) {
   return (
     <Svg label="One partition's hash table overflowing memory, pulsing red, then splitting into two smaller partitions that each fit, with the original oversized one crossed out." h={360}>
       <T x={300} y={22} s={14} a="middle" f={C.latte}>partition holds 1,200 rows; capacity is 700</T>
-      <rect x={220} y={70} width={160} height={70} rx={6} fill="none" stroke={C.cherryText} strokeWidth={2} opacity={0.5 + pulseK * 0.5} />
-      <T x={300} y={110} s={14} a="middle" f={C.cherryText} o={t < 1.0 ? 1 : 0.15}>{overflowRows} rows — overflow</T>
-      <line x1={230} y1={80} x2={370} y2={130} stroke={C.cherryText} strokeWidth={2} opacity={t > 1.0 ? 0.6 : 0} />
+      <T x={300} y={60} s={14} a="middle" f={C.cherryText} o={t < 1.4 ? 1 : 0.2}>{overflowRows} rows — overflow</T>
+      <g opacity={t < 1.4 ? 1 : 0.2}>
+        <rect x={220} y={80} width={160} height={70} rx={6} fill="none" stroke={C.cherryText} strokeWidth={2} opacity={0.5 + pulseK * 0.5} />
+        <line x1={230} y1={90} x2={370} y2={140} stroke={C.cherryText} strokeWidth={2} opacity={t > 1.0 ? 0.6 : 0} />
+      </g>
       <g opacity={splitK}>
         <rect x={140} y={200} width={130} height={60} rx={6} fill="none" stroke={C.caramel} strokeWidth={1.5} />
         <T x={205} y={235} s={15} a="middle" f={C.caramel}>{childA} rows</T>
@@ -285,11 +287,10 @@ export function GraceRecap({ t }: StepCtx) {
           </g>
         );
       })}
-      <T x={300} y={230} s={15} a="middle" f={C.crema} o={easeOut(seg(t, 2.2, 2.6))}>
-        The last chapter traded exactness for space; this one spends I/O
-      </T>
-      <T x={300} y={265} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>independent partitions, independent cores</T>
-      <T x={300} y={285} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>next: the work-span model</T>
+      <T x={300} y={225} s={15} a="middle" f={C.crema} o={easeOut(seg(t, 2.2, 2.6))}>the last chapter traded exactness for space</T>
+      <T x={300} y={248} s={15} a="middle" f={C.crema} o={easeOut(seg(t, 2.2, 2.6))}>this one spends disk I/O instead</T>
+      <T x={300} y={280} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>independent partitions, independent cores</T>
+      <T x={300} y={300} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>next: the work-span model</T>
     </Svg>
   );
 }
