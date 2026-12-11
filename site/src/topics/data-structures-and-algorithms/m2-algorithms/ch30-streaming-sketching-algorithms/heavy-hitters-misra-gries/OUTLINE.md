@@ -47,7 +47,7 @@
 ### 5. Which way does the error point? (predict)
 - **fig:** `OverVsUnderEstimate`
 - **Visual:** two number lines, one for Misra–Gries (true count sitting *above* the reported count, an under-estimate gap drawn in `cherry`) and one for SpaceSaving (true count sitting *below* the reported count, an over-estimate gap).
-- **Predict:** "Misra–Gries' reported count for an item is always... Options: an under-estimate of the truth; an over-estimate; sometimes either way." SpaceSaving's reported count is always... (paired options). **Answer:** Misra–Gries always under-estimates (Lemma 1 of the Agarwal et al. paper, restated from Misra–Gries' own counter-decrement rule); SpaceSaving always over-estimates (Theorem 2, counti ≥ Fi).
+- **Predict:** "Misra–Gries' reported count for a candidate it tracks is always... Options: an under-estimate of the truth; an over-estimate; sometimes either way." SpaceSaving's reported count for a candidate it tracks is always... (paired options). **Answer:** Misra–Gries always under-estimates (Lemma 1 of the Agarwal et al. paper, restated from Misra–Gries' own counter-decrement rule); SpaceSaving's monitored counters always over-estimate (Theorem 2, counti ≥ Fi — a claim about tracked candidates, not about an item with no counter at all, a precision confirmed by actually running `examples.py` — see FACT-CHECK.md red-team item 0).
 - **Narrator's line of thought:** this asymmetry is easy to get backwards and worth dwelling on, since both algorithms "guarantee an error bound" but in opposite directions.
 
 ### 6. The minimum counter bounds everything (SpaceSaving's proof)
