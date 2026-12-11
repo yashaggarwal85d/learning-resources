@@ -69,8 +69,8 @@
 ### Step 8 — Lazy DFA construction, traced
 **Title:** "The first time a state is reached, it's built and cached. Every time after, it's a lookup."
 **fig:** `LazyDFACache`
-**Visual:** matching `ab|a` against `aab`: the first `a` builds and caches a new DFA state (an NFA-state-set not seen before); the second `a` and the `b` each either hit the cache or build one more new state; a running tally of "states built" vs. "characters read" shows the cache growing only as fast as genuinely new state-sets appear.
-**Caption:** after the first few characters of any real pattern, most of the DFA that matters is already cached.
+**Visual:** matching `(ab)*` against ten repeats of "ab": the first three characters each build and cache a new DFA state (an NFA-state-set not seen before); every character after that lands on one of those same three states — a running tally of "states built" vs. "characters read" shows three states serving all twenty characters, not twenty.
+**Caption:** once the pattern starts repeating, almost everything that matters is already cached.
 **takeaway:** "Lazy DFA construction gets a precomputed DFA's per-character speed for the states a match actually visits, without ever paying to build the states it doesn't."
 
 ### Step 9 — Catastrophic backtracking: an evil regex

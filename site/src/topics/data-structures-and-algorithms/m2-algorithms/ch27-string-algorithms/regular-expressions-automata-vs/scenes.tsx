@@ -189,25 +189,30 @@ export function LazyDFAPredict({ t }: StepCtx) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
-// 8 · LazyDFACache. Matching "aab" against ab|a: each (state-set, char) pair built once, then reused.
+// 8 · LazyDFACache. Matching "(ab)*" against a run of ten repeated "ab"s: three states built once,
+// then every one of the remaining eighteen characters is a cache hit.
 const LAZY_STEPS = [
   { ch: 'a', built: true },
-  { ch: 'a', built: false },
   { ch: 'b', built: true },
+  { ch: 'a', built: true },
+  { ch: 'b', built: false },
+  { ch: 'a', built: false },
+  { ch: 'b', built: false },
 ];
 export function LazyDFACache({ t }: StepCtx) {
-  const idx = Math.min(LAZY_STEPS.length - 1, Math.floor(clamp((t - 0.4) / 0.7, 0, LAZY_STEPS.length - 1)));
+  const idx = Math.min(LAZY_STEPS.length - 1, Math.floor(clamp((t - 0.4) / 0.55, 0, LAZY_STEPS.length - 1)));
   const builtSoFar = LAZY_STEPS.slice(0, idx + 1).filter((s) => s.built).length;
   return (
-    <Svg label="Matching aab against ab-or-a: the first a builds a new cached state, the second a hits the cache, the b builds one more. Two states built, three characters read." h={260}>
-      <T x={300} y={36} s={13} f={C.crema} a="middle" serif>matching "aab"</T>
+    <Svg label="Matching ten repeated a-b pairs against the pattern (ab)-star: the first three characters each build a new cached state, and every character after that is a cache hit on one of those same three states." h={260}>
+      <T x={300} y={30} s={13} f={C.crema} a="middle" serif>matching "ab" repeated ten times</T>
       {LAZY_STEPS.map((s, i) => (
         <g key={i} opacity={i <= idx ? 1 : 0.25}>
-          <T x={120 + i * 160} y={110} s={16} f={C.caramel} a="middle">"{s.ch}"</T>
-          <T x={120 + i * 160} y={140} s={12} f={i === idx ? (s.built ? C.caramel : C.cinnamon) : C.taupe} a="middle">{i <= idx ? (s.built ? 'build + cache' : 'cache hit') : ''}</T>
+          <T x={90 + i * 85} y={100} s={15} f={C.caramel} a="middle">"{s.ch}"</T>
+          <T x={90 + i * 85} y={126} s={11} f={i === idx ? (s.built ? C.caramel : C.cinnamon) : C.taupe} a="middle">{i <= idx ? (s.built ? 'build' : 'hit') : ''}</T>
         </g>
       ))}
-      <T x={300} y={210} s={14} f={C.crema} a="middle">{idx >= 0 ? `${builtSoFar} state${builtSoFar === 1 ? '' : 's'} built, ${idx + 1} read` : ''}</T>
+      <T x={300} y={185} s={12} f={C.taupe} a="middle">first cycle, then repeats →</T>
+      <T x={300} y={225} s={15} f={C.crema} a="middle">{idx >= 0 ? `${builtSoFar} state${builtSoFar === 1 ? '' : 's'} built, ${idx + 1} of 20 read` : ''}</T>
     </Svg>
   );
 }

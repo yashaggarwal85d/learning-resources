@@ -64,8 +64,9 @@ alternation, Kleene star, `?`), and cross-checks that the two engines agree on e
 backtracking-call-count growth (roughly doubling per added `a?`, over 2¹³ calls by n=14) against
 the NFA-simulation work's polynomial growth over the identical range, and finds the smallest n at
 which a 2,000,000-call budget runs out (n=18, comfortably inside the source's own "not much beyond
-n=25" claim). It implements a minimal lazy-DFA cache on top of the NFA simulation and confirms it
-never builds more states than characters read. Finally it measures the `(a+)+` evil-regex pattern's
+n=25" claim). It implements a minimal lazy-DFA cache on top of the NFA simulation and confirms it builds three
+states, once, for ten repeats of "ab" against the pattern `(ab)*` — then serves all seventeen
+remaining characters from that cache, never building more states than characters read. Finally it measures the `(a+)+` evil-regex pattern's
 own call-count growth against a non-matching tail, confirming the dramatic, OWASP-style doubling
 shape directly rather than citing OWASP's own exact path-count figures as this topic's own numbers.
 

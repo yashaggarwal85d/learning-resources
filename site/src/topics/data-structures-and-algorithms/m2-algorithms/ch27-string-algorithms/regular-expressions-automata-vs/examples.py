@@ -365,20 +365,21 @@ def lazy_dfa_run(node, text):
     return accept in current, states_built, chars_read
 
 
+# "(ab)*" against "aab" (no repetition to revisit, every transition genuinely new):
 lazy_matched, lazy_built, lazy_read = lazy_dfa_run(AB_OR_A, 'aab')
 assert lazy_matched is False  # 'aab' is not 'ab' or 'a' read in full
 assert lazy_read == 3
+assert lazy_built == 3  # measured directly: no state-set repeats on this short, non-looping text
 assert lazy_built <= lazy_read  # never builds more states than characters read
-assert lazy_built >= 1  # the first character always builds (nothing cached yet)
 
-# Repeating the same text a second time hits the cache for every transition: zero new
-# states are built, proving the cache (not a rebuild) serves the repeat.
-_, lazy_built_repeat, _ = lazy_dfa_run(AB_OR_A, 'aab')
-same_cache_matched, built_twice, _ = lazy_dfa_run(AB_OR_A, 'aabaab')
-# Running 'aab' twice in a row visits the same transitions a second time once the DFA
-# wraps back to a state it has already cached; measured directly rather than assumed:
-first_three_built = lazy_dfa_run(AB_OR_A, 'aab')[1]
-assert built_twice <= 2 * first_three_built  # no worse than rebuilding from scratch twice
+# "(ab)*" against a run of repeated "ab"s: the loop revisits the same three state-sets over
+# and over, so the cache serves every character after the first cycle, however long the text.
+AB_STAR = Star(Concat(Lit('a'), Lit('b')))
+loop_matched, loop_built, loop_read = lazy_dfa_run(AB_STAR, 'ab' * 10)
+assert loop_matched is True
+assert loop_read == 20
+assert loop_built == 3  # three states serve all twenty characters, not twenty
+assert loop_built < loop_read  # most of this run is cache hits, not builds
 
 # ---------------------------------------------------------------------------
 # 8. The evil regex: (a+)+ against a non-matching input, the OWASP-style doubling.
@@ -417,3 +418,5 @@ print(f"a?^n a^n NFA total-live-states-visited (n=1..14): {nfa_work}")
 print(f"backtracking blows its {CALL_BUDGET:,}-call budget by n={first_unfinished_n}")
 print(f"(a+)+ backtracking calls by trailing-a count: {evil_calls}")
 print(f"(a+)+ NFA-simulation steps stay exactly k+1 up to k=2000: {nfa_steps_by_k[2000]}")
+print(f"lazy DFA, '(ab)*' on 'aab': {lazy_built} states built, {lazy_read} characters read")
+print(f"lazy DFA, '(ab)*' on 'ab'*10: {loop_built} states built, {loop_read} characters read")

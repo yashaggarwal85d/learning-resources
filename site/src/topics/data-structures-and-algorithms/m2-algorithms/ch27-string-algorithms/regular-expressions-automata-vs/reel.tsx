@@ -92,8 +92,8 @@ const reel: Reel = {
       Visual: S.LazyDFAPredict,
     },
     {
-      title: "Matching 'a-a-b' against a-b-or-a: the first a builds a new cached state; the second a is a cache hit; the b builds one more. Two states built, three characters read — after the first few characters of any real pattern, most of the DFA that matters is already cached.",
-      body: <>Two states built, three characters read. Most of a real DFA is cached fast.</>,
+      title: "Matching ten repeated a-b pairs against the pattern open-paren a-b close-paren star: the first three characters each build a new cached state. Every one of the remaining seventeen characters is a cache hit on one of those same three states.",
+      body: <>Three states built once; every character after that is a cache hit.</>,
       duration: 3.2,
       fig: 'LazyDFACache',
       takeaway: "Lazy DFA construction gets a precomputed DFA's per-character speed for the states a match actually visits, without paying to build the states it doesn't.",
