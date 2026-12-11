@@ -18,7 +18,7 @@ export function CountMinHook({ t }: StepCtx) {
   const lit = Math.floor(easeOut(seg(t, 0.2, 1.1)) * 6);
   return (
     <Svg label="A three-row by eight-column grid of counters, cells lighting as a stream of items hashes in.">
-      <T x={200} y={40} s={13} a="middle" f={C.latte}>a stream of a million URLs, a few kilobytes of counters</T>
+      <T x={200} y={40} s={13} a="middle" f={C.latte}>a million URLs, a few kilobytes</T>
       {ROWS.map((y, r) =>
         COLS.map((x, c) => <g key={`${r}-${c}`}>{cell(x, y, 40, 40, r * 3 + c < lit ? C.caramel : C.crema)}</g>),
       )}
@@ -42,7 +42,7 @@ export function GridUpdate({ t }: StepCtx) {
           </g>
         );
       })}
-      <T x={200} y={230} s={13} a="middle" f={C.latte} o={k}>one item, three rows, three cells -- no eviction</T>
+      <T x={200} y={280} s={13} a="middle" f={C.latte} o={k}>one item, three rows, three cells -- no eviction</T>
     </Svg>
   );
 }
@@ -62,7 +62,7 @@ export function MinNeverUnder({ t }: StepCtx) {
         );
       })}
       <Reticle x={166 + 160} y={150 - vals[1] * 3.5} w={60} h={vals[1] * 7 + 10} t={t} at={0.5} />
-      <T x={200} y={220} s={13} a="middle" f={C.caramel} o={k}>the smallest reading is still at least the truth</T>
+      <T x={200} y={220} s={13} a="middle" f={C.caramel} o={k}>the smallest is still at least true</T>
     </Svg>
   );
 }
