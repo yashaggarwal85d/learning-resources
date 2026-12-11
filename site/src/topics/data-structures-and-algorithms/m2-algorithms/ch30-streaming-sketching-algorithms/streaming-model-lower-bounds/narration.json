@@ -1,0 +1,85 @@
+{
+  "topic": "dsa.streaming-model-lower-bounds",
+  "steps": [
+    {
+      "lines": [
+        "Here's the promise everyone wants: the exact number of distinct visitors today, from a log you read once, using memory that's a tiny fraction of that number.",
+        "Can any algorithm actually keep that promise, for every possible input, not just the easy ones?",
+        "Hold that question. We're about to prove the answer, not guess it."
+      ],
+      "answer": "No. Provably no, for any algorithm at all. The proof we're about to build works twice in this reel, once on an easier question, and once on exactly this one."
+    },
+    {
+      "lines": [
+        "Streams come in two shapes.",
+        "A cash register stream only ever adds. Think of page views on a server: every visit only ever increases the count for that page.",
+        "A turnstile stream adds and removes. Think of items sitting in a shopping cart: they get added, and they get taken back out."
+      ]
+    },
+    {
+      "lines": [
+        "From here on, every structure in this chapter gets measured the same way: in bits of memory.",
+        "Never a vague 'small table' — a number you could write down, like fifty bits or two hundred bits.",
+        "Because the whole point of this chapter is staying far below the size of the input itself."
+      ]
+    },
+    {
+      "lines": [
+        "Picture two people, Alice and Bob, each holding half of a puzzle.",
+        "Alice has a set of items. Bob has a set of items. Neither can see the other's set.",
+        "The only question: do their two sets share anything at all?",
+        "If they have to exchange messages and get the right answer most of the time, how many bits do they need to send, in the worst case?"
+      ],
+      "answer": "About n bits, where n is the size of the universe their items come from. This is a real theorem, proved by Kalyanasundaram and Schnitger: telling 'they share something' from 'they share nothing' costs close to naming every single item."
+    },
+    {
+      "lines": [
+        "Here's the trick that makes this theorem bite.",
+        "Take any streaming algorithm that uses s bits of memory.",
+        "Have Alice feed her part of a sequence into it, then hand the algorithm's entire memory state to Bob, like passing a baton.",
+        "Bob continues feeding in his part, and reads off the final answer.",
+        "Alice and Bob just solved their sharing question using only s bits of communication. So s can't be smaller than that question needs."
+      ]
+    },
+    {
+      "lines": [
+        "Apply that baton trick to one specific question: how big is the single largest item's count in the stream?",
+        "If Alice and Bob's sets are disjoint, that largest count is one. If they share even one item, it jumps to two.",
+        "Telling those two cases apart, within a safety margin, is exactly the sharing question we just measured.",
+        "So approximating the largest count, even loosely, needs close to n memory bits. That's not a small number — it's the same wall disjointness hits."
+      ]
+    },
+    {
+      "lines": [
+        "Let's make that wall concrete instead of abstract.",
+        "Take a universe of just twenty items. How many different subsets can you form?",
+        "One million, forty eight thousand, five hundred and seventy six.",
+        "And the number of bits needed to tell every one of those subsets apart from every other? Exactly twenty. Not approximately — exactly, because that's what a logarithm base two of that number gives you."
+      ]
+    },
+    {
+      "lines": [
+        "Now the question from the very start of this reel.",
+        "Take that same disjoint-sets setup. If the sets are disjoint, the exact count of distinct items is the size of one set plus the size of the other.",
+        "If they share exactly one item, that exact count drops by exactly one.",
+        "The numbers really are different. So here's the question: could Alice and Bob tell these two cases apart cheaply, just by comparing exact distinct counts?"
+      ],
+      "answer": "No. Reusing the identical baton trick, aimed at this exact count instead of the largest frequency, forces the same close-to-n-bits wall. A provably exact answer and a small memory budget cannot both hold, for distinct counting any more than for frequency."
+    },
+    {
+      "lines": [
+        "One more detail worth noticing.",
+        "The baton in this trick only ever travels one direction, from Alice to Bob. It never needs to come back.",
+        "That means the lower bound survives even for an algorithm that gets to reread the stream a few times. A few extra passes don't open an escape hatch, because the proof never used a return trip in the first place."
+      ]
+    },
+    {
+      "lines": [
+        "So here's where this chapter actually stands.",
+        "Exactness, for these questions, in this little memory, is not just hard. It's provably impossible.",
+        "That's not bad news — it's the starting line. Every structure from here on makes the same trade, on purpose: give up being exactly right, in exchange for being provably close, within a stated, bounded error.",
+        "The simplest version of that trade is coming up next: no hashing, no randomness, just a small table of counters with one honest rule."
+      ]
+    }
+  ]
+}
