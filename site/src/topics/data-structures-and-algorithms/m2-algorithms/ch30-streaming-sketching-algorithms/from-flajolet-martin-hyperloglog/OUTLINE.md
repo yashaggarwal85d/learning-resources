@@ -101,3 +101,15 @@ Word for word, topic 100's handoff (already in `registry.ts` for `dsa.count-min-
 8. HLL++'s empirical bias correction via k-nearest-neighbor interpolation (k=6) on measured interpolation points. (HLL++)
 9. HLL++'s sparse representation and its switch-to-dense rule. (HLL++)
 10. ExaLogLog's 43%-less-space-at-equal-error claim, both theoretical and experimental. (Ertl 2025)
+
+## Final step titles (locked by coverage.json; reel.tsx must use these exactly)
+
+1. "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?"
+2. "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude."
+3. "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m."
+4. "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?"
+5. "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case."
+6. "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?"
+7. "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements."
+8. "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper."
+9. "HyperLogLog counts how many distinct items a stream has seen, in kilobytes, for any count from ten to ten billion. Next: not how many, but which value sits at a given rank."
