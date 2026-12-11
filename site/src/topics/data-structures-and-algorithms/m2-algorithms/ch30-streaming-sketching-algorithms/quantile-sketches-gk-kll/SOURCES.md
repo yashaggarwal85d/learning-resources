@@ -83,6 +83,20 @@ Fetched: 2026-12-11
 
 > Unfortunately, for data sets with heavy tails, rank-error guarantees can return values with large relative errors.
 
+> Equi-depth histograms [6] are a good example of non-mergeable
+> data set synopses as there is no way to accurately combine overlapping buckets. GK is only known to be “one-way” mergeable, that is
+> the merging operation itself can not be distributed.
+
+> There is a line of work using randomness culminating in a rankerror quantile sketch that uses only O((1/
+
+(Note on this extraction: the PDF's ε (epsilon) glyph in "O((1/ε) log log(1/δ))" renders as a stray "^O"-like control sequence in the extracted text; the formula's meaning — the same KLL-style O((1/ε) log log(1/δ)) space bound — is unambiguous from context, so the quote is split here rather than guessing the corrupted glyph.)
+
+> log log(1/δ)) space
+> (where δ is the probability of failure) [25] with full mergeability.
+> However, all of the above solutions, deterministic or randomized,
+> have high relative error for the larger quantiles on heavy-tailed data
+> (in practice we have found it to be worse for the randomized algorithms).
+
 > Let γ := (1+α)/(1−α). The sketch works by dividing R>0 into
 > fixed buckets. We index our buckets by i ∈ Z, and each bucket Bi
 > counts the number of values x that fall between: γ i−1 < x ≤ γ i .
@@ -95,7 +109,8 @@ Fetched: 2026-12-11
 > q-quantile.
 
 Contents (item by item, for the coverage map):
-- The named weakness of rank-error (εn-style) guarantees on heavy-tailed data: a bound useless at the tail even though it is correct everywhere.
+- The named weakness of rank-error (εn-style) guarantees on heavy-tailed data: a bound useless at the tail even though it is correct everywhere; the paper's own finding that this is, in practice, worse for randomized algorithms (such as KLL) than for deterministic ones (such as GK).
+- GK's own characterization, in DDSketch's words, as only "one-way" mergeable (the merge operation itself cannot be distributed), contrasted with a randomized rank-error sketch (KLL, cited as [25]) that achieves full mergeability.
 - The bucket formula: γ = (1+α)/(1−α), bucket index i = ⌈log_γ(x)⌉, giving every bucket a fixed *relative* width.
 - The merge rule: summing same-index buckets across two sketches built with the same γ — the easiest merge of the four structures, since the bucket boundaries never depend on the data.
 - Lemma 2's own α-accuracy guarantee for the bucket-midpoint estimate of any q-quantile.

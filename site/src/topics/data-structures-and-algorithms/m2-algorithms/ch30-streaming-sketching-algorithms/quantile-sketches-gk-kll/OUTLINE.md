@@ -56,8 +56,8 @@
 ### 8. Mergeability, compared honestly across all four
 - **fig:** `MergeabilityCompared`
 - **Visual:** four small panels, one per structure, each showing its own merge operation: GK's tuple combination, KLL's level-by-level compactor merge, DDSketch's same-index bucket sum, t-digest's centroid combination with a visible "weakly ordered" wobble.
-- **Body:** GK merges by its own tuple-combination rule but is only "one-way" mergeable (DDSketch's own characterization of it); KLL's compactors merge level-by-level, inheriting the same randomized guarantee; DDSketch's merge is the simplest of the four — summing same-index buckets, since the boundaries never depend on the data; t-digest's centroid merge only weakly preserves the ordering a single-pass digest has, which is exactly why it has no proven bound.
-- **Takeaway:** "DDSketch merges by summing matching buckets; the other three each pay a cost — one-way-ness, randomized levels, weak ordering." (19 words)
+- **Body:** GK merges by its own tuple-combination rule but is only "one-way" mergeable (DDSketch's own characterization of it — the merge operation itself can't be distributed); KLL's compactors merge level-by-level and are, by contrast, fully mergeable (DDSketch's own characterization of this class of randomized sketch); DDSketch's merge is the simplest of the four — summing same-index buckets, since the boundaries never depend on the data; t-digest's centroid merge only weakly preserves the ordering a single-pass digest has, which is exactly why it has no proven bound.
+- **Takeaway:** "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering." (17 words)
 
 ### 9. Recap and handoff
 - **fig:** `QuantileRecapNext`
