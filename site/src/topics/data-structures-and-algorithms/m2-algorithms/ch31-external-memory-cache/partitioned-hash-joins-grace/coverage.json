@@ -21,6 +21,10 @@
         { "step": "Given enough recursive splitting, can an oversized partition always eventually be made to fit in memory?" },
         { "step": "When a key can't be split smaller, replicate the smaller side's matching rows across however many pieces the larger side's copies were split into instead." }
       ]
+    },
+    {
+      "clause": "Data Engineering §2.3, Ch.7.",
+      "at": [{ "deep": "In production" }]
     }
   ],
   "sources": [
@@ -59,7 +63,8 @@
       { "item": "Subset-replicate (DeWitt, Naughton, Schneider & Seshadri 1992): the named real technique for the case recursive partitioning cannot fix -- instead of shrinking the oversized partition, replicate the smaller (probe) side's tuples matching the dominant key across however many pieces the larger side's copies of that key were split into, so no single hash table needs to hold all of the dominant key's rows from the build side at once.", "at": [{ "step": "When a key can't be split smaller, replicate the smaller side's matching rows across however many pieces the larger side's copies were split into instead." }] },
       { "item": "Why this topic is a genuinely different trade from Chapter 30's sketches: every sketch in Chapter 30 traded exactness for a stated, bounded error to stay in memory; this topic keeps exactness and spends disk I/O instead, when the data provably cannot fit in memory at all -- the chapter's own stated throughline (CHAPTER.md), not a coincidental resemblance.", "at": [{ "step": "Every sketch in the last chapter traded exactness for space. This topic keeps exactness and spends disk I/O instead, when the data provably cannot fit in memory at all." }] },
       { "item": "GRACE's own design history: 'GRACE' is itself a machine name (the Japanese fifth-generation project's database machine, Kitsuregawa et al. 1983), and the algorithm commonly called 'Grace hash join' today is Shapiro's own re-description of that machine's partitioning strategy using ordinary hashing instead of the original's hardware sorter -- the version taught in textbooks and used here is already one step removed from the original hardware-specific design.", "at": [{ "deep": "Into the internals" }] },
-      { "item": "A design principle this topic should state honestly, directly from DeWitt et al. 1992's own framing: a skew-handling mechanism that penalizes the common, non-skewed case to protect against a rare extreme case is a bad trade -- recursive partitioning costs nothing extra when there is no skew (it simply never triggers), which is exactly why it is the first-line answer and subset-replicate/fallback techniques are reserved for the case recursive partitioning provably cannot fix.", "at": [{ "deep": "Into the internals" }] }
+      { "item": "A design principle this topic should state honestly, directly from DeWitt et al. 1992's own framing: a skew-handling mechanism that penalizes the common, non-skewed case to protect against a rare extreme case is a bad trade -- recursive partitioning costs nothing extra when there is no skew (it simply never triggers), which is exactly why it is the first-line answer and subset-replicate/fallback techniques are reserved for the case recursive partitioning provably cannot fix.", "at": [{ "deep": "Into the internals" }] },
+      { "item": "Why the I/O-bound claim (step 4) is not a new citation but a reuse: Chapter 1 already established that block transfers, not comparisons, are the right cost unit, and that external sorting needs O(log_{M/B}(N/B)) passes by the same counting argument; this topic applies that established bound to a different operator (partitioning for a join) rather than re-deriving it from a fresh source, and the reel should make that reuse explicit rather than imply a new result.", "at": [{ "step": "Doubling the memory budget — does it roughly halve the number of partitioning passes, or change the count some other way?" }] }
     ]
   },
   "gapReview": {
