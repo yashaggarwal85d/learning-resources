@@ -70,7 +70,7 @@ const reel: Reel = {
       body: <>A full 64-bit min-hash value collapsing to its lowest bit; the storage saved and the variance cost, both from the paper's own worked example.</>,
       duration: 2.8,
       fig: 'BBitTrade',
-      takeaway: 'Keeping 1 bit instead of 64 saves about 21.3× the space and costs at most 3× the variance — a stated trade, not a guess.',
+      takeaway: 'Keeping 1 bit instead of 64 saves about 21.3× the space, costing at most 3× the variance.',
       Visual: S.BBitTrade,
     },
     {
@@ -78,7 +78,7 @@ const reel: Reel = {
       body: <>Two vectors from the origin and a random line through it; each vector's side of the line becomes its bit.</>,
       duration: 3.0,
       fig: 'SimHashHyperplane',
-      takeaway: 'SimHash turns an angle into a coin flip whose bias is exactly 1 − θ/π — Hamming distance on the bits estimates cosine similarity.',
+      takeaway: 'SimHash turns an angle into a coin flip; Hamming distance on the resulting bits estimates cosine similarity.',
       Visual: S.SimHashHyperplane,
     },
     {
@@ -115,7 +115,7 @@ const reel: Reel = {
       body: <>Min-hash match, the b-bit trade, SimHash's hyperplane bit, and banding — four ideas, one closing line.</>,
       duration: 3.2,
       fig: 'MinHashSimHashRecap',
-      takeaway: 'Every sketch in this chapter compresses something real into something small enough to carry, and proves exactly how much is lost.',
+      takeaway: 'Every sketch in this chapter compresses something real into something small enough to carry, proving exactly how much is lost.',
       Visual: S.MinHashSimHashRecap,
     },
   ],

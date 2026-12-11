@@ -28,9 +28,8 @@ export function PairCountHook({ t }: StepCtx) {
       <T x={300} y={170} s={16} a="middle" f={C.latte} o={countK > 0.05 ? 1 : 0}>every pair compared</T>
       <T x={300} y={225} s={32} a="middle" f={C.caramel} w={700}>{label}</T>
       <T x={300} y={255} s={14} a="middle" f={C.latte}>comparisons</T>
-      <T x={300} y={300} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>
-        is there a way to find the similar pairs without comparing (almost) every pair?
-      </T>
+      <T x={300} y={288} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>can a compressed representative</T>
+      <T x={300} y={308} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>make most pairs skippable?</T>
     </Svg>
   );
 }
@@ -75,9 +74,8 @@ export function MinHashConstruction({ t }: StepCtx) {
       <T x={minA.x} y={toY(minA.h) - 20} s={13} a="middle" f={C.caramel} o={easeOut(seg(t, 1.7, 2.0))}>min(A)</T>
       <Reticle x={minB.x} y={toY(minB.h)} w={26} h={26} t={t} at={2.1} color={C.cinnamon} />
       <T x={minB.x} y={toY(minB.h) - 20} s={13} a="middle" f={C.cinnamon} o={easeOut(seg(t, 2.2, 2.5))}>min(B)</T>
-      <T x={300} y={300} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 2.9))}>
-        the lowest-hashed item in a set is a uniformly random representative of it
-      </T>
+      <T x={300} y={288} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 2.9))}>the lowest-hashed item in a set</T>
+      <T x={300} y={308} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 2.9))}>is a uniformly random representative</T>
     </Svg>
   );
 }
@@ -93,7 +91,7 @@ export function ExactResemblanceProof({ t }: StepCtx) {
   const pickIndex = 12; // lands in the intersection (union[12] === true)
   return (
     <Svg label="A row of twenty items, most shared between the two sets; a reticle sweeps across and locks onto one item, which lands inside the shared region, matching the measured two-thirds fraction." h={360}>
-      <T x={300} y={24} s={13} a="middle" f={C.latte}>the union A∪B, shared items marked</T>
+      <T x={300} y={24} s={14} a="middle" f={C.latte}>the union A∪B, shared items marked</T>
       {union.map((shared, i) => {
         const x = 50 + (i / (n - 1)) * 500;
         const show = Math.min(1, Math.max(0, reveal * n - i));
@@ -128,7 +126,7 @@ export function KHashAveraging({ t }: StepCtx) {
   const valToY = (v: number) => yTrue - (v - 0.667) * 900;
   return (
     <Svg label="Four columns, k=16 to k=512, each a measured mean estimate with an error bar shrinking as k grows, converging on the true Jaccard of two-thirds." h={360}>
-      <T x={300} y={24} s={13} a="middle" f={C.latte}>k independent min-hashes, true Jaccard = 0.667</T>
+      <T x={300} y={24} s={14} a="middle" f={C.latte}>k independent min-hashes, true Jaccard = 0.667</T>
       <Draw pts={[[70, yTrue], [570, yTrue]]} t={t} from={0.1} to={0.5} stroke={C.mocha} w={1} dash="3 4" pen={false} />
       <T x={578} y={yTrue + 4} s={12.5} f={C.taupe}>true</T>
       {ks.map((k, i) => {
@@ -158,15 +156,14 @@ export function BBitTrade({ t }: StepCtx) {
   const k2 = easeOut(seg(t, 1.3, 2.1));
   return (
     <Svg label="A 64-bit bar shrinking to a sliver 1-bit bar; storage falls by about 21 times, and a smaller second bar shows the variance cost rising by 3 times." h={360}>
-      <T x={300} y={24} s={13} a="middle" f={C.latte}>keep only the lowest b bits of each min-hash value</T>
+      <T x={300} y={24} s={14} a="middle" f={C.latte}>keep only the lowest b bits of each min-hash value</T>
       <T x={70} y={80} s={13} f={C.crema}>b=64 (full value)</T>
       <Bar x={70} y={90} w={barFull * k1} h={22} full={barFull} fill={C.crema} />
       <T x={70} y={150} s={13} f={C.caramel}>b=1</T>
       <Bar x={70} y={160} w={barKeep * k2} h={22} full={barFull} fill={C.caramel} />
       <T x={300} y={215} s={15} a="middle" f={C.crema} o={k2}>storage: 64/3 ≈ 21.3× smaller</T>
-      <T x={300} y={260} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.3, 2.7))}>
-        variance increases at most 3× at b=1, resemblance ≥ 0.5 — a stated trade, not a guess
-      </T>
+      <T x={300} y={255} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.3, 2.7))}>variance up to 3× at b=1, R≥0.5</T>
+      <T x={300} y={275} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.3, 2.7))}>a stated trade, not a guess</T>
     </Svg>
   );
 }
@@ -184,7 +181,7 @@ export function SimHashHyperplane({ t }: StepCtx) {
   const lx2 = cx + r * 1.3 * Math.sin(lineAngle), ly2 = cy + r * 1.3 * Math.cos(lineAngle);
   return (
     <Svg label="Two vectors from the origin and a random line through it; each vector's side of the line becomes a bit, and the sign matches for both vectors here." h={360}>
-      <T x={300} y={24} s={13} a="middle" f={C.latte}>a random hyperplane through the origin</T>
+      <T x={300} y={24} s={14} a="middle" f={C.latte}>a random hyperplane through the origin</T>
       <Draw pts={[[lx1, ly1], [lx2, ly2]]} t={t} from={0.2} to={0.7} stroke={C.latte} w={1.5} dash="4 4" pen={false} />
       <Draw pts={[[cx, cy], [ux, uy]]} t={t} from={0.9} to={1.3} stroke={C.caramel} w={2.5} />
       <T x={ux} y={uy - 10} s={13} a="middle" f={C.caramel} o={vecK}>u</T>
@@ -204,7 +201,7 @@ export function MinHashVsSimHash({ t }: StepCtx) {
   const kRight = easeOut(seg(t, 1.2, 2.0));
   return (
     <Svg label="The same two documents modelled two ways: as shingle sets, giving a MinHash Jaccard estimate of 1.0, and as weighted term vectors, giving a SimHash cosine estimate of about 0.42 -- visibly different numbers." h={360}>
-      <T x={300} y={24} s={13} a="middle" f={C.latte}>the same two documents, modelled two ways</T>
+      <T x={300} y={24} s={14} a="middle" f={C.latte}>the same two documents, modelled two ways</T>
       <T x={150} y={80} s={13} a="middle" f={C.crema}>as shingle sets</T>
       <T x={150} y={150} s={30} a="middle" f={C.caramel} w={700} o={kLeft}>1.00</T>
       <T x={150} y={185} s={13} a="middle" f={C.latte}>MinHash Jaccard estimate</T>
@@ -264,10 +261,10 @@ export function BandingPayoff({ t }: StepCtx) {
 
 export function MinHashSimHashRecap({ t }: StepCtx) {
   const icons = [
-    { label: 'min-hash match', sub: 'exact in expectation' },
-    { label: 'b-bit trade', sub: '21× space, 3× variance' },
-    { label: 'SimHash bit', sub: 'angle → coin flip' },
-    { label: 'banding', sub: 'sparse candidates' },
+    { label: 'min-hash', sub: 'exact match' },
+    { label: 'b-bit trade', sub: '21× space' },
+    { label: 'SimHash', sub: 'angle → bit' },
+    { label: 'banding', sub: 'sparse set' },
   ];
   return (
     <Svg label="Four small icons in sequence -- min-hash match, the b-bit trade, SimHash's hyperplane bit, and banding -- each locking in, with the chapter's closing line underneath." h={360}>
@@ -286,9 +283,8 @@ export function MinHashSimHashRecap({ t }: StepCtx) {
       <T x={300} y={230} s={15} a="middle" f={C.crema} o={easeOut(seg(t, 2.2, 2.6))}>
         each a compressed representative, not the real thing
       </T>
-      <T x={300} y={270} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>
-        comparing without comparing — exactly, how similar; next, exact joins on disk
-      </T>
+      <T x={300} y={265} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>comparing without comparing</T>
+      <T x={300} y={285} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.1))}>next: exact joins on disk</T>
     </Svg>
   );
 }
