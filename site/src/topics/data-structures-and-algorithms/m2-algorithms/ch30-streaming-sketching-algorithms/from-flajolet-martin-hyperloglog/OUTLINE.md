@@ -31,6 +31,7 @@
 - **Visual:** the stream split by its first bits into m buckets, each keeping its own leading-zero-run maximum; the m estimates averaged.
 - **Takeaway:** "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m." (19 words)
 - **Sources:** HyperLogLog (2007) paper's own description of the stochastic-averaging technique it inherits and improves on.
+- **Narrator's line of thought (fact-check correction):** names the convention change directly — BITMAP (step 2) tracked the leftmost *zero* in a bitmap of independently-set bits; from here on each bucket instead counts the run of leading zeros (equivalently, one plus the position of the leftmost 1) of the hash itself, ρ(s). Same idea — "how rare is this hash" — in a different, more hashing-friendly form; the reel says so instead of letting the two conventions silently swap.
 
 ### 4. Why harmonic, not arithmetic, mean? (predict)
 - **fig:** `HarmonicVsArithmetic`
@@ -40,8 +41,9 @@
 
 ### 5. The bound, measured
 - **fig:** `HLLBoundMeasured`
-- **Visual:** a 1.04/√m bound bar beside a shorter measured-error bar on the chapter's running stream.
+- **Visual:** a standard-error bound bar beside a shorter measured-error bar on the chapter's running stream.
 - **Narrator's line of thought:** the surprising number — the bound is a real, derived guarantee, but a real run's error is often smaller, exactly like topics 99 and 100's own worst-case-vs-measured steps.
+- **Fact-check correction:** 1.04/√m is Theorem 1's limiting constant as m → ∞, not an exact value at every m (the paper's own table gives larger constants at small m — e.g. β₁₆ ≈ 1.106). The bar shown must use the bound's actual constant at the m used in `examples.py`, computed from the paper's formula, never a hard-coded 1.04.
 
 ### 6. Does the harmonic-mean estimator stay unbiased at small cardinalities too? (predict)
 - **fig:** `SmallCardinalityBias`
