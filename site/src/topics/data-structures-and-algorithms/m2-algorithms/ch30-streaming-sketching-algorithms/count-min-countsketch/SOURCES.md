@@ -83,3 +83,16 @@ Version: SIGCOMM 2002 (expanded as ACM TOCS 21(3), 2003, "Focusing on the Elepha
 Contents (item by item, for the coverage map):
 - The original conservative-update rule, in a multistage-filter (not yet Count-Min) setting: update the row that currently gives the smallest count normally, and raise every other row's counter only up to the new estimate, never higher — never lower, so no false negative is introduced.
 - The reasoning for why this cannot under-count the true answer: the new estimate is itself a valid upper bound on the flow's traffic, so capping other rows at that value cannot hide a flow that truly exceeds it.
+
+## Redis — Count-min sketch (RedisBloom / Redis Stack docs)
+
+URL: https://redis.io/docs/latest/develop/data-types/probabilistic/count-min-sketch/
+Version: docs page, fetched 2026-12-11
+
+> It is very important to know that the results coming from a Count-Min sketch lower than a certain threshold (determined by the error_rate) should be ignored and often even approximated to zero. So Count-Min sketch is indeed a data-structure for counting frequencies of elements in a stream, but it's only useful for higher counts.
+
+> Assume you select an error rate of 0.1% (0.001) with a certainty of 99.8% (0.998). This means you have an error probability of 0.2% (0.002). Your sketch strives to keep the error within 0.1% of the total count of all elements you've added.
+
+Contents (item by item, for the coverage map):
+- Confirms a real, production, Redis-shipped structure (CMS, part of RedisBloom / Redis Stack) is explicitly a Count-Min sketch, parameterized the same way this topic's theorem is: an error rate (ε) and a certainty/probability (1−δ).
+- States the same practical caveat the structure's theorem implies: a low-count estimate near the error floor is not trustworthy and should be treated as noise, not a precise frequency.
