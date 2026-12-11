@@ -1,0 +1,23 @@
+{
+  "topic": "dsa.from-flajolet-martin-hyperloglog",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "The core bit-pattern trick (Flajolet-Martin 1985): for a uniformly distributed hash, the pattern 0^k1 occurs with probability 2^-(k+1); a bitmap recording which such patterns were seen, and the position of its leftmost zero bit, estimates log2(n).", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "The named weakness of a single such estimate: it's typically off by one full binary order of magnitude -- the reason later sketches split the work across many registers and average.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "HyperLogLog's stochastic averaging: split the stream into m=2^b substreams by the first b bits of each hashed value, and track rho(w) -- one plus the run of leading zeros in the remaining bits -- as the per-substream max.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "HyperLogLog's combination rule: the harmonic mean of the 2^(register value) across all m registers, scaled by m^2 and a bias-correction constant alpha_m, gives the cardinality estimate.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Why harmonic, not arithmetic or geometric, mean: harmonic means are far more resistant to one register being an outlier (one very high max value) than an arithmetic mean would be -- the paper's own stated reason for the switch from LogLog's geometric mean.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "HyperLogLog's headline guarantee (Theorem 1): asymptotically almost unbiased, with standard error about 1.04/sqrt(m).", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "The real-world bias problem (HLL++, Google 2013): the asymptotic guarantee doesn't hold well at small-to-moderate cardinalities (below about 5m); the raw estimator is measurably biased there, not just imprecise.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "HLL++'s empirical bias correction: measure the bias by simulation at chosen interpolation points, then correct a raw estimate via k-nearest-neighbor interpolation (k=6) on those measured points.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "HLL++'s sparse mode: while few registers are non-zero, store (index, value) pairs instead of the full dense array, switching to dense only once the sparse list would cost more memory.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "ExaLogLog (Ertl, 2025): a HyperLogLog-compatible successor (same operational contract -- commutative, idempotent, mergeable, reducible, constant-time insert) that needs 43% less space for the same estimation error, both derived theoretically and confirmed experimentally -- named as the chapter's pointer to current research, not built in full.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "This topic is a genuinely different question from topics 99-100: not how often does an item occur, but how many distinct items occurred at all -- and the trick (watching a hash value's own bit pattern) counts nothing.", "at": [{ "out": "to map once reel.tsx exists" }] }
+    ]
+  },
+  "gapReview": null
+}
