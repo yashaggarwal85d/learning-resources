@@ -44,25 +44,28 @@ export function DistinctHook({ t }: StepCtx) {
 }
 
 export function BitmapEstimate({ t }: StepCtx) {
-  const n = 18;
+  // Real values from examples.py's run: leftmost zero at position 17 on the
+  // 50,000-item stream gives 2^17 / FM_PHI ≈ 169,451 (more than 3x the true count).
+  const n = 20;
   const litUntil = Math.floor(easeOut(seg(t, 0.2, 1.3)) * n);
-  const leftmostZero = 7;
+  const leftmostZero = 17;
+  const cellW = 22, step = 28;
   return (
-    <Svg label="A bitmap of 18 positions; bits up to position 7 are set by arriving items, position 7 stays zero — the leftmost zero estimates log2 of the distinct count.">
+    <Svg label="A bitmap of 20 positions; bits up to position 17 are set by arriving items, position 17 stays zero — the leftmost zero estimates log2 of the distinct count.">
       <T x={300} y={30} s={13} a="middle" f={C.latte}>BITMAP[i] set when an item's hash shows i leading zeros then a 1</T>
       {Array.from({ length: n }).map((_, i) => {
-        const x = 40 + i * 30;
+        const x = 30 + i * step;
         const set = i < leftmostZero ? i <= litUntil : false;
         const isTarget = i === leftmostZero;
         return (
           <g key={i}>
-            <rect x={x} y={90} width={24} height={24} rx={3} fill="none" stroke={isTarget && easeOut(seg(t, 1.4, 1.7)) > 0.5 ? C.cherryText : C.mocha} strokeWidth={1.5} />
-            {set && <rect x={x + 3} y={93} width={18} height={18} rx={2} fill={C.caramel} opacity={easeOut(seg(t, 0.2 + i * 0.05, 0.5 + i * 0.05))} />}
-            <T x={x + 12} y={135} s={10} a="middle" f={C.taupe}>{i}</T>
+            <rect x={x} y={90} width={cellW} height={24} rx={3} fill="none" stroke={isTarget && easeOut(seg(t, 1.4, 1.7)) > 0.5 ? C.cherryText : C.mocha} strokeWidth={1.5} />
+            {set && <rect x={x + 3} y={93} width={cellW - 6} height={18} rx={2} fill={C.caramel} opacity={easeOut(seg(t, 0.2 + i * 0.045, 0.5 + i * 0.045))} />}
+            <T x={x + cellW / 2} y={135} s={9} a="middle" f={C.taupe}>{i}</T>
           </g>
         );
       })}
-      <Reticle x={40 + leftmostZero * 30 - 4} y={86} w={32} h={32} t={t} at={1.5} color={C.cherryText} />
+      <Reticle x={30 + leftmostZero * step - 4} y={86} w={cellW + 8} h={32} t={t} at={1.5} color={C.cherryText} />
       <T x={300} y={185} s={13} a="middle" f={C.cherryText} o={easeOut(seg(t, 1.6, 1.9))}>
         leftmost zero at position {leftmostZero} → estimate 2^{leftmostZero} / φ ≈ 169,451
       </T>
@@ -161,8 +164,10 @@ export function HLLBoundMeasured({ t }: StepCtx) {
 }
 
 export function SmallCardinalityBias({ t }: StepCtx) {
+  // Every value below is examples.py's own measure_bias_table() output (300 trials per n, m=256),
+  // a subset of its full sample_ns=range(10,201,10) — not fabricated interpolation.
   const ns = [10, 30, 50, 70, 90, 110, 130, 150, 170, 190];
-  const bias = [178.7, 169.7, 120, 95, 80, 65, 55, 45, 38, 30];
+  const bias = [178.7, 168.7, 159.0, 149.8, 140.7, 132.2, 124.1, 115.8, 108.9, 101.7];
   const x0 = 70, x1 = 560, y0 = 240;
   const pts: [number, number][] = ns.map((n, i) => [x0 + (i / (ns.length - 1)) * (x1 - x0), y0 - bias[i]]);
   return (

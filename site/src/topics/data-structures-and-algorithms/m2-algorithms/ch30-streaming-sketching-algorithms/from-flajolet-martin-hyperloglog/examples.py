@@ -191,6 +191,13 @@ if __name__ == "__main__":
           f"average raw estimate - n = {bias_table[worst_raw_bias_n]:.1f}")
     assert worst_raw_bias_n == 10, "pin the exact n at which bias is worst, as the reel shows"
     assert round(bias_table[worst_raw_bias_n], 1) == 178.7, "pin the exact worst-bias value the reel shows"
+    # The bias curve's own scene (SmallCardinalityBias) plots this subset of sample_ns verbatim.
+    scene_curve = {10: 178.7, 30: 168.7, 50: 159.0, 70: 149.8, 90: 140.7,
+                   110: 132.2, 130: 124.1, 150: 115.8, 170: 108.9, 190: 101.7}
+    for n_point, expected_bias in scene_curve.items():
+        assert round(bias_table[n_point], 1) == expected_bias, (
+            f"pin the exact bias curve value at n={n_point} the SmallCardinalityBias scene plots"
+        )
 
     test_n = 30
     raw_test = simulate_raw_estimate(test_n, B, seed=999)
