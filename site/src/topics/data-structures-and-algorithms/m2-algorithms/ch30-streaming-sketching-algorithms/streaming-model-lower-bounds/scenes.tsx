@@ -30,25 +30,25 @@ export function ExactCountHook({ t }: StepCtx) {
 }
 
 export function CashRegisterVsTurnstile({ t }: StepCtx) {
-  const icons = (xs: number[], neg: boolean[]) => xs.map((x, i) => (
-    <T key={i} x={x} y={100} s={16} a="middle" f={neg[i] ? C.cherryText : C.crema}>{neg[i] ? '-' : '+'}</T>
+  const icons = (xs: number[], y: number, neg: boolean[]) => xs.map((x, i) => (
+    <T key={i} x={x} y={y} s={16} a="middle" f={neg[i] ? C.cherryText : C.crema}>{neg[i] ? '-' : '+'}</T>
   ));
-  const topX = [90, 130, 170, 210, 250, 290];
-  const botX = [90, 130, 170, 210, 250, 290];
+  const topX = [90, 140, 190, 240, 290, 340];
+  const botX = [90, 140, 190, 240, 290, 340];
   const topNeg = [false, false, false, false, false, false];
   const botNeg = [false, true, false, false, true, false];
   return (
     <Svg label="Two strips: one all additions (cash register), one with additions and removals (turnstile).">
-      <T x={300} y={50} s={14} a="middle" f={C.crema}>cash register: page views</T>
-      <Draw pts={[[60, 80], [340, 80]]} t={t} from={0} to={0.3} stroke={C.mocha} w={1.5} pen={false} />
-      <Plot pts={topX.map((x) => [x, 80] as [number, number])} t={t} start={0.3} beat={0.12} r={3} fill={C.crema} labels={undefined} />
-      {icons(topX, topNeg)}
-      <T x={300} y={170} s={14} a="middle" f={C.cinnamon}>turnstile: items in a cart</T>
-      <Draw pts={[[60, 200], [340, 200]]} t={t} from={0.6} to={0.9} stroke={C.mocha} w={1.5} pen={false} />
-      <Plot pts={botX.map((x) => [x, 200] as [number, number])} t={t} start={0.9} beat={0.12} r={3} fill={C.cinnamon} />
-      {icons(botX.map((x) => x), botNeg)}
-      <T x={480} y={80} s={13} a="start" f={C.latte}>A[j] only rises</T>
-      <T x={480} y={200} s={13} a="start" f={C.latte}>A[j] rises and falls</T>
+      <T x={300} y={40} s={14} a="middle" f={C.crema}>cash register: page views</T>
+      <Draw pts={[[60, 100], [390, 100]]} t={t} from={0} to={0.3} stroke={C.mocha} w={1.5} pen={false} />
+      <Plot pts={topX.map((x) => [x, 75] as [number, number])} t={t} start={0.3} beat={0.12} r={3} fill={C.crema} />
+      {icons(topX, 95, topNeg)}
+      <T x={300} y={190} s={14} a="middle" f={C.cinnamon}>turnstile: items in a cart</T>
+      <Draw pts={[[60, 250], [390, 250]]} t={t} from={0.6} to={0.9} stroke={C.mocha} w={1.5} pen={false} />
+      <Plot pts={botX.map((x) => [x, 225] as [number, number])} t={t} start={0.9} beat={0.12} r={3} fill={C.cinnamon} />
+      {icons(botX, 245, botNeg)}
+      <T x={480} y={75} s={13} a="start" f={C.latte}>A[j] only rises</T>
+      <T x={480} y={225} s={13} a="start" f={C.latte}>A[j] rises and falls</T>
     </Svg>
   );
 }
@@ -57,15 +57,15 @@ export function SpaceAsResource({ t }: StepCtx) {
   const k = easeOut(seg(t, 0.2, 1.2));
   return (
     <Svg label="A real memory box in bits beside a much taller ghost box showing the cost of storing every id.">
-      <rect x={380} y={200 - 180 * k} width={70} height={180 * k} fill="none" stroke={C.taupe} strokeDasharray="4 4" opacity={0.6} />
-      <T x={415} y={210} s={12} a="middle" f={C.taupe}>store every id</T>
-      {box(460, 150, 60, 50, C.caramel)}
-      <T x={490} y={145} s={12} a="middle" f={C.caramel}>bits</T>
-      <Draw pts={[[460, 200], [460, 30]]} t={t} from={0} to={0.15} stroke={C.mocha} w={1} pen={false} />
+      <rect x={200} y={200 - 180 * k} width={70} height={180 * k} fill="none" stroke={C.taupe} strokeDasharray="4 4" opacity={0.6} />
+      <T x={235} y={225} s={12} a="middle" f={C.taupe}>store every id</T>
+      {box(400, 150, 60, 50, C.caramel)}
+      <T x={430} y={225} s={12} a="middle" f={C.caramel}>bits</T>
+      <Draw pts={[[320, 200], [320, 30]]} t={t} from={0} to={0.15} stroke={C.mocha} w={1} pen={false} />
       {[0, 50, 100, 150].map((y) => (
-        <T key={y} x={450} y={200 - y} s={10} a="end" f={C.latte}>{y}</T>
+        <T key={y} x={310} y={203 - y} s={10} a="end" f={C.latte}>{y}</T>
       ))}
-      <T x={300} y={260} s={14} a="middle" f={C.crema}>every structure in this chapter measured in bits, not items</T>
+      <T x={300} y={270} s={13} a="middle" f={C.crema}>measured in bits, not items</T>
     </Svg>
   );
 }
@@ -102,18 +102,18 @@ export function AlgorithmToProtocol({ t }: StepCtx) {
 }
 
 export function PropositionWorked({ t }: StepCtx) {
-  const y = 120 - 20 * easeOut(seg(t, 0.3, 0.8));
+  const y = 160;
   return (
     <Svg label="The reported answer lands on one side of a 4/3 threshold, separating disjoint from not-disjoint.">
-      <Draw pts={[[80, 160], [520, 160]]} t={t} from={0} to={0.2} stroke={C.mocha} w={1.5} pen={false} />
-      <T x={300} y={180} s={13} a="middle" f={C.latte}>reported max frequency</T>
-      <line x1={300} y1={100} x2={300} y2={160} stroke={C.caramel} strokeDasharray="3 3" />
-      <T x={300} y={90} s={13} a="middle" f={C.caramel}>4/3 threshold</T>
-      <circle cx={220} cy={y} r={5} fill={C.crema} opacity={easeOut(seg(t, 0.3, 0.8))} />
-      <T x={220} y={y - 15} s={12} a="middle" f={C.crema} o={easeOut(seg(t, 0.3, 0.8))}>disjoint: 1</T>
-      <circle cx={380} cy={y} r={5} fill={C.cherryText} opacity={easeOut(seg(t, 0.6, 1.1))} />
-      <T x={380} y={y - 15} s={12} a="middle" f={C.cherryText} o={easeOut(seg(t, 0.6, 1.1))}>overlap: 2</T>
-      <Reticle x={300} y={130} w={260} h={80} t={t} at={1.3} />
+      <Draw pts={[[80, 200], [520, 200]]} t={t} from={0} to={0.2} stroke={C.mocha} w={1.5} pen={false} />
+      <T x={300} y={225} s={13} a="middle" f={C.latte}>reported max frequency</T>
+      <line x1={300} y1={120} x2={300} y2={200} stroke={C.caramel} strokeDasharray="3 3" />
+      <T x={300} y={110} s={13} a="middle" f={C.caramel}>4/3 threshold</T>
+      <circle cx={180} cy={y} r={5} fill={C.crema} opacity={easeOut(seg(t, 0.3, 0.8))} />
+      <T x={180} y={y + 25} s={12} a="middle" f={C.crema} o={easeOut(seg(t, 0.3, 0.8))}>disjoint: 1</T>
+      <circle cx={420} cy={y} r={5} fill={C.cherryText} opacity={easeOut(seg(t, 0.6, 1.1))} />
+      <T x={420} y={y + 25} s={12} a="middle" f={C.cherryText} o={easeOut(seg(t, 0.6, 1.1))}>overlap: 2</T>
+      <Reticle x={300} y={160} w={300} h={100} t={t} at={1.3} />
     </Svg>
   );
 }
