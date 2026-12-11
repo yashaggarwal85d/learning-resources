@@ -38,12 +38,16 @@ Version: ICDT 2005 (LNCS 3363, pp. 398–412); UCSB tech report copy fetched
 
 > Theorem 2. Whether or not Ei occupies the ith position, counti ≥ Fi .
 
+> The elements can be stored
+> in a hash table for constant amortized access cost, or in an associative memory
+> for constant worst case access cost.
+
 Contents (item by item, for the coverage map):
 - The SpaceSaving update rule: if the incoming element is monitored, increment its counter; otherwise evict the element with the smallest counter value (min), replace it with the new element, and set its counter to min + 1, recording the over-estimation εi.
 - Lemma 1: the minimum counter value min is at most N/m (N = stream length so far, m = number of counters) — the algorithm's error bound.
 - Theorem 1: any element with true frequency above min is guaranteed to be one of the m monitored elements.
 - Theorem 2: every monitored counter is an over-estimate (counti ≥ Fi), never an under-estimate.
-- The Stream-Summary data structure: buckets of equal-count elements in a sorted doubly linked list, giving O(1) amortized update.
+- The Stream-Summary data structure: buckets of equal-count elements in a sorted doubly linked list, giving constant amortized access cost via a hash table (or constant worst-case cost via associative memory).
 
 ## Agarwal, Cormode, Huang, Phillips, Wei and Yi — Mergeable Summaries
 
@@ -78,3 +82,24 @@ Contents (item by item, for the coverage map):
 - The two summaries' error bounds, stated side by side: MG's n/(k+1) vs. SpaceSaving's n/k.
 - The merge algorithm itself: add corresponding counters from both summaries (up to 2k total), find the (k+1)-th largest resulting counter, subtract it from every counter, discard non-positive results.
 - Theorem 1: this merge algorithm preserves both the O(1/ε) size and the error bound of a single MG summary.
+
+## Apache DataSketches — Frequent Items Sketches Overview
+
+URL: https://datasketches.apache.org/docs/Frequency/FrequentItemsOverview.html
+Version: docs page, fetched 2026-12-11 (no dated version given on the page)
+
+> This code implements a variant of what is commonly known as the "Misra-Gries
+> algorithm". Variants of it were discovered and rediscovered and redesigned several times
+> over the years:
+
+> "Finding repeated elements", Misra, Gries, 1982
+
+> If the item is found in the hash map, the mapped count field (the "counter") is
+> incremented by the incoming count, otherwise, a new counter "(item, count) pair" is
+> created. If the number of tracked counters reaches the maximum capacity of the hash map
+> the sketch decrements all of the counters (by an approximately computed median), and
+> removes any non-positive counters.
+
+Contents (item by item, for the coverage map):
+- Confirms a real, production, Apache-shipped library's Frequent Items sketch is explicitly documented as a variant of the Misra-Gries algorithm, citing the same 1982 paper this topic builds from.
+- Its update rule matches this topic's reduction rule structurally: on reaching capacity, decrement every tracked counter (here by an approximate median rather than always by 1) and drop non-positive ones — the same "decrement everyone, never evict just one" shape.

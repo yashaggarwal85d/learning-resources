@@ -84,6 +84,8 @@ if __name__ == "__main__":
     worst_case_bound = N // (k + 1)
     measured_under_error = max_error(mg, truth, 'under')
     assert measured_under_error <= worst_case_bound
+    assert worst_case_bound == 909, "the reel's exact worst-case number, pinned to this seed"
+    assert measured_under_error == 823, "the reel's exact measured number, pinned to this seed"
     print(f"Misra-Gries: worst-case bound N/(k+1) = {worst_case_bound}, measured max under-error = {measured_under_error}")
 
     ss = space_saving(stream, k)
@@ -92,6 +94,8 @@ if __name__ == "__main__":
     assert min_count <= ss_bound
     measured_over_error = max_error(ss, truth, 'over')
     assert measured_over_error <= min_count
+    assert ss_bound == 1000, "the reel's exact bound number, pinned to this seed"
+    assert min_count == 918 and measured_over_error == 884, "the reel's exact measured numbers, pinned to this seed"
     print(f"SpaceSaving: min counter = {min_count}, bound N/m = {ss_bound}, measured max over-error = {measured_over_error}")
 
     # Error direction assertions: Misra-Gries never over-estimates; SpaceSaving never under-estimates.
