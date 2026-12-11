@@ -90,3 +90,15 @@ Version: arXiv:2402.13726v2, 27 Feb 2025
 Contents (item by item, for the coverage map):
 - The headline claim this topic's syllabus line names: ExaLogLog needs 43% less space than HyperLogLog for the same estimation error, both derived theoretically and confirmed experimentally.
 - The property list that makes it a drop-in successor rather than a different kind of structure: commutative, idempotent, mergeable, reducible, constant-time insert — the same operational contract HyperLogLog offers.
+
+## Redis — HyperLogLog (docs page)
+
+URL: https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/
+Fetched: 2026-12-11
+
+> HyperLogLog is a probabilistic data structure that estimates the cardinality of a set, trading perfect accuracy for efficient space utilization. The Redis implementation uses up to 12 KB of memory and provides a standard error rate of 0.81%.
+
+> HyperLogLog operations: Use PFADD to add items to a HyperLogLog, PFCOUNT to estimate cardinality, and PFMERGE to combine HyperLogLogs when you need space-efficient cardinality estimation
+
+Contents (item by item, for the coverage map):
+- Used only for the post-notes production note: a real, shipped system (Redis) using the same fixed-memory-for-accuracy trade this topic's own `examples.py` demonstrates, and `PFMERGE` as a real use of the mergeable-summary property.

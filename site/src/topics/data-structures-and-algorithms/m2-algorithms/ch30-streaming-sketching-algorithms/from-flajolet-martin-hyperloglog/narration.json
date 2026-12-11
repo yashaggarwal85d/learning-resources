@@ -1,0 +1,78 @@
+{
+  "topic": "dsa.from-flajolet-martin-hyperloglog",
+  "steps": [
+    {
+      "lines": [
+        "Every item in a stream gets hashed exactly once. Nothing is stored by identity, nothing is counted in a table.",
+        "Here's the question: does the bit pattern of that single hash value, on its own, tell you anything about how many distinct items you've seen so far?",
+        "Not the value itself. Just how unusual its pattern looks."
+      ],
+      "answer": "Yes. A run of k leading zeros has probability one in two to the k for a uniform hash. Seeing a long run anywhere is weak evidence you've tried on the order of two to the k distinct values, simply because long runs are rare."
+    },
+    {
+      "lines": [
+        "Flajolet and Martin's own nineteen eighty five idea keeps one shared bitmap. No buckets yet, just one.",
+        "Position i in that bitmap gets set the moment some item's hash shows i leading zeros followed by a one.",
+        "Once enough distinct items have arrived, every position up to roughly log base two of the count gets set. The first position that's still zero is the tell.",
+        "On a real run of fifty thousand distinct items, that leftmost zero gives an estimate of about one hundred sixty nine thousand. More than three times too high.",
+        "One bitmap, one noisy signal. That's the whole weakness this topic spends the rest of its time fixing."
+      ]
+    },
+    {
+      "lines": [
+        "The fix isn't a smarter bit trick. It's averaging.",
+        "Use the first few bits of each hash to route the item into one of many buckets, say two hundred fifty six of them.",
+        "Each bucket keeps its own running maximum, but now it's counting leading zeros of the hash directly, not watching for a shared bitmap's leftmost gap. Same idea, different form, from here on.",
+        "Average all two hundred fifty six buckets together, and the single-bitmap estimate of one hundred sixty nine thousand improves to about eighty four thousand. Still off, but closer.",
+        "More independent estimates, averaged, means less noise. That's the whole mechanism, and it scales with the square root of how many buckets you use."
+      ]
+    },
+    {
+      "lines": [
+        "Here's a question worth sitting with before the next structure answers it.",
+        "Say one of those two hundred fifty six buckets gets a lucky draw. Its maximum leading-zero count is way out ahead of the others.",
+        "If you averaged the buckets' contributions the ordinary way, arithmetically, what does that one lucky bucket do to your final estimate?"
+      ],
+      "answer": "It can drag the arithmetic mean arbitrarily far off, because each bucket contributes two to its own maximum, and that grows exponentially in the outlier. A harmonic mean of the same values barely moves, because it's dominated by the small numbers instead. That's the actual, stated reason HyperLogLog switches away from an arithmetic mean."
+    },
+    {
+      "lines": [
+        "HyperLogLog's own theorem gives you a number before you ever run anything: the standard error is about one point oh four over the square root of the bucket count.",
+        "That's a limit, by the way. As the bucket count grows large. At small bucket counts the real constant is a touch bigger.",
+        "With two hundred fifty six buckets, that bound comes out to about six and a half percent.",
+        "Run it for real on fifty thousand distinct items, and the measured error is four point seven eight percent. Better than its own worst case, which is exactly what a derived upper bound should let happen."
+      ]
+    },
+    {
+      "lines": [
+        "The theorem says asymptotically almost unbiased. Asymptotically, meaning as the true count grows large.",
+        "So here's the question: does that guarantee still hold when the true count is small, well below the number of buckets?"
+      ],
+      "answer": "No. Run the estimator many times at small counts and average the results, and the raw estimate systematically runs high. Worst of all right around ten true items, where it overshoots by nearly a hundred eighty on average. An asymptotic guarantee is a promise about a limit, not a promise at every single point along the way."
+    },
+    {
+      "lines": [
+        "Google's engineers didn't try to prove that small-count bias away. They measured it instead.",
+        "Simulate a huge number of streams at chosen cardinalities, record how far off the raw estimate runs at each one, and keep that as a lookup table.",
+        "Then, given a brand new raw estimate, find its six nearest neighbors in that table and subtract their average bias.",
+        "On one test run with thirty true items, the raw estimate comes in near two hundred. After the correction, it drops to about ninety three. Not perfect, but a real, measured improvement, not an assumed one."
+      ]
+    },
+    {
+      "lines": [
+        "Early in any stream, most of those two hundred fifty six registers haven't been touched by anything yet. They're still sitting at zero.",
+        "Allocating the full array anyway wastes space you don't need yet.",
+        "So store only the handful of registers that actually have a value, each as an index-and-value pair, and nothing else.",
+        "Keep doing that for as long as it's cheaper than the full array. Only switch over to the dense form once the sparse list would cost more."
+      ]
+    },
+    {
+      "lines": [
+        "Put it together: a bit pattern per item, bucketed, averaged with a harmonic mean, bias-corrected where it matters, stored sparsely while it can be. That's how you count how many distinct things happened, in a few kilobytes, whether the true count is ten or ten billion.",
+        "There's newer work pushing the same idea further. One recent sketch needs forty three percent less space for the same error, while keeping every property HyperLogLog already has.",
+        "But notice what this whole chapter has been answering so far: how often, and now, how many distinct. There's a third kind of question left.",
+        "Not how many. Which value sits at a given rank. The median of a billion numbers you can't hold in memory. That's next."
+      ]
+    }
+  ]
+}
