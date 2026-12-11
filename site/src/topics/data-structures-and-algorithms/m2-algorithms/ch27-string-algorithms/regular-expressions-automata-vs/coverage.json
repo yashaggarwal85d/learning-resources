@@ -1,0 +1,20 @@
+{
+  "topic": "dsa.regular-expressions-automata-vs",
+  "expert": {
+    "by": "self, from the syllabus line and the fetched sources only, before any storyboard",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "Thompson's construction compiles a regular expression (alternation, concatenation, Kleene star) to an NFA with O(m) states, where m is the pattern length", "at": [] },
+      { "item": "Simulating the NFA by tracking the set of all currently-reachable states (one pass over the text, each character advances every live state at once) avoids backtracking and guarantees O(mn) worst-case time", "at": [] },
+      { "item": "A backtracking engine instead commits to one choice at a time and retries on failure; on an ambiguous pattern (e.g. a?^n a^n, or nested/overlapping repetition) this can cost O(2^n), not O(mn)", "at": [] },
+      { "item": "An NFA state-set is exactly a DFA state (the subset-construction idea); converting the whole NFA to an explicit DFA ahead of time trades per-character O(m) work for O(1) per-character table lookups, at the cost of up to exponentially many DFA states", "at": [] },
+      { "item": "Lazy (on-the-fly) DFA construction caches each DFA state (an NFA state-set) the first time matching reaches it, getting most of the DFA's per-character speed without paying to build unreached states; a bounded cache can be reset if it grows too large", "at": [] },
+      { "item": "Real linear-time engines (RE2, Go regexp, Rust regex) exist specifically to give untrusted-input safety; their explicit, named cost is dropping backreferences and some lookaround, because those features are not regular and only backtracking solutions for them are known", "at": [] },
+      { "item": "ReDoS (catastrophic backtracking): a backtracking engine evaluating a crafted 'evil regex' (grouping with repetition, containing repetition or overlapping alternation) against a crafted non-matching input can take exponential time; this is a named, real denial-of-service vector against services that run untrusted patterns or untrusted input through a backtracking engine", "at": [] },
+      { "item": "Memoization-style backtracking can bring some patterns from exponential to polynomial but does not in general match the automaton guarantee and does not recover backreference support", "at": [{ "out": "not named in this topic's syllabus line; the syllabus frames the contrast as engines that accept the automaton trade-off (RE2, Rust regex) vs. engines that don't, not partial in-engine mitigations" }] },
+      { "item": "POSIX leftmost-longest vs Perl-style leftmost-first ('greedy') matching semantics, and how an automaton engine implements each", "at": [{ "out": "a matching-semantics detail orthogonal to this topic's own scope (the engine-family contrast and its complexity guarantees); not named in the syllabus line" }] },
+      { "item": "Aho-Corasick and other automaton-based multi-pattern matching structures", "at": [{ "out": "named but explicitly (skipped) in this chapter's own CHAPTER.md; not a gap for this topic to cover" }] },
+      { "item": "Unicode-aware regex matching (code-point classes, normalization) and its cost to the automaton approach", "at": [{ "out": "not named in the syllabus line; RE2's own README raises this as a separate topic from the linear-time guarantee" }] }
+    ]
+  }
+}
