@@ -135,6 +135,18 @@ Chapter 30, §30.3, topic 103 of 103 (chapter's last). ~16 minutes, full topic. 
 - **Declared:** none.
 - **Registry:** `chapter: { number: 30, title: 'Streaming and Sketching Algorithms', section: '30.3' }`, `minutes: 16`, `status: 'held'` (chapter 31 not yet planned/ahead of the live cursor; shipping held like 101 and 102).
 
+## Final step titles (locked by coverage.json; reel.tsx must use these exactly)
+
+1. "Comparing every pair of a million documents costs 500 billion comparisons. Is there a way to find the similar ones without comparing (almost) every pair?"
+2. "Hash every item with the same random function; the smallest hashed value in a set is a uniformly random representative of it."
+3. "The union's own minimum lands in the intersection exactly as often as the intersection's share of the union — Pr[min(A)=min(B)] is exactly the Jaccard similarity."
+4. "Averaging k independent min-hash matches is an ordinary sample mean: does its error shrink at a fixed rate, halve every time k doubles, or shrink as 1/√k?"
+5. "Keeping only the lowest bit of each min-hash value saves about 21x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess."
+6. "A random hyperplane turns an angle into a coin flip whose bias is exactly 1 − θ/π; Hamming distance on the bits estimates cosine similarity."
+7. "MinHash estimates Jaccard similarity of sets; SimHash estimates cosine similarity of vectors. On the same two documents, do they report the same number?"
+8. "Splitting a signature into bands and accepting any single band match turns comparing every pair into comparing only the pairs that share a band."
+9. "Every sketch in this chapter compresses something real into something small enough to carry, and proves exactly how much is lost."
+
 ## Progress
 
 - [x] Research (SOURCES.md, expert list in coverage.json) — committed `2f993be9`.
