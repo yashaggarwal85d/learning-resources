@@ -49,7 +49,7 @@ const reel: Reel = {
       body: <>Every live state advances together. The input is read exactly once.</>,
       duration: 3.2,
       fig: 'NFASimulationTrace',
-      takeaway: 'Reading the input once and tracking every live state beats reading it many times and hoping the first guess was right.',
+      takeaway: 'Reading the input once and tracking every live state beats reading it many times, hoping a guess was right.',
       Visual: S.NFASimulationTrace,
     },
     {
@@ -57,7 +57,7 @@ const reel: Reel = {
       body: <>Backtracking's curve and the automaton's curve aren't close for anything but tiny n.</>,
       duration: 4.5,
       fig: 'ComplexityMeasured',
-      takeaway: "O(2^n) and O(mn) aren't close for anything but tiny n — it's a different shape of curve, not just a bigger constant.",
+      takeaway: "O(2^n) and O(mn) aren't close for small n — a different shape of curve, not just a bigger constant.",
       Visual: S.ComplexityMeasured,
     },
     {
@@ -96,7 +96,7 @@ const reel: Reel = {
       body: <>Three states built once; every character after that is a cache hit.</>,
       duration: 3.2,
       fig: 'LazyDFACache',
-      takeaway: "Lazy DFA construction gets a precomputed DFA's per-character speed for the states a match actually visits, without paying to build the states it doesn't.",
+      takeaway: "Lazy DFA construction gets a precomputed DFA's speed for the states a match visits, without building the states it doesn't.",
       Visual: S.LazyDFACache,
     },
     {
@@ -104,7 +104,7 @@ const reel: Reel = {
       body: <>Repetition inside repetition: four more a's cost far more than four times the work.</>,
       duration: 4.5,
       fig: 'EvilRegexReveal',
-      takeaway: 'A regex with repetition inside repetition can force a backtracking engine to re-derive the same failure exponentially many ways before it gives up.',
+      takeaway: 'Repetition inside repetition can force a backtracking engine to re-derive the same failure exponentially many ways before giving up.',
       Visual: S.EvilRegexReveal,
     },
     {
