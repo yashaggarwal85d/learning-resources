@@ -1,0 +1,23 @@
+{
+  "topic": "dsa.streaming-model-lower-bounds",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "The cash-register model: updates are increments only (ai = (j, Ii), Ii >= 0), the common case in practice.", "at": [{ "quote": "Cash Register Model. Here ai's are increments to A[j]'s.", "topic": "Muthukrishnan survey §4.1" }] },
+      { "item": "The turnstile model: updates can be positive or negative, and the strict-turnstile restriction (counts never go negative) is the common special case.", "at": [{ "quote": "Here ai's are updates to A[j]'s.", "topic": "Muthukrishnan survey §4.1" }] },
+      { "item": "The three models' generality ordering: Turnstile is the most general, Cash Register a special case, Time Series the most restricted.", "at": [{ "quote": "The models in decreasing order of generality are as follows: Turnstile, Cash Register, Time Series.", "topic": "Muthukrishnan survey §4.1" }] },
+      { "item": "Space is measured in bits of memory, not items held, and this is the chapter's complexity measure throughout.", "at": [{ "quote": "any randomized algorithm ... must use Ω(n) memory bits", "topic": "Alon-Matias-Szegedy, Prop 3.1" }] },
+      { "item": "Two-party probabilistic communication complexity: two parties, each holding half an input, exchange messages to compute a joint Boolean function; the Disjointness function DISn asks whether their two sets intersect.", "at": [{ "quote": "Consider two parties with unlimited computing power...", "topic": "Alon-Matias-Szegedy §3" }] },
+      { "item": "Kalyanasundaram-Schnitger's theorem: the probabilistic communication complexity of Disjointness is Ω(n).", "at": [{ "quote": "Kalyanasundaram and Schnitger [13] proved that for any fixed ε < 1/2, C_ε(DISn) >= Ω(n)", "topic": "Alon-Matias-Szegedy §3" }] },
+      { "item": "The reduction technique: a streaming algorithm using s bits of memory gives a one-way, s-bit communication protocol for Disjointness, by having the first party run the algorithm on its half of the input and hand the memory contents to the second party.", "at": [{ "quote": "Given an algorithm as above that uses s memory bits, we describe a simple communication protocol...", "topic": "Alon-Matias-Szegedy §3.1 proof" }] },
+      { "item": "The concrete consequence (Prop. 3.1): any streaming algorithm approximating F∞ (the maximum item frequency) within a constant factor needs Ω(n) memory bits.", "at": [{ "quote": "Proposition 3.1 Any randomized algorithm that outputs, given a sequence A of at most 2n elements...", "topic": "Alon-Matias-Szegedy §3.1" }] },
+      { "item": "Only one-way communication is needed for the reduction, so the lower bound holds even for algorithms that see the stream more than once (a constant number of passes).", "at": [{ "quote": "Note that in the above lower bound proof we only need a lower bound for the one-way probabilistic communication complexity...", "topic": "Alon-Matias-Szegedy §3.1 remark" }] },
+      { "item": "Exact distinct counting (F0) also needs Ω(n) space, by the identical reduction technique applied to F0 instead of F∞ (disjoint vs. one-overlap inputs give different exact F0, so exact F0 would decide DISn exactly) -- this is the builder's own derivation by direct analogy to Prop. 3.1, not a claim lifted from a source that states it for F0, and is marked as such in FACT-CHECK.md.", "at": [{ "out": "self-derived by analogy; verified in FACT-CHECK.md and examples.py rather than cited" }] },
+      { "item": "Distinct counting and finding frequent items are both named, open streaming problems, explicitly classified by which model (Cash Register vs. Turnstile) they are posed in.", "at": [{ "quote": "Find the number of distinct items in a Cash Register data stream.", "topic": "Muthukrishnan survey §4.1 problem list" }] }
+    ]
+  },
+  "gapReview": null
+}
