@@ -1,0 +1,22 @@
+{
+  "topic": "dsa.count-min-countsketch",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "Count-Min's structure: a w-wide, d-deep array of counters, with d independent pairwise-independent hash functions, one per row, each item hashing to one cell per row.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Count-Min's update rule: on (item, count), add the count to the one cell per row the item hashes to -- no minimum-finding, no eviction, just d additions.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Count-Min's point-query rule: the minimum of the d cells an item hashes to, which gives one-sided error -- the estimate can never be below the truth, because every cell it reads also sums in any colliding item's count.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Count-Min's error bound (Theorem 1): with w = ceil(e/eps) and d = ceil(ln(1/delta)), the estimate is at most eps*||a||_1 above the truth with probability at least 1-delta.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Linearity: because each counter is a linear function of the input updates, two sketches (of the same dimensions, same hash functions) can be added, subtracted or scaled to get the sketch of the combined, differenced or scaled stream -- this is what lets Count-Min support the turnstile model (negative updates / deletions) that Misra-Gries and SpaceSaving cannot.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Conservative update (Estan and Varghese, borrowed by Count-Min for insertion-only streams): instead of adding the new count to every row unconditionally, compute the point-query estimate first and raise every cell only up to what that estimate already requires -- never lower, so no false negative, but strictly fewer/smaller increments, shrinking the error at the cost of losing the ability to handle deletions.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "CountSketch's structure: like Count-Min but each row also has an independent random sign function; the point-query rule is the median (not minimum) of the d signed estimates.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "CountSketch's error is governed by a variance bound tied to the sum of squares (an l2 / F2-style quantity) of the colliding items' true counts, not Count-Min's l1 (sum of absolute values) quantity -- this is the real reason the two sketches' guarantees are described as 'one-sided l1' vs 'two-sided l2', not just a stylistic difference.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Why median, not mean, for CountSketch: a single row with one large colliding item can throw the mean off arbitrarily, but can only corrupt the median if more than half the rows are bad simultaneously, which the choice of row count is designed to make unlikely.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Heavy hitters' counters (topic 99) are indexed by identity -- one counter per actual candidate, decided by an eviction rule. Count-Min and CountSketch instead index by a hash of the item's identity, giving up determinism for a sketch that can represent every item's approximate count, not just a fixed number of candidates -- this contrast is the topic's own bridge/handoff and must be stated explicitly, not left implicit.", "at": [{ "out": "to map once reel.tsx exists" }] }
+    ]
+  },
+  "gapReview": null
+}
