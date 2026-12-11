@@ -95,6 +95,7 @@ if __name__ == "__main__":
     for item, true_count in truth.items():
         assert cm.query(item) >= true_count, f"Count-Min under-estimated {item}"
     assert max_over_error <= worst_case_bound
+    assert max_over_error == 88, "the reel's exact measured number, pinned to this seed"
     print(f"Count-Min: worst-case bound eps*N = {worst_case_bound:.0f}, measured max over-error = {max_over_error}")
 
     # CountSketch on the same stream, same (w, d).
@@ -118,6 +119,7 @@ if __name__ == "__main__":
     for item, true_count in truth.items():
         assert cm_cons.query(item) >= true_count, f"conservative update under-estimated {item}"
     assert cons_max_over_error <= max_over_error, "conservative update should not be worse than normal update"
+    assert cons_max_over_error == 50, "the reel's exact measured number, pinned to this seed"
     print(f"Conservative update: max over-error = {cons_max_over_error} "
           f"(vs {max_over_error} for the normal update, on the same sketch size)")
 
