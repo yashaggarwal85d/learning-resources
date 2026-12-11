@@ -12,7 +12,7 @@
     {
       "clause": "b-bit MinHash",
       "at": [
-        { "step": "Keeping only the lowest bit of each min-hash value saves about 21x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }
+        { "step": "Keeping only the lowest bit of each min-hash value saves about 21.3x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }
       ]
     },
     {
@@ -47,8 +47,8 @@
     {
       "source": "Li & König — b-Bit Minwise Hashing (WWW 2010 / arXiv:0910.3349)",
       "items": [
-        { "item": "The b-bit trade: at most 3x variance increase at b=1, R≥0.5; ≈21.3x storage reduction vs. a 64-bit baseline.", "at": [{ "step": "Keeping only the lowest bit of each min-hash value saves about 21x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }] },
-        { "item": "The estimator remains unbiased for any b.", "at": [{ "step": "Keeping only the lowest bit of each min-hash value saves about 21x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }] }
+        { "item": "The b-bit trade: at most 3x variance increase at b=1, R≥0.5; ≈21.3x storage reduction vs. a 64-bit baseline.", "at": [{ "step": "Keeping only the lowest bit of each min-hash value saves about 21.3x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }] },
+        { "item": "The estimator remains unbiased for any b.", "at": [{ "step": "Keeping only the lowest bit of each min-hash value saves about 21.3x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }] }
       ]
     },
     {
@@ -67,7 +67,7 @@
       { "item": "Jaccard/resemblance estimation by min-wise hashing (Broder 1997): apply a random permutation to the shingle universe, keep each document's minimum (or s smallest) permuted element; the probability two documents' minimums agree is exactly their resemblance, and the proof reduces this to the overall minimum landing in both documents' kept sets.", "at": [{ "step": "The union's own minimum lands in the intersection exactly as often as the intersection's share of the union — Pr[min(A)=min(B)] is exactly the Jaccard similarity." }] },
       { "item": "Exact min-wise independence (Broder, Charikar, Frieze & Mitzenmacher): a permutation family F is min-wise independent if every element of any fixed set X is equally likely -- probability exactly 1/|X| -- to become the minimum under a permutation drawn from F; this is the same 'uniform random representative' idea topic 98's chapter already ties to reservoir sampling.", "at": [{ "step": "Hash every item with the same random function; the smallest hashed value in a set is a uniformly random representative of it." }] },
       { "item": "A practical motivation named directly in the min-wise independence paper: AltaVista's web index used this family to detect and filter near-duplicate documents at scale.", "at": [{ "deep": "production" }] },
-      { "item": "b-bit MinHash (Li & Konig 2010): storing only the lowest b bits of each min-hashed value trades a bounded, provable increase in estimator variance (at most 3x at b=1, resemblance >= 0.5) for a much larger reduction in per-value storage (64/3 ~= 21.3x at b=1 vs. a 64-bit baseline); the estimator stays unbiased for any b.", "at": [{ "step": "Keeping only the lowest bit of each min-hash value saves about 21x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }] },
+      { "item": "b-bit MinHash (Li & Konig 2010): storing only the lowest b bits of each min-hashed value trades a bounded, provable increase in estimator variance (at most 3x at b=1, resemblance >= 0.5) for a much larger reduction in per-value storage (64/3 ~= 21.3x at b=1 vs. a 64-bit baseline); the estimator stays unbiased for any b.", "at": [{ "step": "Keeping only the lowest bit of each min-hash value saves about 21.3x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess." }] },
       { "item": "SimHash's random-hyperplane hash (Charikar 2002): draw a random Gaussian vector r, hash a vector u to the sign of r.u; the probability two vectors collide is exactly 1 - theta/pi (theta the angle between them), which is close to but not identical to cos(theta) -- within a factor the paper states as 0.878 -- and the hash output is a single bit, so t hash functions concatenate into a t-bit sketch whose Hamming distance estimates similarity.", "at": [{ "step": "A random hyperplane turns an angle into a coin flip whose bias is exactly 1 − θ/π; Hamming distance on the bits estimates cosine similarity." }] },
       { "item": "SimHash's origin as a rounding algorithm: Charikar's paper frames locality-sensitive hashing as a descendant of the Goemans-Williamson semidefinite-programming rounding technique for MAX-CUT, the random-hyperplane idea's actual source.", "at": [{ "deep": "internals" }] },
       { "item": "Locality-sensitive hashing via banding: split each document's signature (MinHash or SimHash) into b bands of r rows each; two documents become candidates if any single band matches exactly, which turns a similarity threshold into a tunable S-curve (probability of becoming a candidate as a function of true similarity) controlled by b and r -- this is the mechanism that makes near-duplicate detection sub-quadratic, the chapter's reason for ending on this topic.", "at": [{ "step": "Splitting a signature into bands and accepting any single band match turns comparing every pair into comparing only the pairs that share a band." }] },

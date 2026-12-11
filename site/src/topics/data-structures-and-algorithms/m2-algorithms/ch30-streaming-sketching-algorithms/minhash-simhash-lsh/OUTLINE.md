@@ -61,7 +61,7 @@ Chapter 30, §30.3, topic 103 of 103 (chapter's last). ~16 minutes, full topic. 
 - Moves: the 64-bit string's upper bits fade out one by one, leaving only the lowest b; the storage-comparison bars animate in, the b=1 bar landing at roughly 1/21.3 the height of the b=64 bar (the paper's own measured worst-case factor).
 - Final frame: the two bars, storage saved labeled; a second small label for the variance increase (at most 3x at b=1, resemblance ≥ 0.5).
 - Caption: storing only the lowest bit of each min-hash instead of the full value is a real trade, not a free one — the paper proves a bound on both sides, and neither bound is hand-waved.
-- Takeaway: "Keeping 1 bit instead of 64 saves about 21x the space and costs at most 3x the variance — a stated trade, not a guess."
+- Takeaway: "Keeping 1 bit instead of 64 saves about 21.3x the space and costs at most 3x the variance — a stated trade, not a guess."
 
 ### Step 6 — SimHash: a random hyperplane turns an angle into a bit
 - `fig`: "sign(r·u)"
@@ -141,7 +141,7 @@ Chapter 30, §30.3, topic 103 of 103 (chapter's last). ~16 minutes, full topic. 
 2. "Hash every item with the same random function; the smallest hashed value in a set is a uniformly random representative of it."
 3. "The union's own minimum lands in the intersection exactly as often as the intersection's share of the union — Pr[min(A)=min(B)] is exactly the Jaccard similarity."
 4. "Averaging k independent min-hash matches is an ordinary sample mean: does its error shrink at a fixed rate, halve every time k doubles, or shrink as 1/√k?"
-5. "Keeping only the lowest bit of each min-hash value saves about 21x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess."
+5. "Keeping only the lowest bit of each min-hash value saves about 21.3x the space and costs at most 3x the variance, at resemblance 0.5 — a stated trade, not a guess."
 6. "A random hyperplane turns an angle into a coin flip whose bias is exactly 1 − θ/π; Hamming distance on the bits estimates cosine similarity."
 7. "MinHash estimates Jaccard similarity of sets; SimHash estimates cosine similarity of vectors. On the same two documents, do they report the same number?"
 8. "Splitting a signature into bands and accepting any single band match turns comparing every pair into comparing only the pairs that share a band."

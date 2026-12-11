@@ -235,6 +235,7 @@ assert abs(DIVERGENCE_SIMHASH_ESTIMATE - DIVERGENCE_COSINE_TRUE) < 0.05
 # The actual divergence check: MinHash (=1.0) and SimHash's estimate
 # (~0.41) must really disagree by a wide margin, not just on paper.
 assert (DIVERGENCE_JACCARD - DIVERGENCE_SIMHASH_ESTIMATE) > 0.3
+assert abs(DIVERGENCE_SIMHASH_ESTIMATE - 0.42) < 0.02
 
 
 # ---------------------------------------------------------------------------
