@@ -112,3 +112,15 @@ Word for word, from `CHAPTER.md`: "Every sketch so far has summarized *one* stre
 10. t-digest's own paper states merging digests only weakly preserves ordering, making rigorous error bounds difficult — no proven worst-case bound, unlike the other three.
 11. t-digest's real production adoption (Netflix, Microsoft, Apache Mahout, Lucene, Elasticsearch) despite the lack of a proof.
 12. Mergeability compared: GK "one-way" mergeable (per DDSketch's characterization); KLL merges level-by-level; DDSketch's bucket-sum merge is exact and simplest; t-digest's merge only weakly preserves ordering.
+
+## Final step titles (locked by coverage.json; reel.tsx must use these exactly)
+
+1. "An absolute εn-rank error bound protects the median within εn positions. Does that same bound protect the p99.9 the same way?"
+2. "GK's invariant g+Δ≤εt at every kept tuple is what makes any rank query's error provably bounded by εn."
+3. "GK's O(ε⁻¹ log(εn)) space bound is a real number of tuples — and the sketch's own measured count sits comfortably under it."
+4. "GK is deterministic and optimal among deterministic comparison-based algorithms. Can a randomized sketch use asymptotically less space for the same guarantee?"
+5. "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound."
+6. "DDSketch buckets by a fixed relative factor, so its tail error stays the same relative size as at the median."
+7. "t-digest has no proven worst-case error bound — GK, KLL and DDSketch all do. Does that mean t-digest shouldn't be used in production?"
+8. "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering."
+9. "Rank-error and relative-value-error are different promises for different tails; the chapter's last question compares two streams, not one."
