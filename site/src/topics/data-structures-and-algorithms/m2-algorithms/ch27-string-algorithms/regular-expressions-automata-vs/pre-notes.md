@@ -1,0 +1,7 @@
+- **Alternation (`|`)**: match either side; `ab|a` matches "ab" or "a". *Where you meet it:* the first pattern this topic compiles.
+- **Kleene star (`*`)**: zero or more repetitions of what precedes it. *Where you meet it:* `(a+)+`'s inner and outer repetition, and the Star construction in Thompson's compiler.
+- **One-or-more (`+`)**: one repetition followed by zero or more more; `a+` is `a` then `a*`. *Where you meet it:* the evil regex `(a+)+`.
+- **Optional (`?`)**: zero or one repetitions. *Where you meet it:* the `a?ⁿaⁿ` complexity-contrast family.
+- **Anchored match**: a pattern required to account for the whole input, not just a substring of it. *Where you meet it:* every match in this topic's own matcher and simulation checks the full string, matching how the evil-regex examples are framed (a trailing character that can never be consumed).
+- **Recursive call / call stack**: already covered (Chapter 23) — a backtracking engine's own undo step is popping back to where a choice was made.
+- **Big-O**: already covered (Chapter 1) — this topic compares O(mn) against O(2ⁿ), a difference in shape, not just size.

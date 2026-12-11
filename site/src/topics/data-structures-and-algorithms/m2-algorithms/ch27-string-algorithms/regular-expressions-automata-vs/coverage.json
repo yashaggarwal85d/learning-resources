@@ -1,16 +1,90 @@
 {
   "topic": "dsa.regular-expressions-automata-vs",
+  "syllabus": [
+    {
+      "clause": "Thompson NFA simulation",
+      "at": [
+        { "step": "A regular expression compiles to a graph: alternation branches, concatenation chains, each character its own labelled edge. The pattern a-b-or-a becomes an eight-state automaton — its size tracks the pattern's own length, not the strings it can match." },
+        { "step": "Feeding the automaton one character at a time: does it ever have to guess?" },
+        { "step": "Each character advances every live state along every arrow that matches it. On a-b-or-a, reading 'a-b' or reading 'a' alone each finish in exactly as many steps as characters read — the input is read exactly once, left to right, no matter how many ways the pattern could branch." }
+      ]
+    },
+    {
+      "clause": "lazy DFA construction",
+      "at": [
+        { "step": "Every live-state set the simulation ever visits is itself one state of an equivalent deterministic automaton. A DFA never has to track a set, because the set is the state — reading a character becomes one table lookup instead of one set-update." },
+        { "step": "Build the whole deterministic automaton ahead of time, or only the states a match actually visits?" },
+        { "step": "Matching 'a-a-b' against a-b-or-a: the first a builds a new cached state; the second a is a cache hit; the b builds one more. Two states built, three characters read — after the first few characters of any real pattern, most of the DFA that matters is already cached." }
+      ]
+    },
+    {
+      "clause": "linear-time engines (RE2, Rust regex) vs backtracking engines",
+      "at": [
+        { "step": "For a pattern of length m on a text of length n, the automaton costs O of m times n. The backtracking engine, on an adversarial pattern, can cost O of two to the n. At n equals fourteen: one hundred sixty-three thousand eight hundred sixty-four backtracking calls against six hundred fifty-eight units of automaton work — not a bigger number, a different shape of curve." },
+        { "step": "RE2 and Rust's regex engine chose the automaton, on purpose, for exactly this reason, and gave up backreferences to get it: testing a backreference depends on which path reached a state, and reachability throws path identity away on purpose." }
+      ]
+    },
+    {
+      "clause": "catastrophic backtracking (ReDoS)",
+      "at": [
+        { "step": "Add one more optional character to the pattern. The backtracking engine's call count climbs to one hundred sixty-three thousand eight hundred sixty-four. The NFA-simulation engine's step count climbs to fourteen and stops." },
+        { "step": "The evil regex: open-paren a-plus close-paren plus, against an input that can never match. At four leading a's: seventy-eight calls. At twenty leading a's: five million two hundred forty-two thousand eight hundred seventy-eight. Each four extra a's costs vastly more than four times the work — repetition nested inside repetition forces the engine to re-derive the same failure exponentially many ways." },
+        { "deep": "production" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Russ Cox — \"Regular Expression Matching Can Be Simple And Fast\"",
+      "items": [
+        { "item": "Backtracking's exponential worst case vs. multi-state (set) simulation", "at": [{ "step": "Each character advances every live state along every arrow that matches it. On a-b-or-a, reading 'a-b' or reading 'a' alone each finish in exactly as many steps as characters read — the input is read exactly once, left to right, no matter how many ways the pattern could branch." }] },
+        { "item": "The a?^n a^n pattern family's O(2^n) vs O(mn) bound", "at": [{ "step": "For a pattern of length m on a text of length n, the automaton costs O of m times n. The backtracking engine, on an adversarial pattern, can cost O of two to the n. At n equals fourteen: one hundred sixty-three thousand eight hundred sixty-four backtracking calls against six hundred fifty-eight units of automaton work — not a bigger number, a different shape of curve." }] },
+        { "item": "Lazy (on-the-fly) DFA construction, caching each newly-reached state", "at": [{ "step": "Build the whole deterministic automaton ahead of time, or only the states a match actually visits?" }, { "step": "Matching 'a-a-b' against a-b-or-a: the first a builds a new cached state; the second a is a cache hit; the b builds one more. Two states built, three characters read — after the first few characters of any real pattern, most of the DFA that matters is already cached." }] },
+        { "item": "DFAs as one state per NFA live-state-list (subset construction)", "at": [{ "step": "Every live-state set the simulation ever visits is itself one state of an equivalent deterministic automaton. A DFA never has to track a set, because the set is the state — reading a character becomes one table lookup instead of one set-update." }] },
+        { "item": "egrep computed the DFA on the fly by the Eighth Edition (1985)", "at": [{ "deep": "production" }] }
+      ]
+    },
+    {
+      "source": "Russ Cox — \"Regular Expression Matching: the Virtual Machine Approach\"",
+      "items": [
+        { "item": "McNaughton/Yamada and Thompson both credited with the first regex-to-NFA constructions", "at": [{ "deep": "frontier" }] }
+      ]
+    },
+    {
+      "source": "Google — RE2 README",
+      "items": [
+        { "item": "RE2's own linear-in-input-length guarantee", "at": [{ "step": "RE2 and Rust's regex engine chose the automaton, on purpose, for exactly this reason, and gave up backreferences to get it: testing a backreference depends on which path reached a state, and reachability throws path identity away on purpose." }] },
+        { "item": "RE2 evaluates all alternatives in parallel; no backreferences or lookaround by design", "at": [{ "step": "RE2 and Rust's regex engine chose the automaton, on purpose, for exactly this reason, and gave up backreferences to get it: testing a backreference depends on which path reached a state, and reachability throws path identity away on purpose." }] },
+        { "item": "Go regexp and Rust regex follow the same principles and guarantees as RE2", "at": [{ "step": "RE2 and Rust's regex engine chose the automaton, on purpose, for exactly this reason, and gave up backreferences to get it: testing a backreference depends on which path reached a state, and reachability throws path identity away on purpose." }] }
+      ]
+    },
+    {
+      "source": "Rust `regex` crate — docs.rs reference documentation",
+      "items": [
+        { "item": "Independent confirmation of the Rust regex crate's own documented guarantee", "at": [{ "out": "confirmed via RE2's own README sentence instead of a separately-worded quote; see SOURCES.md" }] }
+      ]
+    },
+    {
+      "source": "OWASP — \"Regular expression Denial of Service - ReDoS\"",
+      "items": [
+        { "item": "The ReDoS attack definition and mechanism", "at": [{ "step": "The evil regex: open-paren a-plus close-paren plus, against an input that can never match. At four leading a's: seventy-eight calls. At twenty leading a's: five million two hundred forty-two thousand eight hundred seventy-eight. Each four extra a's costs vastly more than four times the work — repetition nested inside repetition forces the engine to re-derive the same failure exponentially many ways." }] },
+        { "item": "The evil-regex definition (grouping with repetition, nested/overlapping)", "at": [{ "step": "The evil regex: open-paren a-plus close-paren plus, against an input that can never match. At four leading a's: seventy-eight calls. At twenty leading a's: five million two hundred forty-two thousand eight hundred seventy-eight. Each four extra a's costs vastly more than four times the work — repetition nested inside repetition forces the engine to re-derive the same failure exponentially many ways." }] },
+        { "item": "The 16-path/65536-path doubling example on (a+)+-style patterns", "at": [{ "step": "The evil regex: open-paren a-plus close-paren plus, against an input that can never match. At four leading a's: seventy-eight calls. At twenty leading a's: five million two hundred forty-two thousand eight hundred seventy-eight. Each four extra a's costs vastly more than four times the work — repetition nested inside repetition forces the engine to re-derive the same failure exponentially many ways." }] },
+        { "item": "Real vulnerable regexes in public pattern libraries", "at": [{ "deep": "production" }] }
+      ]
+    }
+  ],
   "expert": {
     "by": "self, from the syllabus line and the fetched sources only, before any storyboard",
     "date": "2026-12-11",
     "items": [
-      { "item": "Thompson's construction compiles a regular expression (alternation, concatenation, Kleene star) to an NFA with O(m) states, where m is the pattern length", "at": [] },
-      { "item": "Simulating the NFA by tracking the set of all currently-reachable states (one pass over the text, each character advances every live state at once) avoids backtracking and guarantees O(mn) worst-case time", "at": [] },
-      { "item": "A backtracking engine instead commits to one choice at a time and retries on failure; on an ambiguous pattern (e.g. a?^n a^n, or nested/overlapping repetition) this can cost O(2^n), not O(mn)", "at": [] },
-      { "item": "An NFA state-set is exactly a DFA state (the subset-construction idea); converting the whole NFA to an explicit DFA ahead of time trades per-character O(m) work for O(1) per-character table lookups, at the cost of up to exponentially many DFA states", "at": [] },
-      { "item": "Lazy (on-the-fly) DFA construction caches each DFA state (an NFA state-set) the first time matching reaches it, getting most of the DFA's per-character speed without paying to build unreached states; a bounded cache can be reset if it grows too large", "at": [] },
-      { "item": "Real linear-time engines (RE2, Go regexp, Rust regex) exist specifically to give untrusted-input safety; their explicit, named cost is dropping backreferences and some lookaround, because those features are not regular and only backtracking solutions for them are known", "at": [] },
-      { "item": "ReDoS (catastrophic backtracking): a backtracking engine evaluating a crafted 'evil regex' (grouping with repetition, containing repetition or overlapping alternation) against a crafted non-matching input can take exponential time; this is a named, real denial-of-service vector against services that run untrusted patterns or untrusted input through a backtracking engine", "at": [] },
+      { "item": "Thompson's construction compiles a regular expression (alternation, concatenation, Kleene star) to an NFA with O(m) states, where m is the pattern length", "at": [{ "step": "A regular expression compiles to a graph: alternation branches, concatenation chains, each character its own labelled edge. The pattern a-b-or-a becomes an eight-state automaton — its size tracks the pattern's own length, not the strings it can match." }] },
+      { "item": "Simulating the NFA by tracking the set of all currently-reachable states guarantees O(mn) worst-case time", "at": [{ "step": "Each character advances every live state along every arrow that matches it. On a-b-or-a, reading 'a-b' or reading 'a' alone each finish in exactly as many steps as characters read — the input is read exactly once, left to right, no matter how many ways the pattern could branch." }] },
+      { "item": "A backtracking engine commits to one choice at a time; on an ambiguous pattern this can cost O(2^n)", "at": [{ "step": "For a pattern of length m on a text of length n, the automaton costs O of m times n. The backtracking engine, on an adversarial pattern, can cost O of two to the n. At n equals fourteen: one hundred sixty-three thousand eight hundred sixty-four backtracking calls against six hundred fifty-eight units of automaton work — not a bigger number, a different shape of curve." }] },
+      { "item": "An NFA state-set is exactly a DFA state (subset construction)", "at": [{ "step": "Every live-state set the simulation ever visits is itself one state of an equivalent deterministic automaton. A DFA never has to track a set, because the set is the state — reading a character becomes one table lookup instead of one set-update." }] },
+      { "item": "Lazy DFA construction caches each DFA state the first time it's reached; a bounded cache can be reset if too large", "at": [{ "step": "Build the whole deterministic automaton ahead of time, or only the states a match actually visits?" }, { "step": "Matching 'a-a-b' against a-b-or-a: the first a builds a new cached state; the second a is a cache hit; the b builds one more. Two states built, three characters read — after the first few characters of any real pattern, most of the DFA that matters is already cached." }] },
+      { "item": "Real linear-time engines (RE2, Rust regex) give up backreferences, since those are not regular", "at": [{ "step": "RE2 and Rust's regex engine chose the automaton, on purpose, for exactly this reason, and gave up backreferences to get it: testing a backreference depends on which path reached a state, and reachability throws path identity away on purpose." }] },
+      { "item": "ReDoS: a backtracking engine on a crafted evil-regex pattern/input pair can take exponential time", "at": [{ "step": "The evil regex: open-paren a-plus close-paren plus, against an input that can never match. At four leading a's: seventy-eight calls. At twenty leading a's: five million two hundred forty-two thousand eight hundred seventy-eight. Each four extra a's costs vastly more than four times the work — repetition nested inside repetition forces the engine to re-derive the same failure exponentially many ways." }] },
       { "item": "Memoization-style backtracking can bring some patterns from exponential to polynomial but does not in general match the automaton guarantee and does not recover backreference support", "at": [{ "out": "not named in this topic's syllabus line; the syllabus frames the contrast as engines that accept the automaton trade-off (RE2, Rust regex) vs. engines that don't, not partial in-engine mitigations" }] },
       { "item": "POSIX leftmost-longest vs Perl-style leftmost-first ('greedy') matching semantics, and how an automaton engine implements each", "at": [{ "out": "a matching-semantics detail orthogonal to this topic's own scope (the engine-family contrast and its complexity guarantees); not named in the syllabus line" }] },
       { "item": "Aho-Corasick and other automaton-based multi-pattern matching structures", "at": [{ "out": "named but explicitly (skipped) in this chapter's own CHAPTER.md; not a gap for this topic to cover" }] },

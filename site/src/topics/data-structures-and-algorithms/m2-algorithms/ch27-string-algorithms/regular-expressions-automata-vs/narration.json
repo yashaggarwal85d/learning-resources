@@ -1,0 +1,90 @@
+{
+  "topic": "dsa.regular-expressions-automata-vs",
+  "steps": [
+    {
+      "lines": [
+        "Add one more optional character to this pattern, and watch what happens to two different engines running it.",
+        { "beat": 0.4 },
+        "One engine's call count is past one hundred sixty-three thousand by the time it's done. The other engine read fourteen characters and stopped."
+      ]
+    },
+    {
+      "lines": [
+        "A regular expression isn't text the computer reads character by character at run time. It gets compiled, once, into a graph.",
+        "Alternation becomes a branch. Concatenation becomes a chain. Each literal character becomes one labelled arrow.",
+        "This whole automaton has eight states, for a pattern with two possible strings. Its size comes from the pattern's own length, not from how many strings it could match."
+      ]
+    },
+    {
+      "lines": [
+        "Here's the question before we feed this automaton anything.",
+        { "beat": 0.3 },
+        "When it hits a branch, does it have to guess which way to go, the way a backtracking engine would?"
+      ],
+      "answer": [
+        "No guess is ever made. Both branches are tracked at once, as a set of live states. Whichever one stops matching just falls out of the set on its own. There's nothing to undo, because nothing was chosen."
+      ]
+    },
+    {
+      "lines": [
+        "Watch this set shrink, one character at a time. Not branch — shrink.",
+        "Reading 'a', then 'b': the set narrows from both starting states down to exactly one accepting state, in two steps, for two characters.",
+        "That's the whole trick. The input gets read exactly once, left to right, no matter how many ways the pattern could branch."
+      ]
+    },
+    {
+      "lines": [
+        "Now put a number on it. For a pattern of length m and a text of length n, this costs order m times n.",
+        "A backtracking engine, on the wrong pattern, can cost order two to the n.",
+        "At n equals fourteen, that's one hundred sixty-three thousand eight hundred sixty-four calls against six hundred fifty-eight units of work.",
+        "That's not a bigger number on the same curve. It's a different curve entirely."
+      ]
+    },
+    {
+      "lines": [
+        "Here's something worth noticing about every one of those live-state sets you just watched shrink.",
+        "Each distinct set is, itself, one state of an equivalent deterministic automaton.",
+        "A DFA never tracks a set, because for a DFA, the set already is the state. Reading a character becomes one table lookup instead of one set update."
+      ]
+    },
+    {
+      "lines": [
+        "If sets and DFA states are the same thing, here's the design question.",
+        { "beat": 0.3 },
+        "Build every one of those DFA states ahead of time — or only the ones a real match will actually reach?"
+      ],
+      "answer": [
+        "Only the ones a match actually reaches, each one cached the first time it's built. The full DFA can have exponentially more states than the NFA it came from, and most patterns never visit most of them."
+      ]
+    },
+    {
+      "lines": [
+        "Watch three characters go by. 'a', 'a', 'b'.",
+        "The first 'a' has never been seen before, so it gets built and cached. The second 'a' lands on exactly the same state as before — that's a cache hit, no building needed.",
+        "Two states built. Three characters read. Past the first few characters of almost any pattern, most of what matters is already cached."
+      ]
+    },
+    {
+      "lines": [
+        "Now the pattern that gives this topic its name. One or more a's, repeated one or more times, against an input that can never match.",
+        "Four leading a's: seventy-eight calls to prove it fails.",
+        "Twenty leading a's: over five million calls to prove the same thing.",
+        "Each four extra a's costs vastly more than four times the work, because repetition nested inside repetition forces the engine to re-split the same string exponentially many ways before it can give up."
+      ]
+    },
+    {
+      "lines": [
+        "Google's engine, R E two, and Rust's own regex engine didn't stumble into the automaton approach. They chose it, specifically so an attacker's pattern can't do what you just watched.",
+        "The price is backreferences. Matching one of those depends on exactly which path got you to a state — and tracking live states, on purpose, throws path identity away.",
+        "Keep the guarantee, lose backreferences. Keep backreferences, lose the guarantee. That's the actual trade, not an arbitrary missing feature."
+      ]
+    },
+    {
+      "lines": [
+        "Track every live state at once, and the worst case stops being a different kind of problem. It's just a slower version of the best case.",
+        "A pattern compiles to a graph. Simulating it reads the input once, with no guessing. A lazy DFA caches only what's actually visited. And a backtracking engine pays, sometimes exponentially, for every guess it gets wrong.",
+        "Next: leaving sequences behind entirely, for structures about where something sits on a timeline, or a plane."
+      ]
+    }
+  ]
+}
