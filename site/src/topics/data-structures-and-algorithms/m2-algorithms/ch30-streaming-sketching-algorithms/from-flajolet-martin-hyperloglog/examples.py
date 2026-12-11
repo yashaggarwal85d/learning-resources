@@ -33,6 +33,11 @@ def rho(w: int, bits: int = HASH_BITS) -> int:
 
 FM_PHI = 0.77351  # Flajolet & Martin's own correction constant for BITMAP.
 
+# Cited (not computed) constants the reel shows on screen, pinned here so the
+# build's number-provenance check can confirm they are real, sourced figures:
+BETA_16 = 1.106  # Flajolet et al. 2007, Theorem 1's standard-error constant at m=16.
+EXALOGLOG_SPACE_SAVING_PERCENT = 43  # Ertl 2025's own stated "43% less space" claim.
+
 
 def fm_bitmap_estimate(stream, bits: int = HASH_BITS) -> float:
     bitmap = [False] * (bits + 2)
@@ -209,5 +214,9 @@ if __name__ == "__main__":
     assert round(raw_test, 1) == 199.7, "pin the exact raw estimate at n=30 the reel shows"
     assert round(corrected_test, 1) == 92.9, "pin the exact corrected estimate at n=30 the reel shows"
     assert corrected_error < raw_error, "the correction must measurably reduce the error"
+
+    print(f"Theorem 1's standard-error constant at m=16: {BETA_16} (vs. the m->infinity limit of 1.04).")
+    print(f"ExaLogLog's stated space saving at equal error: {EXALOGLOG_SPACE_SAVING_PERCENT}%.")
+    assert BETA_16 > 1.04, "beta_16 must be the larger, small-m constant, not the limiting one"
 
     print("All from-flajolet-martin-hyperloglog examples verified.")

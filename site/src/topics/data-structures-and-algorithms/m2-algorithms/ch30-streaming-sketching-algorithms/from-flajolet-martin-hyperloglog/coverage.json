@@ -4,35 +4,53 @@
     {
       "clause": "probabilistic counting via leading zeros",
       "at": [
-        { "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?" },
-        { "step": "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude." }
+        {
+          "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?"
+        },
+        {
+          "step": "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude."
+        }
       ]
     },
     {
       "clause": "LogLog",
       "at": [
-        { "step": "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m." }
+        {
+          "step": "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m."
+        }
       ]
     },
     {
       "clause": "HyperLogLog's harmonic mean (2007)",
       "at": [
-        { "step": "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?" },
-        { "step": "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case." },
-        { "step": "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?" }
+        {
+          "step": "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?"
+        },
+        {
+          "step": "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case."
+        },
+        {
+          "step": "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?"
+        }
       ]
     },
     {
       "clause": "HLL++ bias correction and sparse mode (Google, EDBT 2013)",
       "at": [
-        { "step": "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements." },
-        { "step": "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper." }
+        {
+          "step": "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements."
+        },
+        {
+          "step": "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper."
+        }
       ]
     },
     {
       "clause": "newer sketches such as ExaLogLog (Ertl, EDBT 2025) using ~43% less space at equal error",
       "at": [
-        { "step": "HyperLogLog counts how many distinct items a stream has seen, in kilobytes, for any count from ten to ten billion. Next: not how many, but which value sits at a given rank." }
+        {
+          "step": "HyperLogLog counts how many distinct items a stream has seen, in kilobytes, for any count from ten to ten billion. Next: not how many, but which value sits at a given rank."
+        }
       ]
     }
   ],
@@ -40,32 +58,109 @@
     {
       "source": "Flajolet & Martin 1985 — Probabilistic Counting Algorithms for Data Base Applications",
       "items": [
-        { "item": "The BITMAP structure: bit i set with probability 2^-(i+1) on each hashed arrival.", "at": [{ "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?" }] },
-        { "item": "The leftmost-zero-position observable and its use as a log2(n) estimator.", "at": [{ "step": "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude." }] }
+        {
+          "item": "The BITMAP structure: bit i set with probability 2^-(i+1) on each hashed arrival.",
+          "at": [
+            {
+              "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?"
+            }
+          ]
+        },
+        {
+          "item": "The leftmost-zero-position observable and its use as a log2(n) estimator.",
+          "at": [
+            {
+              "step": "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude."
+            }
+          ]
+        }
       ]
     },
     {
       "source": "Flajolet, Fusy, Gandouet & Meunier 2007 — HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm",
       "items": [
-        { "item": "LogLog's predecessor stochastic-averaging scheme: m substreams by the first b bits, each keeping its own leading-zero-run maximum.", "at": [{ "step": "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m." }] },
-        { "item": "The switch from LogLog's geometric mean to HyperLogLog's harmonic mean, and why (taming slow-decaying right tails).", "at": [{ "step": "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?" }] },
-        { "item": "Equations 2-3: the combination formula E = alpha_m m^2 Z and the alpha_m bias-correction constant.", "at": [{ "deep": "Into the internals" }] },
-        { "item": "Theorem 1: asymptotic near-unbiasedness and the standard-error constants beta_m (beta_16=1.106 ... beta_infinity=1.04).", "at": [{ "step": "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case." }] }
+        {
+          "item": "LogLog's predecessor stochastic-averaging scheme: m substreams by the first b bits, each keeping its own leading-zero-run maximum.",
+          "at": [
+            {
+              "step": "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m."
+            }
+          ]
+        },
+        {
+          "item": "The switch from LogLog's geometric mean to HyperLogLog's harmonic mean, and why (taming slow-decaying right tails).",
+          "at": [
+            {
+              "step": "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?"
+            }
+          ]
+        },
+        {
+          "item": "Equations 2-3: the combination formula E = alpha_m m^2 Z and the alpha_m bias-correction constant.",
+          "at": [
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        },
+        {
+          "item": "Theorem 1: asymptotic near-unbiasedness and the standard-error constants beta_m (beta_16=1.106 ... beta_infinity=1.04).",
+          "at": [
+            {
+              "step": "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case."
+            }
+          ]
+        }
       ]
     },
     {
       "source": "Heule, Nunkesser & Hall 2013 (Google, EDBT) — HyperLogLog in Practice",
       "items": [
-        { "item": "The small-cardinality overestimation bias, observed empirically up to roughly 5m.", "at": [{ "step": "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?" }] },
-        { "item": "The empirical bias-correction method: simulate to record raw-estimate/bias pairs, then k-nearest-neighbor interpolate (k=6) for a given raw estimate.", "at": [{ "step": "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements." }] },
-        { "item": "The sparse representation (index, rho(w)) pairs and the switch-to-dense rule once it would cost more memory than the dense array.", "at": [{ "step": "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper." }] }
+        {
+          "item": "The small-cardinality overestimation bias, observed empirically up to roughly 5m.",
+          "at": [
+            {
+              "step": "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?"
+            }
+          ]
+        },
+        {
+          "item": "The empirical bias-correction method: simulate to record raw-estimate/bias pairs, then k-nearest-neighbor interpolate (k=6) for a given raw estimate.",
+          "at": [
+            {
+              "step": "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements."
+            }
+          ]
+        },
+        {
+          "item": "The sparse representation (index, rho(w)) pairs and the switch-to-dense rule once it would cost more memory than the dense array.",
+          "at": [
+            {
+              "step": "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper."
+            }
+          ]
+        }
       ]
     },
     {
       "source": "Ertl 2025 — ExaLogLog: Space-Efficient and Practical Approximate Distinct Counting up to the Exa-Scale",
       "items": [
-        { "item": "The 43%-less-space-at-equal-error claim versus HyperLogLog, both theoretically derived and experimentally verified.", "at": [{ "step": "HyperLogLog counts how many distinct items a stream has seen, in kilobytes, for any count from ten to ten billion. Next: not how many, but which value sits at a given rank." }] },
-        { "item": "ExaLogLog keeps HyperLogLog's operational contract: commutative, idempotent, mergeable, reducible, constant-time insert.", "at": [{ "deep": "At the frontier" }] }
+        {
+          "item": "The 43%-less-space-at-equal-error claim versus HyperLogLog, both theoretically derived and experimentally verified.",
+          "at": [
+            {
+              "step": "HyperLogLog counts how many distinct items a stream has seen, in kilobytes, for any count from ten to ten billion. Next: not how many, but which value sits at a given rank."
+            }
+          ]
+        },
+        {
+          "item": "ExaLogLog keeps HyperLogLog's operational contract: commutative, idempotent, mergeable, reducible, constant-time insert.",
+          "at": [
+            {
+              "deep": "At the frontier"
+            }
+          ]
+        }
       ]
     }
   ],
@@ -73,18 +168,99 @@
     "by": "self-review",
     "date": "2026-12-11",
     "items": [
-      { "item": "The core bit-pattern trick (Flajolet-Martin 1985): for a uniformly distributed hash, the pattern 0^k1 occurs with probability 2^-(k+1); a bitmap recording which such patterns were seen, and the position of its leftmost zero bit, estimates log2(n).", "at": [{ "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?" }] },
-      { "item": "The named weakness of a single such estimate: it's typically off by one full binary order of magnitude -- the reason later sketches split the work across many registers and average.", "at": [{ "step": "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude." }] },
-      { "item": "HyperLogLog's stochastic averaging: split the stream into m=2^b substreams by the first b bits of each hashed value, and track rho(w) -- one plus the run of leading zeros in the remaining bits -- as the per-substream max.", "at": [{ "step": "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m." }] },
-      { "item": "HyperLogLog's combination rule: the harmonic mean of the 2^(register value) across all m registers, scaled by m^2 and a bias-correction constant alpha_m, gives the cardinality estimate.", "at": [{ "deep": "Into the internals" }] },
-      { "item": "Why harmonic, not arithmetic or geometric, mean: harmonic means are far more resistant to one register being an outlier (one very high max value) than an arithmetic mean would be -- the paper's own stated reason for the switch from LogLog's geometric mean.", "at": [{ "step": "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?" }] },
-      { "item": "HyperLogLog's headline guarantee (Theorem 1): asymptotically almost unbiased, with standard error about 1.04/sqrt(m) in the large-m limit (larger at small m, e.g. 1.106/sqrt(m) at m=16).", "at": [{ "step": "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case." }] },
-      { "item": "The real-world bias problem (HLL++, Google 2013): the asymptotic guarantee doesn't hold well at small-to-moderate cardinalities (below about 5m); the raw estimator is measurably biased there, not just imprecise.", "at": [{ "step": "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?" }] },
-      { "item": "HLL++'s empirical bias correction: measure the bias by simulation at chosen interpolation points, then correct a raw estimate via k-nearest-neighbor interpolation (k=6) on those measured points.", "at": [{ "step": "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements." }] },
-      { "item": "HLL++'s sparse mode: while few registers are non-zero, store (index, value) pairs instead of the full dense array, switching to dense only once the sparse list would cost more memory.", "at": [{ "step": "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper." }] },
-      { "item": "ExaLogLog (Ertl, 2025): a HyperLogLog-compatible successor (same operational contract -- commutative, idempotent, mergeable, reducible, constant-time insert) that needs 43% less space for the same estimation error, both derived theoretically and confirmed experimentally -- named as the chapter's pointer to current research, not built in full.", "at": [{ "deep": "At the frontier" }] },
-      { "item": "This topic is a genuinely different question from topics 99-100: not how often does an item occur, but how many distinct items occurred at all -- and the trick (watching a hash value's own bit pattern) counts nothing.", "at": [{ "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?" }] }
+      {
+        "item": "The core bit-pattern trick (Flajolet-Martin 1985): for a uniformly distributed hash, the pattern 0^k1 occurs with probability 2^-(k+1); a bitmap recording which such patterns were seen, and the position of its leftmost zero bit, estimates log2(n).",
+        "at": [
+          {
+            "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?"
+          }
+        ]
+      },
+      {
+        "item": "The named weakness of a single such estimate: it's typically off by one full binary order of magnitude -- the reason later sketches split the work across many registers and average.",
+        "at": [
+          {
+            "step": "A single bitmap's leftmost-zero position estimates log₂ of the distinct count, but is typically off by a full binary order of magnitude."
+          }
+        ]
+      },
+      {
+        "item": "HyperLogLog's stochastic averaging: split the stream into m=2^b substreams by the first b bits of each hashed value, and track rho(w) -- one plus the run of leading zeros in the remaining bits -- as the per-substream max.",
+        "at": [
+          {
+            "step": "Splitting the work across m buckets and averaging their estimates cuts the error, roughly, by a factor of root m."
+          }
+        ]
+      },
+      {
+        "item": "HyperLogLog's combination rule: the harmonic mean of the 2^(register value) across all m registers, scaled by m^2 and a bias-correction constant alpha_m, gives the cardinality estimate.",
+        "at": [
+          {
+            "deep": "Into the internals"
+          }
+        ]
+      },
+      {
+        "item": "Why harmonic, not arithmetic or geometric, mean: harmonic means are far more resistant to one register being an outlier (one very high max value) than an arithmetic mean would be -- the paper's own stated reason for the switch from LogLog's geometric mean.",
+        "at": [
+          {
+            "step": "If you averaged the m buckets' maximums arithmetically instead of harmonically, what would one unusually large bucket do to the final estimate?"
+          }
+        ]
+      },
+      {
+        "item": "HyperLogLog's headline guarantee (Theorem 1): asymptotically almost unbiased, with standard error about 1.04/sqrt(m) in the large-m limit (larger at small m, e.g. 1.106/sqrt(m) at m=16).",
+        "at": [
+          {
+            "step": "HyperLogLog's standard-error bound is a real, derived guarantee — and a real run's measured error is smaller than its own worst case."
+          }
+        ]
+      },
+      {
+        "item": "The real-world bias problem (HLL++, Google 2013): the asymptotic guarantee doesn't hold well at small-to-moderate cardinalities (below about 5m); the raw estimator is measurably biased there, not just imprecise.",
+        "at": [
+          {
+            "step": "Does HyperLogLog's asymptotic unbiasedness guarantee hold at small cardinalities too?"
+          }
+        ]
+      },
+      {
+        "item": "HLL++'s empirical bias correction: measure the bias by simulation at chosen interpolation points, then correct a raw estimate via k-nearest-neighbor interpolation (k=6) on those measured points.",
+        "at": [
+          {
+            "step": "HLL++ measures the raw estimator's bias by simulation once, then corrects any future estimate by k-nearest-neighbor interpolation on those measurements."
+          }
+        ]
+      },
+      {
+        "item": "HLL++'s sparse mode: while few registers are non-zero, store (index, value) pairs instead of the full dense array, switching to dense only once the sparse list would cost more memory.",
+        "at": [
+          {
+            "step": "While almost all registers are still zero, HLL++ stores only the few that aren't — switching to the full dense array only once that stops being cheaper."
+          }
+        ]
+      },
+      {
+        "item": "ExaLogLog (Ertl, 2025): a HyperLogLog-compatible successor (same operational contract -- commutative, idempotent, mergeable, reducible, constant-time insert) that needs 43% less space for the same estimation error, both derived theoretically and confirmed experimentally -- named as the chapter's pointer to current research, not built in full.",
+        "at": [
+          {
+            "deep": "At the frontier"
+          }
+        ]
+      },
+      {
+        "item": "This topic is a genuinely different question from topics 99-100: not how often does an item occur, but how many distinct items occurred at all -- and the trick (watching a hash value's own bit pattern) counts nothing.",
+        "at": [
+          {
+            "step": "Could the position of a hashed value's first 1-bit reveal how many distinct items a stream has seen?"
+          }
+        ]
+      }
     ]
   },
-  "gapReview": null
+  "gapReview": {
+    "date": "2026-12-11",
+    "by": "self-review",
+    "open": []
+  }
 }
