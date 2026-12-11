@@ -1,0 +1,22 @@
+{
+  "topic": "dsa.heavy-hitters-misra-gries",
+  "syllabus": [],
+  "sources": [],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "Misra-Gries maintains a bag/table of at most k-1 distinct candidates; when a k-th distinct new item arrives, every current candidate's counter is decremented by 1 (the k-reduction step) rather than evicting one item outright.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Misra-Gries' deterministic bound: any item's reported count under-estimates the truth by at most N/k (equivalently n/(k+1) with k counters, per Agarwal et al.'s restatement).", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "SpaceSaving's update rule: increment if monitored; otherwise evict the minimum-count element, insert the new element at min+1, and record the over-estimation epsilon for that slot.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "SpaceSaving's error bound: min <= N/m, so every monitored counter over-estimates by at most N/m, and any true-frequency-above-min item is guaranteed to be monitored.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "SpaceSaving counters are always over-estimates (counti >= Fi), unlike Misra-Gries' under-estimates -- a genuine asymmetry between the two algorithms worth contrasting directly.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Misra-Gries and SpaceSaving summaries are proven isomorphic (Agarwal et al.), so a mergeability proof for one transfers to the other.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "The actual merge algorithm: sum corresponding counters from both summaries (up to 2k total), take the (k+1)-th largest resulting counter, subtract it from every counter, discard non-positive ones -- this is a materially different (and more precise) operation than a naive 'sum shared candidates, keep top-k', which CHAPTER.md's informal description must be corrected against in OUTLINE.md.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "The merged summary provably keeps the same O(1/epsilon) size and the same error bound as a single summary over the combined stream (Theorem 1, Agarwal et al.).", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "Both algorithms are cash-register only (no decrements), which this topic must state explicitly as a real limitation, tying back to topic 98's model vocabulary.", "at": [{ "out": "to map once reel.tsx exists" }] },
+      { "item": "The implementation detail that makes Misra-Gries/SpaceSaving O(1) amortized per update: a Stream-Summary structure of buckets-of-equal-count in a sorted doubly linked list (not a naive scan for the minimum every time).", "at": [{ "out": "to map once reel.tsx exists" }] }
+    ]
+  },
+  "gapReview": null
+}
