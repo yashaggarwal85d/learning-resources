@@ -1,0 +1,78 @@
+{
+  "topic": "dsa.testing-algorithms-properties-oracles",
+  "steps": [
+    {
+      "lines": [
+        "Last topic proved two things by hand: an invariant for the partition, and an invariant for the hash map's resize.",
+        "Now hand the same six structures to a generator, and let it throw thousands of operations at every one of them, uninvited.",
+        "Before it runs: does this find nothing, since they're already proven? Does it find something, but only in a case the edge-case table missed? Or does it break one of the two invariants just proved?"
+      ],
+      "answer": "Neither the first nor the last. It finds something real, but in a method the edge-case table never ran at all, and it breaks neither invariant already proved. A generator finds a gap a hand-written table missed, not a hole in an argument already settled."
+    },
+    {
+      "lines": [
+        "A property test doesn't check one input. It states a rule that should hold for every input of some shape, then throws a generator at it.",
+        "Here's the rule for quickselect: whatever array you hand it, and whatever rank you ask for, its answer should equal the array sorted, then indexed at that rank.",
+        "Three hundred generated arrays later, including ones made almost entirely of duplicates, every single one agrees.",
+        "This isn't an anticlimax. It's the same argument the last two topics already made, now checked on cases nobody sat down and chose by hand."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "A differential test is simpler to state: run the identical sequence of operations on two implementations, side by side.",
+        "Here, the from-scratch hash map and a plain dictionary, insert for insert, delete for delete.",
+        "The part that matters is when you check: after every single operation, not only once at the very end.",
+        "Check only the end, and an earlier bug can get quietly papered over by a later operation that happens to restore agreement."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Pick the keys at random across a wide range, and this exact same test passes every time. Collisions are too rare to matter.",
+        "Now pick the keys only from multiples of eight, so they're forced into the same bucket from the start.",
+        "Across five hundred generated sequences, this stops being rare. Before I say where: is the bug in the hash function, in the resize threshold, or in delete?",
+        "It's in delete. And here's what shrinking does with it: a failing sequence of dozens of operations, reduced automatically to exactly four. Insert eight, insert zero, delete eight, look up zero.",
+        "That last call raises a key error, for a key that is still sitting right there."
+      ],
+      "answer": "A bug in delete. It clears the slot back to empty instead of leaving a marker, so the probe loop for a later key in the same bucket stops too soon and reports it missing, even though it's still there."
+    },
+    {
+      "lines": [
+        "Here's the fix: delete marks its slot as deleted, not empty. A marker, not a blank.",
+        "Lookup and insert both learn the difference. An empty slot really does mean nothing was ever here, so stop looking. A deleted slot means something was here, so keep looking past it.",
+        "Run the identical adversarial generator again, a thousand times over. Nothing disagrees.",
+        "A bug that's only found and written down is half the job. The other half is a passing re-run, not a report."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Fuzzing asks one question only: does this crash, or does it hang?",
+        "Feed quickselect an array of two thousand identical values, the exact shape last topic found slow. Nothing crashes. A fuzzer calls this fine, and it's right to, because the answer is still correct.",
+        "Now ask the same question of the hash map's delete bug. Does a fuzzer catch it, since it already tests hostile input, does it miss it because it only checks for a crash or a hang, or does a fuzzer catch exactly what a property test catches?",
+        "It misses it. The bug raises the wrong exception where a value was expected. Nothing crashes, nothing hangs, so a fuzzer's one question gets answered 'fine' either way."
+      ],
+      "answer": "A fuzzer would not have caught it. It checks only for a crash or a hang, never whether the answer is right, and this bug produces neither — just a wrong exception where a value belonged."
+    },
+    {
+      "lines": [
+        "Three techniques, three different questions, run against the same six structures this whole chapter has used.",
+        "A property test asks whether a stated rule holds. Here, it found nothing: quickselect holds.",
+        "A differential test asks whether two sides agree. Here, it found the one real bug this chapter has: the hash map's delete.",
+        "A fuzzer asks only whether anything crashes or hangs. Here, it found nothing, on either the slow case or the broken one.",
+        "Run only one of these three, and the other two shapes of bug stay uncovered, not absent."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Built once, from scratch. Argued correct, by hand, with a real invariant and a real termination measure. Tested by a generator, with real adversarial input, not imagined input.",
+        "Three disciplines, each one catching something the one before it could not.",
+        "There's one discipline left, and it's the one none of this has touched yet: doing all of it with a clock running, out loud, with someone listening.",
+        "Timed problem-solving and interview communication. Last topic of this course."
+      ],
+      "answer": null
+    }
+  ]
+}
