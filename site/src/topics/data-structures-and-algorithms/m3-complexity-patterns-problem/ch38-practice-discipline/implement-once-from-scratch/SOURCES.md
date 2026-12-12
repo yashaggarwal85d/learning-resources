@@ -113,4 +113,19 @@ Contents (item by item, for the coverage map):
 - The standard library's own documented benchmarking methodology: disable GC for comparability (or deliberately don't, and say so, if the structure's own GC pressure is part of what's being measured) and report the minimum of several repeated runs, not the mean — the exact method this topic's `examples.py` benchmark follows and states it is following, rather than reporting one untrusted wall-clock number.
 - The explicit warning against mean/standard-deviation reporting for a timing result is the primary-source justification for why this topic's benchmark table reports the minimum of repeated timed runs.
 
+## CPython — Modules/_functoolsmodule.c (main branch, read 2026-12-12)
+
+URL: https://raw.githubusercontent.com/python/cpython/main/Modules/_functoolsmodule.c
+Version: `main` branch, fetched 2026-12-12
+
+> For a full cache, the pure python version rotates the location of the
+> root entry so that it never has to move individual links and it can
+> limit updates to just the key and result fields. However, in the C
+> version, links are temporarily removed while the cache dict updates are
+> occurring. Afterwards, they are appended or prepended back into the
+> doubly-linked lists.
+
+Contents (item by item, for the coverage map):
+- Confirms directly, at the implementation level (not inferred from the public documentation page alone), that `lru_cache`'s C implementation is a dict ("cache dict") paired with doubly-linked list entries (`lru_list_elem`, with `prev`/`next` fields) — exactly the hash-map-plus-doubly-linked-list shape Chapter 11 built for the from-scratch LRU cache, which is why this is the one of the six comparisons in this topic that is genuinely like-for-like in structure, not merely similar in documented behaviour.
+
 Last verified: 2026-12-12. Expert sign-off: pending.
