@@ -340,6 +340,7 @@ def _check_hash_map_invariant_never_exceeds_threshold():
             f"invariant broken after insert {i}: load factor "
             f"{hm._filled / hm._size:.3f} exceeds {_LOAD_FACTOR_THRESHOLD:.3f}"
         )
+    assert hm.resizes == 10, f"expected exactly 10 resizes over 5,000 pinned-seed inserts, got {hm.resizes}"
     return hm.resizes
 
 
@@ -350,14 +351,17 @@ def _measure_quickselect_duplicates_vs_random():
     n, k = 5_000, 2_500
     dup_arr = [7] * n
     _, dup_iterations = quickselect_counted(dup_arr, k)
-    assert dup_iterations == n - k + 1, (
-        f"expected exactly {n - k + 1} iterations on an all-duplicate array of {n}, got {dup_iterations}"
+    assert dup_iterations == n - k + 1 == 2501, (
+        f"expected exactly 2501 iterations on an all-duplicate array of {n}, got {dup_iterations}"
     )
 
     rng = random.Random(21)
     rand_arr = [rng.randrange(n) for _ in range(n)]
     _, rand_iterations = quickselect_counted(rand_arr, k)
-    assert rand_iterations < 100, f"expected a random array to take well under 100 iterations, got {rand_iterations}"
+    assert rand_iterations == 19, f"expected 19 iterations on this pinned random array, got {rand_iterations}"
+
+    ratio = round(dup_iterations / rand_iterations)
+    assert ratio == 132, f"expected the ratio to round to 132, got {ratio}"
 
     return dup_iterations, rand_iterations
 
@@ -403,7 +407,8 @@ def _dijkstra_negative_edge_silent_wrong_answer():
     graph = {0: [(1, 1), (2, 2)], 1: [(3, 5)], 2: [(1, -100)], 3: []}
     got = dijkstra_with_heap(graph, 0)
     want = _brute_force_shortest_paths(graph, 0)
-    assert got[3] != want[3], f"expected a mismatch at node 3, got {got[3]} == {want[3]}"
+    assert got[3] == 6, f"expected this implementation to report node 3 at distance 6, got {got[3]}"
+    assert want[3] == -93, f"expected the oracle to report node 3 at distance -93, got {want[3]}"
     assert got[0] == want[0] == 0
     return got, want
 

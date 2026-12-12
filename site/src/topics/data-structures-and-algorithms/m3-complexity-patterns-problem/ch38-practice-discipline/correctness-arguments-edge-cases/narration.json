@@ -1,0 +1,77 @@
+{
+  "topic": "dsa.correctness-arguments-edge-cases",
+  "steps": [
+    {
+      "lines": [
+        "Here is quickselect, the exact code built a moment ago, handed an array where every single entry is the same number.",
+        "Nobody fed it this shape before. It is the kind of input that sounds like it might break something.",
+        "So: does it finish within the fast time its complexity promises, does it finish but noticeably slower, or does it never finish at all?"
+      ],
+      "answer": "It finishes, but far slower: about one hundred and thirty-two times more iterations than a random array of the same size. The argument that it ends still holds. It is simply visiting its own worst case, not breaking."
+    },
+    {
+      "lines": [
+        "Every correctness argument starts with an invariant: something true before the first check, and true again after every single one.",
+        "Here is the one this partition keeps: everything to the left of this pointer, called store, is already known to be less than the pivot.",
+        "Everything between store and the scanning pointer is not yet known either way.",
+        "This is not a new rule invented for this slide. It is read directly off the real loop from last topic's own code."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "An invariant alone does not prove a loop ends. For that, you need a measure that shrinks every single pass, and can never shrink below zero.",
+        "Here, that measure is the size of the range still being searched. Every pass removes the pivot from consideration, so it always shrinks by at least one.",
+        "Now watch what that measure does on the all-duplicate array: two thousand five hundred and one passes, each one removing exactly one element.",
+        "On a random array of the same size, asking the same question, it takes nineteen passes.",
+        "Same measure, same guarantee that it shrinks every time. One of them is just visiting the slow end of what that guarantee allows."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "The hash map keeps its own invariant: right after any insert, the load factor never climbs past two thirds.",
+        "Checked after every one of five thousand inserts, not just at the end, it held every single time, across ten resizes.",
+        "Here is why that invariant is not decoration. Look inside the lookup loop: it only stops when it finds an empty slot.",
+        "If the table were ever allowed to fill completely, there would be no empty slot left to find, and that loop would have nothing to stop it."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Six structures, one shared list of edge cases: empty, one element, duplicates, already sorted, and the largest input each one can take.",
+        "Run for real, not just imagined: three of these six actually crash.",
+        "Before I say which: an empty binary heap's pop, quickselect on an empty array, or an LRU cache built with room for zero items. Which of these three do you think was never caught by last topic's own tests?"
+      ],
+      "answer": "All three. None of last topic's tests happened to call these structures with the one input each of them mishandles. An edge case nobody's test exercises is not a case that passed. It is a case nobody has asked yet."
+    },
+    {
+      "lines": [
+        "One more structure to test: Dijkstra's shortest path, from last topic, run on a small graph with exactly one negative edge.",
+        "Right beside it, the slow, brute-force version from the same code, trusted correct because it checks every path directly.",
+        "Before they both finish: does this implementation crash, does it loop forever, or does it return a number that is simply wrong, with nothing to say so?"
+      ],
+      "answer": "It returns a wrong number, silently. This version says six; the brute-force version says negative ninety-three. One node got marked finished too early, before the negative edge could correct it, and a finished node is never revisited. Nothing crashes or hangs. It is simply wrong."
+    },
+    {
+      "lines": [
+        "Six structures, six different shapes, and each shape invites its own particular way of going wrong.",
+        "The hash map's shape invites an infinite loop, if its one invariant were ever broken.",
+        "The binary heap and quickselect share the same mistake: both read an element before checking whether the collection is even empty.",
+        "The B tree, with no way to delete anything at all, invites growth with no bound.",
+        "Dijkstra invites a silent wrong answer, and the LRU cache's eviction check is one comparison away from letting in one item too many.",
+        "None of these six is a generic list repeated for six structures. Each one is argued from that structure's own shape."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Two invariants, stated and checked. Two termination arguments, one of them tested right at its own worst case.",
+        "Three real crashes, found by actually running degenerate input, not by guessing.",
+        "And one silent wrong answer, the kind that never raises an exception at all.",
+        "Every one of these was run, not assumed. And every one of them still depends on a human having thought to imagine the case in the first place."
+      ],
+      "answer": null
+    }
+  ]
+}

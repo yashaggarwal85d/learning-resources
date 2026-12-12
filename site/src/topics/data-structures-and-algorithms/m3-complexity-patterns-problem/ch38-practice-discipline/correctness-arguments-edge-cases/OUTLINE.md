@@ -135,4 +135,4 @@ Actually offer three options matching the syllabus's own framing: "does it finis
 
 ## Progress
 
-Research, expert list and this outline done. Next: fact-check (write FACT-CHECK.md recording the two corrections already found — quickselect-on-duplicates is correct-but-slow, not broken; Dijkstra's negative-edge finding — plus a full re-derivation of every claim above), then the coverage map's `syllabus`/`sources` blocks, then build.
+Done: research, expert list, this outline, FACT-CHECK.md, coverage.json (syllabus/sources/expert all filled), every file built (examples.py, reel.tsx, scenes.tsx, pre-notes.md, post-notes.md, references.md, prerequisites.mdx, narration.json, registry entry), content review and looks review (REVIEW.md), reel smoke test green at desktop and phone. Remaining: ship held, commit, move to topic 127.
