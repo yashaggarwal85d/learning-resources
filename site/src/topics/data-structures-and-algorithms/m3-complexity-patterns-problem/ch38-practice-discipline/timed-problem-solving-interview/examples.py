@@ -123,6 +123,8 @@ def recognition_falsifier_demo():
     assert sum_1_1 < 0 < budget and sum_1_2 > sum_1_1, (
         "expected a non-monotonic sum as the window grows, to falsify the sliding-window match"
     )
+    assert sum_1_1 == -100
+    assert sum_1_2 == -95
     return sum_1_1, sum_1_2
 
 
