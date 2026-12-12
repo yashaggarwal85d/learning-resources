@@ -10,7 +10,7 @@
 
 - Hook: step 1, quickselect handed an all-duplicate array.
 - Predicts: steps 1, 5, 6 (three, well within the two-minimum for a full topic).
-- Surprising number: step 3's real finding (quickselect on all-duplicates takes ~2,500 iterations vs. ~20 on a random array of the same size — the termination argument still holds, the algorithm is just visiting its own worst case) and step 6's (Dijkstra gives a silently *wrong* answer on one negative edge — no crash, no infinite loop, just wrong).
+- Surprising number: step 3's real finding (quickselect on all-duplicates takes 2,501 iterations vs. 19 on a random array of the same size, 132x more — the termination argument still holds, the algorithm is just visiting its own worst case) and step 6's (Dijkstra gives a silently *wrong* answer on one negative edge — no crash, no infinite loop, just wrong).
 - Takeaways: steps 3, 4, 5, 7.
 - Recap: step 8, closing with the handoff to testing (topic 127).
 
@@ -42,7 +42,7 @@ Actually offer three options matching the syllabus's own framing: "does it finis
 **Title:** The measure that proves quickselect ends — and what it says about an array of all-duplicates.
 **fig:** `TerminationAndDuplicates`
 **Body:** The sub-array still being searched shrinks every iteration (bounded below by one element); on the all-duplicate array it still shrinks — by exactly one element each time, not by half, which is exactly what makes it slow rather than wrong.
-**Real numbers (verified, see FACT-CHECK.md):** random array of 5,000, k = 2,500: 21 iterations. All-duplicate array of 5,000, same k: 2,501 iterations — about 170x the wall-clock time, matching the O(n) vs. O(n²) shapes.
+**Real numbers (verified, see FACT-CHECK.md):** random array of 5,000, k = 2,500: 19 iterations. All-duplicate array of 5,000, same k: 2,501 iterations — 132x more iterations, matching the O(n) vs. O(n²) shapes.
 **takeaway:** "A termination argument can hold and still describe an algorithm hitting its own worst case." (13 words)
 
 ### Step 4 — The hash map's resize invariant and why it matters
@@ -109,7 +109,7 @@ Actually offer three options matching the syllabus's own framing: "does it finis
 4. Infinite loop: an exit condition that can never become true. — CWE-835.
 5. Uncontrolled/unbounded resource consumption: allocation of a limited resource with no proper control. — CWE-400.
 6. Quickselect's partition invariant and termination measure, read directly off topic 125's `examples.py`. — topic 125's own code.
-7. Quickselect on an all-duplicate array of 5,000 elements takes ~2,501 iterations vs. ~21 for a random array of the same size (same k). — measured in this topic's own `examples.py`.
+7. Quickselect on an all-duplicate array of 5,000 elements takes 2,501 iterations vs. 19 for a random array of the same size (same k), 132x more. — measured in this topic's own `examples.py`.
 8. `BinaryHeap.pop()` on an empty heap raises `IndexError`. — measured.
 9. `quickselect([], k)` raises `IndexError`. — measured.
 10. `LRUCache(0)` raises `AttributeError` on the first `put`. — measured.

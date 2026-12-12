@@ -12,7 +12,7 @@ Role for this pass: adversarial fact-checker and red team, re-deriving every cla
 | 4 | Infinite loop: an exit condition that can never become true. | Confirmed | CWE-835, quoted. |
 | 5 | Unbounded resource consumption: allocation of a limited resource without proper control. | Confirmed | CWE-400, quoted. |
 | 6 | Quickselect's partition invariant/termination, read off topic 125's code. | Confirmed | `implement-once-from-scratch/examples.py` lines 394–413 (`quickselect`), read directly. |
-| 7 | All-duplicate array of 5,000: ~2,501 iterations vs. ~21 for random, same k. | Confirmed, re-measured this session | see "Measurements" below. |
+| 7 | All-duplicate array of 5,000: 2,501 iterations vs. 19 for random, same k (132x more). | Confirmed, re-measured and pinned in `examples.py` | see "Measurements" below. |
 | 8 | `BinaryHeap.pop()` on empty heap raises `IndexError`. | Confirmed | measured. |
 | 9 | `quickselect([], k)` raises `IndexError`. | Confirmed | measured. |
 | 10 | `LRUCache(0)` raises on first `put`. | Confirmed, detail corrected | measured as `AttributeError` (not `KeyError`, which the chapter plan's own prose guessed) — see below. |
@@ -22,7 +22,7 @@ Role for this pass: adversarial fact-checker and red team, re-deriving every cla
 
 All measurements copied from scratch scripts that import the exact class/function bodies from `implement-once-from-scratch/examples.py` (not reimplemented) — the real versions of these functions are what ships in this topic's own `examples.py`.
 
-- **Quickselect, duplicates vs. random** (N=5,000, k=N/2, `random.Random(42)`): all-duplicate array — value `7`, iterations `2501`, wall time ≈0.174s. Random array — value `10160`, iterations `21`, wall time ≈0.001s. Ratio ≈170x wall time, ≈119x iterations (close to the N/2-vs-log₂N shape expected of Lomuto's worst case vs. its expected case).
+- **Quickselect, duplicates vs. random** (N=5,000, k=2,500, pinned seeds in `examples.py`): all-duplicate array of all `7`s — `2501` iterations (exactly `n - k + 1`, confirmed algebraically: each tie still advances `store` by one, so the sub-array shrinks by exactly one element every pass). Random array with the same N and k — `19` iterations. Ratio: 132x more iterations on the all-duplicate array, consistent with the Theta(n) vs. Theta(1)-ish (really O(log n) typical-case) shapes expected of Lomuto's worst case vs. its expected case.
 - **`BinaryHeap.pop()`, empty:** `self._a.pop()` on `self._a == []` raises `IndexError: pop from empty list` — confirmed by direct call.
 - **`quickselect([], k)`:** `a[hi]` with `hi = -1` on an empty list raises `IndexError: list index out of range` — confirmed.
 - **`LRUCache(0)`, first `put`:** raises `AttributeError: 'NoneType' object has no attribute 'next'` (not `KeyError`) — tracing it: `capacity=0` means `len(self._map) >= self.capacity` is `0 >= 0`, true, immediately; `lru = self._tail.prev` is the **head sentinel itself** (since the list is empty); `self._unlink(lru)` unlinks the head sentinel from the tail, corrupting the list; the very next line, `del self._map[lru.key]`, would have raised `KeyError` (the head sentinel's `key` is `None`, never in `self._map`) — but the corruption from unlinking the sentinel actually throws first, on the next `_push_front` call, when `self._head.next` is now `None`. Either way, it crashes on the first `put`, confirmed.
