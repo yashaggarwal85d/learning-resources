@@ -17,23 +17,25 @@ export function ThousandsOfOperations({ t }: StepCtx) {
   const flowK = easeOut(seg(t, 0.2, 1.6));
   const lightK = easeOut(seg(t, 1.8, 2.4));
   return (
-    <Svg label="Six structure icons in a row, a stream of generated operations flowing past each; five settle calm, the hash map lights up in cherry." h={360}>
+    <Svg label="Six structure icons in a two-by-three grid, a stream of generated operations flowing past each; five settle calm, the hash map lights up in cherry." h={360}>
       <T x={300} y={18} s={14} a="middle" f={C.latte}>two invariants, proved on paper last topic</T>
       {structs.map((s, i) => {
-        const x = 70 + i * 92;
+        const col = i % 3, row = Math.floor(i / 3);
+        const x = 100 + col * 200;
+        const y = 50 + row * 90;
         const isBug = s === 'hash map';
         return (
           <g key={s}>
-            <rect x={x - 36} y={110} width={72} height={52} rx={6} fill="none" stroke={isBug ? C.cherry : C.mocha} strokeWidth={isBug ? 1.8 : 1.2} opacity={Math.max(0.3, flowK)} />
-            <T x={x} y={140} s={13} a="middle" f={isBug && lightK > 0.3 ? C.cherryText : C.crema}>{s}</T>
+            <rect x={x - 70} y={y} width={140} height={48} rx={6} fill="none" stroke={isBug ? C.cherry : C.mocha} strokeWidth={isBug ? 1.8 : 1.2} opacity={Math.max(0.3, flowK)} />
+            <T x={x} y={y + 28} s={14} a="middle" f={isBug && lightK > 0.3 ? C.cherryText : C.crema}>{s}</T>
             {isBug && (
-              <circle cx={x} cy={90} r={6} fill={C.cherry} opacity={lightK} />
+              <circle cx={x} cy={y - 10} r={6} fill={C.cherry} opacity={lightK} />
             )}
           </g>
         );
       })}
-      <T x={300} y={210} s={14} a="middle" f={C.latte} o={flowK}>a generator throws thousands of operations at all six, anyway</T>
-      <T x={300} y={270} s={14} a="middle" f={C.cherryText} o={lightK}>one of them breaks — but not an invariant topic 126 already proved</T>
+      <T x={300} y={250} s={14} a="middle" f={C.latte} o={flowK}>a generator throws thousands of operations at all six, anyway</T>
+      <T x={300} y={280} s={14} a="middle" f={C.cherryText} o={lightK}>one of them breaks — not an invariant topic 126 already proved</T>
     </Svg>
   );
 }
@@ -44,7 +46,8 @@ export function PropertyAndOracle({ t }: StepCtx) {
   const filled = Math.min(n, Math.floor(fillK * n + 0.001));
   return (
     <Svg label="Ten tiles standing for generated arrays, each checked against sorted(arr)[k] as the oracle, all turning caramel to show agreement; a running count climbing to 300." h={360}>
-      <T x={300} y={18} s={14} a="middle" f={C.latte}>quickselect(arr, k) must equal sorted(arr)[k], for any array and any k</T>
+      <T x={300} y={16} s={14} a="middle" f={C.latte}>quickselect(arr, k) must equal sorted(arr)[k]</T>
+      <T x={300} y={36} s={14} a="middle" f={C.latte}>for any array and any valid k</T>
       {Array.from({ length: n }).map((_, i) => {
         const x = 80 + i * 44;
         const on = i < filled;
@@ -54,7 +57,8 @@ export function PropertyAndOracle({ t }: StepCtx) {
       })}
       <T x={300} y={160} s={14} a="middle" f={C.latte}>generated arrays, including duplicate-heavy ones</T>
       <T x={300} y={220} s={20} a="middle" f={C.caramel}>300 generated, 0 disagreements</T>
-      <T x={300} y={280} s={14} a="middle" f={C.crema} o={easeOut(seg(t, 2.0, 2.4))}>topic 125 and 126's own argument, now confirmed on cases nobody hand-picked</T>
+      <T x={300} y={275} s={14} a="middle" f={C.crema} o={easeOut(seg(t, 2.0, 2.4))}>topic 125 and 126's own argument,</T>
+      <T x={300} y={295} s={14} a="middle" f={C.crema} o={easeOut(seg(t, 2.0, 2.4))}>now confirmed on cases nobody hand-picked</T>
     </Svg>
   );
 }
@@ -73,9 +77,9 @@ export function DifferentialFirstDisagreement({ t }: StepCtx) {
         return (
           <g key={op} opacity={show ? 1 : 0.25}>
             <rect x={70} y={y} width={160} height={30} rx={4} fill="none" stroke={C.mocha} strokeWidth={1.2} />
-            <T x={150} y={y + 20} s={13} a="middle" f={C.crema}>{op}</T>
+            <T x={150} y={y + 20} s={14} a="middle" f={C.crema}>{op}</T>
             <rect x={370} y={y} width={160} height={30} rx={4} fill="none" stroke={C.mocha} strokeWidth={1.2} />
-            <T x={450} y={y + 20} s={13} a="middle" f={C.cinnamon}>{op}</T>
+            <T x={450} y={y + 20} s={14} a="middle" f={C.cinnamon}>{op}</T>
             {show && <T x={300} y={y + 20} s={16} a="middle" f={C.caramel}>=</T>}
           </g>
         );
@@ -101,13 +105,13 @@ export function FoundAndShrunk({ t }: StepCtx) {
           <rect key={i} x={x} y={60} width={28} height={22} rx={3} fill="none" stroke={C.mocha} strokeWidth={1} opacity={show * Math.max(0, longK) * (gone ? Math.max(0, 1 - shrinkK * 1.4) : 1)} />
         );
       })}
-      <T x={300} y={110} s={13} a="middle" f={C.latte} o={Math.max(0, longK - shrinkK)}>dozens of operations, somewhere in here, a disagreement</T>
+      <T x={300} y={110} s={14} a="middle" f={C.latte} o={Math.max(0, longK - shrinkK)}>dozens of operations, somewhere in here, a disagreement</T>
       {finalOps.map((op, i) => {
-        const x = 150 + i * 90;
+        const x = 120 + i * 130;
         return (
           <g key={op} opacity={shrinkK}>
-            <rect x={x - 38} y={170} width={76} height={34} rx={5} fill="none" stroke={C.caramel} strokeWidth={1.6} />
-            <T x={x} y={192} s={13} a="middle" f={C.caramel}>{op}</T>
+            <rect x={x - 40} y={170} width={80} height={34} rx={5} fill="none" stroke={C.caramel} strokeWidth={1.6} />
+            <T x={x} y={192} s={14} a="middle" f={C.caramel}>{op}</T>
           </g>
         );
       })}
@@ -124,12 +128,12 @@ export function TombstoneFix({ t }: StepCtx) {
     <Svg label="Before: a deleted slot marked empty, probing stops too soon. After: the same slot marked with a tombstone, probing continues past it, and the same 1,000-example adversarial test now passes clean." h={360}>
       <T x={300} y={18} s={14} a="middle" f={C.latte}>before: delete clears the slot to empty</T>
       <rect x={120} y={40} width={44} height={36} rx={4} fill="none" stroke={C.cherry} strokeWidth={1.6} opacity={beforeK} />
-      <T x={142} y={62} s={13} a="middle" f={C.cherryText} o={beforeK}>empty</T>
-      <T x={300} y={100} s={13} a="middle" f={C.cherryText} o={beforeK}>probe loop stops here — a later key becomes unreachable</T>
+      <T x={142} y={62} s={14} a="middle" f={C.cherryText} o={beforeK}>empty</T>
+      <T x={300} y={100} s={14} a="middle" f={C.cherryText} o={beforeK}>probe loop stops here — a later key becomes unreachable</T>
       <T x={300} y={150} s={14} a="middle" f={C.latte} o={afterK}>after: delete marks the slot deleted, not empty</T>
       <rect x={300 - 22} y={172} width={44} height={36} rx={4} fill="none" stroke={C.caramel} strokeWidth={1.6} opacity={afterK} />
-      <T x={300} y={194} s={13} a="middle" f={C.caramel} o={afterK}>deleted</T>
-      <T x={300} y={236} s={13} a="middle" f={C.crema} o={afterK}>lookup and insert both keep probing past it</T>
+      <T x={300} y={194} s={14} a="middle" f={C.caramel} o={afterK}>deleted</T>
+      <T x={300} y={236} s={14} a="middle" f={C.crema} o={afterK}>lookup and insert both keep probing past it</T>
       <T x={300} y={290} s={16} a="middle" f={C.caramel} o={easeOut(seg(t, 2.1, 2.5))}>same adversarial generator, 1,000 examples: 0 failures</T>
     </Svg>
   );
@@ -137,53 +141,58 @@ export function TombstoneFix({ t }: StepCtx) {
 
 export function WhatFuzzingCatches({ t }: StepCtx) {
   const nets = [
-    { label: 'fuzzer', catches: 'crash, hang', misses: 'wrong exception, wrong value' },
-    { label: 'property test', catches: 'rule broken', misses: 'nothing of the rule it states' },
-    { label: 'differential test', catches: 'the two sides disagree', misses: 'an agreed-but-wrong answer' },
+    { label: 'fuzzer', catches: 'crash, hang', misses: 'wrong value' },
+    { label: 'property test', catches: 'broken rule', misses: 'crash, hang' },
+    { label: 'differential test', catches: 'sides disagree', misses: 'wrong but agreed' },
   ];
   return (
     <Svg label="Three nets, each catching a different shaped object; the hash map's delete bug falls through the fuzzer's net and the property test's, caught only by the differential test." h={360}>
-      <T x={300} y={18} s={14} a="middle" f={C.latte}>nothing crashes, nothing hangs — a fuzzer calls the delete bug fine</T>
+      <T x={300} y={16} s={14} a="middle" f={C.latte}>nothing crashes, nothing hangs</T>
+      <T x={300} y={34} s={14} a="middle" f={C.latte}>a fuzzer calls the delete bug fine</T>
       {nets.map((n, i) => {
-        const x = 110 + i * 190;
+        const x = 100 + i * 200;
         const show = easeOutExpo(seg(t, 0.2 + i * 0.3, 0.2 + i * 0.3 + 0.4));
         const isFuzzer = n.label === 'fuzzer';
         return (
           <g key={n.label} opacity={show}>
-            <rect x={x - 80} y={60} width={160} height={90} rx={6} fill="none" stroke={isFuzzer ? C.cherry : C.mocha} strokeWidth={isFuzzer ? 1.6 : 1.2} />
+            <rect x={x - 90} y={58} width={180} height={150} rx={6} fill="none" stroke={isFuzzer ? C.cherry : C.mocha} strokeWidth={isFuzzer ? 1.6 : 1.2} />
             <T x={x} y={84} s={14} a="middle" f={C.crema}>{n.label}</T>
-            <T x={x} y={108} s={12} a="middle" f={C.caramel}>catches: {n.catches}</T>
-            <T x={x} y={128} s={12} a="middle" f={isFuzzer ? C.cherryText : C.taupe}>misses: {n.misses}</T>
+            <T x={x} y={112} s={14} a="middle" f={C.taupe}>catches</T>
+            <T x={x} y={136} s={14} a="middle" f={C.caramel}>{n.catches}</T>
+            <T x={x} y={162} s={14} a="middle" f={C.taupe}>misses</T>
+            <T x={x} y={186} s={14} a="middle" f={isFuzzer ? C.cherryText : C.crema}>{n.misses}</T>
           </g>
         );
       })}
-      <T x={300} y={200} s={14} a="middle" f={C.cherryText} o={easeOut(seg(t, 1.6, 2.0))}>the delete bug raises a wrong exception — not a crash, not a hang</T>
-      <T x={300} y={250} s={14} a="middle" f={C.crema} o={easeOut(seg(t, 2.2, 2.6))}>only the differential test's oracle was built to notice</T>
+      <T x={300} y={236} s={14} a="middle" f={C.cherryText} o={easeOut(seg(t, 1.6, 2.0))}>the delete bug raises a wrong exception,</T>
+      <T x={300} y={256} s={14} a="middle" f={C.cherryText} o={easeOut(seg(t, 1.6, 2.0))}>not a crash, not a hang</T>
+      <T x={300} y={300} s={14} a="middle" f={C.crema} o={easeOut(seg(t, 2.2, 2.6))}>only the differential test was built to notice</T>
     </Svg>
   );
 }
 
 export function ThreeTechniquesCaught({ t }: StepCtx) {
   const rows = [
-    { label: 'property test', checks: 'a stated rule', caught: 'nothing here — quickselect holds' },
+    { label: 'property test', checks: 'a stated rule', caught: 'nothing — quickselect holds' },
     { label: 'differential test', checks: 'two sides agree', caught: "the hash map's delete bug" },
-    { label: 'fuzzer', checks: 'crash or hang', caught: 'nothing — the slow case is still correct' },
+    { label: 'fuzzer', checks: 'crash or hang', caught: 'nothing — the slow case is correct' },
   ];
   return (
     <Svg label="A three-row recap table: property test, differential test, fuzzer, each with what it checks and what it actually caught in this chapter's own six structures." h={360}>
-      <T x={300} y={16} s={14} a="middle" f={C.latte}>three techniques, three different questions, same six structures</T>
+      <T x={300} y={16} s={14} a="middle" f={C.latte}>three techniques, three different questions,</T>
+      <T x={300} y={34} s={14} a="middle" f={C.latte}>same six structures</T>
       {rows.map((r, i) => {
-        const y = 50 + i * 80;
+        const y = 66 + i * 84;
         const show = easeOutExpo(seg(t, 0.2 + i * 0.35, 0.2 + i * 0.35 + 0.4));
         return (
           <g key={r.label} opacity={show}>
             <T x={40} y={y} s={14} f={C.crema}>{r.label}</T>
-            <T x={40} y={y + 20} s={13} f={C.taupe}>checks: {r.checks}</T>
-            <T x={300} y={y + 20} s={13} a="middle" f={r.label === 'differential test' ? C.cherryText : C.caramel}>{r.caught}</T>
+            <T x={40} y={y + 22} s={14} f={C.taupe}>checks: {r.checks}</T>
+            <T x={300} y={y + 44} s={14} a="middle" f={r.label === 'differential test' ? C.cherryText : C.caramel}>{r.caught}</T>
           </g>
         );
       })}
-      <T x={300} y={330} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>running only one leaves the other two shapes of bug uncovered</T>
+      <T x={300} y={340} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>running only one leaves two shapes of bug uncovered</T>
     </Svg>
   );
 }
