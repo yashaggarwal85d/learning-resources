@@ -80,9 +80,9 @@ export function RecognitionAndFalsifier({ t }: StepCtx) {
       <rect x={60} y={70} width={320 * fitK} height={20} rx={4} fill={C.caramel} />
       <T x={300} y={110} s={14} a="middle" f={C.caramel} o={fitK}>a duplicate anywhere stays a duplicate — monotonic, fits</T>
       <T x={120} y={170} s={14} f={C.cherryText}>sum budget, negatives allowed</T>
-      <T x={200} y={210} s={14} a="middle" f={C.cherryText} o={failK}>window [1,1]: sum = -100</T>
-      <T x={420} y={210} s={14} a="middle" f={C.cherryText} o={failK}>window [1,2]: sum = -95</T>
-      <T x={300} y={250} s={14} a="middle" f={C.cherryText} o={failK}>the sum rose as the window grew — not monotonic</T>
+      <T x={300} y={205} s={14} a="middle" f={C.cherryText} o={failK}>window [1,1]: sum = -100</T>
+      <T x={300} y={230} s={14} a="middle" f={C.cherryText} o={failK}>window [1,2]: sum = -95</T>
+      <T x={300} y={270} s={14} a="middle" f={C.cherryText} o={failK}>the sum rose as the window grew — not monotonic</T>
       <T x={300} y={300} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.7, 3.0))}>does the near-miss problem fit a sliding window?</T>
     </Svg>
   );
@@ -93,8 +93,9 @@ export function CodeToStandard({ t }: StepCtx) {
   const loopK = easeOut(seg(t, 1.5, 2.6));
   return (
     <Svg label="An invariant statement appearing first, in caramel, above a loop that is then drawn growing beneath it, showing the invariant was stated before the loop rather than discovered by debugging." h={360}>
-      <T x={300} y={24} s={14} a="middle" f={C.caramel} o={invariantK}>invariant, stated first:</T>
-      <T x={300} y={50} s={14} a="middle" f={C.caramel} o={invariantK}>the window is always valid, or has just been shrunk until it is</T>
+      <T x={300} y={22} s={14} a="middle" f={C.caramel} o={invariantK}>invariant, stated first:</T>
+      <T x={300} y={46} s={14} a="middle" f={C.caramel} o={invariantK}>the window is always valid,</T>
+      <T x={300} y={68} s={14} a="middle" f={C.caramel} o={invariantK}>or has just been shrunk until it is</T>
       <rect x={160} y={100} width={280} height={90} rx={6} fill="none" stroke={C.mocha} strokeWidth={1.2} opacity={loopK} />
       <T x={300} y={135} s={14} a="middle" f={C.crema} o={loopK}>for right in arr:</T>
       <T x={300} y={160} s={14} a="middle" f={C.crema} o={loopK}>  shrink left until valid</T>
@@ -112,8 +113,8 @@ export function TestAloudFromMemory({ t }: StepCtx) {
         const show = easeOutExpo(seg(t, 0.2 + i * 0.5, 0.2 + i * 0.5 + 0.4));
         return (
           <g key={c} opacity={show}>
-            <T x={220} y={80 + i * 50} s={14} f={C.crema}>{c}</T>
-            <T x={460} y={80 + i * 50} s={14} a="middle" f={C.caramel}>traced</T>
+            <T x={300} y={70 + i * 58} s={14} a="middle" f={C.crema}>{c}</T>
+            <T x={300} y={92 + i * 58} s={14} a="middle" f={C.caramel}>traced</T>
           </g>
         );
       })}
