@@ -122,7 +122,9 @@
 
 ## Changes from the chapter plan
 
-None of substance. `CHAPTER.md` asks for "a public, licence-checked source of practice problems" — resolved by writing two original problems using generic, decades-old pattern shapes rather than reproducing any specific platform's problem text (recorded in `SOURCES.md`). The "real timings" CHAPTER.md asks for in the practice log are recorded as deterministic, seeded step/operation counts rather than wall-clock milliseconds, matching the house style already used in topics 125–127 (a measured, reproducible number, not an unstable one) rather than fabricating human timing data this session cannot honestly produce.
+`CHAPTER.md` asks for "a public, licence-checked source of practice problems" — resolved by writing two original problems using generic, decades-old pattern shapes rather than reproducing any specific platform's problem text (recorded in `SOURCES.md`). The "real timings" CHAPTER.md asks for in the practice log are recorded as deterministic, seeded step/operation counts rather than wall-clock milliseconds, matching the house style already used in topics 125–127 (a measured, reproducible number, not an unstable one) rather than fabricating human timing data this session cannot honestly produce.
+
+`CHAPTER.md`'s visual idea asks for a single five-segment timer bar (clarify, brute force, pattern, code, test) running throughout the whole reel. The built reel instead gives each of those five sub-steps its own reel step (steps 2–6), with the timer-race idea realised directly only in step 1's two-bar comparison. This keeps each sub-step's own content legible at reel scale, rather than compressing all five into one running bar with little room for each one's own point; found during content review (self-review) when `pre-notes.md` was caught claiming a "five-segment timer this topic's reel runs throughout" that the shipped reel does not have — `pre-notes.md` fixed to describe what is actually there.
 
 ## Progress
 
