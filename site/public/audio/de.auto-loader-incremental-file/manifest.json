@@ -1,0 +1,305 @@
+{
+ "topic": "de.auto-loader-incremental-file",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e31dd4164308c64f",
+   "takes": [
+    "29e92de8e66c62c895d0",
+    "e585dfba317efa7a7a36"
+   ],
+   "duration": 19.729,
+   "lines": [
+    {
+     "text": "Notice the two failure modes on the left: crash at the worst possible hour, or quietly lose a field forever and never know it happened.",
+     "start": 0.15,
+     "end": 9.931
+    },
+    {
+     "text": "The stream on the right didn't avoid the problem. It was configured, ahead of time, to handle exactly this.",
+     "start": 10.351,
+     "end": 19.379
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "3450f90ef0904f8c",
+   "takes": [
+    "01204b3007477f3da1ef",
+    "66c5abb8c5fdba608433"
+   ],
+   "duration": 17.626,
+   "lines": [
+    {
+     "text": "Before I answer, think about what goes wrong without this property. A restart sees the same file list it saw five minutes ago. Nothing in that list has changed.",
+     "start": 0.15,
+     "end": 11.508
+    },
+    {
+     "text": "What has to exist somewhere so the stream knows it already dealt with this?",
+     "start": 11.928,
+     "end": 17.276
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "84773038cce6eb29",
+   "takes": [
+    "1ec0108f6817a5d652c9",
+    "857987bc06647c196ee7"
+   ],
+   "duration": 17.662,
+   "lines": [
+    {
+     "text": "A durable memory \u2014 something that survives the restart itself, not just something held in a variable while the stream was running.",
+     "start": 0.15,
+     "end": 8.975
+    },
+    {
+     "text": "That's the whole job of a checkpoint. It isn't about speed. It's about the stream remembering its own history across a crash.",
+     "start": 9.395,
+     "end": 17.312
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "a1a1a637ac20c091",
+   "takes": [
+    "216bf0fd3811d159ce58",
+    "c7e71893377b96cd4eeb"
+   ],
+   "duration": 20.567,
+   "lines": [
+    {
+     "text": "Resist the urge to call one of these the upgrade and the other the legacy option. They have different costs, and one of those costs changes with scale.",
+     "start": 0.15,
+     "end": 11.329
+    },
+    {
+     "text": "Listing gets more expensive as the number of files grows. Notification doesn't \u2014 but it asks for more permission up front.",
+     "start": 11.749,
+     "end": 20.217
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.0,
+   "wpm": 140,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "9d2b1b840c1c79f8",
+   "takes": [
+    "9aacf5b032fdeb746d75",
+    "c9cc04a03de00a4860b7"
+   ],
+   "duration": 19.552,
+   "lines": [
+    {
+     "text": "Watch the second run closely. It's handed the exact same two files from before, plus one real newcomer. Only the newcomer gets through.",
+     "start": 0.15,
+     "end": 10.004
+    },
+    {
+     "text": "This isn't a claim about what should happen. It's the same checkpoint object, called twice, actually enforcing it.",
+     "start": 10.424,
+     "end": 19.202
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 126,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "d8b88a3807a67617",
+   "takes": [
+    "59f7242ad014494205b9",
+    "738a59baf38bf43e02ae"
+   ],
+   "duration": 23.016,
+   "lines": [
+    {
+     "text": "Don't rank these top to bottom \u2014 notice what each one is willing to give up. One gives up a moment of availability. One gives up ever stopping. One gives up nothing except your patience.",
+     "start": 0.15,
+     "end": 15.183
+    },
+    {
+     "text": "Picking the wrong one for your situation isn't a small mistake \u2014 it's building the exact failure mode you set out to avoid.",
+     "start": 15.603,
+     "end": 22.666
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "070ccd9d0673f375",
+   "takes": [
+    "4ee824fe77765aab2207",
+    "4601f24a24972a19ec62"
+   ],
+   "duration": 15.383,
+   "lines": [
+    {
+     "text": "Here's the part worth sitting with: this isn't a trash bin. It's a structured record \u2014 the field, and exactly which file it came from.",
+     "start": 0.15,
+     "end": 9.919
+    },
+    {
+     "text": "Which means recovering it later isn't digging through logs. It's just a query.",
+     "start": 10.339,
+     "end": 15.033
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "7747b282771e03e7",
+   "takes": [
+    "7c974fa031d3ec27df72",
+    "79c1f52ea53aa11306ea"
+   ],
+   "duration": 16.973,
+   "lines": [
+    {
+     "text": "Notice what this doesn't need: no checkpoint to manage, no schema evolution to configure, no always-on process sitting and waiting.",
+     "start": 0.15,
+     "end": 10.621
+    },
+    {
+     "text": "For the job it's built for, that's not a weaker tool. It's the right amount of machinery.",
+     "start": 11.041,
+     "end": 16.623
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "1c6e7aadc27362b4",
+   "takes": [
+    "6d0e15858b867758c987",
+    "5dd7a867f3b860c8f4b4"
+   ],
+   "duration": 18.208,
+   "lines": [
+    {
+     "text": "If you only remember one line: discovery mode is a cost decision, and schema-evolution mode is a failure-shape decision \u2014 two separate choices, not one knob.",
+     "start": 0.15,
+     "end": 11.492
+    },
+    {
+     "text": "And nothing that doesn't match the schema has to be silently gone. It just has to be looked at.",
+     "start": 11.912,
+     "end": 17.858
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.4,
+   "wpm": 152,
+   "wer": 0.037037037037037035,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "If you only remember one line: discovery mode is a cost decision, and schema-evolution mode is a failure-shape decision \u2014 two separate choices, not one knob.",
+     "said": "shape",
+     "heard": "shaped"
+    }
+   ]
+  },
+  "09": {
+   "hash": "70bbc68b7c4ec938",
+   "takes": [
+    "55eab80b7b0b307066be",
+    "443ae3f4f6a8c9484efb"
+   ],
+   "duration": 19.328,
+   "lines": [
+    {
+     "text": "Before I answer, notice what's absent from this job: no surprise columns expected, no files arriving unpredictably, no reason for anything to be always running.",
+     "start": 0.15,
+     "end": 14.53
+    },
+    {
+     "text": "Does that job actually need everything Auto Loader builds in?",
+     "start": 14.95,
+     "end": 18.978
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.2,
+   "wpm": 109,
+   "wer": 0.2,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Does that job actually need everything Auto Loader builds in?",
+     "said": "auto loader",
+     "heard": "autoloader"
+    }
+   ]
+  },
+  "09a": {
+   "hash": "613e5f94f30bd2ba",
+   "takes": [
+    "39485435cb06d4ff55b3",
+    "b85d90d1c8085a7fc74d"
+   ],
+   "duration": 15.225,
+   "lines": [
+    {
+     "text": "No. A stable, periodic, predictable load is exactly the case the lighter tool was built for.",
+     "start": 0.15,
+     "end": 7.254
+    },
+    {
+     "text": "Reaching for the heavier machinery here wouldn't make the pipeline safer \u2014 it would just be machinery nobody needed.",
+     "start": 7.674,
+     "end": 14.875
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
