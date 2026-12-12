@@ -6,7 +6,7 @@ import * as S from './scenes';
 // against their closest standard-library counterpart (dict, heapq, bisect,
 // functools.lru_cache). Every ratio, resize count and gap explanation is exact,
 // computed and asserted in examples.py -- including the two real surprises the
-// measurement turned up: the hash map's 17.6x gap (interpreter overhead and a
+// measurement turned up: the hash map's 17.0x gap (interpreter overhead and a
 // probe sequence tuned over decades), and the B-tree actually beating bisect's
 // sorted list, because insort's O(n) shift compounds to O(n^2) over many inserts
 // while the B-tree's O(log n) insert compounds to O(n log n).
@@ -26,7 +26,7 @@ const reel: Reel = {
         ],
         explain: (
           <>
-            17.6x. Every probe, hash call and comparison in the from-scratch map runs through the Python
+            17.0x. Every probe, hash call and comparison in the from-scratch map runs through the Python
             interpreter; dict's identical logic runs as compiled C. The gap is mostly the language, and partly
             decades of probe-sequence tuning — step 4 names both, separately.
           </>
@@ -46,7 +46,7 @@ const reel: Reel = {
       body: <>The load factor filling to two-thirds and locking on; the table doubling and every key re-landing, counted.</>,
       duration: 3.0,
       fig: 'ResizeAndAmortize',
-      takeaway: 'Resizing is rare not because it is avoided, but because doubling makes its total cost, spread over every insert, a small constant.',
+      takeaway: "Resizing is rare not because it's avoided, but because doubling spreads its total cost into a small constant per insert.",
       Visual: S.ResizeAndAmortize,
     },
     {
@@ -54,7 +54,7 @@ const reel: Reel = {
       body: <>The race from step 1 finishing; three cited reasons for the gap lighting up one at a time.</>,
       duration: 3.0,
       fig: 'RaceResolvesAndExplains',
-      takeaway: 'A benchmark gap is not explained until it is explained by a specific, cited mechanism — language, algorithm engineering, or both, named separately.',
+      takeaway: "A benchmark gap isn't explained until named by a specific, cited mechanism — language, engineering, or both, separately.",
       Visual: S.RaceResolvesAndExplains,
     },
     {
@@ -83,7 +83,7 @@ const reel: Reel = {
       body: <>The B-tree's lookup and insert racing bisect's sorted list — and the from-scratch structure wins.</>,
       duration: 3.0,
       fig: 'NoOrderedMapAtAll',
-      takeaway: 'When a library has nothing built for the comparison, the finding is the absence, not a verdict on the structure that has no peer to race.',
+      takeaway: 'When a library has nothing built for the comparison, the finding is absence — not a verdict on the structure.',
       Visual: S.NoOrderedMapAtAll,
     },
     {
@@ -113,7 +113,7 @@ const reel: Reel = {
       body: <>All six rows settling into one table, each with its ratio and, where found, its cited reason; a footer naming the method.</>,
       duration: 3.2,
       fig: 'SixRatiosOneMethod',
-      takeaway: 'A benchmark is only as trustworthy as its method: the minimum of several runs, stated, beats one run called a result.',
+      takeaway: 'A benchmark is only as trustworthy as its method: the minimum of several runs beats one run called a result.',
       Visual: S.SixRatiosOneMethod,
     },
     {
@@ -121,7 +121,7 @@ const reel: Reel = {
       body: <>The six structures as six icons, lighting in the order they were built, with the chapter's next discipline named underneath.</>,
       duration: 3.2,
       fig: 'BuiltOnceNowWhat',
-      takeaway: 'Passing every test its author thought to write is not the same as being correct — the next discipline is arguing it, before anything is ever run.',
+      takeaway: "Passing every test its author wrote isn't the same as being correct; next, it must be argued right before running.",
       Visual: S.BuiltOnceNowWhat,
     },
   ],

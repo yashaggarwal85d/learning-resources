@@ -8,7 +8,7 @@
         "So, before the race finishes: is the from-scratch map within two times as slow as dict, somewhere between two and ten times, or more than ten times slower?",
         "And whichever it is, does that gap come from the language, or from the engineering?"
       ],
-      "answer": "More than ten times slower. Every probe, every hash call, every comparison in the from-scratch map runs through the interpreter, one bytecode instruction at a time. Dict's identical logic runs as compiled machine code. That is most of the gap, and it is the language, not a worse algorithm. The rest of the gap, the part that is engineering rather than language, comes next."
+      "answer": "More than ten times slower. Every probe, hash call and comparison in the from-scratch map runs through the interpreter, one instruction at a time. Dict's identical logic runs as compiled machine code. That is most of the gap -- language, not a worse algorithm. The rest comes next."
       },
     {
       "lines": [
@@ -42,13 +42,14 @@
     },
     {
       "lines": [
-        "Five more structures race their closest standard library counterpart, all at once: a heap against heapq, a B tree against a sorted list kept with bisect, Dijkstra's own relaxation loop against an equivalent run of raw heap operations, an LRU cache against functools dot lru cache, and quickselect against sorting and indexing.",
+        "Five more structures race their closest standard library counterpart, all at once: a heap against heapq, a B tree against a sorted list kept with bisect.",
+        "Dijkstra's own relaxation loop races an equivalent run of raw heap operations; an LRU cache races functools dot lru cache; and quickselect races sorting and indexing.",
         "Before they finish: which pair do you think lands closest together, the heap, or the LRU cache?",
         "It is tempting to say the heap, since a heap built by hand and heapq are, after all, the same structure.",
         "But look at functools's own source: its lru cache is implemented, underneath, as a dictionary paired with a doubly linked list. That is exactly the shape built by hand here, on both sides of the race.",
         "So which pair is actually closest?"
       ],
-      "answer": "The LRU cache, at about one and six tenths times slower, the narrowest gap of the five. It is the one comparison in this whole topic where both sides really are built the same way underneath, confirmed straight from the standard library's own source code, not just by how it behaves from the outside."
+      "answer": "The LRU cache, at about one and six tenths times slower, the narrowest gap of the five. It is the one comparison here where both sides are built the same way underneath -- confirmed straight from the standard library's own source code, not just from how it behaves."
       },
     {
       "lines": [
@@ -68,13 +69,15 @@
         "Past a certain size, the slower-looking shape wins, because it is doing less total work, even running in the slower language.",
         "So: is the B tree's win a bug in the measurement, is it that bisect's per call speed does not matter once the count is big enough, or is bisect simply a worse implementation than the B tree?"
       ],
-      "answer": "Neither side is a bug, and bisect is not a worse implementation of anything -- it was never built to be an ordered map. Its per call speed is real and fast. But paying that cost once per insert, across thousands of inserts, adds up to a total that grows with the square of the count, while the B tree's total grows far more slowly. Past a crossover point, the shape of the growth matters more than the speed of any one call."
+      "answer": "Neither side is a bug. Bisect was never built to be an ordered map; its per-call speed is real. But paying that cost once per insert, across thousands of inserts, grows with the square of the count -- while the B tree's total grows far more slowly, past a crossover."
       },
     {
       "lines": [
         "Here is the full table, all six structures, settling into place one by one.",
-        "Hash map against dict: about seventeen and a half times slower. Heap against heapq: about six times slower. The B tree against bisect: about six tenths of the time -- faster. Dijkstra's loop against raw heap operations: a little over two times. The LRU cache against functools dot lru cache: about one and six tenths times. Quickselect against sorting and indexing: about one and seven tenths times.",
-        "Every one of those numbers is the smallest of five repeated runs, never a single run, and never an average. The standard library's own documentation for measuring time says exactly why: the lowest number tells you how fast the machine can actually go, and the higher ones are usually something else slowing down your measurement, not the code itself."
+        "Hash map against dict: about seventeen times slower. Heap against heapq: about six times slower. The B tree against bisect: about six tenths of the time -- faster.",
+        "Dijkstra's loop against raw heap operations: about two and a half times. The LRU cache against functools dot lru cache: about one and six tenths times. Quickselect against sorting and indexing: about one and seven tenths times.",
+        "Every one of those numbers is the smallest of five repeated runs, never a single run, and never an average.",
+        "The standard library's own documentation for measuring time says exactly why: the lowest number shows how fast the machine can actually go, while higher ones are usually something else slowing your measurement down, not the code itself."
       ],
       "answer": null
     },
@@ -83,7 +86,8 @@
         "Six structures. Built once, each from a stated contract. Benchmarked against the closest thing the standard library offers. Every gap, or every surprise, explained by name.",
         "Every one of them passes every test its own builder thought to write.",
         "That is not the same thing as being correct.",
-        "An implementation can sail through every test its author happened to imagine, and still fail on the one input nobody tried. The next discipline is arguing that a structure is right before it is ever run at all: a loop invariant, a reason the loop has to end, and a list of the exact edge cases that would break the argument if it were wrong."
+        "An implementation can sail through every test its author happened to imagine, and still fail on the one input nobody tried.",
+        "The next discipline is arguing that a structure is right before it is ever run at all: a loop invariant, a reason the loop has to end, and the exact edge cases that would break the argument if it were wrong."
       ],
       "answer": null
     }
