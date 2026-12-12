@@ -1,40 +1,150 @@
 {
   "topic": "dsa.implement-once-from-scratch",
+  "syllabus": [
+    {
+      "clause": "building each core structure and algorithm by hand once,",
+      "at": [
+        { "step": "The build states its contract and its one invariant before the first key is inserted — this is once, not a draft followed by patches once a bug appears." },
+        { "step": "Six structures, built once and benchmarked, all pass their own asserts. That is not the same as being right." }
+      ]
+    },
+    {
+      "clause": "then benchmarking it against the standard library",
+      "at": [
+        { "step": "A from-scratch hash map and Python's own dict, doing the identical hundred-thousand-key workload — same contract, same operations, and already a visible gap." },
+        { "step": "Every ratio in this table is the minimum of repeated runs — not a single run, and not an average." }
+      ]
+    },
+    {
+      "clause": "to learn what the library does better.",
+      "at": [
+        { "step": "dict is faster for reasons that are each individually real and individually citable — not because it's optimized." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "CPython — Objects/dictobject.c (main branch, read 2026-12-12)",
+      "items": [
+        {
+          "item": "CPython's dict is open-addressed, not chained — the source states why: chaining's per-entry link overhead is substantial next to malloc's own overhead.",
+          "at": [{ "step": "The build states its contract and its one invariant before the first key is inserted — this is once, not a draft followed by patches once a bug appears." }]
+        },
+        {
+          "item": "Collisions are resolved by a pseudo-random probe sequence seeded from the full hash value, not a fixed linear or quadratic step.",
+          "at": [{ "step": "The build states its contract and its one invariant before the first key is inserted — this is once, not a draft followed by patches once a bug appears." }]
+        },
+        {
+          "item": "The table resizes once it is two-thirds full, before a lookup would ever see a nearly-full table.",
+          "at": [{ "step": "CPython's own dict resizes at exactly this two-thirds threshold — and because each resize roughly doubles the table, the total rehashing work across many inserts stays bounded." }]
+        },
+        {
+          "item": "The starting table size is 8 slots, chosen from measurement of real dict usage patterns.",
+          "at": [{ "step": "The build states its contract and its one invariant before the first key is inserted — this is once, not a draft followed by patches once a bug appears." }]
+        }
+      ]
+    },
+    {
+      "source": "Python 3 documentation — heapq — Heap queue algorithm",
+      "items": [
+        {
+          "item": "The heap invariant stated exactly as a from-scratch heap must maintain it: heap[k] <= heap[2*k+1] and heap[k] <= heap[2*k+2], zero-indexed.",
+          "at": [{ "step": "The LRU cache is the one true like-for-like comparison in this set, so its narrow gap is a real result, not a fluke." }]
+        },
+        {
+          "item": "heapify, heappush, heappop as the three operations the benchmark times against the from-scratch build's equivalents.",
+          "at": [{ "step": "The LRU cache is the one true like-for-like comparison in this set, so its narrow gap is a real result, not a fluke." }]
+        },
+        {
+          "item": "The module is a thin wrapper over the same algorithm, not a distinct heap design.",
+          "at": [{ "deep": "Internals" }]
+        }
+      ]
+    },
+    {
+      "source": "Python 3 documentation — bisect — Array bisection algorithm",
+      "items": [
+        {
+          "item": "bisect maintains a sorted list, not an ordered tree or B-tree, and its own documentation admits its insert is O(n) despite the lookup being O(log n).",
+          "at": [{ "step": "Python's standard library has no ordered-map structure. bisect is the closest substitute, not a peer." }]
+        },
+        {
+          "item": "The module's stated purpose (sorted order without re-sorting after each insertion) is the one thing it shares with a B-tree; the topic states plainly where the resemblance ends.",
+          "at": [{ "step": "Python's standard library has no ordered-map structure. bisect is the closest substitute, not a peer." }]
+        }
+      ]
+    },
+    {
+      "source": "Python 3 documentation — functools — lru_cache",
+      "items": [
+        {
+          "item": "lru_cache's own documentation names unbounded growth (maxsize=None) as the exact failure mode an LRU cache's shape invites if its bound is removed.",
+          "at": [{ "deep": "Internals" }]
+        },
+        {
+          "item": "cache_info()'s hit/miss/maxsize/currsize counters are the library's own documented way to observe the hit-miss sequence this chapter's later differential test (topic 127) compares against a from-scratch cache.",
+          "at": [{ "deep": "Where this goes next" }]
+        }
+      ]
+    },
+    {
+      "source": "CPython — Modules/_functoolsmodule.c (main branch, read 2026-12-12)",
+      "items": [
+        {
+          "item": "lru_cache's C implementation is confirmed, at the source level, to be a dict paired with doubly-linked list entries — the same shape Chapter 11 built by hand, which is why this is the one genuinely like-for-like comparison among the six.",
+          "at": [{ "step": "The LRU cache is the one true like-for-like comparison in this set, so its narrow gap is a real result, not a fluke." }]
+        }
+      ]
+    },
+    {
+      "source": "Python 3 documentation — timeit — Measure execution time of small code snippets",
+      "items": [
+        {
+          "item": "The standard library's own documented benchmarking methodology: disable GC for comparability and report the minimum of several repeated runs, not the mean.",
+          "at": [{ "step": "Every ratio in this table is the minimum of repeated runs — not a single run, and not an average." }]
+        },
+        {
+          "item": "The explicit warning against mean/standard-deviation reporting for a timing result is the primary-source justification for the benchmark table's own method.",
+          "at": [{ "step": "Every ratio in this table is the minimum of repeated runs — not a single run, and not an average." }]
+        }
+      ]
+    }
+  ],
   "expert": {
     "by": "self-review",
     "date": "2026-12-12",
     "items": [
       {
         "item": "CPython's dict is open-addressed rather than chained, and its own source states why: chaining's per-entry link overhead would be substantial next to malloc's own overhead. An expert building a from-scratch hash map must choose and justify one of the two families, not default to chaining because it is easier to code.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "The build states its contract and its one invariant before the first key is inserted — this is once, not a draft followed by patches once a bug appears." }]
       },
       {
         "item": "CPython's open-addressed dict resolves collisions with a pseudo-random probe sequence seeded from the full hash value (the 'perturb' recurrence), not linear or naive quadratic probing, specifically because linear probing clusters badly when consecutive keys collide in a predictable pattern. A from-scratch hash map that uses plain linear probing will show measurably worse clustering on adversarial or merely unlucky key sequences, which this topic's benchmark should surface, not hide.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "The build states its contract and its one invariant before the first key is inserted — this is once, not a draft followed by patches once a bug appears." }]
       },
       {
         "item": "CPython resizes its dict once the table is two-thirds full, before a lookup would ever see a nearly-full table — resizing is triggered by a load-factor threshold stated in advance, not reactively after a failed insert attempt. A from-scratch hash map copies this real threshold rather than inventing an arbitrary one.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "CPython's own dict resizes at exactly this two-thirds threshold — and because each resize roughly doubles the table, the total rehashing work across many inserts stays bounded." }]
       },
       {
         "item": "heapq's documented heap invariant (heap[k] <= heap[2*k+1] and heap[k] <= heap[2*k+2], zero-indexed) is exactly the textbook binary-heap invariant from Chapter 6 — the standard library's heap is not a different structure, only a tuned implementation of the same one. The benchmark against heapq is therefore a pure implementation-quality comparison, not a design comparison, and the topic must say so explicitly rather than imply a structural difference that doesn't exist.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "The LRU cache is the one true like-for-like comparison in this set, so its narrow gap is a real result, not a fluke." }]
       },
       {
         "item": "The Python standard library has no ordered-map or B-tree structure at all; the closest built-in (bisect, maintaining a plain sorted list) has a documented O(n) insert that dominates its O(log n) lookup. An expert benchmarking a from-scratch B-tree against 'the standard library' must state this honestly as a finding (the comparison is against the best available substitute, not an apples-to-apples ordered-tree baseline), not paper over the mismatch.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "Python's standard library has no ordered-map structure. bisect is the closest substitute, not a peer." }]
       },
       {
-        "item": "functools.lru_cache is documented as a hash map plus the maxsize-bounded eviction behaviour of an LRU — the same shape as a from-scratch hash-map-plus-doubly-linked-list LRU cache (Chapter 11), and its own documentation warns that leaving the cache unbounded (maxsize=None) lets it grow without bound. This is the one of the six comparisons that is genuinely like-for-like in structure, which the topic should call out as such.",
-        "at": [{ "step": "here" }]
+        "item": "functools.lru_cache is confirmed at the implementation level to be a hash map plus a doubly-linked list, the same shape as a from-scratch hash-map-plus-doubly-linked-list LRU cache (Chapter 11), and its own documentation warns that leaving the cache unbounded (maxsize=None) lets it grow without bound. This is the one of the six comparisons that is genuinely like-for-like in structure, which the topic should call out as such.",
+        "at": [{ "step": "The LRU cache is the one true like-for-like comparison in this set, so its narrow gap is a real result, not a fluke." }]
       },
       {
         "item": "Python's standard library ships no shortest-path or graph routine at all, so a from-scratch Dijkstra implementation has nothing in the standard library to benchmark against directly; the honest benchmark is the heap operations alone (heapq used as the priority queue inside both), isolating the algorithm's correctness from any claim about a library's shortest-path speed that does not exist to compare against.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "A benchmark only means what its two sides actually share." }]
       },
       {
         "item": "A trustworthy micro-benchmark reports the minimum of several repeated timed runs, not the mean, because higher values are typically caused by other processes interfering with timing accuracy rather than by real variability in the code being measured — this is the standard library's own documented reasoning (timeit's repeat()), and a from-scratch benchmark that reports a single untimed run or an average without this reasoning is not yet a benchmark an expert would trust.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "Every ratio in this table is the minimum of repeated runs — not a single run, and not an average." }]
       },
       {
         "item": "The amortised cost argument for why resizing (doubling the table and rehashing everything) is still a rare, cheap-on-average operation is Chapter 1 and Chapter 3's own result, reused here rather than re-derived: the total rehashing work across n inserts is bounded by O(n) even though any single resize costs O(current size), because the costs form a geometric series. This topic restates the conclusion as the reason benchmarking must be done over many operations, not re-prove the bound.",
@@ -42,12 +152,17 @@
       },
       {
         "item": "Explaining a benchmark gap requires naming a concrete, source-cited mechanism (native C implementation versus interpreted bytecode, a probing scheme tuned over decades of real-world key distributions, cache-friendly contiguous memory versus pointer-chasing) rather than a vague 'because it's optimized' — this is itself the chapter's central discipline (Rule #3's 'no incorrect, outdated, missing, or weak content'), and a topic that measures six ratios without explaining at least three of them to this standard has not actually taught the lesson its own syllabus line asks for.",
-        "at": [{ "step": "here" }]
+        "at": [{ "step": "dict is faster for reasons that are each individually real and individually citable — not because it's optimized." }]
       },
       {
         "item": "A correct implementation that is never benchmarked and a correct implementation that is benchmarked without understanding why the comparison came out the way it did are both incomplete practice: the discipline this topic teaches is specifically build-then-measure-then-explain, and an expert reviewer should be able to point at a specific reel step for each of the three, not find the explanation step missing or merged into the measurement.",
-        "at": [{ "step": "here" }]
+        "at": [{ "deep": "Lab" }]
       }
     ]
+  },
+  "gapReview": {
+    "date": "2026-12-12",
+    "by": "self-review",
+    "open": []
   }
 }
