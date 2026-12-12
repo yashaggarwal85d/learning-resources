@@ -1,0 +1,67 @@
+{
+  "topic": "dsa.heavy-hitters-misra-gries",
+  "syllabus": [
+    {
+      "clause": "deterministic counter-based summaries with εn error",
+      "at": [
+        { "step": "When an eleventh distinct item arrives, Misra–Gries never evicts one slot — it decrements every one of the ten counters at once, and any slot that hits zero is vacated." },
+        { "step": "The worst-case bound is N/k = 909 on this stream, but the measured gap on the real log of URLs is only 823." },
+        { "step": "SpaceSaving replaces the minimum-count slot outright when an unmonitored item arrives, giving it the benefit of the doubt: it inherits min+1 instead of triggering a global decrement." },
+        { "step": "SpaceSaving’s current minimum counter value bounds every over-estimate at once: any item whose true frequency exceeds that minimum is provably still being tracked." }
+      ]
+    },
+    {
+      "clause": "mergeable summaries (Agarwal et al., PODS 2012) for distributed aggregation",
+      "at": [
+        { "step": "Misra–Gries and SpaceSaving are proven the same structure underneath their slots line up one to one, so a mergeability proof for one gives both." },
+        { "step": "After summing two summaries’ counters, which step keeps the result down to k counters again: deleting the smallest ones outright, or something else?" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Misra and Gries — Finding Repeated Elements",
+      "items": [
+        { "item": "Theorem 1: in a bag of N items, only the values in a k-reduced bag can occur more than N/k times.", "at": [{ "step": "The worst-case bound is N/k = 909 on this stream, but the measured gap on the real log of URLs is only 823." }] },
+        { "item": "Algorithm (3): the counter-decrement rule — delete one occurrence of each of the k distinct elements once the bag reaches k distinct elements.", "at": [{ "step": "When an eleventh distinct item arrives, Misra–Gries never evicts one slot — it decrements every one of the ten counters at once, and any slot that hits zero is vacated." }] },
+        { "item": "The structural observation that both the aggregate and accounting variants of the algorithm share the same bag t, differing only in t's definition.", "at": [{ "deep": "Into the internals" }] }
+      ]
+    },
+    {
+      "source": "Metwally, Agrawal and El Abbadi — Efficient Computation of Frequent and Top-k Elements in Data Streams",
+      "items": [
+        { "item": "The SpaceSaving update rule: increment if monitored, otherwise replace the minimum-count element and assign it min + 1.", "at": [{ "step": "SpaceSaving replaces the minimum-count slot outright when an unmonitored item arrives, giving it the benefit of the doubt: it inherits min+1 instead of triggering a global decrement." }] },
+        { "item": "Lemma 1: the minimum counter value is at most N/m.", "at": [{ "step": "SpaceSaving’s current minimum counter value bounds every over-estimate at once: any item whose true frequency exceeds that minimum is provably still being tracked." }] },
+        { "item": "Theorem 1: any element with true frequency above min must be monitored.", "at": [{ "step": "SpaceSaving’s current minimum counter value bounds every over-estimate at once: any item whose true frequency exceeds that minimum is provably still being tracked." }] },
+        { "item": "Theorem 2: every monitored counter satisfies counti >= Fi (always an over-estimate, never an under-estimate).", "at": [{ "step": "Misra–Gries’ reported count for a candidate it tracks is always an under-estimate. SpaceSaving’s reported count for a candidate it tracks is always an over-estimate." }] },
+        { "item": "The Stream-Summary data structure: buckets of equal-count elements in a sorted doubly linked list, for constant amortized access.", "at": [{ "deep": "Into the internals" }] }
+      ]
+    },
+    {
+      "source": "Agarwal, Cormode, Huang, Phillips, Wei and Yi — Mergeable Summaries",
+      "items": [
+        { "item": "The claim that MG and SpaceSaving summaries are fundamentally the same / isomorphic.", "at": [{ "step": "Misra–Gries and SpaceSaving are proven the same structure underneath their slots line up one to one, so a mergeability proof for one gives both." }] },
+        { "item": "The two summaries' error bounds restated side by side: n/(k+1) for MG and n/k for SpaceSaving.", "at": [{ "deep": "Into the internals" }] },
+        { "item": "The merge algorithm itself: sum corresponding counters (up to 2k), subtract the (k+1)-th largest, discard non-positive results.", "at": [{ "step": "After summing two summaries’ counters, which step keeps the result down to k counters again: deleting the smallest ones outright, or something else?" }] },
+        { "item": "Theorem 1: the merge algorithm preserves both the O(1/ε) size and the error bound of a single summary.", "at": [{ "step": "After summing two summaries’ counters, which step keeps the result down to k counters again: deleting the smallest ones outright, or something else?" }] }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "Misra-Gries maintains a bag/table of at most k-1 distinct candidates; when a k-th distinct new item arrives, every current candidate's counter is decremented by 1 (the k-reduction step) rather than evicting one item outright.", "at": [{ "step": "When an eleventh distinct item arrives, Misra–Gries never evicts one slot — it decrements every one of the ten counters at once, and any slot that hits zero is vacated." }] },
+      { "item": "Misra-Gries' deterministic bound: any item's reported count under-estimates the truth by at most N/k (equivalently n/(k+1) with k counters, per Agarwal et al.'s restatement).", "at": [{ "step": "The worst-case bound is N/k = 909 on this stream, but the measured gap on the real log of URLs is only 823." }] },
+      { "item": "SpaceSaving's update rule: increment if monitored; otherwise evict the minimum-count element, insert the new element at min+1, and record the over-estimation epsilon for that slot.", "at": [{ "step": "SpaceSaving replaces the minimum-count slot outright when an unmonitored item arrives, giving it the benefit of the doubt: it inherits min+1 instead of triggering a global decrement." }] },
+      { "item": "SpaceSaving's error bound: min <= N/m, so every monitored counter over-estimates by at most N/m, and any true-frequency-above-min item is guaranteed to be monitored.", "at": [{ "step": "SpaceSaving’s current minimum counter value bounds every over-estimate at once: any item whose true frequency exceeds that minimum is provably still being tracked." }] },
+      { "item": "SpaceSaving counters are always over-estimates (counti >= Fi), unlike Misra-Gries' under-estimates -- a genuine asymmetry between the two algorithms worth contrasting directly.", "at": [{ "step": "Misra–Gries’ reported count for a candidate it tracks is always an under-estimate. SpaceSaving’s reported count for a candidate it tracks is always an over-estimate." }] },
+      { "item": "Misra-Gries and SpaceSaving summaries are proven isomorphic (Agarwal et al.), so a mergeability proof for one transfers to the other.", "at": [{ "step": "Misra–Gries and SpaceSaving are proven the same structure underneath their slots line up one to one, so a mergeability proof for one gives both." }] },
+      { "item": "The actual merge algorithm: sum corresponding counters from both summaries (up to 2k total), take the (k+1)-th largest resulting counter, subtract it from every counter, discard non-positive ones -- this is a materially different (and more precise) operation than a naive 'sum shared candidates, keep top-k', which CHAPTER.md's informal description must be corrected against in OUTLINE.md.", "at": [{ "step": "After summing two summaries’ counters, which step keeps the result down to k counters again: deleting the smallest ones outright, or something else?" }] },
+      { "item": "The merged summary provably keeps the same O(1/epsilon) size and the same error bound as a single summary over the combined stream (Theorem 1, Agarwal et al.).", "at": [{ "step": "After summing two summaries’ counters, which step keeps the result down to k counters again: deleting the smallest ones outright, or something else?" }] },
+      { "item": "Both algorithms are cash-register only (no decrements), which this topic must state explicitly as a real limitation, tying back to topic 98's model vocabulary.", "at": [{ "step": "Both algorithms track candidates by identity, with no hashing — the next topic trades that for coverage of every item, including ones that are never a candidate." }] },
+      { "item": "The implementation detail that makes Misra-Gries/SpaceSaving O(1) amortized per update: a Stream-Summary structure of buckets-of-equal-count in a sorted doubly linked list (not a naive scan for the minimum every time).", "at": [{ "deep": "Into the internals" }] }
+    ]
+  },
+  "gapReview": { "date": "2026-12-11", "by": "self-review", "open": [] }
+}

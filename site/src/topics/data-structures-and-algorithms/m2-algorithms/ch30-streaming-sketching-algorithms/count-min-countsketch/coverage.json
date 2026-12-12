@@ -1,0 +1,84 @@
+{
+  "topic": "dsa.count-min-countsketch",
+  "syllabus": [
+    {
+      "clause": "linear hash-counter sketches",
+      "at": [
+        { "step": "Count-Min commits every row at once on arrival: one item hashes into one cell per row, and every one of those cells is incremented." }
+      ]
+    },
+    {
+      "clause": "Count-Min's one-sided εN error",
+      "at": [
+        { "step": "Every cell an item hashes to is at least that item’s own true count, because collisions can only add. The minimum of several at-least-true numbers is still at least true." },
+        { "step": "The worst-case bound is εN = 200 on this stream, but the measured over-error on the real, skewed log of URLs is only 88." }
+      ]
+    },
+    {
+      "clause": "CountSketch's ℓ₂ guarantee",
+      "at": [
+        { "step": "CountSketch adds a random sign to every row before adding, and reads off the median of the signed estimates, not the minimum." },
+        { "step": "If CountSketch used the mean of the signed estimates instead of the median, what would go wrong?" }
+      ]
+    },
+    {
+      "clause": "conservative update",
+      "at": [
+        { "step": "Conservative update raises a counter only as far as the point-query estimate already requires: 50 of over-error here, against 88 for the normal update on the same sketch." }
+      ]
+    },
+    {
+      "clause": "linearity enabling turnstile streams and subtraction",
+      "at": [
+        { "step": "Topic 99’s structures couldn’t support a decrement — there was no slot to find for an evicted item. Can Count-Min handle an item being removed from the stream?" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Cormode — Count-Min Sketch (Encyclopedia of Algorithms entry)",
+      "items": [
+        { "item": "The array-of-counters structure (width w, depth d) and d pairwise-independent hash functions, one per row.", "at": [{ "step": "Count-Min commits every row at once on arrival: one item hashes into one cell per row, and every one of those cells is incremented." }] },
+        { "item": "The update rule formula.", "at": [{ "step": "Count-Min commits every row at once on arrival: one item hashes into one cell per row, and every one of those cells is incremented." }] },
+        { "item": "The point-query rule: the minimum of the d cells.", "at": [{ "step": "Every cell an item hashes to is at least that item’s own true count, because collisions can only add. The minimum of several at-least-true numbers is still at least true." }] },
+        { "item": "Theorem 1: with w = ceil(e/eps), d = ceil(ln(1/delta)), the estimate never under-shoots and over-shoots by at most eps*||a||_1 with probability at least 1-delta.", "at": [{ "step": "The worst-case bound is εN = 200 on this stream, but the measured over-error on the real, skewed log of URLs is only 88." }] },
+        { "item": "Linearity: sketches add, subtract and scale as the underlying vectors do.", "at": [{ "step": "Topic 99’s structures couldn’t support a decrement — there was no slot to find for an evicted item. Can Count-Min handle an item being removed from the stream?" }] },
+        { "item": "Conservative update, crediting Estan and Varghese.", "at": [{ "step": "Conservative update raises a counter only as far as the point-query estimate already requires: 50 of over-error here, against 88 for the normal update on the same sketch." }] },
+        { "item": "d is typically kept small (often less than 10) in practice.", "at": [{ "deep": "Into the internals" }] }
+      ]
+    },
+    {
+      "source": "Charikar, Chen and Farach-Colton — Finding Frequent Items in Data Streams (the Count Sketch paper)",
+      "items": [
+        { "item": "The Count Sketch structure: a hash and an independent random sign per row.", "at": [{ "step": "CountSketch adds a random sign to every row before adding, and reads off the median of the signed estimates, not the minimum." }] },
+        { "item": "The point-query estimator: the median of the d signed estimates.", "at": [{ "step": "CountSketch adds a random sign to every row before adding, and reads off the median of the signed estimates, not the minimum." }] },
+        { "item": "Lemma 1/Lemma 2: the variance bound tied to the sum of squares of colliding items' counts (an l2-style quantity).", "at": [{ "deep": "Into the internals" }] },
+        { "item": "The paper's own reasoning for median over mean: the mean is sensitive to outliers, the median is robust.", "at": [{ "step": "If CountSketch used the mean of the signed estimates instead of the median, what would go wrong?" }] }
+      ]
+    },
+    {
+      "source": "Estan and Varghese — New Directions in Traffic Measurement and Accounting",
+      "items": [
+        { "item": "The original conservative-update rule: update the smallest counter normally, cap every other counter at the new estimate, never lower.", "at": [{ "step": "Conservative update raises a counter only as far as the point-query estimate already requires: 50 of over-error here, against 88 for the normal update on the same sketch." }] },
+        { "item": "Why this can't introduce a false negative: the new estimate used as the cap is itself a valid upper bound.", "at": [{ "deep": "In the lab" }] }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "Count-Min's structure: a w-wide, d-deep array of counters, with d independent pairwise-independent hash functions, one per row, each item hashing to one cell per row.", "at": [{ "step": "Count-Min commits every row at once on arrival: one item hashes into one cell per row, and every one of those cells is incremented." }] },
+      { "item": "Count-Min's update rule: on (item, count), add the count to the one cell per row the item hashes to -- no minimum-finding, no eviction, just d additions.", "at": [{ "step": "Count-Min commits every row at once on arrival: one item hashes into one cell per row, and every one of those cells is incremented." }] },
+      { "item": "Count-Min's point-query rule: the minimum of the d cells an item hashes to, which gives one-sided error.", "at": [{ "step": "Every cell an item hashes to is at least that item’s own true count, because collisions can only add. The minimum of several at-least-true numbers is still at least true." }] },
+      { "item": "Count-Min's error bound (Theorem 1): with w = ceil(e/eps) and d = ceil(ln(1/delta)), the estimate is at most eps*||a||_1 above the truth with probability at least 1-delta.", "at": [{ "step": "The worst-case bound is εN = 200 on this stream, but the measured over-error on the real, skewed log of URLs is only 88." }] },
+      { "item": "Linearity lets Count-Min support the turnstile model (negative updates / deletions) that Misra-Gries and SpaceSaving cannot.", "at": [{ "step": "Topic 99’s structures couldn’t support a decrement — there was no slot to find for an evicted item. Can Count-Min handle an item being removed from the stream?" }] },
+      { "item": "Conservative update (Estan and Varghese, borrowed by Count-Min for insertion-only streams): raise every cell only up to what the point estimate already requires.", "at": [{ "step": "Conservative update raises a counter only as far as the point-query estimate already requires: 50 of over-error here, against 88 for the normal update on the same sketch." }] },
+      { "item": "CountSketch's structure: like Count-Min but each row also has an independent random sign function; the point-query rule is the median (not minimum) of the d signed estimates.", "at": [{ "step": "CountSketch adds a random sign to every row before adding, and reads off the median of the signed estimates, not the minimum." }] },
+      { "item": "CountSketch's error is governed by a variance bound tied to the sum of squares (an l2 / F2-style quantity) of the colliding items' true counts, not Count-Min's l1 quantity.", "at": [{ "deep": "Into the internals" }] },
+      { "item": "Why median, not mean, for CountSketch: a single row with one large colliding item can throw the mean off arbitrarily, but can only corrupt the median if more than half the rows are bad.", "at": [{ "step": "If CountSketch used the mean of the signed estimates instead of the median, what would go wrong?" }] },
+      { "item": "Heavy hitters' counters (topic 99) are indexed by identity; Count-Min and CountSketch instead index by a hash of the item's identity.", "at": [{ "step": "Count-Min and CountSketch answer how often an item occurs. The next question — how many distinct items at all — needs a different trick entirely." }] }
+    ]
+  },
+  "gapReview": { "date": "2026-12-11", "by": "self-review", "open": [] }
+}

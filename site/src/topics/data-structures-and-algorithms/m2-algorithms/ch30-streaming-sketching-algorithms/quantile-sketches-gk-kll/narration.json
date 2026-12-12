@@ -1,0 +1,78 @@
+{
+  "topic": "dsa.quantile-sketches-gk-kll",
+  "steps": [
+    {
+      "lines": [
+        "Picture a sorted strip of request latencies, running from the fast, dense median out toward the slow, sparse tail.",
+        "An absolute rank-error bound promises that your answer is off by no more than a fixed number of positions in that sorted order, wherever you ask.",
+        "Here's the question: does that same promise protect you the same way at the far tail as it does at the crowded middle?"
+      ],
+      "answer": "No. Near the median, a fixed number of rank positions covers a small range of values, because the points are packed tightly together. Out at the sparse tail, that identical number of rank positions can span an enormous range of values. The same guarantee on rank says nothing at all about how far off the reported value actually is."
+    },
+    {
+      "lines": [
+        "Greenwald and Khanna's answer, from two thousand one, keeps a row of representative values instead of every point.",
+        "Each one carries two numbers alongside it: how many items it's standing in for since the last kept value, and how much more its rank could still be off by.",
+        "As long as those two numbers never add up to more than a fixed fraction of everything seen so far, at every single kept value, any rank you ask for comes back within that same fixed bound.",
+        "That's not a hopeful heuristic. It's a derived guarantee, proven directly from the invariant the structure maintains."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Turn that guarantee into an actual number. For a stream of twenty thousand items, the formula gives a worst-case bound of three hundred kept tuples.",
+        "Run the real structure on a real stream, though, and it keeps only thirty nine. Comfortably, far under its own worst case.",
+        "That's the whole lesson of a derived upper bound: it's a promise about the worst that can happen, not a prediction of what typically does."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Greenwald and Khanna's structure is deterministic, and it's already known to be the best any deterministic, comparison-based algorithm can do.",
+        "So here's the question: can a randomized structure, one that's allowed to fail with some small probability, use less space than that, for the same kind of guarantee?"
+      ],
+      "answer": "Yes. A structure called KLL does exactly that, and its space bound doesn't even grow with the size of the stream, unlike the deterministic one's does. The price is a small failure probability, and the KLL paper proves a matching lower bound, so this isn't just a better trick, it's provably the best any such structure can do."
+    },
+    {
+      "lines": [
+        "KLL's mechanism is a cascade of buffers, each one smaller than the one below it.",
+        "Once a buffer fills up, it flips one coin, keeps every other element starting from wherever that coin landed, and hands the survivors up to the next buffer, carrying double the weight.",
+        "Almost every level in that cascade can shrink its capacity as you go up. Only the very top handful of levels, a number set by how small you want the failure probability, need to stay at full size.",
+        "That one specific mechanism, not randomization in the abstract, is what gets this structure down to the provably best possible space."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "DDSketch takes a completely different approach to the same problem: instead of bucketing by a fixed number of positions, it buckets by a fixed relative factor.",
+        "Every bucket's width grows as you move toward larger values, but always by that same relative amount, so a bucket near the tail is just as precise, relative to its own size, as a bucket near the median.",
+        "That means the reported error at the far tail is the same relative size as the error at the median. Exactly the promise a latency tail actually needs."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "t-digest keeps a different unit altogether: small clusters, each one just a mean and a weight, packed tightly near the median and looser out toward both tails.",
+        "Here's the question worth sitting with: three of the structures in this topic come with a proven worst-case bound. t-digest's own paper admits it doesn't have one. Does that mean it shouldn't be trusted in production?"
+      ],
+      "answer": "No. The paper says plainly that merging two of these structures only weakly preserves the ordering a single pass would have, which is exactly why no rigorous bound has been proven. But its real-world accuracy is strong enough, and it's simple enough to implement, that major production systems use it anyway. Unproven and useful aren't contradictions."
+    },
+    {
+      "lines": [
+        "Compare how all four of these structures handle merging two of themselves into one.",
+        "The fixed-relative-factor structure merges by simply adding up matching buckets, which makes its merge exact, no approximation at all.",
+        "The randomized cascade also merges cleanly, level by level.",
+        "The deterministic tuple structure, though, can only merge in one direction, not combine two independent summaries symmetrically. And the cluster-based structure's merge is exactly the weak link that keeps it from ever getting a proven bound."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Step back and look at what this whole chapter has been building toward.",
+        "Every single structure so far has answered a question about one stream, on its own: how often something occurred, how many distinct things occurred, or where something sits in sorted order.",
+        "The chapter's very last question changes shape entirely. It's not about one stream anymore. It's about comparing two of them, without ever holding either one in full."
+      ],
+      "answer": null
+    }
+  ]
+}

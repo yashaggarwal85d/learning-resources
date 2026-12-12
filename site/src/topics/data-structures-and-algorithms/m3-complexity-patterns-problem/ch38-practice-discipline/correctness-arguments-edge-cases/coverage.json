@@ -1,0 +1,190 @@
+{
+  "topic": "dsa.correctness-arguments-edge-cases",
+  "syllabus": [
+    {
+      "clause": "loop invariants",
+      "at": [
+        { "step": "The invariant that makes Lomuto's partition work, stated once and checked on both ends of the loop body." },
+        { "step": "The resize invariant again — and the one thing that would break without it." }
+      ]
+    },
+    {
+      "clause": "termination arguments",
+      "at": [
+        { "step": "The measure that proves quickselect ends — and what it says about an array of all-duplicates." },
+        { "step": "The resize invariant again — and the one thing that would break without it." }
+      ]
+    },
+    {
+      "clause": "explicit edge-case lists (empty, one element, duplicates, overflow, maximal input)",
+      "at": [
+        { "step": "The shared edge-case list, run against all six structures — three of them fail cases nobody tried before." }
+      ]
+    },
+    {
+      "clause": "and named failure modes for every solution.",
+      "at": [
+        { "step": "Six structures, six shapes, six different ways to go wrong — each one earned, not assumed." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Wikipedia — \"Loop invariant\" (fetched 2026-12-12)",
+      "items": [
+        {
+          "item": "A loop invariant is a property true before and after every iteration, strong enough with the exit condition to imply the loop's result on exit.",
+          "at": [
+            { "step": "The invariant that makes Lomuto's partition work, stated once and checked on both ends of the loop body." }
+          ]
+        },
+        {
+          "item": "The worked max() example states the same assertion at the top and bottom of the loop body, unchanged — the shape this topic's own two invariants follow.",
+          "at": [
+            { "step": "The invariant that makes Lomuto's partition work, stated once and checked on both ends of the loop body." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Wikipedia — \"Loop variant\" (fetched 2026-12-12)",
+      "items": [
+        {
+          "item": "A loop variant is a measure that strictly decreases every iteration under a well-founded relation with no infinite descending chains, so a loop with a variant terminates after finitely many iterations.",
+          "at": [
+            { "step": "The measure that proves quickselect ends — and what it says about an array of all-duplicates." },
+            { "step": "The resize invariant again — and the one thing that would break without it." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CWE-193 — \"Off-by-one Error\" (fetched 2026-12-12, CWE 5.0)",
+      "items": [
+        {
+          "item": "Off-by-one: a product calculates or uses an incorrect maximum or minimum value that is one more, or one less, than the correct value.",
+          "at": [
+            { "step": "Six structures, six shapes, six different ways to go wrong — each one earned, not assumed." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CWE-835 — \"Loop with Unreachable Exit Condition\" (fetched 2026-12-12, CWE 5.0)",
+      "items": [
+        {
+          "item": "Infinite loop: an iteration or loop whose exit condition cannot be reached.",
+          "at": [
+            { "step": "Six structures, six shapes, six different ways to go wrong — each one earned, not assumed." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "CWE-400 — \"Uncontrolled Resource Consumption\" (fetched 2026-12-12, CWE 5.0)",
+      "items": [
+        {
+          "item": "Uncontrolled resource consumption: a product that does not properly control the allocation and maintenance of a limited resource.",
+          "at": [
+            { "step": "Six structures, six shapes, six different ways to go wrong — each one earned, not assumed." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "implement-once-from-scratch/examples.py (topic 125, not a fetched source but the primary one for every structure here)",
+      "items": [
+        {
+          "item": "Topic 125's own HashMap, BinaryHeap, BTree, Dijkstra plus its brute-force oracle, LRUCache and quickselect code, read and run directly rather than read as a textbook description, is what every invariant, termination measure and edge-case result in this topic is checked against.",
+          "at": [
+            { "step": "The invariant that makes Lomuto's partition work, stated once and checked on both ends of the loop body." },
+            { "step": "The measure that proves quickselect ends — and what it says about an array of all-duplicates." },
+            { "step": "The resize invariant again — and the one thing that would break without it." },
+            { "step": "The shared edge-case list, run against all six structures — three of them fail cases nobody tried before." },
+            { "step": "One negative edge, and Dijkstra doesn't crash, doesn't loop — it's just wrong." }
+          ]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-12",
+    "items": [
+      {
+        "item": "A loop invariant is a property true before and after every iteration, strong enough that invariant-plus-exit-condition implies the loop's result; it must be stated once, before the first iteration, not discovered by debugging.",
+        "at": [
+          { "step": "The invariant that makes Lomuto's partition work, stated once and checked on both ends of the loop body." }
+        ]
+      },
+      {
+        "item": "Quickselect's Lomuto partition invariant: at every check, every element left of the low pointer is known less than the pivot, and every element right of the high pointer (not yet scanned) is known unordered relative to it; the loop ends only when the scan pointer passes the high boundary.",
+        "at": [
+          { "step": "The invariant that makes Lomuto's partition work, stated once and checked on both ends of the loop body." }
+        ]
+      },
+      {
+        "item": "The hash map's resize invariant: immediately after any insert, the load factor never exceeds the stated two-thirds threshold, because the check-and-resize happens before the threshold could be crossed, not after.",
+        "at": [
+          { "step": "The resize invariant again — and the one thing that would break without it." }
+        ]
+      },
+      {
+        "item": "A termination argument needs a measure that strictly decreases every iteration and is bounded below; a measure that decreases but is unbounded below, or one that doesn't strictly decrease every time, does not prove termination.",
+        "at": [
+          { "step": "The measure that proves quickselect ends — and what it says about an array of all-duplicates." }
+        ]
+      },
+      {
+        "item": "Quickselect's termination measure: the size of the sub-array still being searched, which strictly shrinks because the pivot is excluded from both resulting partitions, bounded below by zero or one element.",
+        "at": [
+          { "step": "The measure that proves quickselect ends — and what it says about an array of all-duplicates." }
+        ]
+      },
+      {
+        "item": "The resize sequence's termination measure: Chapter 1's amortised argument re-read as a termination fact — the number of resizes is bounded by the insert count (each resize roughly doubles capacity, so at most O(log n) resizes can happen before capacity exceeds any fixed n), not just a cost bound.",
+        "at": [
+          { "step": "The resize invariant again — and the one thing that would break without it." }
+        ]
+      },
+      {
+        "item": "An edge-case table is only a real test of a correctness argument if at least one case is actually run and shown failing against a naive implementation, not merely listed as a thing one ought to check.",
+        "at": [
+          { "step": "The shared edge-case list, run against all six structures — three of them fail cases nobody tried before." }
+        ]
+      },
+      {
+        "item": "Quickselect on an all-duplicate array is a termination-argument stress test, not a failure: measured directly, the Lomuto partition still advances by exactly one element per comparison tie, so the search is correct but degrades to Theta(n) iterations of Theta(n) work each (Theta(n^2) total) instead of Theta(n) — the measure above still strictly shrinks, just by the minimum amount every time, which is exactly why the termination argument still holds even in the worst case.",
+        "at": [
+          { "step": "The measure that proves quickselect ends — and what it says about an array of all-duplicates." }
+        ]
+      },
+      {
+        "item": "The edge-case table's required real failure must come from actually running the structures' own code against genuinely degenerate input, not from the duplicate-array case above: three real crashes were found and verified this way (an empty binary heap's pop, quickselect on an empty array, and a zero-capacity LRU cache's first put) plus one real silent-wrong-answer case (Dijkstra with the visited-set optimisation and a negative edge, which returns a wrong distance for a downstream node with no crash and no infinite loop).",
+        "at": [
+          { "step": "The shared edge-case list, run against all six structures — three of them fail cases nobody tried before." },
+          { "step": "One negative edge, and Dijkstra doesn't crash, doesn't loop — it's just wrong." }
+        ]
+      },
+      {
+        "item": "Overflow is a language-aware edge case: Python integers do not overflow, so 'maximal input' for this chapter's structures is a scale/memory concern, not a fixed-width wraparound — stating 'not applicable here, and why' is itself part of a correct argument, not an omission.",
+        "at": [
+          { "step": "The shared edge-case list, run against all six structures — three of them fail cases nobody tried before." }
+        ]
+      },
+      {
+        "item": "A failure-mode catalogue names how an implementation goes wrong on the happy path, not just where it's slow: off-by-one (CWE-193), infinite loop (CWE-835), silent wrong answer (the most dangerous mode — the code completes and returns something plausible but incorrect, with nothing crashing to reveal it), crash on an edge case, and unbounded resource growth (CWE-400).",
+        "at": [
+          { "step": "Six structures, six shapes, six different ways to go wrong — each one earned, not assumed." }
+        ]
+      },
+      {
+        "item": "Each failure mode should be assigned to the structure whose shape genuinely invites it, from real reasoning about that structure, not a generic list repeated six times: a cache invites unbounded growth if eviction is forgotten; a B-tree with no delete method invites the same if a caller expects removal; an off-by-one in an eviction comparison lets one extra entry in before the first eviction.",
+        "at": [
+          { "step": "Six structures, six shapes, six different ways to go wrong — each one earned, not assumed." }
+        ]
+      }
+    ]
+  },
+  "gapReview": { "date": "2026-12-12", "by": "self-review", "open": [] }
+}
