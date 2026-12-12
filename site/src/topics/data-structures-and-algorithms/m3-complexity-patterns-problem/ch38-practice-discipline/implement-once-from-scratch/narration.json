@@ -1,0 +1,91 @@
+{
+  "topic": "dsa.implement-once-from-scratch",
+  "steps": [
+    {
+      "lines": [
+        "Here is a hash map, built from scratch a moment ago, racing Python's own dict.",
+        "Both sides do the identical workload: a hundred thousand inserts, then a hundred thousand lookups.",
+        "So, before the race finishes: is the from-scratch map within two times as slow as dict, somewhere between two and ten times, or more than ten times slower?",
+        "And whichever it is, does that gap come from the language, or from the engineering?"
+      ],
+      "answer": "More than ten times slower. Every probe, every hash call, every comparison in the from-scratch map runs through the interpreter, one bytecode instruction at a time. Dict's identical logic runs as compiled machine code. That is most of the gap, and it is the language, not a worse algorithm. The rest of the gap, the part that is engineering rather than language, comes next."
+      },
+    {
+      "lines": [
+        "Before a single key goes in, the build states its contract: insert, lookup and delete, each expected to take constant time.",
+        "And it states the one invariant it will keep true the whole way through: right after any insert, the load factor never goes above two thirds.",
+        "Watch the probe as a key lands: it jumps, never the same offset pattern twice, because the step depends on the key's whole hash value, not just its low bits.",
+        "That is the discipline this topic is named for: stated once, before the first key, not patched in after a bug shows up."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Keep inserting, and the load factor climbs toward two thirds.",
+        "The moment it would cross that line, the table doubles, and every single key already inside gets rehashed into the bigger table.",
+        "That sounds expensive, and for that one moment it is. But watch what happens next: a long stretch of ordinary inserts with no resize at all.",
+        "Across twenty thousand inserts, this table resized ten times, and rehashed a little over five thousand keys in total. Spread that work over every insert, and it is a small, bounded extra cost on average, not a growing one.",
+        "That is amortised cost, the same argument from the cost-models chapter, applied here to the structure that motivated it in the first place."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Now the race from the first step finishes, and the number is in: the from-scratch map is about seventeen and a half times slower than dict.",
+        "A number alone is not an explanation. Here are three separate, real reasons, each one you can go check in CPython's own source.",
+        "First: open addressing, which avoids the per-entry bookkeeping that chaining would cost.",
+        "Second: a probe sequence scrambled by the entire hash value, not a fixed step, so it resists the clustering a simpler probe would suffer.",
+        "Third: dict runs as compiled code, not as interpreted bytecode.",
+        "Saying a benchmark gap is explained by being optimized explains nothing. Saying it by name, with a source, is the standard this topic holds itself to."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Five more structures race their closest standard library counterpart, all at once: a heap against heapq, a B tree against a sorted list kept with bisect, Dijkstra's own relaxation loop against an equivalent run of raw heap operations, an LRU cache against functools dot lru cache, and quickselect against sorting and indexing.",
+        "Before they finish: which pair do you think lands closest together, the heap, or the LRU cache?",
+        "It is tempting to say the heap, since a heap built by hand and heapq are, after all, the same structure.",
+        "But look at functools's own source: its lru cache is implemented, underneath, as a dictionary paired with a doubly linked list. That is exactly the shape built by hand here, on both sides of the race.",
+        "So which pair is actually closest?"
+      ],
+      "answer": "The LRU cache, at about one and six tenths times slower, the narrowest gap of the five. It is the one comparison in this whole topic where both sides really are built the same way underneath, confirmed straight from the standard library's own source code, not just by how it behaves from the outside."
+      },
+    {
+      "lines": [
+        "Now look at the B tree against bisect, racing on lookup first, then on insert, over many thousands of keys.",
+        "On lookup, there is barely a difference: a handful of comparisons either way.",
+        "But watch the insert race closely. The from-scratch B tree, written entirely in plain, interpreted code, actually finishes ahead.",
+        "There is a reason for that, named in the step right after this one. For now, just notice: the standard library has no ordered map structure at all. Bisect, keeping a plain sorted list, is the closest thing available, not a true peer for this comparison."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "So why does a B tree written in plain, interpreted code beat a library operation that is partly implemented in compiled code?",
+        "Every call to insort, the operation that keeps a sorted list in order, is genuinely fast: one quick, compiled memory move.",
+        "But it is a move across, on average, half the list, every single time you call it. Do that once per insert, across many thousands of inserts, and the total cost grows with the square of how many keys you have.",
+        "The B tree's own insert touches only a short path down the tree each time, a cost that grows with the logarithm of how many keys you have. Multiply that by the number of inserts, and the total cost grows far more slowly.",
+        "Past a certain size, the slower-looking shape wins, because it is doing less total work, even running in the slower language.",
+        "So: is the B tree's win a bug in the measurement, is it that bisect's per call speed does not matter once the count is big enough, or is bisect simply a worse implementation than the B tree?"
+      ],
+      "answer": "Neither side is a bug, and bisect is not a worse implementation of anything -- it was never built to be an ordered map. Its per call speed is real and fast. But paying that cost once per insert, across thousands of inserts, adds up to a total that grows with the square of the count, while the B tree's total grows far more slowly. Past a crossover point, the shape of the growth matters more than the speed of any one call."
+      },
+    {
+      "lines": [
+        "Here is the full table, all six structures, settling into place one by one.",
+        "Hash map against dict: about seventeen and a half times slower. Heap against heapq: about six times slower. The B tree against bisect: about six tenths of the time -- faster. Dijkstra's loop against raw heap operations: a little over two times. The LRU cache against functools dot lru cache: about one and six tenths times. Quickselect against sorting and indexing: about one and seven tenths times.",
+        "Every one of those numbers is the smallest of five repeated runs, never a single run, and never an average. The standard library's own documentation for measuring time says exactly why: the lowest number tells you how fast the machine can actually go, and the higher ones are usually something else slowing down your measurement, not the code itself."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Six structures. Built once, each from a stated contract. Benchmarked against the closest thing the standard library offers. Every gap, or every surprise, explained by name.",
+        "Every one of them passes every test its own builder thought to write.",
+        "That is not the same thing as being correct.",
+        "An implementation can sail through every test its author happened to imagine, and still fail on the one input nobody tried. The next discipline is arguing that a structure is right before it is ever run at all: a loop invariant, a reason the loop has to end, and a list of the exact edge cases that would break the argument if it were wrong."
+      ],
+      "answer": null
+    }
+  ]
+}
