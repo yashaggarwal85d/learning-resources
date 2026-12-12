@@ -1,0 +1,319 @@
+{
+ "topic": "de.databricks-compute-model-photon",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "f6629a348796dcb3",
+   "takes": [
+    "7e025d7cb395bce5271c",
+    "3d0eb87349b64f882b99"
+   ],
+   "duration": 19.695,
+   "lines": [
+    {
+     "text": "Notice what I held fixed on purpose: the cluster size, the data, the query text. Only the finishing time changed.",
+     "start": 0.15,
+     "end": 8.623
+    },
+    {
+     "text": "When everything obvious is held constant and the result still differs, the explanation has to be in how the work gets executed, not what hardware it's sitting on.",
+     "start": 9.043,
+     "end": 19.345
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "927d5b78db33df85",
+   "takes": [
+    "8cf84c72b83078083f86",
+    "b8456100cfb273662b51"
+   ],
+   "duration": 17.48,
+   "lines": [
+    {
+     "text": "Before I answer, think back to the vectorization lesson you've already seen. One engine handles a row, finishes it, moves to the next. The other handles a whole batch of rows at once.",
+     "start": 0.15,
+     "end": 12.907
+    },
+    {
+     "text": "Which approach do you think modern hardware actually rewards?",
+     "start": 13.327,
+     "end": 17.13
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "b3ad9fb6aa667ebb",
+   "takes": [
+    "bfce51bfdc35cc68fe42",
+    "268c77e1fab389d809e5"
+   ],
+   "duration": 22.594,
+   "lines": [
+    {
+     "text": "Vectorized batches. Modern processors are built to chew through many similar operations at once, and row-at-a-time execution leaves most of that capability unused.",
+     "start": 0.15,
+     "end": 12.54
+    },
+    {
+     "text": "This isn't a new idea \u2014 it's the same lesson from earlier in the course, now with a name, a vendor, and a native implementation behind it.",
+     "start": 12.96,
+     "end": 22.244
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "5bb509c1b7147c49",
+   "takes": [
+    "35693c70160859c6c542",
+    "d6985681fa960d3625a4"
+   ],
+   "duration": 17.884,
+   "lines": [
+    {
+     "text": "Resist the urge to sort these into 'fast' and 'slow.' The real difference is what happens to each one between jobs.",
+     "start": 0.15,
+     "end": 7.283
+    },
+    {
+     "text": "One sits and waits for the next job to show up. One disappears the second its job ends. One never touches your own cloud account at all.",
+     "start": 7.703,
+     "end": 17.534
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 161,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f3120845d2815c04",
+   "takes": [
+    "6c365c70a3a7d64fd772",
+    "04f6decd26a8e9c4bb1e"
+   ],
+   "duration": 21.11,
+   "lines": [
+    {
+     "text": "Watch the two totals diverge even though both ran the exact same four jobs. The job-compute total only counts work. The all-purpose total counts the waiting, too.",
+     "start": 0.15,
+     "end": 12.26
+    },
+    {
+     "text": "Forty-five minutes of difference, on four short jobs in one day \u2014 and nothing about the jobs themselves explains it.",
+     "start": 12.68,
+     "end": 20.76
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "b4e17bc731afdd1f",
+   "takes": [
+    "c8f510e04f7c46496192",
+    "6471a363411ced1e49b2"
+   ],
+   "duration": 19.856,
+   "lines": [
+    {
+     "text": "This number didn't come from a demo cherry-picked to look good. It's the vendor's own published benchmark, on a standard industry test, compared against its own prior runtime.",
+     "start": 0.15,
+     "end": 12.441
+    },
+    {
+     "text": "And notice the range below it: real customers, on their own workloads, seeing even more.",
+     "start": 12.861,
+     "end": 19.506
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "b18913a5bd2e5d93",
+   "takes": [
+    "dcd036aa6f95208cfc99",
+    "8f30567d57d6f4767a37"
+   ],
+   "duration": 20.014,
+   "lines": [
+    {
+     "text": "Here's the nuance worth catching: the pool saves you time, and it saves you the platform's own unit charge \u2014 but the underlying machine is still rented from somewhere, and that meter doesn't stop.",
+     "start": 0.15,
+     "end": 14.934
+    },
+    {
+     "text": "A pool moves cost around. It doesn't make idle time free.",
+     "start": 15.354,
+     "end": 19.664
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "5fc0656e69b496fa",
+   "takes": [
+    "8ae39f9bec343d5e6127",
+    "d3ba6b5fb6952341ece7"
+   ],
+   "duration": 18.746,
+   "lines": [
+    {
+     "text": "Think about why the driver specifically never goes on spot pricing. Lose a worker, and the cluster just has less capacity for a moment. Lose the driver, and the whole cluster is gone.",
+     "start": 0.15,
+     "end": 13.006
+    },
+    {
+     "text": "That's not a cost rule. That's a reliability rule wearing a pricing label.",
+     "start": 13.426,
+     "end": 18.396
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "cd108694d87742b5",
+   "takes": [
+    "9c738e8f96231466f6e8",
+    "017ab6d779fae79c7221"
+   ],
+   "duration": 20.08,
+   "lines": [
+    {
+     "text": "If you only remember one line: there is no such thing as 'the DBU rate.' There's a published list, and it has a different number on every row.",
+     "start": 0.15,
+     "end": 10.35
+    },
+    {
+     "text": "Asking 'how many DBUs' without naming which compute type is like asking the price of 'a seat' without saying which airline.",
+     "start": 10.77,
+     "end": 19.73
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "6afac1216ca914ec",
+   "takes": [
+    "10af02f7a4ad35c67c50",
+    "bb75add6282716230440"
+   ],
+   "duration": 20.752,
+   "lines": [
+    {
+     "text": "If you only remember one line: four compute types means four different bills for the exact same job, and the difference is never about raw speed.",
+     "start": 0.15,
+     "end": 10.771
+    },
+    {
+     "text": "Photon proves the vectorization lesson shipped as real code. The DBU proves 'one price' was never true to begin with.",
+     "start": 11.191,
+     "end": 20.402
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "b66c2780377ee896",
+   "takes": [
+    "ec56a8765bb708f7b8a0",
+    "f5d2c4b1ab4db629ff60"
+   ],
+   "duration": 15.458,
+   "lines": [
+    {
+     "text": "Before I answer, notice what makes this job hard to plan around: it's short, it's rare, and nobody knows exactly when it'll run.",
+     "start": 0.15,
+     "end": 10.562
+    },
+    {
+     "text": "Which compute type punishes unpredictability the least?",
+     "start": 10.982,
+     "end": 15.108
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 116,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "ba8c2eba4f63fc0e",
+   "takes": [
+    "dd55a3331e8b2acdbec5",
+    "f71416da7d305ff04d29"
+   ],
+   "duration": 20.717,
+   "lines": [
+    {
+     "text": "Job compute. It doesn't care when the job shows up, because it's created fresh for that one run and torn down the second it's done.",
+     "start": 0.15,
+     "end": 9.08
+    },
+    {
+     "text": "All-purpose compute would need someone babysitting a schedule just to avoid paying for days of silence between runs \u2014 exactly the cost this topic already measured.",
+     "start": 9.5,
+     "end": 20.367
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
