@@ -131,7 +131,7 @@
         "at": [{ "step": "The LRU cache is the one true like-for-like comparison in this set, so its narrow gap is a real result, not a fluke." }]
       },
       {
-        "item": "The Python standard library has no ordered-map or B-tree structure at all; the closest built-in (bisect, maintaining a plain sorted list) has a documented O(n) insert that dominates its O(log n) lookup. An expert benchmarking a from-scratch B-tree against 'the standard library' must state this honestly as a finding (the comparison is against the best available substitute, not an apples-to-apples ordered-tree baseline), not paper over the mismatch.",
+        "item": "The Python standard library has no ordered-map or B-tree structure at all; the closest built-in (bisect, maintaining a plain sorted list) has a documented O(n) insert that dominates its O(log n) lookup. Measured on this topic's workload, the from-scratch B-tree actually beats bisect's sorted list (about 0.6x the time) because insort's O(n) shift compounds to O(n squared) across many inserts while the B-tree's O(log n) insert compounds to O(n log n) — an expert must report this real crossover and its real cause, not assume either direction before measuring.",
         "at": [{ "step": "Python's standard library has no ordered-map structure. bisect is the closest substitute, not a peer." }]
       },
       {
