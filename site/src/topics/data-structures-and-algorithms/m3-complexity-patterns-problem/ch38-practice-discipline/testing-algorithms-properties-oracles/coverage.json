@@ -1,0 +1,17 @@
+{
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-12",
+    "items": [
+      { "item": "A property-based test states what must hold for every input of a described shape and a generator produces many random inputs of that shape, each checked — this is Hypothesis's own `@given` plus a strategy, not a hand-picked list of example inputs." },
+      { "item": "Shrinking is not merely 'try a smaller input'; it is the specific process of converging on, and reporting, the minimal failing test case, so a human never has to read the original huge random input that first triggered the failure." },
+      { "item": "A property test, a differential test and a fuzzer each catch a different class of bug: a property test checks an answer is right against a stated rule or oracle; a differential test checks two implementations that are supposed to agree, actually agree, on the same input sequence; a fuzzer checks only that nothing crashes or hangs, on inputs chosen to be hostile rather than random." },
+      { "item": "Quickselect's output checked against `sorted(...)[k]` is simultaneously the property (the k-th order statistic is well-defined) and the oracle (the slow, obviously-correct way to compute it) — the same pattern as topic 126's edge-case verification, now automated and run on thousands of generated inputs instead of a handful of hand-written ones." },
+      { "item": "A differential test on a stateful structure (the hash map, the LRU cache) must replay a sequence of operations on both implementations in lockstep and flag the first point of disagreement, not just compare final states — a bug that corrupts state at operation 40 but only produces a visibly wrong answer at operation 90 would be invisible to a final-state-only check." },
+      { "item": "The topic's central, falsifiable claim (per `CHAPTER.md`) is that running generators and fuzz inputs against topic 125's six implementations finds at least one real disagreement or crash that topic 126's hand-written edge-case table did not already catch — this must be demonstrated by actually running it in `examples.py`, not asserted as obviously true just because 'more testing finds more bugs' sounds plausible." },
+      { "item": "A fuzz input is constructed to be hostile (an adversarial duplicate-heavy array for quickselect, an operation sequence that is overwhelmingly deletes for the hash map), not merely random — this is the real distinction between a fuzzer and a property test's generator, and a topic that fuzzes with the same uniform-random strategy as its property tests has not actually fuzzed anything new." },
+      { "item": "The topic's own scope boundary (CHAPTER.md): coverage-guided, corpus-based fuzzing of unsafe, concurrent Rust code is Rust Systems Engineering Chapter 42's discipline, not this topic's — this topic teaches the general technique once, in Python, and the cross-reference should name that boundary explicitly rather than imply this topic also covers memory-safety fuzzing." }
+    ]
+  },
+  "gapReview": { "date": "2026-12-12", "by": "self-review", "open": [] }
+}
