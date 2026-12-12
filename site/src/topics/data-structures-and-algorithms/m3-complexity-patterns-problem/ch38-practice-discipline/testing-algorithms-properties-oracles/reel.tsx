@@ -21,8 +21,8 @@ const reel: Reel = {
       predict: {
         options: [
           { label: "No — they're already proven correct, there's nothing left to find" },
-          { label: "Yes, but only in a structure topic 126's edge-case table didn't cover carefully" },
-          { label: "Yes, and it breaks one of the two invariants topic 126 just proved", correct: true },
+          { label: "Yes, but only in a structure topic 126's edge-case table didn't cover carefully", correct: true },
+          { label: "Yes, and it breaks one of the two invariants topic 126 just proved" },
         ],
         explain: (
           <>
