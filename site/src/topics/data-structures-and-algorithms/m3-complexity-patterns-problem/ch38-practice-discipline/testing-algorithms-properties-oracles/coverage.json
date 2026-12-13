@@ -1,0 +1,152 @@
+{
+  "topic": "dsa.testing-algorithms-properties-oracles",
+  "syllabus": [
+    {
+      "clause": "property-based tests against brute-force oracles",
+      "at": [
+        { "step": "A property test states what must hold for every input of a shape, and a generator tries thousands." }
+      ]
+    },
+    {
+      "clause": "differential testing against the standard library",
+      "at": [
+        { "step": "A differential test replays the same operations on two implementations and flags the first disagreement, not just a final mismatch." },
+        { "step": "With keys chosen to collide, Hypothesis finds a real disagreement — and shrinks it to four operations." }
+      ]
+    },
+    {
+      "clause": "fuzzing for crashes and pathological inputs",
+      "at": [
+        { "step": "A fuzzer only checks for a crash or a hang — it would never have caught this bug, because nothing crashed." }
+      ]
+    },
+    {
+      "clause": "→ Rust Systems Engineering Ch.42",
+      "at": [
+        { "deep": "At the frontier" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Hypothesis documentation — \"Quickstart\" (fetched 2026-12-12, Hypothesis 6.173.2)",
+      "items": [
+        {
+          "item": "`@given` plus a strategy generates random inputs of a described shape and passes them to the test function.",
+          "at": [
+            { "step": "A property test states what must hold for every input of a shape, and a generator tries thousands." }
+          ]
+        },
+        {
+          "item": "Hypothesis generates 100 random inputs per run by default, adjustable via `max_examples`.",
+          "at": [
+            { "step": "A property test states what must hold for every input of a shape, and a generator tries thousands." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Hypothesis documentation — \"Glossary\" (fetched 2026-12-12, Hypothesis 6.173.2)",
+      "items": [
+        {
+          "item": "Shrinking converges on and reports the minimal failing test case, not merely some smaller input.",
+          "at": [
+            { "step": "With keys chosen to collide, Hypothesis finds a real disagreement — and shrinks it to four operations." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "OWASP Foundation — \"Fuzzing\" (fetched 2026-12-12)",
+      "items": [
+        {
+          "item": "Fuzzing identifies bugs by automatically providing unexpected, malformed or semi-malformed input, checking only that nothing crashes or behaves unexpectedly.",
+          "at": [
+            { "step": "A fuzzer only checks for a crash or a hang — it would never have caught this bug, because nothing crashed." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "implement-once-from-scratch/examples.py and correctness-arguments-edge-cases/examples.py (topics 125 and 126, not fetched sources but the primary ones for every structure tested here)",
+      "items": [
+        {
+          "item": "The six structures' real code — read and run directly, never a textbook's generic version — is what every property test, differential test and fuzz input in this topic is checked against.",
+          "at": [
+            { "step": "A property test states what must hold for every input of a shape, and a generator tries thousands." },
+            { "step": "A differential test replays the same operations on two implementations and flags the first disagreement, not just a final mismatch." },
+            { "step": "With keys chosen to collide, Hypothesis finds a real disagreement — and shrinks it to four operations." }
+          ]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-12",
+    "items": [
+      {
+        "item": "A property-based test states what must hold for every input of a described shape and a generator produces many random inputs of that shape, each checked — this is Hypothesis's own `@given` plus a strategy, not a hand-picked list of example inputs.",
+        "at": [
+          { "step": "A property test states what must hold for every input of a shape, and a generator tries thousands." }
+        ]
+      },
+      {
+        "item": "Shrinking is not merely 'try a smaller input'; it is the specific process of converging on, and reporting, the minimal failing test case, so a human never has to read the original huge random input that first triggered the failure.",
+        "at": [
+          { "step": "With keys chosen to collide, Hypothesis finds a real disagreement — and shrinks it to four operations." }
+        ]
+      },
+      {
+        "item": "A property test, a differential test and a fuzzer each catch a different class of bug: a property test checks an answer is right against a stated rule or oracle; a differential test checks two implementations that are supposed to agree, actually agree; a fuzzer checks only that nothing crashes or hangs, on inputs chosen to be hostile rather than random.",
+        "at": [
+          { "step": "A fuzzer only checks for a crash or a hang — it would never have caught this bug, because nothing crashed." },
+          { "step": "A property test checks against a rule, a differential test checks two sides agree, a fuzzer checks nothing crashes — three different catches, one chapter's example." }
+        ]
+      },
+      {
+        "item": "A differential test's generated key range matters as much as the operations it generates: uniform-random keys drawn from a range much larger than the table rarely collide, so a test built only that way can run for a long time while missing a bug that only shows up when keys are chosen to land in the same bucket.",
+        "at": [
+          { "step": "With keys chosen to collide, Hypothesis finds a real disagreement — and shrinks it to four operations." }
+        ]
+      },
+      {
+        "item": "Fixing a bug a generator found is not complete until the identical generator is re-run against the fixed code and reported clean — a fix justified only by reading the code, without a passing re-run, has not actually been tested the same way the bug was found.",
+        "at": [
+          { "step": "The fix: a tombstone, not an empty slot — and the same adversarial test, re-run, now passes clean." }
+        ]
+      },
+      {
+        "item": "Quickselect's output checked against `sorted(...)[k]` is simultaneously the property and the oracle — the same pattern as topic 126's edge-case verification, now automated and run on thousands of generated inputs instead of a handful of hand-written ones.",
+        "at": [
+          { "step": "A property test states what must hold for every input of a shape, and a generator tries thousands." }
+        ]
+      },
+      {
+        "item": "A differential test on a stateful structure must replay a sequence of operations on both implementations in lockstep and flag the first point of disagreement, not just compare final states — a bug that corrupts state early but only produces a visibly wrong answer later would be invisible to a final-state-only check.",
+        "at": [
+          { "step": "A differential test replays the same operations on two implementations and flags the first disagreement, not just a final mismatch." }
+        ]
+      },
+      {
+        "item": "The topic's central, falsifiable claim (per `CHAPTER.md`) is that running generators and fuzz inputs against topic 125's six implementations finds at least one real disagreement or crash that topic 126's hand-written edge-case table did not already catch — demonstrated by actually running it, not asserted as obviously true.",
+        "at": [
+          { "step": "With keys chosen to collide, Hypothesis finds a real disagreement — and shrinks it to four operations." }
+        ]
+      },
+      {
+        "item": "A fuzz or differential input is constructed to be hostile (keys chosen to collide, rather than drawn uniformly at random) — a topic that tests with the same uniform-random strategy everywhere has not actually demonstrated why adversarial input matters.",
+        "at": [
+          { "step": "A fuzzer only checks for a crash or a hang — it would never have caught this bug, because nothing crashed." }
+        ]
+      },
+      {
+        "item": "The topic's own scope boundary (CHAPTER.md): coverage-guided, corpus-based fuzzing of unsafe, concurrent Rust code is Rust Systems Engineering Chapter 42's discipline, not this topic's — this topic teaches the general technique once, in Python, naming that boundary explicitly.",
+        "at": [
+          { "deep": "At the frontier" }
+        ]
+      }
+    ]
+  },
+  "gapReview": { "date": "2026-12-12", "by": "self-review", "open": [] }
+}

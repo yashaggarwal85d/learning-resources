@@ -1,0 +1,74 @@
+{
+  "topic": "dsa.timed-problem-solving-interview",
+  "steps": [
+    {
+      "lines": [
+        "A candidate gets a blank editor and forty-five minutes, and starts typing inside the first thirty seconds.",
+        "A second candidate gets the same problem, and spends that same thirty seconds asking what it means, then says a slow brute force out loud before touching the keyboard.",
+        "Before the clock runs: does skipping ahead save time inside the forty-five minutes, does it cost time, or does it depend on the problem?",
+        "It costs time, and not because typing fast doesn't help."
+      ],
+      "answer": "It costs time. The candidate who skips ahead solves the wrong version of the problem once, backtracks once clarifying would have caught it, and finishes later — the lost thirty seconds was never the real cost."
+    },
+    {
+      "lines": [
+        "This particular problem was stated a little loosely on purpose, and that's deliberate — real questions arrive loose too.",
+        "A candidate asks what happens at the extremes the statement left open: nothing in the array at all, or nothing but one repeated value over and over.",
+        "Each question here lines up with an edge case from last chapter's own checklist, not a stall for time."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "The brute force is too slow to ever submit: check every starting point, extend while every value stays distinct, order n squared.",
+        "It gets said anyway, out loud, before any optimising starts.",
+        "It is correct by construction, slow or not, and it is the exact thing the faster version gets checked against a moment later."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Once a window holds a repeated value, no larger window starting at that same left edge can be valid either.",
+        "That one structural fact is exactly what a sliding window needs to work at all.",
+        "A near-miss problem swaps in negative numbers and a sum budget instead of distinct values. Does that near-miss problem still fit a sliding window, does it not fit, or do both problems need a completely different structure?",
+        "It does not fit, and the reason is concrete: one small window's sum can rise back above a smaller window's sum as it grows, once negative numbers are allowed.",
+        "Shrinking from the left has nothing to anchor to there — which is exactly what a recognition test is built to catch before a line of code is written."
+      ],
+      "answer": "It does not fit. A sliding window needs validity to only get worse as the window grows, and allowing negative values breaks that: the running sum can rise back up instead of falling, so shrinking from the left stops making sense."
+    },
+    {
+      "lines": [
+        "The chosen structure gets written to the same standard the last two chapters set: state the invariant first.",
+        "Here, the invariant is that the window is always valid, or it has only just been shrunk until it is.",
+        "That gets written down before the loop exists, not discovered afterward by debugging a version that didn't have one."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "The same edge-case habit from last chapter returns, but now performed from memory, out loud, with no generator running at all.",
+        "An empty array, a single element, an array that is all duplicates, a duplicate sitting at the very end — each one traced by hand against the finished code.",
+        "Every one of those cases is a case the clarifying question already raised, long before the code existed to test."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "A second, unrelated problem runs through the same five steps on the same clock: find the k largest elements in an array.",
+        "Order doesn't matter among those k elements, and k is usually far smaller than the size of the array, so a small min-heap beats a full sort.",
+        "Measured on a large fixed array, only a small sliver of the elements ever touch that heap at all.",
+        "Say a candidate missed this exact pattern once before. Should it be drilled again immediately, while it's still fresh, should it wait and come back after a growing gap, or does the timing simply not matter?",
+        "After a growing gap: a day, then a few days, then roughly a week."
+      ],
+      "answer": "After a growing interval, not immediately. Reviewing right away mostly tests short-term memory of the one problem just seen, while a growing gap between reviews is what actually builds durable recognition of the pattern on a new problem."
+    },
+    {
+      "lines": [
+        "Built once, correctly. Argued correct on paper. Tested in ways no human would think to try. And now, delivered under a clock, out loud.",
+        "The first part of this course built the vocabulary of structures. The second built the algorithms that move through them with a proven bound. This last part built the judgement to tell which applies, and the composure to show that judgement under pressure.",
+        "Thirty-eight chapters end on this reel, not thirty-nine — the structures themselves go on elsewhere, in other courses, but the course that taught them as themselves is finished here."
+      ],
+      "answer": null
+    }
+  ]
+}

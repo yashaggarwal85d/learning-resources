@@ -1,0 +1,146 @@
+{
+  "topic": "dsa.timed-problem-solving-interview",
+  "syllabus": [
+    {
+      "clause": "clarify, state brute force, optimize by pattern, code, test aloud",
+      "at": [
+        { "step": "The problem as given is a little ambiguous, on purpose — the first step is asking what it actually means." },
+        { "step": "The brute force is too slow to submit — and stated anyway, out loud, before any optimisation." },
+        { "step": "The structural fact — once a window holds a duplicate, no larger window starting there is valid either — is exactly what a sliding window needs." },
+        { "step": "The chosen structure is written to the same standard as the last two chapters: a stated invariant first, not patched in after a bug appears." },
+        { "step": "The same edge-case habit from last chapter, now performed from memory, out loud, with no generator running." }
+      ]
+    },
+    {
+      "clause": "timed sets with spaced repetition of missed patterns",
+      "at": [
+        { "step": "A second, unrelated problem, same five steps, same clock — and a missed pattern gets a schedule, not an immediate redo." },
+        { "deep": "Into the internals" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Anki Docs — \"What spaced repetition algorithm does Anki use?\" (fetched 2026-12-12)",
+      "items": [
+        {
+          "item": "FSRS's Three Component Model of Memory (Difficulty, Stability, Retrievability), with stability defined as days until retrievability falls to 90%.",
+          "at": [
+            { "step": "A second, unrelated problem, same five steps, same clock — and a missed pattern gets a schedule, not an immediate redo." },
+            { "deep": "Into the internals" }
+          ]
+        },
+        {
+          "item": "FSRS needs fewer total reviews than a fixed-schedule algorithm to reach the same retention.",
+          "at": [
+            { "deep": "At the frontier" }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Wikipedia — \"Spaced repetition\" (fetched 2026-12-12)",
+      "items": [
+        {
+          "item": "Spaced repetition exploits the spacing effect, including for non-factual skills such as solving math problems in a spaced vs. massed schedule.",
+          "at": [
+            { "step": "A second, unrelated problem, same five steps, same clock — and a missed pattern gets a schedule, not an immediate redo." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "site/src/topics/registry.ts — Chapter 36 topics 113, 114 and 116's own entries (not fetched, this project's own already-shipped source)",
+      "items": [
+        {
+          "item": "The pattern catalogue, recognition procedure and near-miss-pattern concepts this topic times a candidate against, already introduced by `dsa.recognizing-reductions-known-problems`.",
+          "at": [
+            { "step": "The structural fact — once a window holds a duplicate, no larger window starting there is valid either — is exactly what a sliding window needs." },
+            { "step": "A second, unrelated problem, same five steps, same clock — and a missed pattern gets a schedule, not an immediate redo." }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "implement-once-from-scratch, correctness-arguments-edge-cases and testing-algorithms-properties-oracles (topics 125-127, this course, not fetched sources but the primary ones for the discipline this topic performs from memory)",
+      "items": [
+        {
+          "item": "The build-argue-test discipline (a stated invariant first; a hand-traced edge-case list; a brute-force oracle) this topic performs under a clock, without a generator, is the same discipline topics 125 through 127 built with one.",
+          "at": [
+            { "step": "The brute force is too slow to submit — and stated anyway, out loud, before any optimisation." },
+            { "step": "The chosen structure is written to the same standard as the last two chapters: a stated invariant first, not patched in after a bug appears." },
+            { "step": "The same edge-case habit from last chapter, now performed from memory, out loud, with no generator running." }
+          ]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-12",
+    "items": [
+      {
+        "item": "A real interview problem is often deliberately underspecified (input size, whether an array can be empty or hold duplicates), and asking a small number of clarifying questions is a distinct, separate step from solving it — skipping it risks solving the wrong problem correctly.",
+        "at": [
+          { "step": "The problem as given is a little ambiguous, on purpose — the first step is asking what it actually means." }
+        ]
+      },
+      {
+        "item": "Stating the brute force first serves two purposes even though it is too slow to submit: it is a correctness anchor that can be hand-traced to confirm the optimised version against on a small example, and its own repeated work frequently points directly at the structure the optimisation needs.",
+        "at": [
+          { "step": "The brute force is too slow to submit — and stated anyway, out loud, before any optimisation." }
+        ]
+      },
+      {
+        "item": "Matching a new problem to a pattern category is a distinct timed sub-skill from writing the code for it, and a recognition test (the structural fact the input has, checked against the near-miss it is not) is what makes the match defensible rather than a guess.",
+        "at": [
+          { "step": "The structural fact — once a window holds a duplicate, no larger window starting there is valid either — is exactly what a sliding window needs." }
+        ]
+      },
+      {
+        "item": "Writing the chosen structure to the same standard as topics 125 and 126 (a stated invariant first, not patched in after a bug appears) takes real time under a clock, and showing that time honestly, rather than cutting it to make the segment look fast, is the point of a timed demonstration.",
+        "at": [
+          { "step": "The chosen structure is written to the same standard as the last two chapters: a stated invariant first, not patched in after a bug appears." }
+        ]
+      },
+      {
+        "item": "Tracing the edge-case list by hand, from memory, on the specific edge cases the clarifying step surfaced, is testing discipline performed without a generator — the entire reason to have practised property/differential/fuzz testing in topic 127 first is to have internalised which cases matter, not to reproduce the harness verbally.",
+        "at": [
+          { "step": "The same edge-case habit from last chapter, now performed from memory, out loud, with no generator running." }
+        ]
+      },
+      {
+        "item": "The five-step loop's own time allocation is itself diagnostic: a candidate who spends most of a timed budget recognising the pattern has a different weakness than one who spends it typing, and a single total time hides this.",
+        "at": [
+          { "step": "A candidate is handed a problem, a blank editor and forty-five minutes — and starts typing in the first thirty seconds." },
+          { "step": "Built once, argued correct, tested by machine, and now delivered under a clock — thirty-eight chapters end here, not thirty-nine." }
+        ]
+      },
+      {
+        "item": "A spaced-repetition schedule for a missed pattern should grow the interval between reviews (per the spacing effect), not repeat the drill immediately — immediate repetition measures short-term memory of the specific problem just seen, not durable recognition of the pattern on a new problem.",
+        "at": [
+          { "step": "A second, unrelated problem, same five steps, same clock — and a missed pattern gets a schedule, not an immediate redo." }
+        ]
+      },
+      {
+        "item": "The six structures built, argued and tested in topics 125 through 127 are explicitly not the subject of this topic's drill; the drill targets pattern recognition and delivery speed on unseen problems, which is what an interview actually tests, with the earlier topics' structures serving only as the toolbox the drill draws on.",
+        "at": [
+          { "deep": "Outcomes" }
+        ]
+      },
+      {
+        "item": "Closing the entire 38-chapter, 128-topic domain needs a genuine look back (what Milestones 1 through 3 each built), not a generic 'great job' — and it must correctly name that this is the end of the syllabus, with no next topic to hand off to.",
+        "at": [
+          { "step": "Built once, argued correct, tested by machine, and now delivered under a clock — thirty-eight chapters end here, not thirty-nine." }
+        ]
+      },
+      {
+        "item": "CHAPTER.md's own scope note that the two worked practice problems need a licence-checked public source is satisfiable without infringing any platform's specific problem text, because the underlying problem shapes (sliding window, top-k via heap) are generic patterns with no single owner — this distinction (shape vs. specific wording) must be made explicitly, not glossed over.",
+        "at": [
+          { "deep": "Outcomes" }
+        ]
+      }
+    ]
+  },
+  "gapReview": { "date": "2026-12-12", "by": "self-review", "open": [] }
+}

@@ -1,0 +1,75 @@
+{
+  "topic": "dsa.heavy-hitters-misra-gries",
+  "steps": [
+    {
+      "lines": [
+        "Ten counters. A stream of ten thousand events. That's all you get.",
+        "If you try to track the single most-requested URL with just those ten counters, how wrong could the reported count be, in the worst case?",
+        "Not on a friendly stream. On any stream at all, including one built on purpose to fool you."
+      ],
+      "answer": "Off by up to one thousand, which is ten thousand divided by ten counters. That's not a guess or a typical case. It's a real, provable bound that holds no matter what the stream looks like, and we're about to see exactly where that number comes from."
+    },
+    {
+      "lines": [
+        "Here's the rule that makes that bound provable.",
+        "When an eleventh distinct item shows up and all ten slots are full, Misra-Gries doesn't pick one slot to kick out.",
+        "It decrements every single one of the ten counters at once, by one.",
+        "Any slot that hits zero gets vacated. No slot is ever singled out for eviction, only for this shared, simultaneous tax."
+      ]
+    },
+    {
+      "lines": [
+        "That worst-case bound, nine hundred and nine on this particular run, is real. It has to hold no matter how adversarial the stream is.",
+        "But run the algorithm on an actual log of URLs, and the measured gap between the reported count and the truth comes out at only eight hundred and twenty three.",
+        "The guarantee isn't lying to you. It's just honest about the worst case, while real data, with its lopsided popularity, tends to do better."
+      ]
+    },
+    {
+      "lines": [
+        "SpaceSaving takes a completely different attitude toward a new arrival.",
+        "Instead of taxing all ten counters, it finds whichever one is currently smallest, and replaces that item outright.",
+        "The new item doesn't start at zero, though. It inherits the evicted counter's value, plus one. The paper's own phrase for this is giving the new item the benefit of the doubt."
+      ]
+    },
+    {
+      "lines": [
+        "Here's where it gets easy to mix up the two algorithms.",
+        "For a candidate Misra-Gries is tracking, is its reported count always too low, always too high, or could it go either way?",
+        "Now ask the same question about a candidate SpaceSaving is tracking."
+      ],
+      "answer": "Misra-Gries always under-estimates a tracked candidate's true count, because its counters only ever lose ground from the decrement rule. SpaceSaving's monitored counters always over-estimate theirs, because a new item inherits a head start it never actually earned. Two algorithms, two provable guarantees, pointing in exactly opposite directions. And to be precise: this is a claim about candidates the structure is actually tracking. An item SpaceSaving evicted entirely has no counter at all, so it isn't under or over anything."
+      },
+    {
+      "lines": [
+        "Why does SpaceSaving's over-estimate have a limit at all?",
+        "Because every single counter in the structure, including the one it just replaced, started out at most as large as whatever the current minimum counter is.",
+        "So that one number, the minimum, bounds every counter's possible over-estimate simultaneously. And it proves something stronger too: any item whose true frequency actually exceeds that minimum can never have been evicted. It's provably still in the box."
+      ]
+    },
+    {
+      "lines": [
+        "Here's a genuinely surprising fact, proven rather than just observed.",
+        "Misra-Gries and SpaceSaving look like different algorithms on the page. One decrements everyone. The other replaces the minimum.",
+        "But they're proven to be the exact same structure underneath, with their slots lining up one to one.",
+        "Which means a proof that one of them can be merged across machines hands you the same proof for the other, for free."
+      ]
+    },
+    {
+      "lines": [
+        "Now, the real test. Two machines each built their own ten-counter summary from half the stream. How do you combine them back into one ten-counter summary?",
+        "Your first instinct might be: just keep the biggest counters and throw the rest away.",
+        "Here's the actual mechanism the paper proves correct: sum every counter from both summaries, matched up, even for items only one side ever saw. That can briefly give you up to twenty counters.",
+        "Then find the eleventh-largest value among all of those, and subtract it from every single counter. Anything that drops to zero or below gets dropped."
+      ],
+      "answer": "Subtract the eleventh-largest counter from everyone, then drop whatever goes non-positive. That's a genuinely different operation from just deleting the smallest ones outright, and it's the one the paper proves preserves the original error bound, not merely a plausible-sounding shortcut."
+    },
+    {
+      "lines": [
+        "Step back and notice what both of these algorithms have in common, and what they're missing.",
+        "Neither one hashes anything. Every counter is tied to a specific item's identity, found by looking it up directly.",
+        "That's exactly why neither one can handle a decrement for an item that was never a candidate in the first place. There's no slot to find for an item it already evicted.",
+        "The next structure gives up that identity-indexed table for one indexed by a hash, and in exchange, it can answer for every item in the stream, not just the frequent ones."
+      ]
+    }
+  ]
+}

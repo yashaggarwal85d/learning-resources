@@ -1,0 +1,75 @@
+{
+  "topic": "dsa.partitioned-hash-joins-grace",
+  "syllabus": [
+    {
+      "clause": "recursive partitioning until each build side fits in memory",
+      "at": [
+        { "step": "One hash function splits both relations into corresponding partitions on disk — any two rows that could ever match end up in the same numbered partition." },
+        { "step": "Every partition is read back and joined independently — both relations are written to disk once and read back once, a full extra pass, no matter the memory available." },
+        { "step": "If a partition's hash table doesn't fit after the first split, it is scanned and partitioned again, recursively — only that partition, and it costs nothing when it never triggers." }
+      ]
+    },
+    {
+      "clause": "hybrid hash join keeping one partition resident",
+      "at": [
+        { "step": "Hybrid hash join builds the first partition's hash table on the very same pass it partitions on — whatever share of the build relation that resident partition covers never touches disk at all." }
+      ]
+    },
+    {
+      "clause": "and skew handling",
+      "at": [
+        { "step": "Given enough recursive splitting, can an oversized partition always eventually be made to fit in memory?" },
+        { "step": "When a key can't be split smaller, replicate the smaller side's matching rows across however many pieces the larger side's copies were split into instead." }
+      ]
+    },
+    {
+      "clause": "Data Engineering §2.3, Ch.7.",
+      "at": [{ "deep": "In production" }]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Shapiro — Join Processing in Database Systems with Large Main Memories (ACM TODS, 1986)",
+      "items": [
+        { "item": "GRACE hash join's two-phase structure: partition both relations into roughly-equal-sized subsets, then join each corresponding pair of subsets.", "at": [{ "step": "One hash function splits both relations into corresponding partitions on disk — any two rows that could ever match end up in the same numbered partition." }] },
+        { "item": "Hybrid hash join: partitions on the same first pass that also builds an in-memory hash table for the first (resident) partition, avoiding one full write-and-read cycle for however much of the build relation fits in memory.", "at": [{ "step": "Hybrid hash join builds the first partition's hash table on the very same pass it partitions on — whatever share of the build relation that resident partition covers never touches disk at all." }] },
+        { "item": "Partition overflow (the algorithmic-level skew handling): when one partition's hash table doesn't fit in memory after partitioning, it is scanned and partitioned again into two pieces that each fit — recursive re-partitioning, applied to whichever partition overflows, not the whole relation.", "at": [{ "step": "If a partition's hash table doesn't fit after the first split, it is scanned and partitioned again, recursively — only that partition, and it costs nothing when it never triggers." }] }
+      ]
+    },
+    {
+      "source": "Kitsuregawa, Tanaka & Moto-oka — Application of Hash to Data Base Machine and Its Architecture (New Generation Computing, 1983)",
+      "items": [
+        { "item": "GRACE's origin as a database-machine project (cited via Shapiro 1986, no fetchable copy of the original).", "at": [{ "deep": "Into the internals" }] }
+      ]
+    },
+    {
+      "source": "DeWitt, Naughton, Schneider & Seshadri — Practical Skew Handling in Parallel Joins (VLDB, 1992)",
+      "items": [
+        { "item": "The exact limit of recursive/range re-partitioning for skew: a single join-key value repeated enough times cannot be split smaller by partitioning alone.", "at": [{ "step": "Given enough recursive splitting, can an oversized partition always eventually be made to fit in memory?" }] },
+        { "item": "Subset-replicate: the named real technique for this case — replicate the smaller (probe) side's matching tuples instead of trying to shrink the oversized partition.", "at": [{ "step": "When a key can't be split smaller, replicate the smaller side's matching rows across however many pieces the larger side's copies were split into instead." }] },
+        { "item": "The paper's own stated design principle: a skew-handling mechanism must not degrade the common, non-skewed case.", "at": [{ "deep": "Into the internals" }] }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "GRACE hash join (Kitsuregawa et al. 1983, as described in Shapiro 1986): two phases -- first partition both relations into roughly-equal-sized subsets by hash, writing every subset to disk; then join each corresponding pair of subsets (sort-merge in the original hardware design; by hashing in Shapiro's version). Both relations get written to disk and read back once, regardless of how much memory is available.", "at": [{ "step": "One hash function splits both relations into corresponding partitions on disk — any two rows that could ever match end up in the same numbered partition." }] },
+      { "item": "Hybrid hash join (Shapiro 1986): does the partitioning and the build-side hashing on the same first pass -- the first partition's hash table is built in memory while the rest of the relations are being scanned and partitioned, so that partition never touches disk at all. Saves exactly one full write-and-read cycle for however much of the build relation the resident partition covers.", "at": [{ "step": "Hybrid hash join builds the first partition's hash table on the very same pass it partitions on — whatever share of the build relation that resident partition covers never touches disk at all." }] },
+      { "item": "The I/O-cost shape both algorithms share with external sorting (Chapter 1's own bound): each full pass over the data costs O(N/B) block transfers, and the number of passes needed is bounded by how many times a partition must be recursively split before every resulting hash table fits in memory -- O(log_{M/B}(N/B)) in the worst case, the same shape of bound as external merge sort, not a coincidence but the same block-transfer counting argument applied to a different operator.", "at": [{ "step": "Doubling the memory budget — does it roughly halve the number of partitioning passes, or change the count some other way?" }] },
+      { "item": "Partition overflow and its fix (Shapiro 1986, section 4): when a partition's hash table doesn't fit in memory after the first partitioning pass, it is scanned and partitioned again into smaller pieces -- recursive re-partitioning, applied only to the partition that overflowed, not the whole relation. This is the algorithmic-level 'skew handling' the syllabus asks for, distinct from the parallel/multi-machine skew problem.", "at": [{ "step": "If a partition's hash table doesn't fit after the first split, it is scanned and partitioned again, recursively — only that partition, and it costs nothing when it never triggers." }] },
+      { "item": "The real limit of recursive partitioning (DeWitt, Naughton, Schneider & Seshadri 1992): a single join-key value repeated enough times cannot be made smaller by re-partitioning at all, because every copy of that value hashes (or ranges) to the same place no matter how many times the partition is split. This is a provable limit, not a tuning failure.", "at": [{ "step": "Given enough recursive splitting, can an oversized partition always eventually be made to fit in memory?" }] },
+      { "item": "Subset-replicate (DeWitt, Naughton, Schneider & Seshadri 1992): the named real technique for the case recursive partitioning cannot fix -- instead of shrinking the oversized partition, replicate the smaller (probe) side's tuples matching the dominant key across however many pieces the larger side's copies of that key were split into, so no single hash table needs to hold all of the dominant key's rows from the build side at once.", "at": [{ "step": "When a key can't be split smaller, replicate the smaller side's matching rows across however many pieces the larger side's copies were split into instead." }] },
+      { "item": "Why this topic is a genuinely different trade from Chapter 30's sketches: every sketch in Chapter 30 traded exactness for a stated, bounded error to stay in memory; this topic keeps exactness and spends disk I/O instead, when the data provably cannot fit in memory at all -- the chapter's own stated throughline (CHAPTER.md), not a coincidental resemblance.", "at": [{ "step": "Every sketch in the last chapter traded exactness for space. This topic keeps exactness and spends disk I/O instead, when the data provably cannot fit in memory at all." }] },
+      { "item": "GRACE's own design history: 'GRACE' is itself a machine name (the Japanese fifth-generation project's database machine, Kitsuregawa et al. 1983), and the algorithm commonly called 'Grace hash join' today is Shapiro's own re-description of that machine's partitioning strategy using ordinary hashing instead of the original's hardware sorter -- the version taught in textbooks and used here is already one step removed from the original hardware-specific design.", "at": [{ "deep": "Into the internals" }] },
+      { "item": "A design principle this topic should state honestly, directly from DeWitt et al. 1992's own framing: a skew-handling mechanism that penalizes the common, non-skewed case to protect against a rare extreme case is a bad trade -- recursive partitioning costs nothing extra when there is no skew (it simply never triggers), which is exactly why it is the first-line answer and subset-replicate/fallback techniques are reserved for the case recursive partitioning provably cannot fix.", "at": [{ "deep": "Into the internals" }] },
+      { "item": "Why the I/O-bound claim (step 4) is not a new citation but a reuse: Chapter 1 already established that block transfers, not comparisons, are the right cost unit, and that external sorting needs O(log_{M/B}(N/B)) passes by the same counting argument; this topic applies that established bound to a different operator (partitioning for a join) rather than re-deriving it from a fresh source, and the reel should make that reuse explicit rather than imply a new result.", "at": [{ "step": "Doubling the memory budget — does it roughly halve the number of partitioning passes, or change the count some other way?" }] }
+    ]
+  },
+  "gapReview": {
+    "date": "2026-12-11",
+    "by": "self-review",
+    "open": []
+  }
+}

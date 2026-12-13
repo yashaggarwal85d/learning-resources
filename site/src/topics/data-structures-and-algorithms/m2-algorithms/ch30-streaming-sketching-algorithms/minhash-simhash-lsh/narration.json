@@ -1,0 +1,79 @@
+{
+  "topic": "dsa.minhash-simhash-lsh",
+  "steps": [
+    {
+      "lines": [
+        "Picture a million documents, and imagine checking every single pair of them for near duplicates.",
+        "That is very close to five hundred billion comparisons, a number far beyond any realistic budget.",
+        "So here is the question: is there any way to find the similar pairs without comparing almost every pair?"
+      ],
+      "answer": "Yes. The rest of this chapter has been building exactly this kind of compressed representative for one stream at a time. This topic turns that same idea toward comparing items to each other instead of summarizing one stream."
+    },
+    {
+      "lines": [
+        "Take one random hash function and apply it to every item in both sets.",
+        "The item with the smallest hashed value in a set is special: it is a uniformly random representative of that whole set.",
+        "Whichever item happens to win that race could just as easily have been any other item in the set."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Now look at the combined union of both sets together, and ask which single item has the smallest hashed value overall.",
+        "That overall minimum is itself a uniformly random pick from the union.",
+        "It lands inside the shared, overlapping part of the two sets exactly as often as that shared part's own share of the whole union.",
+        "So a single match between the two sets' minimums is a fair coin, and its bias is exactly their true Jaccard similarity."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "One min-hash match is a single coin flip. Averaging many independent ones is an ordinary sample mean.",
+        "As you use more and more independent hash functions, how does the typical error in that average behave?"
+      ],
+      "answer": "It shrinks proportional to one over the square root of how many hash functions you use, the same generic rate any sample mean follows, not a special law just for min-hashing. Thirty two times as many hash functions brings the error down by roughly the square root of thirty two."
+    },
+    {
+      "lines": [
+        "Instead of keeping a full, many-bit hashed value for every sample, keep only its very lowest bit.",
+        "That one trick saves roughly twenty one times the storage space.",
+        "The cost is a bounded increase in the estimator's variance, at most three times worse, at a resemblance of one half.",
+        "A stated, provable trade, never a guess."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Draw a random hyperplane, a flat dividing surface, straight through the origin.",
+        "Each vector falls on one side of it or the other, and that side becomes a single bit.",
+        "The chance two vectors land on the same side turns out to be an exact function of the angle between them.",
+        "Measure the fraction of matching bits across many such random hyperplanes, and you have an estimate of the vectors' cosine similarity."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "MinHash estimates how much two sets overlap. SimHash estimates the angle between two weighted vectors.",
+        "On the very same pair of documents, modeled both ways, do these two methods report the same similarity number?"
+      ],
+      "answer": "No, not necessarily, and sometimes they disagree sharply. Two documents can share an identical set of terms, giving a min-hash estimate at the very top of the scale, while their term frequencies point their weighted vectors in quite different directions, giving a noticeably lower cosine estimate. Same documents, two different, equally valid similarity questions."
+    },
+    {
+      "lines": [
+        "Split every signature into several bands, each a short run of rows.",
+        "Call two items candidates the moment any single one of their bands matches exactly.",
+        "On a small test corpus, brute force needed hundreds of pairwise comparisons. Banding needed only a sparse handful of candidates, and still caught nearly every true near duplicate.",
+        "A tunable, provable trade between a missed pair and a false candidate, not a guess."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Min-hash's exact match, the lowest-bit trade, SimHash's hyperplane bit, and banding's sparse candidates: four different tricks, one shared idea.",
+        "Every sketch in this chapter compressed something real into something small enough to carry, and proved exactly how much was lost in doing so.",
+        "Comparing without comparing is this chapter's last act. Next, the structures that keep every answer exact, by spending disk instead of memory."
+      ],
+      "answer": null
+    }
+  ]
+}

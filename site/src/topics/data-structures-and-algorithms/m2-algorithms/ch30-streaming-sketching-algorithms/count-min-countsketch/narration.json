@@ -1,0 +1,79 @@
+{
+  "topic": "dsa.count-min-countsketch",
+  "steps": [
+    {
+      "lines": [
+        "Picture a sketch built from just a few kilobytes, tracking a million distinct URLs.",
+        "For any single one of those URLs, could this sketch ever report a count lower than the truth?",
+        "Not occasionally. Not early on. Ever, for any item, on any stream."
+      ],
+      "answer": "No. Never. That's a real, provable guarantee, and we're about to see exactly why it holds, straight from how the structure is built."
+    },
+    {
+      "lines": [
+        "Here's the whole structure: a grid of counters, a handful of rows deep.",
+        "Each row has its own hash function. One item arriving hashes into one cell in every row, all at once.",
+        "Every one of those cells just gets incremented. That's it.",
+        "No eviction, no searching for a minimum, no decision about which counter deserves the update. All of them get it."
+      ]
+    },
+    {
+      "lines": [
+        "So why can't this ever under-count? Here's the reasoning.",
+        "Every cell an item hashes to already contains that item's own true count, plus whatever other items happened to collide into the same cell.",
+        "Collisions can only add to a cell. They can never subtract from it.",
+        "So every single row gives you a number that's at least the truth. And the smallest of several numbers that are all at least the truth is still at least the truth."
+      ]
+    },
+    {
+      "lines": [
+        "Now put a real number on that guarantee.",
+        "Size this sketch for a worst-case over-count of two hundred, and run it on an actual, lopsided stream of URL requests.",
+        "The worst case bound holds, exactly as promised. But the actual measured error on this real stream? Only eighty eight.",
+        "The guarantee isn't exaggerating. It's just honest about the worst case, while real, skewed data does noticeably better."
+      ]
+    },
+    {
+      "lines": [
+        "Here's where this structure does something the last topic's couldn't.",
+        "Misra-Gries and SpaceSaving had no slot to find for an item they'd already evicted. There was no path back once a candidate was gone.",
+        "This structure has no candidates to evict in the first place. Every cell is just a running sum.",
+        "So here's the question: can it handle an item being removed from the stream, the way the last topic's structures couldn't?"
+      ],
+      "answer": "Yes. Because every cell is nothing more than a sum of updates, subtracting a departure is exactly as valid an operation as adding an arrival. There's no eviction rule standing in the way, because there never was one."
+    },
+    {
+      "lines": [
+        "CountSketch takes the same grid and adds one more twist.",
+        "Each row doesn't just hash the item to a cell. It also flips an independent, random sign, plus or minus, before adding the count in.",
+        "And at query time, instead of taking the smallest of the rows, like we just did, it takes the median.",
+        "Middle value. Not smallest, not the average, the middle one."
+      ]
+    },
+    {
+      "lines": [
+        "So why the median, and not just the average of all the rows?",
+        "Imagine one row happens to collide with one very large item. That row's estimate gets thrown way off.",
+        "If you averaged the rows together, that one bad row could drag the whole average off in whatever direction it wants, arbitrarily far.",
+        "What happens to the median when just one row goes bad like that?"
+      ],
+      "answer": "The median barely moves. A single bad row can drag a mean arbitrarily far, but it takes more than half of all the rows going bad at once to drag the median off, and that's exactly what the number of rows is chosen to make unlikely."
+    },
+    {
+      "lines": [
+        "One more trick, specifically for streams that only ever add, never remove.",
+        "Normally, an arriving item raises every row's counter by its full count, no questions asked.",
+        "Conservative update asks one question first: what does the current point estimate already say?",
+        "Then it raises each counter only as far as that estimate already requires, never further. On this stream, that alone cuts the measured error nearly in half, from eighty eight down to fifty."
+      ]
+    },
+    {
+      "lines": [
+        "So, step back. Both of today's structures answer the exact same kind of question: how often does this specific item show up?",
+        "The next question looks similar, but it's actually a completely different animal.",
+        "Not how often does one item occur. How many distinct items occurred, at all, out of everything that streamed past.",
+        "And the trick that answers that question doesn't count a single thing. It watches how unlikely a hash value's own pattern of bits happens to be."
+      ]
+    }
+  ]
+}
