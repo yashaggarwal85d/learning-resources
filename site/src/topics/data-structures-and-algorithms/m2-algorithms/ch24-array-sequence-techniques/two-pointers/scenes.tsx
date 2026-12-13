@@ -353,7 +353,7 @@ export function SpeedUp({ t }: StepCtx) {
         triple found: (-4, -1, 5)
       </T>
       <T x={300} y={260} s={12} f={C.taupe} a="middle" o={forward}>
-        same idea, different speed — next. same idea, a growing window — after that.
+        next: same idea, different speed — then a growing window
       </T>
     </Svg>
   );

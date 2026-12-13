@@ -318,7 +318,7 @@ export function Recap({ t }: StepCtx) {
         );
       })}
       <T x={300} y={240} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 2.2, 2.6))}>
-        topic 87's x & -x, one chapter earlier, is underneath all three
+        x & -x, from one chapter earlier, is underneath all three
       </T>
     </Svg>
   );
