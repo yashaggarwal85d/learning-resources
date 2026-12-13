@@ -44,7 +44,6 @@ const reel: Reel = {
       body: <>Move left when the sum is too small, right when it's too large. Each move doesn't just skip one pair — it rules out every pair the moved marker could still have formed.</>,
       duration: 5,
       fig: 'TwoPointerScan',
-      takeaway: 'Moving the pointer on the wrong side of the target rules out every remaining pair it could form.',
       Visual: S.TwoPointerScan,
     },
     {
