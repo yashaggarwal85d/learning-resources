@@ -1,0 +1,78 @@
+{
+  "topic": "dsa.partitioned-hash-joins-grace",
+  "steps": [
+    {
+      "lines": [
+        "Picture a join whose build relation is far larger than memory.",
+        "Done the plain way, every probe that misses the resident part of the table costs a disk read.",
+        "The cost grows with the data, with no stated bound at all.",
+        "So here is the question: can a join like this be bounded to a fixed number of passes over the data, however large it grows?"
+      ],
+      "answer": "Yes. The same block transfer counting argument that bounded external sorting applies here too. Partition the data until every piece fits in memory, and the number of passes becomes a computable function of the data size, the block size, and the memory budget, not an open ended cost."
+    },
+    {
+      "lines": [
+        "Take one hash function and apply it to both relations.",
+        "Every row lands in one of several numbered partitions on disk.",
+        "Any two rows that could ever match end up in the same numbered partition, on both sides."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Now read one partition pair back from disk into memory.",
+        "Build a hash table from one side, and stream the other side through it, probing for matches.",
+        "Do this for every partition, and the join is complete.",
+        "But notice what just happened: both relations were written to disk once, during partitioning, and read back once, during the join. A full extra pass, no matter how much memory you have."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Suppose you double the memory budget available for this join.",
+        "Does the number of partitioning passes needed roughly cut in half, or does it change some other way?"
+      ],
+      "answer": "It shrinks logarithmically, not linearly. The number of passes is the log of the data to block ratio, taken to the base of the memory to block ratio, the exact same shape of bound Chapter one derived for external sorting. Doubling the memory budget shrinks the base of that logarithm, but at these sizes the pass count itself stays at two either way. Only a much larger jump in memory actually drops a pass."
+      },
+    {
+      "lines": [
+        "Hybrid hash join changes one thing: the very first partition's hash table is built directly in memory, on the same pass that partitions everything else.",
+        "That one partition never touches disk at all.",
+        "Whatever share of the build relation it covers, that share is saved, in full, from one disk write and one disk read."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Sometimes, after the first split, one partition's hash table still does not fit in memory.",
+        "The fix is simple: scan that one partition again, and split it further, into smaller pieces that do fit.",
+        "Only the partition that overflowed gets re-split, never the whole relation, and when no partition overflows, this step costs nothing at all."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Here is a harder case: one single join key value, repeated many, many times inside a partition.",
+        "Given enough recursive splitting, can that oversized partition always eventually be made to fit in memory?"
+      ],
+      "answer": "No. A hash function depends only on the key itself, so every row carrying that one dominant key value lands in the same child partition, at every single level of recursion. The oversized sub-partition never shrinks below that key's own row count, no matter how many times you split it."
+    },
+    {
+      "lines": [
+        "When a key cannot be split any smaller, there is still a real fix: replicate instead of split.",
+        "Let the dominant key's rows from the larger side fan out across however many pieces they end up split into, as before.",
+        "But copy the matching rows from the smaller side into every single one of those pieces.",
+        "Now every piece holds a full copy of the small side's matching rows, and the join still produces every correct result, with no single hash table growing any further."
+      ],
+      "answer": null
+    },
+    {
+      "lines": [
+        "Every sketch in the last chapter traded exactness for a bounded, stated error, to stay inside memory.",
+        "This topic made a different trade: it kept every answer exact, and spent disk input and output instead, because the data provably could not fit in memory at all.",
+        "A join cut into independent partitions is already halfway to something else: those same independent pieces are exactly what separate cores would need, to work on a problem at once. That question, next."
+      ],
+      "answer": null
+    }
+  ]
+}

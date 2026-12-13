@@ -1,0 +1,7 @@
+- **Stream**: a sequence of items arriving one at a time, read in order, with no going back to re-read an earlier item. *Where you meet it:* the log of events this whole chapter watches.
+- **Bit**: the unit space is measured in throughout this topic — a structure using "a few hundred bits" is a concrete, checkable number, not a vague "small".
+- **Communication protocol**: two parties who each hold half of an input and exchange messages to jointly compute something neither could compute alone. *Where you meet it:* the Alice-and-Bob picture this topic's whole proof is built from.
+- **Reduction**: showing one problem is at least as hard as another, by using a solution to the first to build a solution to the second. *Where you meet it:* turning any streaming algorithm into a communication protocol.
+- **Pigeonhole principle**: if you must tell apart more possibilities than you have distinct labels for, two possibilities must get the same label. *Where you meet it:* the twenty-bit worked example.
+- **Boolean function**: a function whose output is one of two values (true/false, 0/1). *Where you meet it:* the Disjointness function, which asks only "do these two sets share anything, yes or no".
+- **Worst case**: a bound that must hold for every possible input, not just typical ones. *Where you meet it:* every Ω(n) result in this topic is a worst-case guarantee.

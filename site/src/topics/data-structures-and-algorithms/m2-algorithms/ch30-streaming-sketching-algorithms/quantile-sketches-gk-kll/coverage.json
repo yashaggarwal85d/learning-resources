@@ -1,0 +1,92 @@
+{
+  "topic": "dsa.quantile-sketches-gk-kll",
+  "syllabus": [
+    {
+      "clause": "rank-error guarantees (Greenwald–Khanna, KLL with optimal space, Karnin, Lang & Liberty, FOCS 2016)",
+      "at": [
+        { "step": "GK's invariant g+Δ≤εt at every kept tuple is what makes any rank query's error provably bounded by εn." },
+        { "step": "GK's O(ε⁻¹ log(εn)) space bound is a real number of tuples — and the sketch's own measured count sits comfortably under it." },
+        { "step": "GK is deterministic and optimal among deterministic comparison-based algorithms. Can a randomized sketch use asymptotically less space for the same guarantee?" },
+        { "step": "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound." }
+      ]
+    },
+    {
+      "clause": "relative-value-error guarantees (DDSketch, VLDB 2019)",
+      "at": [
+        { "step": "DDSketch buckets by a fixed relative factor, so its tail error stays the same relative size as at the median." }
+      ]
+    },
+    {
+      "clause": "t-digest's tail-accurate heuristic",
+      "at": [
+        { "step": "t-digest has no proven worst-case error bound — GK, KLL and DDSketch all do. Does that mean t-digest shouldn't be used in production?" }
+      ]
+    },
+    {
+      "clause": "mergeability of each",
+      "at": [
+        { "step": "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering." }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Gribelyuk, Sawettamalya, Wu & Yu — Simple & Optimal Quantile Sketch (restating Greenwald & Khanna 2001)",
+      "items": [
+        { "item": "GK's tuple-based summary and its (g_i, Delta_i) representatives.", "at": [{ "step": "GK's invariant g+Δ≤εt at every kept tuple is what makes any rank query's error provably bounded by εn." }] },
+        { "item": "The main invariant (A2) and Claim 5's derivation of the ε-approximate rank guarantee.", "at": [{ "step": "GK's invariant g+Δ≤εt at every kept tuple is what makes any rank query's error provably bounded by εn." }] },
+        { "item": "The confirmed O(ε⁻¹ log(εn)) space bound, later shown optimal (Cormode & Veselý 2020).", "at": [{ "step": "GK's O(ε⁻¹ log(εn)) space bound is a real number of tuples — and the sketch's own measured count sits comfortably under it." }] }
+      ]
+    },
+    {
+      "source": "Karnin, Lang & Liberty — Optimal Quantile Approximation in Streams (FOCS 2016)",
+      "items": [
+        { "item": "The compactor primitive: halve a full buffer by randomly keeping every other element.", "at": [{ "step": "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound." }] },
+        { "item": "The cascade of at most ceil(log(n/k)) chained compactors.", "at": [{ "step": "GK is deterministic and optimal among deterministic comparison-based algorithms. Can a randomized sketch use asymptotically less space for the same guarantee?" }] },
+        { "item": "The headline O((1/ε) log log(1/δ)) space bound with a matching lower bound.", "at": [{ "step": "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound." }] },
+        { "item": "Special, full-capacity handling of the top log log(1/δ) compactors as the specific mechanism behind the optimal bound.", "at": [{ "step": "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound." }] }
+      ]
+    },
+    {
+      "source": "Masson, Rim & Lee — DDSketch (VLDB 2019)",
+      "items": [
+        { "item": "The named weakness of rank-error guarantees on heavy-tailed data, worse in practice for randomized algorithms.", "at": [{ "step": "DDSketch buckets by a fixed relative factor, so its tail error stays the same relative size as at the median." }] },
+        { "item": "The bucket formula gamma=(1+alpha)/(1-alpha), index i=ceil(log_gamma(x)), and Lemma 2's alpha-accuracy guarantee.", "at": [{ "step": "DDSketch buckets by a fixed relative factor, so its tail error stays the same relative size as at the median." }] },
+        { "item": "The same-index bucket-sum merge rule.", "at": [{ "step": "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering." }] },
+        { "item": "GK's own characterization as 'one-way' mergeable, and a KLL-like randomized sketch's full mergeability.", "at": [{ "step": "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering." }] }
+      ]
+    },
+    {
+      "source": "Dunning & Ertl — Computing Extremely Accurate Quantiles Using t-Digests",
+      "items": [
+        { "item": "The centroid representation and the scale function's size limit, denser near the median.", "at": [{ "deep": "Into the internals" }] },
+        { "item": "The paper's own admission that merging only weakly preserves ordering, making rigorous error bounds difficult.", "at": [{ "step": "t-digest has no proven worst-case error bound — GK, KLL and DDSketch all do. Does that mean t-digest shouldn't be used in production?" }] },
+        { "item": "Real production adoption (Netflix, Microsoft, Apache Mahout, Lucene, Elasticsearch) despite no proof.", "at": [{ "step": "t-digest has no proven worst-case error bound — GK, KLL and DDSketch all do. Does that mean t-digest shouldn't be used in production?" }] }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review",
+    "date": "2026-12-11",
+    "items": [
+      { "item": "The quantile question: given a stream, answer either 'what value is at rank k (or quantile q)' or 'what rank does value v have', approximately, in a few kilobytes.", "at": [{ "step": "An absolute εn-rank error bound protects the median within εn positions. Does that same bound protect the p99.9 the same way?" }] },
+      { "item": "GK's deterministic tuple summary: each kept representative e_i carries (g_i, Delta_i); the invariant g_i + Delta_i <= epsilon*t for every representative at every time t gives the epsilon-approximate rank guarantee directly.", "at": [{ "step": "GK's invariant g+Δ≤εt at every kept tuple is what makes any rank query's error provably bounded by εn." }] },
+      { "item": "GK's space bound, O(epsilon^-1 log(epsilon*n)), later shown optimal for deterministic comparison-based algorithms (Cormode & Vesely 2020).", "at": [{ "step": "GK's O(ε⁻¹ log(εn)) space bound is a real number of tuples — and the sketch's own measured count sits comfortably under it." }] },
+      { "item": "KLL's compactor: a buffer that, once full, randomly keeps every other element (odd or even), halving its count and passing survivors to the next compactor in a cascade of at most ceil(log(n/k)) compactors.", "at": [{ "step": "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound." }] },
+      { "item": "KLL's headline, optimal result: O((1/epsilon) * log log(1/delta)) space, with a matching lower bound in the same paper -- strictly better than the deterministic GK bound, at the cost of randomization and a failure probability delta.", "at": [{ "step": "KLL's compactor cascade — mostly shrinking capacity, full capacity only at the top log log(1/δ) levels — provably hits the optimal bound." }] },
+      { "item": "Both GK and KLL give an absolute, rank-error (epsilon*n) guarantee: the promise is the same additive number of positions of error at every rank, including the extreme tails.", "at": [{ "step": "An absolute εn-rank error bound protects the median within εn positions. Does that same bound protect the p99.9 the same way?" }] },
+      { "item": "DDSketch's named motivation: an absolute epsilon*n bound is a useless promise at an extreme tail quantile (e.g. p99.9) of a heavy-tailed distribution, where the practically useful promise is relative, not absolute, error.", "at": [{ "step": "DDSketch buckets by a fixed relative factor, so its tail error stays the same relative size as at the median." }] },
+      { "item": "DDSketch's bucket formula: gamma = (1+alpha)/(1-alpha); bucket index i = ceil(log_gamma(x)); every bucket has a fixed relative width, giving an alpha-accurate quantile estimate from the bucket midpoint (Lemma 2).", "at": [{ "step": "DDSketch buckets by a fixed relative factor, so its tail error stays the same relative size as at the median." }] },
+      { "item": "DDSketch's merge rule is the simplest of the four: sum same-index buckets across two sketches built with the same gamma, since bucket boundaries never depend on the data.", "at": [{ "step": "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering." }] },
+      { "item": "t-digest's centroid representation: a single (mean, weight) pair standing in for a cluster of nearby samples, with a scale function that shrinks the permitted cluster size near q=0/q=1 and grows it near the median.", "at": [{ "deep": "Into the internals" }] },
+      { "item": "t-digest's honest limitation, in the paper's own words: merging digests only weakly preserves ordering, which 'makes it difficult to compute rigorous error bounds' -- an empirically-accurate heuristic, not a proven worst-case bound, unlike the other three structures.", "at": [{ "step": "t-digest has no proven worst-case error bound — GK, KLL and DDSketch all do. Does that mean t-digest shouldn't be used in production?" }] },
+      { "item": "t-digest's real production adoption (Netflix, Microsoft, Apache Mahout, Lucene, Elasticsearch) despite having no proven bound -- a genuine case where an unproven heuristic is still the practical choice.", "at": [{ "step": "t-digest has no proven worst-case error bound — GK, KLL and DDSketch all do. Does that mean t-digest shouldn't be used in production?" }] },
+      { "item": "Mergeability compared honestly across all four: GK is only 'one-way' mergeable; KLL is fully mergeable; DDSketch's same-gamma bucket sums are the simplest and fully mergeable; t-digest's centroid merges only weakly preserve ordering.", "at": [{ "step": "DDSketch and KLL merge cleanly; GK is only one-way mergeable, and t-digest's merge only weakly preserves ordering." }] }
+    ]
+  },
+  "gapReview": {
+    "date": "2026-12-11",
+    "by": "self-review",
+    "open": []
+  }
+}
