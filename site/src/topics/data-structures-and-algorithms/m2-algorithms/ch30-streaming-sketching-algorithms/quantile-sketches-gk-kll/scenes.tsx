@@ -230,7 +230,7 @@ export function TDigestCentroids({ t }: StepCtx) {
         no proven worst-case bound — "weakly ordered" merge, by the paper's own words
       </T>
       <T x={300} y={270} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.4, 2.7))}>
-        yet Netflix, Microsoft, Lucene and Elasticsearch all use it in production
+        yet it's used in production at Netflix and Elastic
       </T>
     </Svg>
   );

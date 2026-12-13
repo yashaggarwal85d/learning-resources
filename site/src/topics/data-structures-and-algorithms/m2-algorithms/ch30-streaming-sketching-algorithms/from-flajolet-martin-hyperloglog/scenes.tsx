@@ -125,7 +125,7 @@ export function HarmonicVsArithmetic({ t }: StepCtx) {
           <g key={i}>
             <rect x={x} y={230 - h} width={barW} height={h} rx={3} fill={outlier ? C.cherry : C.crema} />
             {outlier && <T x={x + barW / 2} y={Math.max(50, 214 - h)} s={13} a="middle" f={C.cherryText}>2^20</T>}
-            <T x={x + barW / 2} y={248} s={13} a="middle" f={C.taupe}>max {maxima[i]}</T>
+            <T x={x + barW / 2} y={248} s={13} a="middle" f={C.taupe}>M {maxima[i]}</T>
           </g>
         );
       })}

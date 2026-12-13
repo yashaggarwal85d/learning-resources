@@ -18,7 +18,7 @@ export function DuplicateHandoff({ t }: StepCtx) {
   const count = Math.round(counterK * 2501);
   return (
     <Svg label="A strip of twelve identical tiles, all the number seven; a progress counter below ticking up far past where a random array's counter would have stopped." h={360}>
-      <T x={300} y={24} s={14} a="middle" f={C.latte}>quickselect, built last topic, handed an array where every element is 7</T>
+      <T x={300} y={24} s={14} a="middle" f={C.latte}>quickselect handed an array where every element is 7</T>
       {Array.from({ length: n }).map((_, i) => {
         const show = Math.min(1, Math.max(0, fillK * n - i));
         const x = 60 + i * 40;
@@ -159,11 +159,11 @@ export function DijkstraSilentWrongAnswer({ t }: StepCtx) {
 export function FailureModeCatalogue({ t }: StepCtx) {
   const cards = [
     { label: 'hash map', mode: 'infinite loop' },
-    { label: 'binary heap', mode: 'crash on edge case' },
-    { label: 'B-tree', mode: 'unbounded growth' },
-    { label: 'Dijkstra', mode: 'silent wrong answer' },
+    { label: 'binary heap', mode: 'edge crash' },
+    { label: 'B-tree', mode: 'unbounded' },
+    { label: 'Dijkstra', mode: 'wrong answer' },
     { label: 'LRU cache', mode: 'off-by-one' },
-    { label: 'quickselect', mode: 'crash on edge case' },
+    { label: 'quickselect', mode: 'edge crash' },
   ];
   return (
     <Svg label="Six cards in a two-by-three grid, each naming the structure and the one failure mode its own shape most invites." h={360}>

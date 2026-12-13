@@ -104,7 +104,7 @@ const reel: Reel = {
       body: <>Six cards, each naming the failure mode its own structure's shape most invites, from the crashes and the wrong answer already shown.</>,
       duration: 3.2,
       fig: 'FailureModeCatalogue',
-      takeaway: "Two structures share 'crash on edge case' because the same mistake, reading before checking for empty, shows up twice.",
+      takeaway: "Two structures share 'edge crash' because the same mistake, reading before checking for empty, shows up twice.",
       Visual: S.FailureModeCatalogue,
     },
     {

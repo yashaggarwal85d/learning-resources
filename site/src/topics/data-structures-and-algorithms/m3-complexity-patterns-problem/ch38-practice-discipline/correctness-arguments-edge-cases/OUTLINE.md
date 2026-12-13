@@ -83,7 +83,7 @@ Actually offer three options matching the syllabus's own framing: "does it finis
 - Dijkstra → **silent wrong answer**: one negative edge, verified in step 6.
 - LRU cache → **off-by-one**: the eviction check (`len(self._map) >= self.capacity`) is the one line where `>` instead of `>=` would let one extra entry in before the first eviction — a single-character mistake with no visible symptom until the cache is one item over budget.
 - Quickselect → **crash on edge case**: an empty array (verified in step 5) — the pivot read (`a[hi]`) assumes at least one element.
-**takeaway:** "Two structures share 'crash on edge case' because the same mistake — reading before checking for empty — shows up twice." (19 words)
+**takeaway:** "Two structures share 'edge crash' because the same mistake — reading before checking for empty — shows up twice." (17 words)
 
 ### Step 8 — Recap and handoff
 

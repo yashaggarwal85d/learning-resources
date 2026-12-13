@@ -191,7 +191,7 @@ export function SixRatiosOneMethod({ t }: StepCtx) {
           </g>
         );
       })}
-      <T x={300} y={347} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>every ratio: the minimum of 5 repeated runs, never a single run or a mean</T>
+      <T x={300} y={347} s={14} a="middle" f={C.latte} o={easeOut(seg(t, 2.6, 3.0))}>every ratio: minimum of 5 runs, never one run or a mean</T>
     </Svg>
   );
 }
