@@ -304,7 +304,7 @@ export function Recap({ t }: StepCtx) {
         );
       })}
       <T x={300} y={255} s={13} f={C.crema} a="middle" o={easeOut(seg(t, 2.4, 2.8))}>
-        next: a pattern that describes a language, not a literal string
+        next: a pattern describing a language, not a literal string
       </T>
     </Svg>
   );

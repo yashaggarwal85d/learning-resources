@@ -67,7 +67,7 @@ export function FourBitOps({ t }: StepCtx) {
       <BitRow x={300} y={70} bits={bitsOf(base, 8)} highlight={[bitIdxFromLeft]} label="start" />
       <BitRow x={300} y={120} bits={bitsOf(ops[idx].result, 8)} highlight={[bitIdxFromLeft]} label={ops[idx].name} />
       <T x={300} y={170} s={13} f={C.crema} a="middle" o={resultIn}>
-        each one: a mask built from 1 shifted left by k, then one operator
+        each one: a mask of 1 shifted left by k, plus one operator
       </T>
     </Svg>
   );
