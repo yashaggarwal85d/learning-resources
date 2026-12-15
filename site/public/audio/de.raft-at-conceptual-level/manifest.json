@@ -1,0 +1,353 @@
+{
+ "topic": "de.raft-at-conceptual-level",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "573686ad3e3ac533",
+   "takes": [
+    "a460f4fb1a295a3bad8a",
+    "017993c0c9438f2dea33",
+    "b71cf1065a4947a69e24"
+   ],
+   "duration": 20.595,
+   "lines": [
+    {
+     "text": "Notice what's actually missing here: not a crash, but an announcement.",
+     "start": 0.15,
+     "end": 4.585
+    },
+    {
+     "text": "The write itself may have gone through fine on both servers. What never happened is the leader telling anyone it succeeded before it went down.",
+     "start": 5.005,
+     "end": 13.41
+    },
+    {
+     "text": "That gap, between doing something and announcing it, is where this entire topic lives.",
+     "start": 13.83,
+     "end": 20.245
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The write itself may have gone through fine on both servers. What never happened is the leader telling anyone it succeeded before it went down.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "02": {
+   "hash": "472bc1aa5f2a39e3",
+   "takes": [
+    "a96623f9d836ce4091d2",
+    "f16f84d6eded8073d1db"
+   ],
+   "duration": 17.147,
+   "lines": [
+    {
+     "text": "Before deciding, ask what the rest of the cluster actually knows about this entry.",
+     "start": 0.15,
+     "end": 5.722
+    },
+    {
+     "text": "Most of the servers have never seen it at all. Whatever rule decides commitment has to work from what the majority holds, not from what one server intended.",
+     "start": 6.142,
+     "end": 16.797
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "38b2f4106ab88f6c",
+   "takes": [
+    "0aece0b7202adf429c4c",
+    "90a6faa31066098788a2",
+    "d06b60a842b80cf943c7"
+   ],
+   "duration": 15.978,
+   "lines": [
+    {
+     "text": "Not committed, and the new leader is free to overwrite it.",
+     "start": 0.15,
+     "end": 3.75
+    },
+    {
+     "text": "Only two servers out of five ever held this entry, and commitment requires a majority.",
+     "start": 4.17,
+     "end": 10.658
+    },
+    {
+     "text": "Nothing was promised to a client yet, so nothing is being taken back.",
+     "start": 11.078,
+     "end": 15.628
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.8,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "05e485b705994918",
+   "takes": [
+    "66db0b895951d232817e",
+    "c05ab314e210ae94049a",
+    "a3f2fb764b21cda099cd"
+   ],
+   "duration": 21.005,
+   "lines": [
+    {
+     "text": "Pay attention to what a term is actually doing here, not just what it's called.",
+     "start": 0.15,
+     "end": 5.341
+    },
+    {
+     "text": "It's a number that only ever goes up, and whoever hears a higher one immediately treats their own information as outdated.",
+     "start": 5.761,
+     "end": 14.477
+    },
+    {
+     "text": "A stale term isn't an error to recover from. It's simply rejected on sight.",
+     "start": 14.897,
+     "end": 20.655
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.5,
+   "wpm": 143,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "f3a7341205fc8d89",
+   "takes": [
+    "8411a7e0f285379eca04",
+    "eaf97fc46c3480e24945",
+    "b1f3ab7de3507ab0664c"
+   ],
+   "duration": 25.045,
+   "lines": [
+    {
+     "text": "Watch exactly what the voter is checking, because it's narrower than it sounds.",
+     "start": 0.15,
+     "end": 5.295
+    },
+    {
+     "text": "Not whether the candidate is trustworthy, not whether it's been leader before. Only whether its log is at least as current as the voter's own.",
+     "start": 5.715,
+     "end": 14.882
+    },
+    {
+     "text": "That one check, run by every voter, is the entire reason a newly elected leader can be trusted to already hold every committed entry.",
+     "start": 15.302,
+     "end": 24.695
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "2d18625e67a61686",
+   "takes": [
+    "59c06bdbf540076ac9c2",
+    "18ca5d7260e282249517",
+    "c2afa8a04d2dae008f79"
+   ],
+   "duration": 25.089,
+   "lines": [
+    {
+     "text": "Notice this gets enforced constantly, not verified once and trusted afterward.",
+     "start": 0.15,
+     "end": 5.999
+    },
+    {
+     "text": "Every single append carries a check against the entry right before it. Any mismatch gets refused on the spot, and the leader backs up and repairs from there.",
+     "start": 6.419,
+     "end": 17.613
+    },
+    {
+     "text": "Agreement at one point in two logs isn't a coincidence; it's been forced the whole way back.",
+     "start": 18.033,
+     "end": 24.739
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 134,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "3a746f98468f55be",
+   "takes": [
+    "9f16b700e713203b058a",
+    "d7c342591328e8fd8367",
+    "e32da5ce4024de6bba5d"
+   ],
+   "duration": 24.305,
+   "lines": [
+    {
+     "text": "Go slowly through this part, because it's the one place intuition tends to point the wrong way.",
+     "start": 0.15,
+     "end": 6.298
+    },
+    {
+     "text": "An entry sitting on a majority looks committed. It isn't, if it came from an earlier term than the leader currently holding power.",
+     "start": 6.718,
+     "end": 14.747
+    },
+    {
+     "text": "Only once the current leader gets one of its own entries onto a majority does the whole earlier history become locked in behind it.",
+     "start": 15.167,
+     "end": 23.955
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 158,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "998d2e46a08cf25f",
+   "takes": [
+    "9ec12cd1b22852c36ec3",
+    "a96bfb32c7d58cdd1ae4",
+    "fcdb0f819c0194f06d27"
+   ],
+   "duration": 28.291,
+   "lines": [
+    {
+     "text": "Consider what changing the cluster's membership actually threatens, if done carelessly.",
+     "start": 0.15,
+     "end": 6.035
+    },
+    {
+     "text": "Switch everyone over at once and you can't guarantee it happens everywhere at the same instant. Switch piecemeal without a plan, and two separate majorities might each think they're in charge.",
+     "start": 6.455,
+     "end": 18.775
+    },
+    {
+     "text": "The fix asks for agreement from both the old group and the new group at the same time, for as long as the transition lasts.",
+     "start": 19.195,
+     "end": 27.941
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "dbbfae4f4397a884",
+   "takes": [
+    "14fc4ce5b6a1087c60e9",
+    "501782a364cbef8ab522",
+    "a4208e2c58a9c3bc987a"
+   ],
+   "duration": 35.43,
+   "lines": [
+    {
+     "text": "Carry forward the shape of the whole argument, not five separate rules.",
+     "start": 0.15,
+     "end": 4.84
+    },
+    {
+     "text": "A clock that rejects the past. A vote that enforces completeness. A log check that forces agreement backward. A commit rule that only trusts the leader's own term. All of it aimed at one goal: every state machine ends up executing identical commands, in identical order.",
+     "start": 5.26,
+     "end": 30.362
+    },
+    {
+     "text": "That goal is the only thing any of these mechanisms were ever for.",
+     "start": 30.782,
+     "end": 35.08
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 120,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "87a5d55ccc20f1a5",
+   "takes": [
+    "6ea931a23c51852cada5",
+    "00f0dca0790f92cd8817"
+   ],
+   "duration": 16.269,
+   "lines": [
+    {
+     "text": "Before answering, think about what actually has to be true for a vote to go a certain way.",
+     "start": 0.15,
+     "end": 6.749
+    },
+    {
+     "text": "If an entry is already sitting on a majority, every future candidate has to get a vote from someone in that majority to win at all.",
+     "start": 7.169,
+     "end": 15.919
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.1,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "04c419c0aab621d6",
+   "takes": [
+    "5bce896bd77a07aa0cc6",
+    "3e4658c3b8ef839603eb",
+    "14e3b4bccd226b09f5be"
+   ],
+   "duration": 19.205,
+   "lines": [
+    {
+     "text": "No, it's committed, and no later leader can erase it.",
+     "start": 0.15,
+     "end": 3.524
+    },
+    {
+     "text": "Winning an election requires contacting a majority, and every server in that majority already holds this entry.",
+     "start": 3.944,
+     "end": 11.756
+    },
+    {
+     "text": "Any candidate missing it fails the up-to-date check against every one of them, so it simply can't win.",
+     "start": 12.176,
+     "end": 18.855
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
