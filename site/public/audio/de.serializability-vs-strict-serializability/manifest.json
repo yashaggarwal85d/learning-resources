@@ -1,0 +1,353 @@
+{
+ "topic": "de.serializability-vs-strict-serializability",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "e9e927e37129534e",
+   "takes": [
+    "93c7a0b1a7ca72c1f672",
+    "8f3e47fa8c20659819be",
+    "08712c6ce0d3b4ebce11"
+   ],
+   "duration": 21.016,
+   "lines": [
+    {
+     "text": "Sit with how ordinary this failure looks before reaching for an explanation.",
+     "start": 0.15,
+     "end": 4.63
+    },
+    {
+     "text": "Confirmed, refresh, gone. No error message, no outage, nothing a monitoring dashboard would ever flag.",
+     "start": 5.05,
+     "end": 13.095
+    },
+    {
+     "text": "The store's documentation is accurate the entire time, and that's exactly what makes this worth slowing down for.",
+     "start": 13.515,
+     "end": 20.666
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "7dd1635d72dce1d7",
+   "takes": [
+    "9b7a04321b45bc16f0d1",
+    "63cdb9330d176778a829"
+   ],
+   "duration": 13.298,
+   "lines": [
+    {
+     "text": "Before you pick, notice what the word serializable is actually a claim about.",
+     "start": 0.15,
+     "end": 5.664
+    },
+    {
+     "text": "It's a claim about order. Whether that order lines up with the clock on the wall is a completely separate question.",
+     "start": 6.084,
+     "end": 12.948
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "d6ac2f78c8dea5c0",
+   "takes": [
+    "444e83ce3c87a5fd10b1",
+    "adadd78c0e4c734d1a0a",
+    "c4360c9ec513df7e4205"
+   ],
+   "duration": 16.005,
+   "lines": [
+    {
+     "text": "It allows this outright, no replica needed anywhere.",
+     "start": 0.15,
+     "end": 4.039
+    },
+    {
+     "text": "Serializable only promises that some total order over transactions exists and is legal.",
+     "start": 4.459,
+     "end": 10.448
+    },
+    {
+     "text": "Nothing in that promise says the order has to agree with when things actually happened.",
+     "start": 10.868,
+     "end": 15.655
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "406e152a8091d245",
+   "takes": [
+    "b930a417086a24a6c722",
+    "40fa49a112a83dfefb03",
+    "83480d045dc89db5a4fd"
+   ],
+   "duration": 28.157,
+   "lines": [
+    {
+     "text": "Watch what the checker is actually required to satisfy here, and what it isn't.",
+     "start": 0.15,
+     "end": 5.277
+    },
+    {
+     "text": "Every transaction, as a whole, gets placed somewhere in one shared order, and each one's reads have to make sense given what came before it in that order.",
+     "start": 5.697,
+     "end": 19.677
+    },
+    {
+     "text": "That's the entire requirement. Feed it the hook's own history and an order exists: put the refresh first.",
+     "start": 20.097,
+     "end": 27.807
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 128,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "0d7a3e7be26dec73",
+   "takes": [
+    "2703f07c6c92a3b5a28d",
+    "de7d3a7633929c8c4169",
+    "beff0b4b90a3f8f5d22b"
+   ],
+   "duration": 24.099,
+   "lines": [
+    {
+     "text": "Notice that nothing about the database itself changed between this check and the last one.",
+     "start": 0.15,
+     "end": 5.347
+    },
+    {
+     "text": "One extra rule got added: if a transaction finished before another one began, the order has to agree with that.",
+     "start": 5.767,
+     "end": 13.737
+    },
+    {
+     "text": "Run the exact same search under that one extra rule, and this time nothing comes back. Not a different answer. No answer.",
+     "start": 14.157,
+     "end": 23.749
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "f58bbee2e4e51be4",
+   "takes": [
+    "10d60ee381f0dac0d314",
+    "fec855f3a13691ad31dd",
+    "5b1391e5a0e04a2898a7"
+   ],
+   "duration": 28.959,
+   "lines": [
+    {
+     "text": "Pay attention to which half of this was measured and which half is just a documented promise.",
+     "start": 0.15,
+     "end": 6.145
+    },
+    {
+     "text": "A transaction that opens after a commit finishes saw it, every time, because of how snapshots get taken, not because of any promise written down anywhere.",
+     "start": 6.565,
+     "end": 18.541
+    },
+    {
+     "text": "A transaction already running when a sibling committed never saw that commit, even on its very next read, taken well after the commit was done.",
+     "start": 18.961,
+     "end": 28.609
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "ca32941ba3d175a2",
+   "takes": [
+    "462dc14c2555d9bbe478",
+    "a87f0f768048ee8c950c",
+    "4bba9479914fdad60da1"
+   ],
+   "duration": 24.109,
+   "lines": [
+    {
+     "text": "Go slowly here, because each of these three claims is quoted from a different document.",
+     "start": 0.15,
+     "end": 5.242
+    },
+    {
+     "text": "etcd's own guarantees page claims the strongest cell on this map outright, no hedging.",
+     "start": 5.662,
+     "end": 12.669
+    },
+    {
+     "text": "Spanner's paper claims the identical property under a different name. Postgres's own documentation places itself one rung down, and says so plainly.",
+     "start": 13.089,
+     "end": 23.759
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 127,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "etcd's own guarantees page claims the strongest cell on this map outright, no hedging.",
+     "said": "cell",
+     "heard": "sell"
+    }
+   ]
+  },
+  "07": {
+   "hash": "89ebf5f245b70320",
+   "takes": [
+    "453cedd3dfaf918e0d61",
+    "a303377c669efc8adbe0",
+    "5a9af8c5e474648f1b9e"
+   ],
+   "duration": 23.116,
+   "lines": [
+    {
+     "text": "Separate what actually forces an order here from what merely could have.",
+     "start": 0.15,
+     "end": 5.417
+    },
+    {
+     "text": "These two transactions never touched the same data, so nothing requires one to come before the other in real time or in the serial order.",
+     "start": 5.837,
+     "end": 15.396
+    },
+    {
+     "text": "A database is free to reverse them, and that freedom has nothing to do with a stale read or a bug.",
+     "start": 15.816,
+     "end": 22.766
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "1f85a6432bbd4f10",
+   "takes": [
+    "14c9eb6c7374eb85c0b1",
+    "03080b587dd5262a6ce7",
+    "1502534726cf16f7ef58"
+   ],
+   "duration": 24.172,
+   "lines": [
+    {
+     "text": "Carry forward the shape of the whole relationship, not just two words that rhyme.",
+     "start": 0.15,
+     "end": 5.817
+    },
+    {
+     "text": "Serializable: one order over whole transactions, nothing about when. Strict serializable: the identical check, with the clock added back in.",
+     "start": 6.237,
+     "end": 16.996
+    },
+    {
+     "text": "One of those was measured directly on a real database today, not taken on faith from a name.",
+     "start": 17.416,
+     "end": 23.822
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -2.7,
+   "wpm": 129,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "dd254ae35ac75813",
+   "takes": [
+    "e9da80230c838b5e77d1",
+    "87706667f87271f23179"
+   ],
+   "duration": 15.72,
+   "lines": [
+    {
+     "text": "Before you answer, think about what freedom concurrency normally buys a database, and what happens when there's none of it.",
+     "start": 0.15,
+     "end": 8.905
+    },
+    {
+     "text": "With zero concurrency, there was never a second legal order to choose between in the first place.",
+     "start": 9.325,
+     "end": 15.37
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09a": {
+   "hash": "57e1c8cec2698637",
+   "takes": [
+    "37a9ea104bafbcb09d09",
+    "8a6cf3fda2d9440176eb",
+    "4f4fbcfc9e7a58ad5414"
+   ],
+   "duration": 27.078,
+   "lines": [
+    {
+     "text": "Yes, and the reason is almost too simple to notice.",
+     "start": 0.15,
+     "end": 4.273
+    },
+    {
+     "text": "Run every transaction fully, one at a time, in submission order, and that order is the only legal one there is.",
+     "start": 4.693,
+     "end": 14.163
+    },
+    {
+     "text": "Since each transaction finishes before the next starts, that same order already respects real time. The extra rule costs nothing when there was never a choice to begin with.",
+     "start": 14.583,
+     "end": 26.728
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
