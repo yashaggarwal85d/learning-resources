@@ -1,0 +1,458 @@
+{
+ "topic": "de.partitioning-schemes-range-hash",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "89d72caf4ff75040",
+   "takes": [
+    "b05134256f6fb8c6ce3a",
+    "9988d32c56290c02d618",
+    "ec05bc1bd93ffce6b701"
+   ],
+   "duration": 19.389,
+   "lines": [
+    {
+     "text": "Take the exact same stream of events, and the exact same set of nodes to put them on.",
+     "start": 0.15,
+     "end": 5.778
+    },
+    {
+     "text": "Split that stream up one particular way, and one single node ends up doing almost all the work.",
+     "start": 6.198,
+     "end": 13.579
+    },
+    {
+     "text": "Split the identical stream a different way, and that problem just doesn't happen.",
+     "start": 13.999,
+     "end": 19.039
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "04d30fa83c499778",
+   "takes": [
+    "1aae8a10a4d26c48c6c1",
+    "bc554741cead9e933b86",
+    "cc9a0414627163c9f488"
+   ],
+   "duration": 15.389,
+   "lines": [
+    {
+     "text": "Commit to an answer before I show you.",
+     "start": 0.15,
+     "end": 3.022
+    },
+    {
+     "text": "These events arrive in order, newest timestamp last, under a scheme that keeps keys sorted by value.",
+     "start": 3.442,
+     "end": 11.27
+    },
+    {
+     "text": "Where does that newest event always end up going?",
+     "start": 11.69,
+     "end": 15.039
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "6f8f269678055234",
+   "takes": [
+    "19e54f26210d78ba2bb7",
+    "225f1c96dd05c7ee32a9",
+    "fac8d59b4d05221477da"
+   ],
+   "duration": 24.937,
+   "lines": [
+    {
+     "text": "It's tempting to think a busy system would naturally spread new writes around to wherever there's room.",
+     "start": 0.15,
+     "end": 6.421
+    },
+    {
+     "text": "But sorting by key means there's exactly one place the highest key can live. And the newest event always has the highest key, by definition.",
+     "start": 6.841,
+     "end": 16.831
+    },
+    {
+     "text": "So it goes to one specific place, every single time, no matter how many other nodes are sitting there idle.",
+     "start": 17.251,
+     "end": 24.587
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 149,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It's tempting to think a busy system would naturally spread new writes around to wherever there's room.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "03": {
+   "hash": "a364ebf668c9b655",
+   "takes": [
+    "79f66899600414ec4b53",
+    "4bf8efbce5e7e9eb0c9e",
+    "d01766cacdaa5633bd85"
+   ],
+   "duration": 22.72,
+   "lines": [
+    {
+     "text": "Here's what that ordering actually buys you.",
+     "start": 0.15,
+     "end": 2.755
+    },
+    {
+     "text": "Because everything stays sorted, scanning across a range of keys means sweeping through data that's already sitting together, in order.",
+     "start": 3.175,
+     "end": 12.136
+    },
+    {
+     "text": "The cost of that convenience is exactly what you just predicted: every new write lands on whichever partition currently owns the far end of that sorted range.",
+     "start": 12.556,
+     "end": 22.37
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.07407407407407407,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "The cost of that convenience is exactly what you just predicted: every new write lands on whichever partition currently owns the far end of that sorted range.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "The cost of that convenience is exactly what you just predicted: every new write lands on whichever partition currently owns the far end of that sorted range.",
+     "said": "sorted",
+     "heard": "sordid"
+    }
+   ]
+  },
+  "04": {
+   "hash": "cb83bd2181151516",
+   "takes": [
+    "67cfb64df5ea5d01c75a",
+    "26f0b97d92a0f4f0395c",
+    "97daa09dac10c37df7b7"
+   ],
+   "duration": 18.838,
+   "lines": [
+    {
+     "text": "Watch this happen on a real, measured run, not a hypothetical.",
+     "start": 0.15,
+     "end": 4.702
+    },
+    {
+     "text": "Ten thousand writes total, spread across ten of these ordered partitions.",
+     "start": 5.122,
+     "end": 9.618
+    },
+    {
+     "text": "Now look specifically at the five hundred most recent writes out of all of them. Every single one landed on exactly one partition.",
+     "start": 10.038,
+     "end": 18.488
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 143,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now look specifically at the five hundred most recent writes out of all of them. Every single one landed on exactly one partition.",
+     "said": "writes",
+     "heard": "rides"
+    }
+   ]
+  },
+  "05": {
+   "hash": "17e3b731565afbd0",
+   "takes": [
+    "cd20dd521c9992544e64",
+    "74457d218f1cfaa3c2e5",
+    "84e87c89149784ca598c"
+   ],
+   "duration": 23.116,
+   "lines": [
+    {
+     "text": "Now run the identical stream of events through a completely different scheme.",
+     "start": 0.15,
+     "end": 5.241
+    },
+    {
+     "text": "Instead of sorting by key, hash each key first, and throw away any notion of order entirely.",
+     "start": 5.661,
+     "end": 12.412
+    },
+    {
+     "text": "Watch the same recent writes that all piled onto one partition a moment ago. They're spread across nearly every single partition now.",
+     "start": 12.832,
+     "end": 22.766
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06": {
+   "hash": "8efc4ff32e88707f",
+   "takes": [
+    "6b4840752e33bbab02d3",
+    "adac05447a6928498eaa",
+    "6e7ee8399a6bfb159b4e"
+   ],
+   "duration": 20.203,
+   "lines": [
+    {
+     "text": "One more prediction before the next reveal.",
+     "start": 0.15,
+     "end": 2.759
+    },
+    {
+     "text": "A ten node cluster is using the simplest possible hashing, just taking each key's hash and dividing by the node count.",
+     "start": 3.179,
+     "end": 11.489
+    },
+    {
+     "text": "One more node joins, making it eleven. Roughly what fraction of all the existing keys now have to move to a different node?",
+     "start": 11.909,
+     "end": 19.853
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.5,
+   "wpm": 151,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "836697eeed74d97e",
+   "takes": [
+    "65ea3de7e8132f9844f3",
+    "11aec79a208fd1922a17",
+    "84ffc124a57f8e97c8fd"
+   ],
+   "duration": 25.772,
+   "lines": [
+    {
+     "text": "It's tempting to assume only the keys that would naturally belong to that new node have to move.",
+     "start": 0.15,
+     "end": 6.636
+    },
+    {
+     "text": "But the node count itself is baked directly into the formula for every single key's placement. Change that count, and almost every key's answer changes right along with it.",
+     "start": 7.056,
+     "end": 18.735
+    },
+    {
+     "text": "So the real number isn't small. It's nearly everything, just from adding one single node.",
+     "start": 19.155,
+     "end": 25.422
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -3.2,
+   "wpm": 144,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "818df75204adcee1",
+   "takes": [
+    "5807acaf6b22b192ea9b",
+    "e03aaf2d6877b88dcd6a",
+    "0c4938ae8582017d96fa"
+   ],
+   "duration": 26.867,
+   "lines": [
+    {
+     "text": "Here's how two different, real techniques actually solve that exact problem.",
+     "start": 0.15,
+     "end": 6.31
+    },
+    {
+     "text": "Plain division-based hashing just measured remapping almost every key, the moment the node count changed.",
+     "start": 6.73,
+     "end": 14.208
+    },
+    {
+     "text": "A ring-based consistent hash, and a completely different technique called rendezvous hashing, both move only about the new node's own fair share of keys, and nothing more.",
+     "start": 14.628,
+     "end": 26.517
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.5,
+   "wpm": 123,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "505cd1fa1840af57",
+   "takes": [
+    "7f93450eef81d5e91773",
+    "4deb8bca9383d17f5fb3",
+    "c8cfed064a4f5de0c5af"
+   ],
+   "duration": 24.454,
+   "lines": [
+    {
+     "text": "One more piece has to fit into this picture.",
+     "start": 0.15,
+     "end": 3.012
+    },
+    {
+     "text": "However you've split the data up, a request still has to find exactly which node actually owns that piece.",
+     "start": 3.432,
+     "end": 9.67
+    },
+    {
+     "text": "That routing step, whether it's handled by the client itself, by a proxy, or by whichever node happens to answer first, is a completely separate question from how many copies of that data exist.",
+     "start": 10.09,
+     "end": 24.104
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "d92a21b3dce1de8d",
+   "takes": [
+    "caa5137aa8c55c8dee42",
+    "802328440a53c8bd8c1b",
+    "28657f8c30ff5824993c"
+   ],
+   "duration": 27.285,
+   "lines": [
+    {
+     "text": "Pull the whole topic together.",
+     "start": 0.15,
+     "end": 1.489
+    },
+    {
+     "text": "Ordering your keys buys you fast scans, at the cost of a tail that gets hammered. Hashing buys you an even spread, at the cost of that order.",
+     "start": 1.909,
+     "end": 11.904
+    },
+    {
+     "text": "Simple hashing falls apart the moment your cluster resizes. The smarter versions were built specifically so it wouldn't. And partitioning your data and replicating it are two entirely separate decisions.",
+     "start": 12.324,
+     "end": 26.935
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "3c1638c6c90ad19d",
+   "takes": [
+    "ff27efe92b664fe9c2a8",
+    "d606362f3961c6222ed6",
+    "284ede5e28e3677f4917"
+   ],
+   "duration": 20.523,
+   "lines": [
+    {
+     "text": "One last one. A table is partitioned by range, keyed on a plain auto-incrementing order number.",
+     "start": 0.15,
+     "end": 7.123
+    },
+    {
+     "text": "A flash sale just pushed the write rate to a hundred times its normal level.",
+     "start": 7.543,
+     "end": 12.246
+    },
+    {
+     "text": "Given everything you just watched measured here: does simply adding more nodes to that cluster actually fix this?",
+     "start": 12.666,
+     "end": 20.173
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A flash sale just pushed the write rate to a hundred times its normal level.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "10a": {
+   "hash": "45e77f65e767d269",
+   "takes": [
+    "dda37fd8c215435e5461",
+    "29b2a41b3976da7c4bb4",
+    "3d9f1d40b1ee0d52f333"
+   ],
+   "duration": 29.763,
+   "lines": [
+    {
+     "text": "It's tempting to assume more nodes just means more capacity to absorb the extra load.",
+     "start": 0.15,
+     "end": 5.83
+    },
+    {
+     "text": "But every one of those new nodes gets its own slice of the key range. The newest order number still only ever belongs to exactly one of those slices.",
+     "start": 6.25,
+     "end": 18.987
+    },
+    {
+     "text": "So no. You'd just end up with more partitions sitting there doing nothing, while that same one partition keeps taking every single write.",
+     "start": 19.407,
+     "end": 29.413
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.1,
+   "wpm": 135,
+   "wer": 0.043478260869565216,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "So no. You'd just end up with more partitions sitting there doing nothing, while that same one partition keeps taking every single write.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  }
+ }
+}
