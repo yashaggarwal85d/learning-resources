@@ -1,0 +1,485 @@
+{
+ "topic": "de.shard-keys-hot-shards",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "1ffd7346aad2419c",
+   "takes": [
+    "6b55dd4c221bc0c9d4a3",
+    "c190cb2cf11e5ea80f51",
+    "85281b6c4a669c18a10a"
+   ],
+   "duration": 15.413,
+   "lines": [
+    {
+     "text": "Two thousand distinct user accounts, hashed across ten shards.",
+     "start": 0.15,
+     "end": 4.479
+    },
+    {
+     "text": "By the usual advice, that's more than enough variety to spread the load evenly.",
+     "start": 4.899,
+     "end": 10.456
+    },
+    {
+     "text": "Watch one shard end up doing almost half the work anyway.",
+     "start": 10.876,
+     "end": 15.063
+    }
+   ],
+   "lufs": -16.2,
+   "true_peak": -2.2,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "33e5ee53c66e2bd7",
+   "takes": [
+    "7b9c91a9505d02d244ff",
+    "943f35b735efec193b4d",
+    "42f8d520689a56286bdc"
+   ],
+   "duration": 13.532,
+   "lines": [
+    {
+     "text": "Commit to an answer before the reveal.",
+     "start": 0.15,
+     "end": 2.671
+    },
+    {
+     "text": "This shard key has thousands of distinct values, each one hashed uniformly at random.",
+     "start": 3.091,
+     "end": 9.034
+    },
+    {
+     "text": "Does that alone guarantee the load across shards comes out even?",
+     "start": 9.454,
+     "end": 13.182
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "77f79bfa707011b6",
+   "takes": [
+    "143832e839c49df71870",
+    "0d212dba54ff9e04f23d",
+    "a66f0e4e7f17a7412479"
+   ],
+   "duration": 28.739,
+   "lines": [
+    {
+     "text": "It's tempting to think enough distinct values is the whole story.",
+     "start": 0.15,
+     "end": 3.742
+    },
+    {
+     "text": "But cardinality only describes how many different keys exist, and how evenly those keys themselves land on shards. It says nothing about how much traffic any single one of them actually drives.",
+     "start": 4.162,
+     "end": 18.391
+    },
+    {
+     "text": "So no. One celebrity account can out-traffic a thousand ordinary ones combined, no matter how uniformly the keys themselves are hashed.",
+     "start": 18.811,
+     "end": 28.389
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "e4672ba0c83052ca",
+   "takes": [
+    "fad2e42ce683ae1ccb3a",
+    "adcef1087ae4f61336dd",
+    "09478209f788e88ce746"
+   ],
+   "duration": 20.79,
+   "lines": [
+    {
+     "text": "Here's that exact failure, measured on a real, generated workload.",
+     "start": 0.15,
+     "end": 5.059
+    },
+    {
+     "text": "Two thousand users, one of them a celebrity account driving a huge share of all traffic, hashed across ten shards.",
+     "start": 5.479,
+     "end": 14.667
+    },
+    {
+     "text": "The celebrity's own shard, by itself, carries nearly half of everything.",
+     "start": 15.087,
+     "end": 20.44
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.1,
+   "wpm": 118,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "16cf9a9c382c4964",
+   "takes": [
+    "ea2216bccce1d7011539",
+    "040b64ba7f30a14220c2",
+    "ebe871c7da86a904fa5c"
+   ],
+   "duration": 25.685,
+   "lines": [
+    {
+     "text": "Now watch the actual fix, applied to only that one key.",
+     "start": 0.15,
+     "end": 4.364
+    },
+    {
+     "text": "Split the celebrity's own key into several salted sub-keys, each one hashing to a different shard, while every other user's key stays exactly where it was.",
+     "start": 4.784,
+     "end": 17.744
+    },
+    {
+     "text": "That one key's traffic spreads out, and the hottest shard drops back down close to its fair share.",
+     "start": 18.164,
+     "end": 25.335
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 131,
+   "wer": 0.07407407407407407,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Split the celebrity's own key into several salted sub-keys, each one hashing to a different shard, while every other user's key stays exactly where it was.",
+     "said": "sub keys",
+     "heard": "subkeys"
+    }
+   ]
+  },
+  "05": {
+   "hash": "5dfafff2ab5fe15f",
+   "takes": [
+    "5a9c9b44e4a60b67c59b",
+    "1423a3d8241a27b615ce",
+    "37903a154597e344e6ac"
+   ],
+   "duration": 29.574,
+   "lines": [
+    {
+     "text": "One more real cost sits inside secondary indexes, once data is spread across shards.",
+     "start": 0.15,
+     "end": 6.442
+    },
+    {
+     "text": "A local index lives inside its own shard. Ask it a question without the partition key in hand, and it still has to check every single shard, one by one.",
+     "start": 6.862,
+     "end": 17.371
+    },
+    {
+     "text": "A global index re-partitions by its own separate key, so that identical question only has to reach the handful of partitions that could actually hold the answer.",
+     "start": 17.791,
+     "end": 29.224
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A global index re-partitions by its own separate key, so that identical question only has to reach the handful of partitions that could actually hold the answer.",
+     "said": "re partitions",
+     "heard": "repartitions"
+    }
+   ]
+  },
+  "06": {
+   "hash": "458f7396598d5cbe",
+   "takes": [
+    "f1e265dc258c0d0b71a6",
+    "c7362805343c78e384c2",
+    "eb26c7dcb9d750ddf810"
+   ],
+   "duration": 20.786,
+   "lines": [
+    {
+     "text": "One more prediction before this topic's second reveal.",
+     "start": 0.15,
+     "end": 2.958
+    },
+    {
+     "text": "A shard splits its key range into two, while real writes keep arriving the entire time. Imagine no one ever pauses to let the new boundary settle.",
+     "start": 3.378,
+     "end": 14.096
+    },
+    {
+     "text": "So what actually happens, in that moment, to the writes that are already in flight?",
+     "start": 14.516,
+     "end": 20.436
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "A shard splits its key range into two, while real writes keep arriving the entire time. Imagine no one ever pauses to let the new boundary settle.",
+     "said": "writes",
+     "heard": "rites"
+    },
+    {
+     "line": "So what actually happens, in that moment, to the writes that are already in flight?",
+     "said": "writes",
+     "heard": "rites"
+    }
+   ]
+  },
+  "06a": {
+   "hash": "013bbb28850539c7",
+   "takes": [
+    "1e6f80d302f3f2909e2e",
+    "1edd880884bca31e1467",
+    "02dd925d2c145096654e"
+   ],
+   "duration": 27.6,
+   "lines": [
+    {
+     "text": "It's tempting to assume a split is just a background bookkeeping operation that writes don't even notice.",
+     "start": 0.15,
+     "end": 7.031
+    },
+    {
+     "text": "But a write routed by a client that hasn't yet learned the new boundary still believes the old, single shard owns that key. Some of those keys now belong to the other half of the split.",
+     "start": 7.451,
+     "end": 21.029
+    },
+    {
+     "text": "So a real, measurable fraction of those writes land on the wrong one of the two new shards.",
+     "start": 21.449,
+     "end": 27.25
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.8,
+   "wpm": 154,
+   "wer": 0.058823529411764705,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "It's tempting to assume a split is just a background bookkeeping operation that writes don't even notice.",
+     "said": "writes",
+     "heard": "rights"
+    },
+    {
+     "line": "But a write routed by a client that hasn't yet learned the new boundary still believes the old, single shard owns that key. Some of those keys now belong to the other half of the split.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "So a real, measurable fraction of those writes land on the wrong one of the two new shards.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "07": {
+   "hash": "0b20e389dabda90b",
+   "takes": [
+    "7ee09bc33a54bd361680",
+    "3ecbe2639806c580e6db",
+    "3937b8eb9f0253624d90"
+   ],
+   "duration": 21.118,
+   "lines": [
+    {
+     "text": "Here's that exact scenario, measured directly on a batch of writes arriving mid-split.",
+     "start": 0.15,
+     "end": 5.788
+    },
+    {
+     "text": "Without any pause at all, over half of them get routed by the stale boundary and land on the wrong shard.",
+     "start": 6.208,
+     "end": 13.005
+    },
+    {
+     "text": "With one brief pause, every writer waiting for the new boundary before resuming, none of them do.",
+     "start": 13.425,
+     "end": 20.768
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.07142857142857142,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Here's that exact scenario, measured directly on a batch of writes arriving mid-split.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "08": {
+   "hash": "a653a2caea793c7b",
+   "takes": [
+    "6dd8329a345a2780f7a6",
+    "089cc6642654339403d4",
+    "bf9e1a765e767374e84a"
+   ],
+   "duration": 32.33,
+   "lines": [
+    {
+     "text": "These aren't hypothetical mechanisms. Real systems document every one of them.",
+     "start": 0.15,
+     "end": 5.742
+    },
+    {
+     "text": "Vitess reshards a keyspace through exactly this kind of read-only cutover window. CockroachDB splits a range in two the moment it grows past its own size threshold.",
+     "start": 6.162,
+     "end": 18.446
+    },
+    {
+     "text": "DynamoDB's adaptive capacity goes one step further, automatically isolating a hot item onto its own partition without anyone having to notice the celebrity key first.",
+     "start": 18.866,
+     "end": 31.98
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.14285714285714285,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Vitess reshards a keyspace through exactly this kind of read-only cutover window. CockroachDB splits a range in two the moment it grows past its own size threshold.",
+     "said": "reshards",
+     "heard": "re shards"
+    },
+    {
+     "line": "Vitess reshards a keyspace through exactly this kind of read-only cutover window. CockroachDB splits a range in two the moment it grows past its own size threshold.",
+     "said": "cockroachdb",
+     "heard": "cockroach db"
+    }
+   ]
+  },
+  "09": {
+   "hash": "08e334d423735156",
+   "takes": [
+    "caa5137aa8c55c8dee42",
+    "84473e8897b7cb0d4c82",
+    "0ee5d8f6b649d1b79cf3"
+   ],
+   "duration": 27.502,
+   "lines": [
+    {
+     "text": "Pull the whole topic together.",
+     "start": 0.15,
+     "end": 1.489
+    },
+    {
+     "text": "Cardinality and load are different things entirely. Salting fixes one hot key without touching anyone else's data. A local index needs the partition key already in hand; a global one doesn't.",
+     "start": 1.909,
+     "end": 15.016
+    },
+    {
+     "text": "And moving data under load always costs a real pause \u2014 the question is only whether that pause happens on purpose, or gets skipped and pays for itself in misrouted writes.",
+     "start": 15.436,
+     "end": 27.152
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.2,
+   "wpm": 144,
+   "wer": 0.06666666666666667,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "And moving data under load always costs a real pause \u2014 the question is only whether that pause happens on purpose, or gets skipped and pays for itself in misrouted writes.",
+     "said": "misrouted writes",
+     "heard": "misrooted rights"
+    }
+   ]
+  },
+  "10": {
+   "hash": "78a135315512bfb3",
+   "takes": [
+    "ca00c41e70f6d5ba5632",
+    "5c8bd4b15147937df1ab",
+    "f679aad222e730de3b7f"
+   ],
+   "duration": 27.743,
+   "lines": [
+    {
+     "text": "One last one. A table is sharded by customer ID, millions of distinct customers, every one of them hashed uniformly.",
+     "start": 0.15,
+     "end": 9.576
+    },
+    {
+     "text": "One of those customers is a massive retail chain, generating ten times the traffic of the next biggest account.",
+     "start": 9.996,
+     "end": 17.569
+    },
+    {
+     "text": "Given everything just measured here: does having millions of distinct, evenly-hashed IDs mean this load is already spread out fine?",
+     "start": 17.989,
+     "end": 27.393
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 130,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "a49b06c2481c778d",
+   "takes": [
+    "1a7fd98f3502342945c8",
+    "b69cd860217847da2f43",
+    "a34327c285db0e13045a"
+   ],
+   "duration": 32.681,
+   "lines": [
+    {
+     "text": "It's tempting to point at the sheer number of distinct customer IDs and assume the problem solved itself.",
+     "start": 0.15,
+     "end": 7.581
+    },
+    {
+     "text": "But this is the exact same mechanism as the very first thing shown here. That one massive chain is a celebrity key by another name, no matter how many millions of other IDs surround it.",
+     "start": 8.001,
+     "end": 19.591
+    },
+    {
+     "text": "So no. It still makes its own shard hot, and the fix is the same one already measured: salt that one key specifically, not re-choose the shard key for every customer.",
+     "start": 20.011,
+     "end": 32.331
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 156,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
