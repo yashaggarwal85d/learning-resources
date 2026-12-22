@@ -1,0 +1,476 @@
+{
+ "topic": "de.point-time-correct-training",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "4cfcf2bd9431d1db",
+   "takes": [
+    "4268fc4d5707de218a6f",
+    "6e3a46a6b93460a97b2c",
+    "c7ec61316a1b1f6f28b6"
+   ],
+   "duration": 17.849,
+   "lines": [
+    {
+     "text": "Picture a churn model that looks genuinely strong the day it's evaluated offline.",
+     "start": 0.15,
+     "end": 5.454
+    },
+    {
+     "text": "Put the same model in front of real traffic, and it barely edges out a coin flip.",
+     "start": 5.874,
+     "end": 11.707
+    },
+    {
+     "text": "Nobody touched the model in between. So the model isn't where the problem lives.",
+     "start": 12.127,
+     "end": 17.499
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -1.9,
+   "wpm": 148,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "a4e95d60e13a49d3",
+   "takes": [
+    "914cfb1ea4277377f2f9",
+    "a7c8d887d865e6b47ec4",
+    "83f1e8a3b3a7542a3636"
+   ],
+   "duration": 20.823,
+   "lines": [
+    {
+     "text": "Here's the actual question hiding underneath that gap.",
+     "start": 0.15,
+     "end": 3.472
+    },
+    {
+     "text": "When you build a training row, do you read a feature's value as it stands today, or as it stood at the exact moment the label happened?",
+     "start": 3.892,
+     "end": 13.035
+    },
+    {
+     "text": "Those can be two completely different numbers. Which one is the training set allowed to trust?",
+     "start": 13.585,
+     "end": 20.473
+    }
+   ],
+   "lufs": -16.3,
+   "true_peak": -2.1,
+   "wpm": 147,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "a9fbef6cd1cc8aff",
+   "takes": [
+    "accbb2f14b3991e70eb2",
+    "2a659de746815f738fb2",
+    "031c59d73ab7d93f3569"
+   ],
+   "duration": 24.38,
+   "lines": [
+    {
+     "text": "It's tempting to say it shouldn't matter, since it's the same underlying data either way.",
+     "start": 0.15,
+     "end": 6.221
+    },
+    {
+     "text": "But a feature's value today already includes everything that happened since the label, including things the outcome itself caused.",
+     "start": 6.641,
+     "end": 15.958
+    },
+    {
+     "text": "Reading the value as of the label's own moment is the only version a live model will ever actually get to see.",
+     "start": 16.378,
+     "end": 24.03
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "98da2a91b8047e95",
+   "takes": [
+    "564c12908a2ce4b5527c",
+    "c371b98dbaf4d4cdfa53",
+    "3f2bb36466e823d206a0"
+   ],
+   "duration": 17.688,
+   "lines": [
+    {
+     "text": "So here's the mechanism that enforces that discipline.",
+     "start": 0.15,
+     "end": 3.722
+    },
+    {
+     "text": "Start at the label's own timestamp, and scan backward in time.",
+     "start": 4.142,
+     "end": 8.744
+    },
+    {
+     "text": "Stop the instant you hit the first feature value sitting at or before that moment, and use that one, never a later one.",
+     "start": 9.164,
+     "end": 17.338
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "8aad70321869b44f",
+   "takes": [
+    "92660a579970456571bf",
+    "906524513450441621c9",
+    "84c6dd403637aa28cf08",
+    "ad34ce786580e1da792e"
+   ],
+   "duration": 29.579,
+   "lines": [
+    {
+     "text": "Now watch that discipline matter, on a real dataset built for exactly this.",
+     "start": 0.15,
+     "end": 5.304
+    },
+    {
+     "text": "Join the labels to each feature's current value, train on it, and the resulting score looks excellent.",
+     "start": 5.724,
+     "end": 13.117
+    },
+    {
+     "text": "Join the same labels the correct way instead, scanning backward from each label's own moment, and that score drops hard.",
+     "start": 13.537,
+     "end": 21.605
+    },
+    {
+     "text": "Nothing about the model changed between those two runs. Only which value each join was allowed to see did.",
+     "start": 22.025,
+     "end": 29.229
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 140,
+   "wer": 0.15384615384615385,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Now watch that discipline matter, on a real dataset built for exactly this.",
+     "said": "dataset",
+     "heard": "data set"
+    }
+   ]
+  },
+  "05": {
+   "hash": "ee40743a13f0900c",
+   "takes": [
+    "61d435a332ee8a989dfb",
+    "a54761e42cccd2325a9c",
+    "dcb1b4e5aa02330ef7e7"
+   ],
+   "duration": 28.063,
+   "lines": [
+    {
+     "text": "Not every leak is a timing problem, though, and this next one proves it.",
+     "start": 0.15,
+     "end": 5.971
+    },
+    {
+     "text": "Picture a column that records why a customer cancelled, and notice it's only ever filled in for customers who already cancelled.",
+     "start": 6.391,
+     "end": 15.007
+    },
+    {
+     "text": "Scan backward from the label's own moment all you like. That column still has nothing in it yet, for anyone, because the thing it records hasn't happened.",
+     "start": 15.427,
+     "end": 27.713
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 133,
+   "wer": 0.09523809523809523,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Picture a column that records why a customer cancelled, and notice it's only ever filled in for customers who already cancelled.",
+     "said": "cancelled",
+     "heard": "canceled"
+    },
+    {
+     "line": "Picture a column that records why a customer cancelled, and notice it's only ever filled in for customers who already cancelled.",
+     "said": "cancelled",
+     "heard": "canceled"
+    }
+   ]
+  },
+  "06": {
+   "hash": "bf2d296b03ee577b",
+   "takes": [
+    "b6d4ad32b1912f37b230",
+    "6ae078ed2fbaa4071ddb",
+    "ec148a50e1f50390dbae",
+    "d8607d0a02adc8e7110a"
+   ],
+   "duration": 23.252,
+   "lines": [
+    {
+     "text": "One more pair of edge cases worth committing to before we measure them.",
+     "start": 0.15,
+     "end": 4.374
+    },
+    {
+     "text": "First, a label from before any feature value for that customer even exists yet.",
+     "start": 4.794,
+     "end": 10.79
+    },
+    {
+     "text": "Second, a label whose nearest feature value sits further back than the staleness limit you've set allows.",
+     "start": 11.21,
+     "end": 18.805
+    },
+    {
+     "text": "In both cases, what should the join actually hand back?",
+     "start": 19.225,
+     "end": 22.902
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "37d0dd4305b26314",
+   "takes": [
+    "06bc959e1ba95c479f8f",
+    "55dc8423392d9d4a6bef",
+    "ec6b930324eec0efd7b2"
+   ],
+   "duration": 26.592,
+   "lines": [
+    {
+     "text": "It's tempting to grab the nearest value anyway, on the theory that something is better than nothing.",
+     "start": 0.15,
+     "end": 6.176
+    },
+    {
+     "text": "But past that stated limit, the honest answer is that the feature's state is unknown, not a convenient guess standing in for it.",
+     "start": 6.596,
+     "end": 16.571
+    },
+    {
+     "text": "So both cases should come back empty, and quietly substituting the nearest value would hide exactly the gap the limit exists to surface.",
+     "start": 16.991,
+     "end": 26.242
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "c9830d32446ff050",
+   "takes": [
+    "c3b2de8b8a546cc03128",
+    "495f4f7fb75544bd26cf",
+    "30a8660dd75bd5b4c1be"
+   ],
+   "duration": 19.976,
+   "lines": [
+    {
+     "text": "Both of those cases, run for real, do exactly that.",
+     "start": 0.15,
+     "end": 4.376
+    },
+    {
+     "text": "A label with nothing earlier to scan back to comes back empty.",
+     "start": 4.796,
+     "end": 8.794
+    },
+    {
+     "text": "A label whose nearest value sits outside the staleness window also comes back empty, even though a value does technically exist further back.",
+     "start": 9.214,
+     "end": 19.626
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 135,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "9421562c4e274ea5",
+   "takes": [
+    "8ed9ea49821546fba53a",
+    "8a037e55638d8693f715",
+    "631d333b15f0123a6b84",
+    "16a48d5dcbc31fedca30"
+   ],
+   "duration": 36.99,
+   "lines": [
+    {
+     "text": "One last way this can quietly go wrong, and it has nothing to do with timing at all.",
+     "start": 0.15,
+     "end": 5.951
+    },
+    {
+     "text": "Add a brand new feature to a model that's already live, and someone has to compute its history for every label that came before launch.",
+     "start": 6.371,
+     "end": 15.585
+    },
+    {
+     "text": "Do that backfill with the exact same transformation that runs online, from one shared piece of logic feeding both paths.",
+     "start": 16.005,
+     "end": 26.553
+    },
+    {
+     "text": "Approximate that transformation a second time instead, even with the best intentions, and you've quietly built two different features sharing one name.",
+     "start": 26.973,
+     "end": 36.64
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.4,
+   "wpm": 138,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "abb2f82e990bdb02",
+   "takes": [
+    "caa5137aa8c55c8dee42",
+    "85fa9b4d39ad1b89b5bf",
+    "fdde609c0d771ce7f077",
+    "79e03069d4c251ecc93b"
+   ],
+   "duration": 22.172,
+   "lines": [
+    {
+     "text": "Pull the whole topic together.",
+     "start": 0.15,
+     "end": 1.489
+    },
+    {
+     "text": "Read every feature as of the label's own moment, never as of today.",
+     "start": 1.909,
+     "end": 6.951
+    },
+    {
+     "text": "Drop any field that only exists because the outcome already happened, since no amount of join timing rescues that one.",
+     "start": 7.371,
+     "end": 14.448
+    },
+    {
+     "text": "And respect a stated limit on how old known is allowed to be, rather than quietly filling the gap with a guess.",
+     "start": 14.868,
+     "end": 21.822
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 162,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "cb2f69504e674b80",
+   "takes": [
+    "984caefa75b18e58baf6",
+    "01b4b75bce2552193605",
+    "ff4df89577fa53e3218e",
+    "764ec8e78e86251a39a0"
+   ],
+   "duration": 24.462,
+   "lines": [
+    {
+     "text": "One last scenario, pulling all of this together.",
+     "start": 0.15,
+     "end": 3.312
+    },
+    {
+     "text": "A new feature gets added nine months after launch, and the engineer doing the backfill never had access to the original online code.",
+     "start": 3.732,
+     "end": 11.618
+    },
+    {
+     "text": "They approximate it instead, from the warehouse tables, doing their honest best.",
+     "start": 12.038,
+     "end": 17.066
+    },
+    {
+     "text": "Given everything you've just watched measured here, should that backfilled history be trusted as the same feature?",
+     "start": 17.486,
+     "end": 24.113
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 147,
+   "wer": 0.16666666666666666,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "They approximate it instead, from the warehouse tables, doing their honest best.",
+     "said": "approximate it",
+     "heard": "approximated"
+    }
+   ]
+  },
+  "10a": {
+   "hash": "8717cf5031da0763",
+   "takes": [
+    "84b052214efc9dbba244",
+    "02f1b9ebce2b0ccaa70d",
+    "570fef01b59d948655d9"
+   ],
+   "duration": 31.102,
+   "lines": [
+    {
+     "text": "It's tempting to assume the warehouse holds the same underlying facts, so close enough should be fine.",
+     "start": 0.15,
+     "end": 7.399
+    },
+    {
+     "text": "But without the exact transformation, that approximation is a plausible stand-in that can quietly diverge from what the live service actually computes.",
+     "start": 7.819,
+     "end": 17.783
+    },
+    {
+     "text": "That gap stays invisible until it shows up as a mismatch between what was served and what was trained on, which is precisely what the next topic sets out to measure directly.",
+     "start": 18.203,
+     "end": 30.752
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 139,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
