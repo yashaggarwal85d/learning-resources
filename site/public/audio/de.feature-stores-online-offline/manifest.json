@@ -1,0 +1,423 @@
+{
+ "topic": "de.feature-stores-online-offline",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "ac1fa9028760f74b",
+   "takes": [
+    "e8b9294ea36d3ead3a40",
+    "2e9c5a4fe53a964ad952",
+    "f52b7024cb65078b2465"
+   ],
+   "duration": 19.792,
+   "lines": [
+    {
+     "text": "Here's a model that passes every offline test with room to spare.",
+     "start": 0.15,
+     "end": 4.859
+    },
+    {
+     "text": "The first week it actually serves real traffic, it gets visibly worse, and nobody can point to a line of code that changed.",
+     "start": 5.279,
+     "end": 13.662
+    },
+    {
+     "text": "If the model itself didn't move, something about how it reaches a feature's value did.",
+     "start": 14.082,
+     "end": 19.442
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02": {
+   "hash": "8b04792a52b777ac",
+   "takes": [
+    "7d354d42e9f46b1cadc0",
+    "9e2113081dfd77ebd259",
+    "9622b879dc969ab4e920"
+   ],
+   "duration": 22.455,
+   "lines": [
+    {
+     "text": "Two pipelines compute the same feature. One runs in training, one runs live, and they disagree by a few hours' worth of timezone.",
+     "start": 0.15,
+     "end": 9.336
+    },
+    {
+     "text": "Is that the sort of thing that just happens because a value got old, or is it something deeper?",
+     "start": 9.756,
+     "end": 15.696
+    },
+    {
+     "text": "Pick carefully, because the fix for one is completely different from the fix for the other.",
+     "start": 16.246,
+     "end": 22.105
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 155,
+   "wer": 0.08695652173913043,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Two pipelines compute the same feature. One runs in training, one runs live, and they disagree by a few hours' worth of timezone.",
+     "said": "timezone",
+     "heard": "time zone"
+    }
+   ]
+  },
+  "02a": {
+   "hash": "7109f4c3a8a8d62c",
+   "takes": [
+    "7d56185096e7d1bc6db1",
+    "331df86142b759853dcd"
+   ],
+   "duration": 13.516,
+   "lines": [
+    {
+     "text": "Nothing here went stale. Both pipelines ran exactly on schedule.",
+     "start": 0.15,
+     "end": 4.986
+    },
+    {
+     "text": "The actual problem is that two separate pieces of code both claim to compute the same feature, and quietly don't.",
+     "start": 5.406,
+     "end": 13.166
+    }
+   ],
+   "lufs": -16.0,
+   "true_peak": -2.8,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "03": {
+   "hash": "2f492006e03abc27",
+   "takes": [
+    "42aed7875f89efe4956e",
+    "35ed2b537bc228db6f1b",
+    "0d027a98f9b63d844520"
+   ],
+   "duration": 20.713,
+   "lines": [
+    {
+     "text": "So here's the idea a feature store is actually built around.",
+     "start": 0.15,
+     "end": 3.902
+    },
+    {
+     "text": "Write the transformation once. Run that one definition into a store built for training, and the same definition into a store built for serving.",
+     "start": 4.322,
+     "end": 13.625
+    },
+    {
+     "text": "Two destinations, but only ever one piece of logic deciding what the feature means.",
+     "start": 14.045,
+     "end": 20.363
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "04": {
+   "hash": "d668328b91a05793",
+   "takes": [
+    "9a31cc2940efa7e95708",
+    "6dd9bbba619696c4ccd4",
+    "59326998a9718ca6c817"
+   ],
+   "duration": 22.784,
+   "lines": [
+    {
+     "text": "Try it with identical code on both sides, and the two stores agree on every single row.",
+     "start": 0.15,
+     "end": 5.93
+    },
+    {
+     "text": "Now let a second implementation quietly creep into the serving side, close to the original but not identical, and measure what happens.",
+     "start": 6.35,
+     "end": 15.094
+    },
+    {
+     "text": "The disagreement shows up immediately, and it's exactly as large as the difference between the two pieces of code.",
+     "start": 15.514,
+     "end": 22.434
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "6cd78123c5d16297",
+   "takes": [
+    "fbdf1d4fd8bddfa7b3de",
+    "3bb725da656264a75819",
+    "7be8fe5021ebf63d00dc"
+   ],
+   "duration": 23.69,
+   "lines": [
+    {
+     "text": "Here's a sneakier version of the same family of bug.",
+     "start": 0.15,
+     "end": 3.555
+    },
+    {
+     "text": "The serving code is identical in every way except one: instead of asking for the feature's value as of this request, it asks for whatever the value happens to be right now.",
+     "start": 3.975,
+     "end": 16.024
+    },
+    {
+     "text": "That's the very same leak from training, just moved to the moment a live prediction actually gets made.",
+     "start": 16.444,
+     "end": 23.34
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 152,
+   "wer": 0.05555555555555555,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "That's the very same leak from training, just moved to the moment a live prediction actually gets made.",
+     "said": "moved",
+     "heard": "move"
+    }
+   ]
+  },
+  "06": {
+   "hash": "3fcb4eb1373022e8",
+   "takes": [
+    "4ce29c3c8b83c6e599cf",
+    "2aacfaa87d86b7486cad",
+    "049dedc30869fdac783a"
+   ],
+   "duration": 20.622,
+   "lines": [
+    {
+     "text": "A store refreshes its values every thirty minutes. A request comes in five minutes past the next scheduled refresh.",
+     "start": 0.15,
+     "end": 8.625
+    },
+    {
+     "text": "Does that count as late, or is five minutes close enough that it doesn't matter?",
+     "start": 9.045,
+     "end": 13.882
+    },
+    {
+     "text": "Think about what you'd actually want a monitor to alert on, not what feels intuitively fine.",
+     "start": 14.432,
+     "end": 20.272
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.0,
+   "wpm": 145,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "47b4a1f8daa60c23",
+   "takes": [
+    "6f320ddb7660cabbf686",
+    "653ac5ea45142f3c462b"
+   ],
+   "duration": 12.059,
+   "lines": [
+    {
+     "text": "A limit stated as a number doesn't bend for how small the overage looks.",
+     "start": 0.15,
+     "end": 4.743
+    },
+    {
+     "text": "Past that number, the honest answer is that the value is unknown, not that it's close enough to count.",
+     "start": 5.163,
+     "end": 11.709
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.8,
+   "wpm": 164,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "07": {
+   "hash": "0e20361684f73c24",
+   "takes": [
+    "b506fc0c56738208138d",
+    "700a6f3f06b626cd8e55",
+    "d1d0b9a77bd78c7a54e0"
+   ],
+   "duration": 25.946,
+   "lines": [
+    {
+     "text": "Refreshing a store isn't a continuous stream. It happens in distinct pulses, with gaps in between.",
+     "start": 0.15,
+     "end": 7.036
+    },
+    {
+     "text": "Space those pulses forty five minutes apart against a thirty minute limit, and real requests land in that gap and genuinely violate it.",
+     "start": 7.456,
+     "end": 16.389
+    },
+    {
+     "text": "Shrink the gap to fifteen minutes instead, and every single request now arrives inside the limit, every time.",
+     "start": 16.809,
+     "end": 25.596
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 132,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "94076037f58a2e91",
+   "takes": [
+    "14b0fec4fc8c2fa60b29",
+    "edb4fd4051b29db81591",
+    "62b80c0e424065cda6a8",
+    "682088b779d67dc00354"
+   ],
+   "duration": 33.178,
+   "lines": [
+    {
+     "text": "Four different names get used for this same two-pipe shape.",
+     "start": 0.15,
+     "end": 3.742
+    },
+    {
+     "text": "One is the open source reference version anyone can run themselves. One is a commercial, real time focused platform that recently became part of a much larger data company.",
+     "start": 4.162,
+     "end": 15.57
+    },
+    {
+     "text": "One is another independent open platform built around the identical split. And one isn't a separate system at all, just a warehouse doing both jobs itself.",
+     "start": 15.99,
+     "end": 26.522
+    },
+    {
+     "text": "Different names, different ownership, but the architecture underneath barely changes.",
+     "start": 26.942,
+     "end": 32.828
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 137,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "09": {
+   "hash": "6e581562305e4d9b",
+   "takes": [
+    "21814da1c76299f7732c",
+    "30d26f1fed2eecad6a83",
+    "13376d30789ec0266d7b"
+   ],
+   "duration": 22.523,
+   "lines": [
+    {
+     "text": "Pull the whole picture back together.",
+     "start": 0.15,
+     "end": 2.469
+    },
+    {
+     "text": "One definition, compiled once, feeding a store built for training and a store built for serving.",
+     "start": 2.889,
+     "end": 10.646
+    },
+    {
+     "text": "A different implementation sneaking in, a different kind of join, or a refresh that simply hasn't caught up yet can each still break that promise on their own.",
+     "start": 11.066,
+     "end": 22.173
+    }
+   ],
+   "lufs": -16.1,
+   "true_peak": -2.2,
+   "wpm": 133,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10": {
+   "hash": "88a8fc8c96883286",
+   "takes": [
+    "acca0ed087b8699c59b8",
+    "b4df04638b063b6a83fc",
+    "f9c6ec689e7af0a986e1"
+   ],
+   "duration": 22.65,
+   "lines": [
+    {
+     "text": "A team sets all of this up properly, then someone adds a dashboard that recomputes the same feature by hand, just to sanity check a number.",
+     "start": 0.15,
+     "end": 9.91
+    },
+    {
+     "text": "Does the architecture's guarantee still reach that dashboard, or did it just leave the building?",
+     "start": 10.33,
+     "end": 15.522
+    },
+    {
+     "text": "Whatever you pick, ask yourself what code path that dashboard's query actually runs through.",
+     "start": 16.072,
+     "end": 22.3
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "10a": {
+   "hash": "66f335cc2b3418bc",
+   "takes": [
+    "bfa3af0c5b3a929088d2",
+    "31d8ad00aa7207574d6b"
+   ],
+   "duration": 17.303,
+   "lines": [
+    {
+     "text": "The guarantee only ever covers code that goes through the store in the first place.",
+     "start": 0.15,
+     "end": 5.02
+    },
+    {
+     "text": "A dashboard recomputing the feature on its own has stepped outside that boundary entirely, and it's the very first failure all over again, just wearing a different job title.",
+     "start": 5.44,
+     "end": 16.953
+    }
+   ],
+   "lufs": -16.6,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}

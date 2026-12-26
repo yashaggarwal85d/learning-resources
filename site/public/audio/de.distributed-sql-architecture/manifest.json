@@ -1,0 +1,496 @@
+{
+ "topic": "de.distributed-sql-architecture",
+ "voice": "breeze-mellow-v2",
+ "asr": "large-v3-turbo",
+ "clips": {
+  "01": {
+   "hash": "4bd7b0775bb77fd6",
+   "takes": [
+    "c8512985f1631ee5183b",
+    "2871a8f1ff8d424aea4f",
+    "adbae1b771ca661c86b6"
+   ],
+   "duration": 21.471,
+   "lines": [
+    {
+     "text": "Splitting a keyspace, agreeing on a write inside one piece of it, and coordinating several pieces together.",
+     "start": 0.15,
+     "end": 7.742
+    },
+    {
+     "text": "Every one of those three pieces was already built, on its own, earlier in this chapter.",
+     "start": 8.162,
+     "end": 14.015
+    },
+    {
+     "text": "Watch one real database run all three of them together, on every single write it handles.",
+     "start": 14.435,
+     "end": 21.121
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -3.1,
+   "wpm": 137,
+   "wer": 0.17647058823529413,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Splitting a keyspace, agreeing on a write inside one piece of it, and coordinating several pieces together.",
+     "said": "keyspace",
+     "heard": "key space"
+    },
+    {
+     "line": "Splitting a keyspace, agreeing on a write inside one piece of it, and coordinating several pieces together.",
+     "said": "write",
+     "heard": "ride"
+    },
+    {
+     "line": "Watch one real database run all three of them together, on every single write it handles.",
+     "said": "write",
+     "heard": "right"
+    }
+   ]
+  },
+  "02": {
+   "hash": "fc8af4b70b627efa",
+   "takes": [
+    "7b9c91a9505d02d244ff",
+    "595f104580a7f49278a9",
+    "e46f5a166ffc56169516"
+   ],
+   "duration": 17.042,
+   "lines": [
+    {
+     "text": "Commit to an answer before the reveal.",
+     "start": 0.15,
+     "end": 2.671
+    },
+    {
+     "text": "This pattern a real distributed database actually runs on. Does it need some genuinely new mechanism nobody's built yet?",
+     "start": 3.091,
+     "end": 10.92
+    },
+    {
+     "text": "Or is the whole thing made entirely out of pieces this chapter already covered?",
+     "start": 11.47,
+     "end": 16.692
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "02a": {
+   "hash": "5f9cd08ebb3d0ae0",
+   "takes": [
+    "7d77a6e7801744ec6a4c",
+    "b283447075344aa96b85",
+    "d76bd53515331043f8ca"
+   ],
+   "duration": 28.399,
+   "lines": [
+    {
+     "text": "It's tempting to assume reaching global scale needs an entirely new trick.",
+     "start": 0.15,
+     "end": 5.235
+    },
+    {
+     "text": "But a write touching two separate pieces of the keyspace really does just chain what's already there: each piece agrees on its own slice first, and a separate coordinating step gets both slices to agree together.",
+     "start": 5.655,
+     "end": 21.385
+    },
+    {
+     "text": "So no new mechanism. Just the pieces already built, chained together correctly.",
+     "start": 21.805,
+     "end": 28.049
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.7,
+   "wpm": 127,
+   "wer": 0.08333333333333333,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But a write touching two separate pieces of the keyspace really does just chain what's already there: each piece agrees on its own slice first, and a separate coordinating step gets both slices to agree together.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "But a write touching two separate pieces of the keyspace really does just chain what's already there: each piece agrees on its own slice first, and a separate coordinating step gets both slices to agree together.",
+     "said": "keyspace",
+     "heard": "key space"
+    }
+   ]
+  },
+  "03": {
+   "hash": "0d2ec0487663f445",
+   "takes": [
+    "a2da815adc29292420be",
+    "a18a5a1a8ac2b259f609",
+    "55860a58a23970f7f47e"
+   ],
+   "duration": 21.603,
+   "lines": [
+    {
+     "text": "Watch that exact chain, measured directly, on a transaction touching two separate pieces of the keyspace.",
+     "start": 0.15,
+     "end": 7.376
+    },
+    {
+     "text": "Each piece reaches its own internal agreement completely on its own, independently of the other.",
+     "start": 7.796,
+     "end": 13.956
+    },
+    {
+     "text": "Only once both have done that does a coordinating step get the two of them to agree with each other.",
+     "start": 14.376,
+     "end": 21.253
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 142,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Watch that exact chain, measured directly, on a transaction touching two separate pieces of the keyspace.",
+     "said": "keyspace",
+     "heard": "key space"
+    }
+   ]
+  },
+  "04": {
+   "hash": "912702dc8dfe07f4",
+   "takes": [
+    "5d0c93f9703b9184b816",
+    "a32aa376fc05c35222bd",
+    "1d10ca7b67c556b1c137"
+   ],
+   "duration": 22.607,
+   "lines": [
+    {
+     "text": "Now feed one real, troubling input into a clock that has to assign these timestamps.",
+     "start": 0.15,
+     "end": 6.542
+    },
+    {
+     "text": "Give its physical readings a genuine skew, twice, where the clock briefly jumps backward instead of forward.",
+     "start": 6.962,
+     "end": 14.483
+    },
+    {
+     "text": "Watch its actual output anyway. Every single timestamp it hands out still strictly increases.",
+     "start": 14.903,
+     "end": 22.257
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 122,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "05": {
+   "hash": "75cfb63fae64237d",
+   "takes": [
+    "1f017b2d34d9686c6fdd",
+    "4a18cded88876c79b691",
+    "66ec1b48d54c97857438"
+   ],
+   "duration": 23.741,
+   "lines": [
+    {
+     "text": "One more piece has to fit before any of this is trustworthy.",
+     "start": 0.15,
+     "end": 4.312
+    },
+    {
+     "text": "A commit gets assigned a timestamp, but has to sit and wait out its own clock's uncertainty window before anyone else is allowed to see it.",
+     "start": 4.732,
+     "end": 13.9
+    },
+    {
+     "text": "Watch what that wait actually buys: anything that starts after it is guaranteed a strictly later timestamp, no exceptions.",
+     "start": 14.32,
+     "end": 23.391
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 144,
+   "wer": 0.05263157894736842,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Watch what that wait actually buys: anything that starts after it is guaranteed a strictly later timestamp, no exceptions.",
+     "said": "wait",
+     "heard": "weight"
+    }
+   ]
+  },
+  "06": {
+   "hash": "491821808bf125f3",
+   "takes": [
+    "f1e265dc258c0d0b71a6",
+    "89d1c6104559c9d3587a",
+    "319c04434a6fb8b7edca"
+   ],
+   "duration": 16.456,
+   "lines": [
+    {
+     "text": "One more prediction before this topic's second reveal.",
+     "start": 0.15,
+     "end": 2.958
+    },
+    {
+     "text": "Two transactions are reading and changing the exact same row, and neither one ever takes a lock.",
+     "start": 3.378,
+     "end": 10.338
+    },
+    {
+     "text": "At what point does a scheme like that actually notice the two of them are in conflict?",
+     "start": 10.758,
+     "end": 16.106
+    }
+   ],
+   "lufs": -16.5,
+   "true_peak": -1.9,
+   "wpm": 153,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "06a": {
+   "hash": "ade5cc1a1a02bc1c",
+   "takes": [
+    "606b9f906ba96b67b555",
+    "57d7adaa0f12029e842a",
+    "37868b1013f548ac7644"
+   ],
+   "duration": 23.462,
+   "lines": [
+    {
+     "text": "It's tempting to assume the second transaction gets stopped the instant it touches that row.",
+     "start": 0.15,
+     "end": 5.513
+    },
+    {
+     "text": "But with no lock at all standing in the way, nothing stops either one from doing its own full share of work against that row.",
+     "start": 5.933,
+     "end": 14.834
+    },
+    {
+     "text": "So the conflict only surfaces once a transaction actually tries to commit, against whatever already landed first.",
+     "start": 15.254,
+     "end": 23.112
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 146,
+   "wer": 0.04,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "But with no lock at all standing in the way, nothing stops either one from doing its own full share of work against that row.",
+     "said": "lock",
+     "heard": "luck"
+    }
+   ]
+  },
+  "07": {
+   "hash": "e4fb4b68b6e77057",
+   "takes": [
+    "106475753c548ae22744",
+    "5677dbbea958d40d5549",
+    "0ef545cca86ee8381882"
+   ],
+   "duration": 21.709,
+   "lines": [
+    {
+     "text": "Here's that exact scenario, measured directly, end to end.",
+     "start": 0.15,
+     "end": 5.583
+    },
+    {
+     "text": "Both transactions read the identical row while it sits completely unlocked, the entire time.",
+     "start": 6.003,
+     "end": 13.038
+    },
+    {
+     "text": "Whichever one commits first simply succeeds. The other one only learns it lost the moment its own commit gets rejected.",
+     "start": 13.458,
+     "end": 21.359
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 119,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  },
+  "08": {
+   "hash": "bf5b9bc8f19bb8c4",
+   "takes": [
+    "cf9bf8db32e0283cdd08",
+    "cc86efce5756877ba083",
+    "14485f8bdee98e4367b3"
+   ],
+   "duration": 21.627,
+   "lines": [
+    {
+     "text": "One real cost sits underneath everything shown here so far.",
+     "start": 0.15,
+     "end": 4.038
+    },
+    {
+     "text": "A single machine running an ordinary database pays no extra trip across the network beyond the one its own client already made.",
+     "start": 4.458,
+     "end": 12.905
+    },
+    {
+     "text": "Spread that identical write across several pieces of a distributed keyspace, and it pays for several more trips on top.",
+     "start": 13.325,
+     "end": 21.276
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -2.2,
+   "wpm": 144,
+   "wer": 0.15,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "Spread that identical write across several pieces of a distributed keyspace, and it pays for several more trips on top.",
+     "said": "write",
+     "heard": "right"
+    },
+    {
+     "line": "Spread that identical write across several pieces of a distributed keyspace, and it pays for several more trips on top.",
+     "said": "keyspace",
+     "heard": "key space"
+    }
+   ]
+  },
+  "09": {
+   "hash": "7985a841910658bc",
+   "takes": [
+    "caa5137aa8c55c8dee42",
+    "e71241f61ba9f2ff1aaf",
+    "ee0328d1c56b49866c19"
+   ],
+   "duration": 24.623,
+   "lines": [
+    {
+     "text": "Pull the whole topic together.",
+     "start": 0.15,
+     "end": 1.489
+    },
+    {
+     "text": "This pattern is a real composition: pieces agreeing internally, a clock that never slips backward, a wait that makes real-world ordering trustworthy, and a scheme that checks for conflicts only once work is already done.",
+     "start": 1.909,
+     "end": 17.9
+    },
+    {
+     "text": "None of it arrives for free. Every single piece of it has a real, measurable price attached.",
+     "start": 18.32,
+     "end": 24.274
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 141,
+   "wer": 0.027777777777777776,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "This pattern is a real composition: pieces agreeing internally, a clock that never slips backward, a wait that makes real-world ordering trustworthy, and a scheme that checks for conflicts only once work is already done.",
+     "said": "wait",
+     "heard": "weight"
+    }
+   ]
+  },
+  "10": {
+   "hash": "8305b3ad5f69407e",
+   "takes": [
+    "2e5c285c6868a4d0d2ed",
+    "52f30639afe8f8ab3954",
+    "6bd105ce353629008ef0"
+   ],
+   "duration": 25.636,
+   "lines": [
+    {
+     "text": "One last one. A team's entire dataset comfortably fits on a single ordinary machine, and every one of their writes stays inside one table.",
+     "start": 0.15,
+     "end": 9.816
+    },
+    {
+     "text": "They're deciding between a fully distributed database and just running plain, ordinary Postgres on one box.",
+     "start": 10.236,
+     "end": 17.67
+    },
+    {
+     "text": "Given everything just measured here: is paying for all this distributed machinery actually worth it for them?",
+     "start": 18.09,
+     "end": 25.286
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 136,
+   "wer": 0.125,
+   "exact": false,
+   "tolerated": [
+    {
+     "line": "One last one. A team's entire dataset comfortably fits on a single ordinary machine, and every one of their writes stays inside one table.",
+     "said": "dataset",
+     "heard": "data set"
+    },
+    {
+     "line": "One last one. A team's entire dataset comfortably fits on a single ordinary machine, and every one of their writes stays inside one table.",
+     "said": "writes",
+     "heard": "rights"
+    }
+   ]
+  },
+  "10a": {
+   "hash": "2de5c80e2ba6c096",
+   "takes": [
+    "4d95cafb01a323a3613f",
+    "735f1d83234b54569bd0",
+    "d373760d264a4b557978"
+   ],
+   "duration": 27.869,
+   "lines": [
+    {
+     "text": "It's tempting to assume more distributed machinery is simply the stronger, safer choice by default.",
+     "start": 0.15,
+     "end": 5.854
+    },
+    {
+     "text": "But every single cost measured in this topic exists to solve one specific problem: coordinating data that's genuinely spread across separate machines. Their data was never spread across anything.",
+     "start": 6.274,
+     "end": 22.434
+    },
+    {
+     "text": "So no. None of that machinery buys them a single thing they actually need.",
+     "start": 22.854,
+     "end": 27.519
+    }
+   ],
+   "lufs": -16.4,
+   "true_peak": -1.9,
+   "wpm": 125,
+   "wer": 0.0,
+   "exact": true,
+   "tolerated": []
+  }
+ }
+}
