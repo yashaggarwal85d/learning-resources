@@ -55,11 +55,22 @@ function imports(dir) {
   return seen;
 }
 
+// The registry is the index every topic adds itself to (its own entry is compared on its own below), and
+// every topic's prerequisites.mdx reaches it through Resource.astro, which pulls in the registry's own
+// shared lib code (live.ts, topic-checks.ts and what those import) — infrastructure every topic legitimately
+// references, not content the topic owns, so it's excluded from "owned" the same way the registry itself is.
+const SHARED_VIA_REGISTRY = new Set([
+  'site/src/topics/registry.ts',
+  'site/src/lib/live.ts',
+  'site/src/lib/topic-checks.ts',
+  'site/src/lib/notes-rules.ts',
+  'site/src/lib/coverage.ts',
+  'site/src/lib/syllabus.ts',
+]);
 const problems = [];
 for (const t of before) {
   const dir = `site/src/topics/${t.slug}/`;
-  // The registry is the index every topic adds itself to; a live topic's own entry is compared on its own below.
-  const owned = new Set([...imports(dir)].filter((p) => p !== 'site/src/topics/registry.ts'));
+  const owned = new Set([...imports(dir)].filter((p) => !SHARED_VIA_REGISTRY.has(p)));
   const hits = changed.filter((p) => p.startsWith(dir) || owned.has(p));
   if (after.get(t.id)?.text !== t.text) hits.push(`site/src/topics/registry.ts (the ${t.id} entry)`);
   if (hits.length && !unlocked.has(t.id)) problems.push(`${t.id} is live and locked, but these changed: ${[...new Set(hits)].join(', ')}`);
