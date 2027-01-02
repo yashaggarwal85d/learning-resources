@@ -34,6 +34,11 @@ const DOMAINS = [
     title: 'Data Structures & Algorithms',
     tagline: 'Engineering-grade structures and algorithms, stepped through live and tied to the systems they power.',
   },
+  {
+    id: 'system-design',
+    title: 'System Design',
+    tagline: 'Interview-grade system design, whiteboard to defensible architecture, one real system at a time.',
+  },
 ] as const;
 
 const clean = (s: string) =>

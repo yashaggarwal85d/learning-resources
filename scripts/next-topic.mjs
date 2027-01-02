@@ -26,7 +26,7 @@ const { loadDomains } = await import(pathToFileURL(join(root, 'site/src/lib/syll
 const { TOPICS } = await import(pathToFileURL(join(root, 'site/src/topics/registry.ts')).href);
 const domains = loadDomains();
 process.chdir(root);
-const alias = { de: 'data-engineering', dsa: 'data-structures-and-algorithms', rust: 'rust-systems-engineering' };
+const alias = { de: 'data-engineering', dsa: 'data-structures-and-algorithms', rust: 'rust-systems-engineering', sd: 'system-design' };
 const want = (alias[domainArg.toLowerCase()] ?? domainArg).toLowerCase().replace(/&/g, 'and').replace(/[^a-z]+/g, ' ').trim();
 const d = domains.find((x) => [x.id, x.title].some((n) => { const s = n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]+/g, ' ').trim(); return s === want || s.startsWith(want + ' '); }));
 if (!d) die(`unknown domain "${domainArg}"`);
@@ -34,7 +34,7 @@ const domain = d.id;
 const order = d.milestones.flatMap((m) => m.chapters.flatMap((c) => c.topics.filter((t) => !t.skipped).map((t) => ({ title: t.title, refresher: !!t.refresher, scope: t.scope, m, c }))));
 const reg = new Map(TOPICS.filter((t) => t.domain === domain).map((t) => [t.syllabusTitle, t]));
 
-const PREFIX = { 'data-engineering': 'de', 'data-structures-and-algorithms': 'dsa', 'rust-systems-engineering': 'rust' };
+const PREFIX = { 'data-engineering': 'de', 'data-structures-and-algorithms': 'dsa', 'rust-systems-engineering': 'rust', 'system-design': 'sd' };
 const words = (x, n) => x.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter((w) => !['and', 'the', 'of', 'a', 'an', 'in', 'to', 'for', 'with', 'its'].includes(w)).slice(0, n).join('-');
 
 // Chapters whose plan exists: chapter number -> "<milestone dir>/<chapter dir>".
