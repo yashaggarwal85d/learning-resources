@@ -1,7 +1,7 @@
 // Live reels are locked: once a topic is live (signed off and shipped), nothing it is made of may change by accident.
 //   node scripts/check-locked.mjs [base]     checks the changes from <base> (default origin/main) to HEAD; exit 1 if any
 //                                            touch a locked reel without an unlock
-// A live topic's files are: its folder, its narration audio, its registry entry, every file its reel imports (followed
+// A live topic's files are: its folder, its registry entry, every file its reel imports (followed
 // through relative imports, so a chapter-level file such as refreshers.tsx counts), and the shared player code every
 // reel runs on (SHARED below). A change to any of them needs a commit in the range whose message has a line
 // "Unlock: <topic-id>" (or "Unlock: shared" for SHARED files), written only when the owner asked for that change
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const git = (...a) => spawnSync('git', a, { cwd: root, encoding: 'utf8' });
-const SHARED = ['site/src/reels/ReelPlayer.tsx', 'site/src/reels/ReelFeed.tsx', 'site/src/reels/narration.ts', 'site/src/reels/progress.ts', 'site/src/layouts/', 'site/src/styles/', 'site/src/pages/'];
+const SHARED = ['site/src/reels/ReelPlayer.tsx', 'site/src/reels/ReelFeed.tsx', 'site/src/reels/progress.ts', 'site/src/layouts/', 'site/src/styles/', 'site/src/pages/'];
 
 const base = process.argv[2] && !/^0+$/.test(process.argv[2]) ? process.argv[2] : 'origin/main';
 if (git('rev-parse', '--verify', '--quiet', `${base}^{commit}`).status !== 0) {
@@ -60,7 +60,7 @@ for (const t of before) {
   const dir = `site/src/topics/${t.slug}/`;
   // The registry is the index every topic adds itself to; a live topic's own entry is compared on its own below.
   const owned = new Set([...imports(dir)].filter((p) => p !== 'site/src/topics/registry.ts'));
-  const hits = changed.filter((p) => p.startsWith(dir) || p.startsWith(`site/public/audio/${t.id}/`) || owned.has(p));
+  const hits = changed.filter((p) => p.startsWith(dir) || owned.has(p));
   if (after.get(t.id)?.text !== t.text) hits.push(`site/src/topics/registry.ts (the ${t.id} entry)`);
   if (hits.length && !unlocked.has(t.id)) problems.push(`${t.id} is live and locked, but these changed: ${[...new Set(hits)].join(', ')}`);
 }

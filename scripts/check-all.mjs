@@ -1,6 +1,6 @@
 // Runs every pre-ship check from /make-topic (.claude/skills/make-topic, sections 9 and 11) in one command and prints a timing summary.
 //   node scripts/check-all.mjs                  all checks (from the repo root or site/)
-//   node scripts/check-all.mjs --only reels     just the named checks (locked, docs, sources, build, narration, reels, links)
+//   node scripts/check-all.mjs --only reels     just the named checks (locked, docs, sources, build, reels, links)
 //   node scripts/check-all.mjs --skip links     everything except the named checks
 //   node scripts/check-all.mjs --only reels --topic asymptotic-notation   the reel test for matching reels only (while fixing)
 //   node scripts/check-all.mjs --changed [base]  every check, with the reel and link checks limited to what the changes
@@ -69,7 +69,6 @@ const checks = [
     return folders.every((f) => run('node', ['scripts/sources.mjs', 'check', f], root));
   }],
   ['build', () => run('npm', ['run', 'build'])],
-  ['narration', () => run('npm', ['run', 'test:narration'])],
   ['reels', () => (results.build?.ok === false ? (console.error('skipped: build failed'), false) : run('npm', ['run', 'build'], site, HELD) && withPreview(() => run('npm', ['run', 'test:reels', '--', URL_ROOT, ...(topic ? [topic] : [])], site, HELD) && run('npm', ['run', 'test:editor', '--', URL_ROOT], site, HELD)))],
   ['links', () => (linkFiles === null ? (console.log('no topic changed: no links to check'), true) : run('node', ['scripts/check-links.mjs', ...linkFiles], root))],
 ];

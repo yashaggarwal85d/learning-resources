@@ -140,7 +140,7 @@ Built for experts. Research on how experienced learners learn (the "expertise re
 - **Find anything.** Full-text search across topics, a glossary of terms linked from wherever they appear, and a prerequisite map showing what each topic builds on.
 - **Built for deep work.** Reading-time estimates per layer, keyboard-first navigation, typeset maths and code, citations that open in place, and a print/PDF view of any topic.
 - **The feed, with an exit.** Swiping advances to the next topic, but every topic also has its own address and every step can be linked (`?step=6`), and the curriculum tree jumps straight to any live reel, so studying and revisiting are as easy as browsing.
-- **Accessible to everyone (WCAG 2.2 AA).** Every animation has a text equivalent that carries the same information; full keyboard use; visible focus; colour contrast checked against the theme; captions for any narration; no sound until the learner turns it on; still frames when reduced motion is on.
+- **Accessible to everyone (WCAG 2.2 AA).** Every animation has a text equivalent that carries the same information; full keyboard use; visible focus; colour contrast checked against the theme; still frames when reduced motion is on.
 - **Fast and findable.** Every page is pre-rendered to static HTML, so it loads quickly, works with JavaScript slow or off, and is indexed by search engines. Each topic has a share image and appears in a sitemap. Targets: Largest Contentful Paint under 2.5 s, Interaction to Next Paint under 200 ms, Cumulative Layout Shift under 0.1, on a mid-range phone.
 - **Works offline.** Topics a learner has opened stay available offline (installable as a web app).
 - **Feedback loop.** The "report an error or unclear part" link on every topic (see [Correctness and currency](#correctness-and-currency--how-we-make-sure)), and privacy-friendly, cookie-free analytics on where learners drop off or miss questions, used to improve topics.
@@ -173,7 +173,7 @@ One topic at a time is produced start to finish as a single scrollable reel, fol
 6. **Polish for beauty & memorability.** Refine visuals, layout, and pacing until it looks exceptional and sticks in memory. _(Rule #4)_
 7. **Flow review.** Read the previous topic, this one and the next in sequence; make sure every concept used was introduced earlier or declared, the opening bridge and closing handoff read naturally, and nothing arrives as a surprise. Record the topic's `introduces` and `uses` concepts. _(Rule #5)_
 8. **Review.** Launch the brutal, hardcore critic review agents described in [Correctness and currency](#correctness-and-currency--how-we-make-sure) (fact-checker, red team, currency checker, expert reader, gap hunter), plus reviewers for learning design, accessibility and looks. CI must be green (every example runs, every claim is sourced, every link resolves). Each finished milestone also gets a human practitioner's sign-off. If it's not up to the mark, go back to step 2.
-9. **Check against the Definition of Done and the [Quality Record](QUALITY.md).** Every issue ever found is listed there with its guard; run its "Before shipping any topic" list and the automatic checks (`npm run build`, `npm run test:narration`, `npm run test:reels`). A failing check is fixed at its cause, never skipped, loosened or worked around (for example by holding the topic back). Any new issue found gets a row and a guard there. Confirm every criterion above is met before shipping.
+9. **Check against the Definition of Done and the [Quality Record](QUALITY.md).** Every issue ever found is listed there with its guard; run its "Before shipping any topic" list and the automatic checks (`npm run build`, `npm run test:reels`). A failing check is fixed at its cause, never skipped, loosened or worked around (for example by holding the topic back). Any new issue found gets a row and a guard there. Confirm every criterion above is met before shipping.
 10. **Wire it into the experience.** Link the finished topic into the master page and the vertical feed so it is reachable in the hierarchy.
 11. **Ship the topic.** One topic at a time, in syllabus order — finish and ship it before starting the next. It goes live only when every topic before it in its domain is live. _(Rule #2, Rule #5)_
 
@@ -190,7 +190,7 @@ Grown as topics need them, documented in one place, and themed only through the 
 
 - **Page structure:** the hub, domain, milestone and chapter pages; the topic layout with its layers, table of contents, breadcrumbs, depth-on-demand sections and prev/next.
 - **Reading:** headings and type scale, callouts (key idea, warning, production note, frontier), definitions and glossary terms, figures with captions, tables, footnotes and citations, typeset maths, code blocks with copy and run.
-- **Learning machinery:** the reel player with its step controls, segmented progress bar, narration and captions, prediction prompts, the self-assessment questions with worked answers, the skip-what-you-know diagnostic, the review queue, progress and the "last verified" box.
+- **Learning machinery:** the reel player with its step controls, segmented progress bar, prediction prompts, the self-assessment questions with worked answers, the skip-what-you-know diagnostic, the review queue, progress and the "last verified" box.
 - **Labs:** the in-browser runner (SQL and Python), result tables and charts, and the "run this locally" panel.
 - **Diagram and animation building blocks:** the time and easing utilities, the responsive canvas, and primitives such as nodes, edges, arrows, labels, value readouts, sliders and toggles for interactive models. Topic visuals are composed from these, so they share a visual grammar while the explanation stays original.
 - **Site-wide:** navigation, search, the feedback link, share images, and the offline and print views.
@@ -212,8 +212,6 @@ A new shared component is added when a second topic would need the same thing; u
 | Maths and code | **KaTeX**, **Shiki** | Typeset formulas; highlighted code at build time |
 | In-browser labs | **DuckDB-WASM**, **PGlite**, **Pyodide** | SQL and Python in the page, no install |
 | Search | **Pagefind** | Full-text search over the static site, no server |
-| Sound (optional) | **WebAudio**, synthesised live | Original score only; no licensed or copyrighted music |
-| Narration (optional) | Self-hosted open-source TTS model (no vendors) | One original female signature voice, generated at build time, see [Narration](#narration-voice-over) |
 | Hosting | **GitHub Pages** via GitHub Actions on push to `main` | Exact version pins, so builds are reproducible |
 | Verification | **Playwright** + Chromium, CI | Screenshots, overflow scans, frame-time runs and executable snippets, see [Verification](#verification) |
 
@@ -248,89 +246,6 @@ These are rules for how animations behave. The building blocks are shared; the v
 - **Calm when asked.** With reduced motion turned on, each reel shows a chosen still frame instead of playing.
 - **Full of motion, never idle (owner decision 2026-10-20).** Every step moves: something draws, lands, counts, flows or locks on, so the learner is always watching the mechanism happen, never a static slide with a caption. A step whose figure would make sense as a still image hasn't found its motion yet. One motion language everywhere (DESIGN.md → Motion): two easing curves, a handful of named moves (draw, plot, decode, lock-on, rise, file change), position, scale and opacity only, so it stays smooth at 60 fps on a phone.
 - **Engaging by design.** Every reel opens on a hard, concrete problem; asks the learner to predict at least once before it explains (a `predict` step); shows the surprising number; and ends each key step with one sentence worth keeping (the step's `takeaway`). The debrief collects those sentences.
-
-### Narration (voice-over)
-
-Reels can carry an optional voice-over that narrates each step, which makes them more engaging and lets the learner watch the animation instead of reading.
-
-**No vendors.** The voice is generated by our own pipeline (`site/narration/`), with an open-source text-to-speech model running on our own machines; CI verifies every clip. There is no third-party voice service, API, account or per-use fee, and no voice actor.
-
-#### The voice
-
-- **Female, always.** The narrator **must be a female voice**. This is a fixed requirement, not a preference, and every model, voice or setting we evaluate is judged against it first.
-- **One signature voice.** A single narrator for the whole site, identical in every reel, chapter and domain, so the voice becomes part of the identity like the briefing theme.
-- **Reference qualities.** The brief is modelled on the qualities of two ChatGPT voices, "Sky" and "Sol" (which OpenAI describes as savvy and relaxed). We take their qualities, not their sound.
-- **Character:** a trusted expert sitting next to you. She is charming, calm and confident, warm without being sweet, and never theatrical, salesy or robotic.
-- **Tone:** warm and soothing, with a light smile in the voice; friendly but serious about the subject.
-- **Pitch:** slightly low, in the mid range for a female voice; never shrill, with no upward lilt at the end of statements.
-- **Texture:** soft, faintly breathy and slightly husky; smooth, with no harsh sibilance ("s" sounds), clicks or metallic artefacts.
-- **Delivery:** relaxed and conversational, like a friend explaining something over coffee rather than an announcer or a lecturer.
-- **Pace:** unhurried, about 130–155 words per minute including pauses, with natural pauses: a short pause between clauses, a longer one between ideas, and a deliberate beat before each reveal.
-- **Emphasis:** stress lands on the one word that carries the meaning (the number, the trade-off, the surprise). Questions rise naturally; prediction prompts sound genuinely curious.
-- **Accent:** neutral, internationally clear English that learners anywhere can follow, consistent across every clip.
-- **Diction:** precise. Every technical term, acronym and number is crisp and correctly pronounced, even inside dense sentences.
-
-#### Generating it ourselves
-
-- **Model.** An open-source text-to-speech model run on our own machines. The site is a personal, non-commercial project (owner decision 2026-10-13), so a model's licence must allow self-hosted personal and non-commercial use; weights released under a research or non-commercial licence qualify, and the licence is recorded in `voice.json` → `model.licence`. If the site ever becomes commercial, the voice is re-chosen among commercially licensed models first and every clip regenerated.
-- **The chosen voice (October 2026).** After listening comparisons of Kokoro, Qwen3-TTS (designed voices), VoxCPM2, Chatterbox and Orpheus, the site owner chose **Orpheus 3B ("tara")**: Canopy Labs' fine-tuned model, run as a quantised GGUF on CPU (Apache-2.0 model card; built on Llama 3.2, so it carries a "Built with Llama" credit). The frozen settings live in `site/narration/voice.json`.
-- **Natural delivery, by method.** Orpheus is most natural when driven well, so every clip is made the same way:
-  - the script is written for speaking (short lines, questions that rise, ellipses where a thought lands), separate from the on-screen text;
-  - each line is generated as several takes at slightly different sampling settings;
-  - takes that don't say the line are rejected: a local speech-to-text model transcribes each take, and every difference must be one a listener would not notice (a homophone, a spelled acronym, words split or merged, a number as digits; `site/narration/match.py`), never a skipped, added or garbled word; takes whose pace is off are rejected too; of the rest an exact take beats a tolerated one, then the one with the most pitch movement wins, and a clip that would be too fast or slow swaps in slower or faster passing takes;
-  - the chosen lines are joined with designed pauses: a short gap between lines, a longer one after a question, and explicit beats before reveals.
-- **Choosing the voice.**
-  - Audition the model's built-in female voices against the brief on one real topic script.
-  - Tune speed, and blend voice styles where the model allows it, until the result matches the brief.
-  - Then **freeze it**: the model version, voice settings and any seed are pinned in the repo, so every reel sounds identical forever. A change of voice is a deliberate, reviewed decision that regenerates every clip.
-- **Original, never an imitation.** The voice is never cloned from recordings of a real, identifiable person or an existing product voice (including the actual Sky and Sol voices). That needs consent and invites right-of-publicity disputes. No voice cloning of anyone, ever.
-- **Build-time generation.**
-  - Audio is generated when a topic is built, never in the visitor's browser. It is generated on the owner's PC (GPU) with the frozen voice: by `/make-topic` as it finishes each topic, and in bulk by `/narrate` for topics that went live before they were narrated (owner decision 2026-10-17: such a topic is listed in `site/src/topics/renarration.json` until its audio exists).
-  - Each clip is cached by a hash of its script, voice and settings, so only steps whose wording changed are regenerated.
-  - The site serves the finished files.
-
-#### Scripts and timing
-
-- **One script per reel step.** Narration is written per step in the topic's `narration.json`, next to the reel, with an extra clip for each predict step's answer.
-- **Waits with the reel.** When the reel waits for the learner, the narration waits too; "next" plays the next step's clip.
-- **Three texts, one rule (owner rule 2026-10-13).** A step has the **on-screen text** (the labels and values inside the drawing), the **description** (the paragraph under the animation, the step's `body` in `reel.tsx`), and the **narration** (`narration.json`), which is both the **voice** and the **captions**, since the captions are the narration's words highlighted in time. The description is the written anchor: what is on screen, the names, the numbers, the claim, for a viewer with the sound off. The narration never reads the description aloud. Someone listening with eyes closed should get the mechanism; someone watching on mute should get it from the description; together they must not feel like the same text twice.
-- **The narrator's persona: an MIT professor at the board.** She teaches the way the best MIT lecturers do, and every script is written in that voice:
-  - *Mechanism first, reasons before rules.* She explains why the picture looks the way it does and why the system behaves that way, before she names the rule. A rule without its reason is not said.
-  - *She directs attention.* "Watch the right-hand column." "Count the arrows." She says what to look at as the animation moves, and what the final frame proves.
-  - *She anticipates the wrong intuition and corrects it.* She names the mistake a smart person makes here, and shows what goes wrong if you make it.
-  - *She asks before she reveals.* A sharp question, a beat, then the answer with its reason; on a predict step she sets up the reasoning without giving it away, and the answer clip says why the right option is right and why each tempting option fails.
-  - *She connects.* One sentence ties the step to what came before, and when it matters, to what this will be used for.
-  - *Numbers carry arguments.* She says a number only when the number is the point, and then says what it means ("sixty four runs, so one more pass merges all of them").
-  - *Precise, plain, calm.* Exact vocabulary used consistently, short spoken sentences, second person, no hype, no filler, no "let's dive in", no cheerleading, no jokes for their own sake; dry understatement is allowed. She treats the learner as a capable adult and never talks down.
-  - *She adds, never repeats.* Every step's narration says at least one thing the description does not. A recap step says what to carry away and why it matters next, not the description's list.
-  The build enforces the floor (`topic-checks.ts`, check 5): no step's narration shares half or more of its four-word phrases with its description, and no description sentence of eight words or more is spoken verbatim. The content review judges the rest: would an MIT professor say this, and does it teach? The full writing brief, with examples, is `.claude/skills/narrate/teacher-pass.md`.
-- **Written to be heard.** Short sentences, second person ("you"), one idea per sentence, no filler, and numbers phrased the way they are spoken.
-- **Timings.** Assembly records exactly where each line starts and ends in its clip; captions show the line being spoken and light up its words in time.
-
-#### Pronunciation
-
-- **A shared pronunciation lexicon** covers every term with a non-obvious reading: PostgreSQL ("post-gres-Q-L"), SQL ("sequel" or "S-Q-L", one chosen and used everywhere), Kafka, Tokio, Dijkstra, Nginx, Iceberg names, people's names, Greek letters and units.
-- It is applied before generation, and new terms are added the first time they appear in a script.
-
-#### Audio standard
-
-- **Format:** Opus at 48 kHz mono as the main format, with MP3 as a fallback for older browsers.
-- **Loudness:** normalised to −16 LUFS integrated with a true peak at or below −1 dBTP, so every clip plays at the same level.
-- **Clean:** silence trimmed to a consistent 150 ms lead-in and 350 ms tail; no clipping, breaths kept natural but never loud.
-- **Mix:** narration sits clearly above any background music, which is ducked under the voice or absent.
-
-#### In the reel
-
-- **Always optional.** Sound is off until the learner turns it on, and the reel works fully silent.
-- **Always captioned.** Captions show every word, highlighted in time.
-- **Follows the controls.** Narration follows the reel's playback speed (with pitch kept natural), pause, step-back and replay.
-
-#### Review
-
-- **Script review.** Narration scripts go through the same correctness review as the text.
-- **Listening review.** Before a topic ships, every clip is listened to end to end for mispronunciations, wrong emphasis, artefacts and pacing.
-- **Automated checks.** At generation, a local speech-to-text model (faster-whisper, the model named in `voice.json`) transcribes every take, and only takes that say the line are used (above); the manifest lists every tolerated mishearing, so the listening review knows which clips to play first. In CI (`npm run test:narration`), every live reel must have narration whose clips match the current script hash (a changed line without new audio fails), with both audio formats present, loudness at −16 ± 1.5 LUFS, true peak at or below −1 dBTP, a pace within the clip limits and at most a few tolerated mishearings per clip; held reels get the same checks as warnings, and the run that releases them regenerates what the warnings name.
-- **Kept in sync.** Audio is regenerated whenever its script changes; unchanged lines reuse their cached takes.
 
 ### Theme — briefing
 

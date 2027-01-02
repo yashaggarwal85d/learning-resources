@@ -127,10 +127,7 @@ for (const [device, opts] of [
     const page = await ctx.newPage();
     const where = `${device} ${slug}`;
     page.on('pageerror', (e) => fail(`${where}: page error: ${e.message}`));
-    // A reel without narration yet (it is made last, ROUTINE.md section 7) asks for a manifest that isn't there; whether
-    // narration exists is test:narration's job, so that one 404 is not an error here. Every other console error is.
-    const noNarrationYet = (m) => m.text().startsWith('Failed to load resource') && /\/audio\/[^/]+\/manifest\.json$/.test(m.location().url ?? '');
-    page.on('console', (m) => m.type() === 'error' && !noNarrationYet(m) && fail(`${where}: console error: ${m.text()}`));
+    page.on('console', (m) => m.type() === 'error' && fail(`${where}: console error: ${m.text()}`));
     await page.goto(`${root}${slug}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready); // measure text in the real fonts, never a fallback
     const reel = page.locator(`section[aria-label=${JSON.stringify(title)}]`);
@@ -192,7 +189,7 @@ for (const [device, opts] of [
       for (let i = 1; i < total; i++) {
         await reel.locator('[aria-label^="Step "]').nth(i).click();
         await page.waitForTimeout(500);
-        // The visual's height changes from step to step once narration captions are on, so measure the tap point on every step.
+        // The visual's height can change from step to step, so measure the tap point on every step.
         const vb = await reel.locator('[data-visual]').last().boundingBox();
         const yv = vb.y + vb.height / 2;
         for (const x0 of [60, 200]) {
@@ -262,34 +259,6 @@ for (const [device, opts] of [
       await page.waitForTimeout(300);
       if ((await stepNow()) !== before) fail(`${where}: a vertical swipe changed the step (${before} -> ${await stepNow()})`);
       await cdp.detach();
-    }
-
-    // Narration (when the reel has it): sound on shows captions that advance; pause freezes them; the next step switches clip.
-    const soundOn = reel.getByRole('button', { name: /^Turn narration on/ });
-    if (await soundOn.count()) {
-      await reel.locator('[aria-label^="Step "]').first().click();
-      await soundOn.click();
-      await page.waitForTimeout(2500);
-      // Where the captions are: the line on screen and how many of its words are lit.
-      const at = async () => `${await reel.locator('[aria-live="off"] p').innerText().catch(() => '')}|${await reel.locator('[aria-live="off"] p span.text-crema').count()}`;
-      const a1 = await at();
-      await page.waitForTimeout(1500);
-      const a2 = await at();
-      if (a1 === a2 || a1.endsWith('|0')) fail(`${where}: narration captions don't advance (${a1} -> ${a2})`);
-      await reel.getByRole('button', { name: /^(Pause|Play) \(P\)$/ }).click();
-      // The pause lands a frame or two after the click (a React effect); sample once it shows, or a word lit in between reads as moving.
-      await reel.getByRole('button', { name: 'Play (P)' }).waitFor({ timeout: 2000 }).catch(() => {});
-      await page.waitForTimeout(200);
-      const p1 = await at();
-      await page.waitForTimeout(1200);
-      if ((await at()) !== p1) fail(`${where}: narration keeps going while paused`);
-      await reel.getByRole('button', { name: /^(Pause|Play) \(P\)$/ }).click();
-      const first = await reel.locator('[aria-live="off"] p').innerText();
-      await reel.locator('[aria-label^="Step "]').nth(2).click();
-      await page.waitForTimeout(2500);
-      const second = await reel.locator('[aria-live="off"] p').innerText().catch(() => '');
-      if (!second || second === first) fail(`${where}: narration didn't switch clips with the step`);
-      await reel.getByRole('button', { name: /^Turn narration off/ }).click();
     }
 
     // Every step renders; predict steps can be answered.

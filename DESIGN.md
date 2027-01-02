@@ -23,8 +23,6 @@ Every topic drafted from 2026-10-20 on follows this arc (the content plan names 
 5. **Takeaways.** Each key step carries a `takeaway`: one sentence worth keeping, at most 20 words, saying nothing the step does not show. It appears under the description once the step's animation ends, and the debrief collects them all. A reel has at least three, and no more than one per step.
 6. **The recap.** The last step pulls the pieces together in one figure.
 
-The narration carries the same arc in the professor's voice (PROJECT_PLAN.md → Narration): it asks the question before the reveal and says why the picture looks the way it does.
-
 ## Canvas and layout
 
 - Build every step from `site/src/reels/kit.tsx` (the kit, below) and `Code` for code panels. Don't copy them into the topic.

@@ -1,5 +1,5 @@
 name: Full reel sweep
-# Every live reel, at desktop and phone size, plus narration and the notes editor: the full version of the checks
+# Every live reel, at desktop and phone size, plus the notes editor: the full version of the checks
 # CI and Deploy now run only a fixed canary of (scripts/affected.mjs, owner decision 2026-10-22: a shared-code push
 # must stay fast as topics keep growing). This runs on its own schedule so it never blocks a merge or a deploy; a
 # failure here is a real regression in shared code that a canary topic didn't happen to exercise, and it is fixed
@@ -52,9 +52,6 @@ jobs:
         run: npm ci
       - if: hashFiles('site/package-lock.json') != ''
         run: npm run build
-      - name: Narration matches every live reel's script
-        if: hashFiles('site/package-lock.json') != '' && matrix.device == 'desktop' && matrix.shard == 0
-        run: npm run test:narration
       - name: Install Chromium for the reel smoke test
         if: hashFiles('site/package-lock.json') != ''
         run: npx playwright install --with-deps chromium
