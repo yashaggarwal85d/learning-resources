@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 
-const UA = 'Mozilla/5.0 (compatible; learning-resources-source-check)';
+const UA = 'Mozilla/5.0 (compatible; source-check)';
 
 function htmlToText(html) {
   const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();

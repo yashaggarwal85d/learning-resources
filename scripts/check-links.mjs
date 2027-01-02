@@ -37,7 +37,7 @@ for (const f of files) {
   }
 }
 
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; learning-resources-link-check)' };
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; link-check)' };
 async function get(url) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
