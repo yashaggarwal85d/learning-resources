@@ -223,10 +223,65 @@ function Dijkstra({ t }: { t: number }) {
   );
 }
 
+/* ---------------------------------------------------------- System Design */
+// A request leaves the client, passes a load balancer, and fans out to three
+// servers in round-robin; the third is already at its limit and a rate
+// limiter sheds the request (429) instead of letting it through.
+const SIGNAL = '#ff6b5e';
+function Fanout({ t }: { t: number }) {
+  const cycle = 6;
+  const u = (t % cycle) / cycle;
+  const n = Math.floor(u * 9); // which request is currently in flight, 0..8
+  const leg = (u * 9) % 1;
+  const server = n % 3;
+  const shed = server === 2;
+  const client = [40, 90];
+  const lb = [150, 90];
+  const servers: [number, number][] = [[268, 34], [268, 90], [268, 146]];
+  const x1 = leg < 0.5 ? client[0] + (lb[0] - client[0]) * ease(leg / 0.5) : lb[0];
+  const y1 = 90;
+  const target = servers[server];
+  const x2 = leg >= 0.5 ? lb[0] + (target[0] - lb[0]) * ease((leg - 0.5) / 0.5) : lb[0];
+  const y2 = leg >= 0.5 ? 90 + (target[1] - 90) * ease((leg - 0.5) / 0.5) : 90;
+  const atServer = leg > 0.94;
+  return (
+    <>
+      <rect x={client[0] - 26} y={68} width={52} height={44} rx={8} fill={C.roast} stroke={C.mocha} strokeWidth={1.4} />
+      <text x={client[0]} y={94} textAnchor="middle" fontSize={9} fill={C.latte} style={mono}>client</text>
+      <rect x={lb[0] - 30} y={68} width={60} height={44} rx={8} fill={C.roast} stroke={C.cinnamon} strokeWidth={1.4} />
+      <text x={lb[0]} y={90} textAnchor="middle" fontSize={8.5} fill={C.crema} style={mono}>load</text>
+      <text x={lb[0]} y={101} textAnchor="middle" fontSize={8.5} fill={C.crema} style={mono}>balancer</text>
+      {servers.map(([sx, sy], i) => {
+        const overloaded = i === 2;
+        const hit = atServer && server === i;
+        return (
+          <g key={i}>
+            <line x1={lb[0] + 30} y1={90} x2={sx - 22} y2={sy} stroke={C.mocha} strokeWidth={1} opacity={0.5} />
+            <rect x={sx - 22} y={sy - 18} width={44} height={36} rx={7} fill={overloaded && hit && shed ? C.roast : C.roast} stroke={overloaded ? SIGNAL : C.cinnamon} strokeWidth={overloaded ? 1.6 : 1.3} opacity={overloaded ? 0.9 : 1} />
+            <text x={sx} y={sy + 4} textAnchor="middle" fontSize={8.5} fill={overloaded ? SIGNAL : C.crema} style={mono}>
+              {overloaded ? 'limit' : `s${i}`}
+            </text>
+          </g>
+        );
+      })}
+      {!(atServer && shed) && (
+        <circle cx={leg < 0.5 ? x1 : x2} cy={leg < 0.5 ? y1 : y2} r={5} fill={C.cinnamon} />
+      )}
+      {atServer && shed && (
+        <text x={servers[2][0]} y={servers[2][1] - 24} textAnchor="middle" fontSize={9} fill={SIGNAL} style={mono}>429</text>
+      )}
+      <text x={160} y={172} textAnchor="middle" fontSize={9} fill={C.latte} style={mono}>
+        request {n + 1} → s{server}{shed ? ' (rate limited)' : ''}
+      </text>
+    </>
+  );
+}
+
 const ART: Record<string, { C: (p: { t: number }) => React.ReactNode; still: number; label: string }> = {
   'data-engineering': { C: Pipeline, still: 1.3, label: 'Change events flowing from databases through a log into the lakehouse' },
   'rust-systems-engineering': { C: Ownership, still: 2.2, label: 'A value moved between owners in Rust' },
   'data-structures-and-algorithms': { C: Dijkstra, still: 5.2, label: "Dijkstra's algorithm settling nodes in order of distance" },
+  'system-design': { C: Fanout, still: 0.4, label: 'A request load-balanced across three servers, shed by a rate limiter at its third' },
 };
 
 export default function DomainArt({ id }: { id: string }) {
