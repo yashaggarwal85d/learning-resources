@@ -17,6 +17,7 @@ This is the learning site: every syllabus topic becomes a short animated reel, m
 
 - **No routines.** The cloud routines, the claims branch and the daily audit are retired. The owner opens Claude Code on the PC or in the cloud and asks for topics.
 - **Making topics:** `.claude/skills/make-topic` does everything for one topic in one session, without subagents: plan the chapter if needed, research, storyboard, fact-check, coverage map, every file, content and looks reviews, every check, ship live.
+- **Narration removed (owner decision 2027-01-02).** The narration system (voice, pipeline, per-topic scripts, audio, the narrate and voice-showcase skills, the narration check and the reel player's sound UI) is gone entirely; the owner never listened to it. This touched `site/src/reels/ReelPlayer.tsx`, which every live reel runs on: `Unlock: shared`.
 
 ## Vocabulary the owner uses
 
