@@ -13,7 +13,7 @@ DB_CAN, NODE_PLAN, NODES, ITEMS = 20_000, 80_000, 22, 1_000_000_000
 # Recorded from lab/cache_lab.py: Redis 7.0.15, 4-vCPU cloud VM, 2 January 2027.
 ITEM_BYTES = 1_142
 GETS = [93_691, 92_223, 97_308]
-STAMPEDE = {"none": [200, 200, 200], "lock": [1, 1, 1], "early": [41, 37, 39]}  # most rebuilds at once, 200 clients, 200 ms
+STAMPEDE = {"none": [200, 200, 200], "lock": [1, 1, 1], "early": [5, 3, 6], "early, 1 s expiry": [48]}  # most rebuilds at once, 200 clients, 200 ms a rebuild, 3 s expiry
 LEASES = (17, 1.3)  # sourced, not measured: Facebook's peak database queries on such keys, thousands a second, before and after leases
 HITS = {"lru": (71.8, 58.1), "lfu": (77.3, 75.9)}  # steady, then with one scan read per normal read
 
@@ -37,6 +37,7 @@ def memory_for_hits():
     ten = harmonic(ITEMS // 10) / total
     need = math.exp(0.99 * total - 0.5772156649) / ITEMS
     assert round(100 * ten) == 89 and round(100 * need) == 81
+    assert round(100 * (math.log(10_000) + 0.5772) / (math.log(100_000) + 0.5772)) == 81  # the lab's cache if it kept exactly the most popular tenth
     gb = need * ITEMS * ITEM_BYTES / 1e9
     assert round(gb) == 923 and round(gb / NODES) == 42
     return round(100 * ten, 1), round(100 * need, 1), round(gb), round(gb / NODES)
@@ -81,7 +82,7 @@ def node_dies():
 def stampede():
     """A key read 1,000 times a second and rebuilt in 200 ms: reads that arrive before the first rebuild lands."""
     assert round(1_000 * 0.2) == 200 and all(x == 200 for x in STAMPEDE["none"]) and all(x == 1 for x in STAMPEDE["lock"])
-    assert max(STAMPEDE["early"]) == 41 and min(STAMPEDE["early"]) == 37 and round(sum(STAMPEDE["early"]) / 3, -1) == 40
+    assert max(STAMPEDE["early"]) == 6 and min(STAMPEDE["early"]) == 3 and STAMPEDE["early, 1 s expiry"] == [48]
     assert round(HITS["lru"][0] - HITS["lru"][1]) == 14 and round(HITS["lfu"][0] - HITS["lfu"][1], 1) == 1.4
 
 

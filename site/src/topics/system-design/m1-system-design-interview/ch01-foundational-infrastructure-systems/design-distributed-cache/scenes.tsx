@@ -362,7 +362,7 @@ export function SoftTtl({ t }: StepCtx) {
       <T x={X(0.78)} y={120} s={15} a="middle" f={C.primary}>old, still served</T>
       <T x={X(0.55)} y={80} s={14} a="middle" f={C.primary}>soft expiry</T>
       <T x={X(1)} y={80} s={14} a="end" f={C.secondary}>hard</T>
-      <line x1={X(now)} x2={X(now)} y1={86} y2={196} stroke={C.focus} strokeWidth={2.4} />
+      <line x1={X(now)} x2={X(now)} y1={137} y2={196} stroke={C.focus} strokeWidth={2.4} />
       <T x={clamp(X(now), 70, 520)} y={216} s={14} a="middle" f={C.focus}>now</T>
       <rect x={X(0.57)} y={152} width={(X(0.72) - X(0.57)) * seg(now, 0.57, 0.72)} height={22} rx={3} fill={C.second} />
       <T x={X(0.55) - 10} y={168} s={14} a="end" f={C.second} o={seg(now, 0.56, 0.6)}>one refresh</T>
@@ -370,7 +370,7 @@ export function SoftTtl({ t }: StepCtx) {
         <line x1={50} x2={550} y1={250} y2={250} stroke={C.line} />
         <T x={50} y={284} s={15} f={C.secondary}>most rebuilds at once, 200 clients</T>
       </In>
-      {([['no protection', 200, C.bad, C.badText], ['random early refresh', 41, C.primary, C.primary], ['a lock', 1, C.focus, C.focus]] as const).map(([s, v, fill, f], i) => (
+      {([['no protection', 200, C.bad, C.badText], ['random early refresh', 6, C.primary, C.primary], ['a lock', 1, C.focus, C.focus]] as const).map(([s, v, fill, f], i) => (
         <In key={s} t={t} at={3.5 + i * 0.35}>
           <T x={50} y={320 + i * 46} s={14} f={C.primary}>{s}</T>
           <Bar x={300} y={306 + i * 46} w={Math.max(2, (190 * v) / 200) * easeOut(seg(t, 3.6 + i * 0.35, 4.3 + i * 0.35))} h={18} full={190} fill={fill} />
@@ -404,7 +404,7 @@ export function LateFill({ t, answer }: StepCtx) {
       {msg(D, A, 62, 'reads 42', 0.5, T0)}
       {msg(B, D, 96, 'writes 43', 1.2, T0)}
       {msg(B, K, 130, 'deletes the key', 1.9, T0)}
-      {!a && <T x={(A + K) / 2} y={176} s={15} a="middle" f={C.focus} w={700} o={seg(t, 2.6, 3)}>42 arrives</T>}
+      {!a && <T x={(A + K) / 2} y={176} s={15} a="middle" f={C.focus} w={700} o={seg(t, 2.6, 3)}>42 on its way</T>}
       {a && msg(A, K, 166, 'sets 42', 0.3, t, C.badText)}
       {a && (
         <>
@@ -459,7 +459,7 @@ export function Recap({ t }: StepCtx) {
       <Nodes t={t} at={0.7} y={180} />
       {tag(300, 236, '923 GB, 99% hits, LFU, leases', 1.8, C.focus)}
       <Draw pts={[[300, 250], [300, 300]]} t={t} from={2.2} to={2.6} stroke={C.line} w={1.4} pen={false} />
-      <Box x={190} y={300} w={220} h={56} label="database" sub="at most 20,000 a second" t={t} at={2.4} />
+      <Box x={190} y={300} w={220} h={56} label="database" sub="max 20,000 / s" t={t} at={2.4} />
       <Box x={34} y={300} w={130} h={56} label="spare pool" sub="1%" t={t} at={3} />
       {tag(300, 396, 'write here first, then delete the key', 3.6)}
       {tag(300, 428, 'every key expires', 4.1, C.secondary)}

@@ -4,6 +4,7 @@
 - Vattani, Chierichetti and Lowenstein, "Optimal Probabilistic Cache Stampede Prevention", PVLDB 8(8), 2015. [link](https://cseweb.ucsd.edu/~avattani/papers/cache_stampede.pdf)
 - "Key eviction" and "Redis cluster specification", Redis documentation. [link](https://redis.io/docs/latest/develop/reference/eviction/)
 - Yang, Yue and Rashmi, "A large scale analysis of hundreds of in-memory cache clusters at Twitter", USENIX OSDI, 2020. [link](https://www.usenix.org/system/files/osdi20-yang.pdf)
+- Yang et al., "FIFO Queues are All You Need for Cache Eviction", ACM SOSP, 2023. [link](https://jasony.me/publication/sosp23-s3fifo.pdf)
 - Lamping and Veach, "A Fast, Minimal Memory, Consistent Hash Algorithm", 2014. [link](https://arxiv.org/pdf/1406.2294)
 - Richard Jones, "libketama: Consistent Hashing library for memcached clients", Last.fm, 2007. [link](https://www.metabrew.com/article/libketama-consistent-hashing-algo-memcached-clients)
 - "Caching challenges and strategies", Amazon Builders' Library. [link](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/)

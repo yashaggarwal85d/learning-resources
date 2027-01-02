@@ -69,8 +69,9 @@ def throughput():
     return out
 
 
-def stampede(mode, clients=200, seconds=3.0, ttl=1.0, beta=1.0):
-    """Clients read one hot key every 10 ms or so. It lives for 1 s. Count database rebuilds, and the most running at once."""
+def stampede(mode, clients=200, seconds=7.0, ttl=3.0, beta=1.0):
+    """Clients read one hot key every 10 ms or so. It lives for 3 s, well over the 1.7 s or so
+    before expiry at which early refresh starts at this read rate. Count database rebuilds, and the most running at once."""
     r = Conn(); r("FLUSHALL")
     lock, state = threading.Lock(), {"now": 0, "peak": 0, "total": 0, "waits": 0}
     def rebuild(c):
@@ -154,7 +155,7 @@ if __name__ == "__main__":
         ITEM = memory(r); print("bytes per 1,000-byte item", round(ITEM), flush=True)
         print("GET a second, one process", throughput(), flush=True)
         for m in ("none", "lock", "early"):
-            print("stampede", m, "(most rebuilds at once, rebuilds in 3 s)", [stampede(m) for _ in range(3)], flush=True)
+            print("stampede", m, "(most rebuilds at once, rebuilds in 7 s)", [stampede(m) for _ in range(3)], flush=True)
         for p in ("allkeys-lru", "allkeys-lfu"):
             print("hit rate %", p, "(steady, during a scan)", eviction(p), flush=True)
         print("stale set: cached after a plain set; lease accepted?; cached after", stale_set())

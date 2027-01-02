@@ -19,7 +19,7 @@
 | 9 | Eviction | LRU and LFU bars; the scan arrives and LRU falls | 71.8 to 58.1 against 77.3 to 75.9 |
 | 10 | Write policies | Three lanes, dots in the order each policy writes | What each can lose |
 | 11 | Predict: a hot key expires | 200 clients; after the answer all 200 turn red, then one | 200 against 1 |
-| 12 | Refresh before expiry | Timeline: soft TTL, one refresh, old value served | 200, 41, 1 |
+| 12 | Refresh before expiry | Timeline: soft TTL, one refresh, old value served | 200, 6, 1 |
 | 13 | Predict: the late fill | Sequence between A, cache, database, B | Cache 42, database 43 |
 | 14 | A node dies | 22 nodes, one red; the database bar jumps | 95,486 against 20,000 |
 | 15 | Recap | The architecture draws with its numbers | Whole design |

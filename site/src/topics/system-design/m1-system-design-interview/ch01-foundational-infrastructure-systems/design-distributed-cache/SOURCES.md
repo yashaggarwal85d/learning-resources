@@ -62,6 +62,8 @@ Version: Yang, Yue, Rashmi, USENIX OSDI 2020
 
 > prioritized over cache eviction.
 
+> workloads have an α around 1.4.
+
 Contents:
 - Popularity is roughly Zipfian; FIFO often does as well as LRU; expired items should go before evicting live ones.
 
@@ -129,6 +131,17 @@ Version: page as served 2 January 2027
 
 Contents:
 - Cold caches after a restart or a new cluster; latency cache against capacity cache.
+
+## FIFO Queues are All You Need for Cache Eviction
+URL: https://jasony.me/publication/sosp23-s3fifo.pdf
+Version: Yang et al., ACM SOSP 2023
+
+> a simple, scalable eviction algorithm with three static (fixedsize) FIFO queues.
+
+> on 6594 cache traces from 14 datasets, we show that S3FIFO has lower miss ratios than state-of-the-art algorithms
+
+Contents:
+- Three queues in place of an LRU order.
 
 ## Redis — Cluster specification
 URL: https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/

@@ -65,7 +65,7 @@ return 0
 
 A write deletes both keys together. This version stops late fills but not stampedes: to stop those too, hand out a token only when no lease exists. In production, also set an expiry on the value.
 
-**Refreshing early at random.** In XFetch, each reader refreshes when `now − Δ·β·ln(rand)` passes the expiry, where Δ is the rebuild time. The nearer the expiry, the likelier a refresh. It needs no lock. It works best when a rebuild is short compared with the gap between reads. Our test key was read thousands of times a second with a 200 ms rebuild, so dozens of clients volunteered before the first one finished.
+**Refreshing early at random.** In XFetch, each reader refreshes when `now − Δ·β·ln(rand)` passes the expiry, where Δ is the rebuild time. The nearer the expiry, the likelier a refresh. It needs no lock. The busier the key and the slower the rebuild, the earlier it starts, so the expiry must be much longer than the rebuild. With a 200 ms rebuild and a 3 s expiry, our very busy key peaked at 3 to 6 rebuilds. With a 1 s expiry it had no quiet period left, and peaked at 48.
 
 **Three ways to place keys.** The ring stores 100 to 200 points per server in ketama. Jump hash needs no memory and spreads keys more evenly, but buckets are numbered, so you can only add or remove at the end. Redis Cluster uses a fixed table: a key hashes to one of 16,384 slots, and slots are assigned to nodes, which makes moves explicit.
 
@@ -88,17 +88,18 @@ A write deletes both keys together. This version stops late fills but not stampe
 | Memory for a 1,000-byte item with an expiry | 1,142 bytes |
 | Reads of 1,000-byte values, one process | 92,223 to 97,308 a second |
 | Rebuilds at once, no protection, 200 clients | 200 |
-| Rebuilds at once, random early refresh | 37 to 41 |
+| Rebuilds at once, random early refresh, 3 s expiry | 3 to 6 |
+| The same with a 1 s expiry | 48 |
 | Rebuilds at once, lock | 1 |
 | LRU hit rate, then during a scan | 71.8%, then 58.1% |
 | LFU hit rate, then during a scan | 77.3%, then 75.9% |
 | Late fill with a plain set | old value stays |
 | Late fill with a lease | refused |
 
-The eviction test has 100,000 items with popularity 1/rank, and room for about 10,000. The scan reads one new item for every normal read.
+The eviction test has 100,000 items with popularity 1/rank, and room for about 10,000. The scan reads one new item for every normal read. A cache that always held exactly the most popular tenth would score 81%, so real policies fall short of the ideal curve in step 4.
 
 **Break it yourself.**
-1. Raise `beta` in the early-refresh test from 1 to 4. Does the peak fall?
+1. Run early refresh with `ttl=1.0`, then `ttl=3.0`. Why does the short expiry break it?
 2. Lower the clients from 200 to 5. Which protection is still worth having?
 3. Set the cache to hold half the items. Does the gap between LRU and LFU survive?
 
@@ -127,7 +128,7 @@ The eviction test has 100,000 items with popularity 1/rank, and room for about 1
 ## The frontier
 
 - **Measuring consistency from outside.** Meta's Polaris acts as a cache client, compares replicas after each invalidation, and reports how many writes are consistent within a few minutes. It took one cache from 6 nines to 10 by showing which bugs to fix.
-- **Simpler eviction.** Recent designs build on queues instead of an exact LRU order, because queues need less locking.
+- **Simpler eviction.** S3-FIFO (2023) uses three plain queues instead of an LRU order. Its authors report fewer misses than leading algorithms on 6,594 traces, and better scaling over many cores.
 - **Flash behind memory.** Keep hot items in memory and the long tail on SSD. It is attractive for exactly the reason in step 4: the last points of hit rate need the most space.
 
 </section>

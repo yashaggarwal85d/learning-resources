@@ -51,7 +51,7 @@ const reel: Reel = {
         explain: (
           <>
             The popular items are quick wins. After that, each extra point needs many items that are rarely read. Here 99% takes 923 GB, or 42 GB on each of 22 nodes. This assumes popularity
-            falls as 1/rank; real traces are often steeper, which needs less.
+            falls as 1/rank and the cache keeps the right items. Real traffic is often more skewed, which needs less.
           </>
         ),
       },
@@ -157,8 +157,8 @@ const reel: Reel = {
       title: 'Better: refresh before it expires',
       body: (
         <>
-          A lock still makes readers wait. So use two expiries. After the soft one, a single client refreshes while everyone keeps reading the old value. The hard one is the real limit. Choosing at random to refresh early needs no lock, but our
-          busy key still had about 40 rebuilds at once. And add jitter, so keys filled together don&apos;t expire together.
+          A lock still makes readers wait. So use two expiries. After the soft one, a single client refreshes while everyone keeps reading the old value. The hard one is the real limit. Without a lock, readers can each refresh early at random: our test peaked at 6
+          rebuilds, not 200. And add jitter, so keys filled together don&apos;t expire together.
         </>
       ),
       duration: 5,
@@ -186,7 +186,7 @@ const reel: Reel = {
       title: 'One node dies: the database gets 5 times its limit',
       body: (
         <>
-          22 nodes, so a dead one turns 4.5% of reads into misses: 95,486 a second for a database that can do 20,000. Facebook sends those reads to a small spare pool, about 1% of the servers, which fills in minutes. Also limit
+          22 nodes, so a dead one turns 4.5% of reads into misses: 95,486 a second for a database that can do 20,000. Facebook sends those reads to a small spare pool, about 1% of the servers, which starts helping within minutes. Also limit
           how many queries reach the database, and refuse the rest. A cold start is the same problem on every node at once.
         </>
       ),
