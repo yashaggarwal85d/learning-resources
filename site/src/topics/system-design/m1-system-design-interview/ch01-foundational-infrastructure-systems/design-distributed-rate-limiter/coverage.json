@@ -1,0 +1,449 @@
+{
+  "topic": "sd.design-distributed-rate-limiter",
+  "syllabus": [
+    {
+      "clause": "reported at Amazon, Google, Uber, Microsoft (multi-region quota/rate-limiting for internal APIs) and Atlassian",
+      "at": [
+        {
+          "step": "Defend it: one limit across three regions"
+        },
+        {
+          "step": "Requirements: what it promises, and what it does not"
+        }
+      ]
+    },
+    {
+      "clause": "fixed window, sliding window, token bucket and leaky bucket algorithms",
+      "at": [
+        {
+          "step": "Algorithm 1: a fixed window lets 200 through"
+        },
+        {
+          "step": "Algorithm 2: exact costs 8 times the memory"
+        },
+        {
+          "step": "Predict: what passes in the bucket’s worst minute?"
+        },
+        {
+          "step": "Algorithm 4: pass the burst, or smooth it"
+        }
+      ]
+    },
+    {
+      "clause": "and their accuracy/memory trade-offs",
+      "at": [
+        {
+          "step": "Algorithm 2: exact costs 8 times the memory"
+        },
+        {
+          "deep": "Lab: build, break, measure"
+        }
+      ]
+    },
+    {
+      "clause": "enforcing a limit across many stateless API servers without a single choke point",
+      "at": [
+        {
+          "step": "The limit is 100 a minute. 20,000 get through."
+        },
+        {
+          "step": "High-level design: every box fixes a failure"
+        },
+        {
+          "step": "Where to count: three places, three costs"
+        }
+      ]
+    },
+    {
+      "clause": "centralized Redis counter vs. local approximate counters vs. a token-bucket-per-client synced lazily",
+      "at": [
+        {
+          "step": "Where to count: three places, three costs"
+        },
+        {
+          "step": "Leasing: 347,222 checks become 1,737 calls"
+        }
+      ]
+    },
+    {
+      "clause": "multi-tier limits (per-user, per-IP, per-API-key, global)",
+      "at": [
+        {
+          "step": "Tiers: check every limit before spending from any"
+        }
+      ]
+    },
+    {
+      "clause": "what happens at the boundary when the limiter itself is unavailable (fail open vs. fail closed)",
+      "at": [
+        {
+          "step": "Predict: what does failing closed cost?"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Cloudflare — How we built rate limiting capable of scaling to millions of domains",
+      "items": [
+        {
+          "item": "Count per data centre, not in one central store",
+          "at": [
+            {
+              "deep": "Into the internals"
+            },
+            {
+              "step": "Where to count: three places, three costs"
+            }
+          ]
+        },
+        {
+          "item": "Fixed window, sliding log and leaky bucket and their costs",
+          "at": [
+            {
+              "step": "Algorithm 1: a fixed window lets 200 through"
+            },
+            {
+              "step": "Algorithm 2: exact costs 8 times the memory"
+            },
+            {
+              "step": "Algorithm 4: pass the burst, or smooth it"
+            }
+          ]
+        },
+        {
+          "item": "The sliding window counter, its formula and measured error",
+          "at": [
+            {
+              "step": "Algorithm 2: exact costs 8 times the memory"
+            }
+          ]
+        },
+        {
+          "item": "Asynchronous counting; caching the blocked verdict",
+          "at": [
+            {
+              "deep": "Into the internals"
+            },
+            {
+              "deep": "Follow-up questions with worked answers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Stripe — Scaling your API with rate limiters",
+      "items": [
+        {
+          "item": "Token bucket per user in Redis",
+          "at": [
+            {
+              "step": "Predict: what passes in the bucket’s worst minute?"
+            },
+            {
+              "step": "Predict: two servers read the last token"
+            }
+          ]
+        },
+        {
+          "item": "Concurrent request limiter",
+          "at": [
+            {
+              "deep": "Follow-up questions with worked answers"
+            }
+          ]
+        },
+        {
+          "item": "Load shedders against rate limiters",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        },
+        {
+          "item": "Fail open, kill switch, dark launch",
+          "at": [
+            {
+              "step": "Predict: what does failing closed cost?"
+            },
+            {
+              "deep": "In production"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "GitHub — A sharded, replicated rate limiter in Redis",
+      "items": [
+        {
+          "item": "Live counters evicted from a shared cache",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        },
+        {
+          "item": "Sharding and Lua for atomicity",
+          "at": [
+            {
+              "step": "High-level design: every box fixes a failure"
+            },
+            {
+              "step": "Predict: two servers read the last token"
+            }
+          ]
+        },
+        {
+          "item": "Stale replicas and inconsistent headers",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Amazon DynamoDB (USENIX ATC 2022), section 4.2",
+      "items": [
+        {
+          "item": "Global admission control: central count, local buckets, periodic refill",
+          "at": [
+            {
+              "step": "Leasing: 347,222 checks become 1,737 calls"
+            },
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        },
+        {
+          "item": "Partition-level buckets kept as a second line",
+          "at": [
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Amazon Builders' Library — Fairness in multi-tenant systems",
+      "items": [
+        {
+          "item": "Dividing the quota by server count assumes even traffic",
+          "at": [
+            {
+              "step": "Where to count: three places, three costs"
+            }
+          ]
+        },
+        {
+          "item": "Hot spots on a popular throttle key",
+          "at": [
+            {
+              "step": "Where to count: three places, three costs"
+            },
+            {
+              "deep": "Follow-up questions with worked answers"
+            }
+          ]
+        },
+        {
+          "item": "High-cardinality keys",
+          "at": [
+            {
+              "deep": "The frontier"
+            }
+          ]
+        },
+        {
+          "item": "Changing rules in an evaluation mode first",
+          "at": [
+            {
+              "deep": "The 45-minute walkthrough"
+            },
+            {
+              "deep": "In production"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review, written from the syllabus line and the sources before the storyboard",
+    "date": "2027-01-02",
+    "items": [
+      {
+        "item": "A limit enforced per server is multiplied by the number of servers",
+        "at": [
+          {
+            "step": "The limit is 100 a minute. 20,000 get through."
+          }
+        ]
+      },
+      {
+        "item": "Scope, and what is cut: network floods, billing",
+        "at": [
+          {
+            "step": "Requirements: what it promises, and what it does not"
+          }
+        ]
+      },
+      {
+        "item": "An estimate that decides the shard count, and that it is throughput and not memory",
+        "at": [
+          {
+            "step": "Scale: from users to checks a second"
+          },
+          {
+            "step": "Predict: what forces a second Redis machine?"
+          }
+        ]
+      },
+      {
+        "item": "Where the limiter sits: gateway, and why before the service",
+        "at": [
+          {
+            "step": "High-level design: every box fixes a failure"
+          }
+        ]
+      },
+      {
+        "item": "The boundary burst of a fixed window",
+        "at": [
+          {
+            "step": "Algorithm 1: a fixed window lets 200 through"
+          }
+        ]
+      },
+      {
+        "item": "Sliding log against sliding counter, exact against approximate",
+        "at": [
+          {
+            "step": "Algorithm 2: exact costs 8 times the memory"
+          }
+        ]
+      },
+      {
+        "item": "A token bucket's worst window is burst plus rate",
+        "at": [
+          {
+            "step": "Predict: what passes in the bucket’s worst minute?"
+          }
+        ]
+      },
+      {
+        "item": "Leaky bucket as a queue adds delay",
+        "at": [
+          {
+            "step": "Algorithm 4: pass the burst, or smooth it"
+          }
+        ]
+      },
+      {
+        "item": "Read-then-write race and atomic scripts",
+        "at": [
+          {
+            "step": "Predict: two servers read the last token"
+          },
+          {
+            "deep": "Lab: build, break, measure"
+          }
+        ]
+      },
+      {
+        "item": "The global key is hot; leases and their error bound; why small limits can't be leased",
+        "at": [
+          {
+            "step": "Where to count: three places, three costs"
+          },
+          {
+            "step": "Leasing: 347,222 checks become 1,737 calls"
+          }
+        ]
+      },
+      {
+        "item": "Partial debits across tiers, and multi-key limits in Redis Cluster",
+        "at": [
+          {
+            "step": "Tiers: check every limit before spending from any"
+          },
+          {
+            "deep": "Into the internals"
+          }
+        ]
+      },
+      {
+        "item": "Fail open or closed per rule, timeout on a slow store, local fallback",
+        "at": [
+          {
+            "step": "Predict: what does failing closed cost?"
+          }
+        ]
+      },
+      {
+        "item": "429, Retry-After, jitter, and the state of the RateLimit headers",
+        "at": [
+          {
+            "step": "Data model and API: one rule, one key, one call"
+          },
+          {
+            "deep": "In production"
+          },
+          {
+            "deep": "The frontier"
+          }
+        ]
+      },
+      {
+        "item": "Multi-region quota",
+        "at": [
+          {
+            "step": "Defend it: one limit across three regions"
+          },
+          {
+            "deep": "Follow-up questions with worked answers"
+          }
+        ]
+      },
+      {
+        "item": "Rollout: shadow mode, kill switch, what to monitor",
+        "at": [
+          {
+            "deep": "The 45-minute walkthrough"
+          },
+          {
+            "deep": "In production"
+          }
+        ]
+      },
+      {
+        "item": "Losing a counter shard and adding one",
+        "at": [
+          {
+            "deep": "Follow-up questions with worked answers"
+          }
+        ]
+      },
+      {
+        "item": "Network-layer flood protection",
+        "at": [
+          {
+            "out": "A different system at a different layer; step 2 cuts it explicitly, as a candidate should."
+          }
+        ]
+      }
+    ]
+  },
+  "gapReview": {
+    "date": "2027-01-02",
+    "by": "self-review",
+    "open": []
+  }
+}

@@ -210,6 +210,17 @@ Version: page as served 2 January 2027
 Contents:
 - Multi-key operations need one slot; hash tags force it.
 
+## Redis — Replication
+URL: https://redis.io/docs/latest/operate/oss_and_stack/management/replication/
+Version: page as served 2 January 2027
+
+> Replicas don't expire keys, instead they wait for masters to expire the keys.
+
+> In this way replicas avoid reporting logically expired keys that are still existing.
+
+Contents:
+- Expiry is driven by the primary; replicas hide logically expired keys from reads, unlike the behaviour GitHub describes.
+
 ## nginx — ngx_http_limit_req_module
 URL: https://nginx.org/en/docs/http/ngx_http_limit_req_module.html
 Version: page as served 2 January 2027

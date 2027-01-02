@@ -1,0 +1,10 @@
+- **Stateless server**: a server that keeps nothing about a caller between requests, so any server can answer any request. *Where you meet it:* 200 API servers behind one address, none of which knows what the others have seen.
+- **Load balancer**: the component that spreads incoming requests, or incoming connections, over a fleet. *Where you meet it:* it decides whether a caller's traffic is even across servers or lands on four of them.
+- **API gateway**: the shared front door that handles authentication, routing and limits before a request reaches the service. *Where you meet it:* the cheapest place to refuse work.
+- **Redis**: an in-memory data store that runs commands one at a time and can expire keys by itself. *Where you meet it:* holding the counters every server shares.
+- **Atomic operation**: one that happens completely or not at all, with nothing else in between. *Where you meet it:* two servers updating the same counter in the same millisecond.
+- **Sharding**: splitting data over several machines by key, so each holds and serves a part. *Where you meet it:* one machine can't answer a million checks a second.
+- **Round trip**: the time for a request to reach another machine and its answer to come back. *Where you meet it:* every central check adds one to every API call.
+- **p99 latency**: the time that 99 of 100 requests beat. *Where you meet it:* a promise such as "the check adds under 5 ms at p99".
+- **HTTP 429**: the status code for "too many requests". *Where you meet it:* what a refused caller receives, often with a hint about when to return.
+- **Availability**: the share of time a system works, such as 99.99%. *Where you meet it:* working out what one more dependency costs you.

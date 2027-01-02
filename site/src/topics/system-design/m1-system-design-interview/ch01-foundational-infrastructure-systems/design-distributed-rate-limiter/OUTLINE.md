@@ -2,7 +2,7 @@
 
 **Outcomes.** Choose an algorithm and justify it in bytes and error. Show why read-then-write over-admits, and fix it. Place the counter (central, split, leased) and bound the error. Decide fail-open or fail-closed per rule, with the downtime it costs.
 
-**Canvas.** 600 × 460 in both orientations; boxes stay put. White dots are requests, red is over-admitted or refused or down, pale blue is the second series.
+**Canvas.** 600 wide. Steps with room use 460 high; steps with a question or a takeaway use about 290, because a phone gives them a third of the screen. In both, boxes stay put. White dots are requests, red is over-admitted or refused or down, pale blue is the second series.
 
 ## Steps and storyboard
 
@@ -41,4 +41,4 @@ Introduces `sd-interview-shape`, `sd-scale-estimate`, `rate-limit-algorithms`, `
 
 ## Progress
 
-Research, sources, lab, examples and this plan are done. Next: reel and scenes, notes, coverage, reviews, checks.
+Built, fact-checked and reviewed on 2 January 2027; see `FACT-CHECK.md` and `REVIEW.md`.

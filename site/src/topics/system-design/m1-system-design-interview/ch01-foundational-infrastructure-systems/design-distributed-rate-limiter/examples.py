@@ -8,6 +8,7 @@ Three kinds of number, kept apart: ASSUMED (our inputs), MEASURED (recorded from
 import math
 import random
 from collections import deque
+from http import HTTPStatus
 
 # --- ASSUMED: the chapter's shared platform (CHAPTER.md) -------------------------------------------------------------
 USERS, REQUESTS_PER_USER, PEAK, SERVERS = 100_000_000, 100, 3, 200
@@ -20,12 +21,15 @@ BYTES = {"fixed": 123, "counter": 258, "bucket": 179, "log100": 2_189, "log1000"
 SCRIPT_OPS = [48_373, 44_400, 45_662]
 RACE_NAIVE, RACE_SCRIPT = [2_000, 1_992, 2_000, 2_000, 2_000], [100, 100, 100, 100, 100]
 PLAN_OPS = 40_000  # what we plan one shard at: under the slowest run
-assert PLAN_OPS < min(SCRIPT_OPS)
+assert PLAN_OPS < min(SCRIPT_OPS) and abs(sum(SCRIPT_OPS) / 3 - 45_000) < 2_000  # "about 45,000"
 assert max(RACE_NAIVE) == 2_000 and set(RACE_SCRIPT) == {LIMIT}  # 2,000 requests, 50 connections, 100 tokens
 
 # --- SOURCED: Cloudflare's analysis, 400 million requests; Envoy's default timeout -----------------------------------
 CF_WRONG_PERCENT = 0.003
 ENVOY_TIMEOUT_MS = 20
+TOO_MANY_REQUESTS = 429  # RFC 6585
+assert HTTPStatus.TOO_MANY_REQUESTS == TOO_MANY_REQUESTS
+assert math.ceil(WINDOW / LIMIT) == 1  # an empty bucket's next token is 0.6 s away: Retry-After, in whole seconds, is 1
 
 # --- ASSUMED: our non-functional target for the check, at p99 --------------------------------------------------------
 P99_BUDGET_MS = 5
@@ -44,6 +48,7 @@ def scale():
     assert round(gb["bucket"], 1) == 1.8 and round(gb["log100"], 1) == 21.9 and round(gb["counter"], 1) == 2.6 and round(gb["fixed"], 1) == 1.2
     assert round(gb["log1000"]) == 1_264
     assert round(BYTES["log100"] / BYTES["bucket"]) == 12
+    assert BYTES["log100"] // BYTES["counter"] == 8  # the two sliding windows step 8 draws
     return dict(per_day=per_day, average=round(average), peak=round(peak), checks=round(checks), shards=shards, gb=gb)
 
 
@@ -126,6 +131,21 @@ def bucket_worst_minute():
     return drain(100), drain(10)
 
 
+def gcra_equals_bucket(seed=5):
+    """GCRA keeps one time per key. On whole-number clocks it makes the token bucket's decisions exactly."""
+    rnd, interval, burst = random.Random(seed), 10, 5  # one token every 10 ticks, 5 saved at most
+    tat, credit, last, now, passed = 0, burst * interval, 0, 0, 0
+    for _ in range(20_000):
+        now += rnd.randrange(0, 15)
+        credit, last = min(burst * interval, credit + now - last), now  # the bucket, in ticks
+        by_bucket = credit >= interval
+        by_gcra = max(tat, now) - now <= (burst - 1) * interval
+        assert by_bucket == by_gcra
+        if by_bucket: credit -= interval; tat = max(tat, now) + interval; passed += 1
+    assert 0 < passed < 20_000
+    return passed
+
+
 def race_step():
     """One token left. Two servers each read 1, decide yes, and write 0."""
     tokens = 1
@@ -155,7 +175,7 @@ def lease():
     outstanding = SERVERS * batch
     assert calls == 1_737 and outstanding == 40_000 and outstanding / limit == 0.10
     # The small rule can't be leased: even one token per server is twice the whole limit.
-    assert SERVERS * 1 == 2 * LIMIT
+    assert SERVERS * 1 == 2 * LIMIT == 200
     return dict(calls=calls, outstanding=outstanding)
 
 
@@ -194,7 +214,7 @@ def failure():
     api, limiter = 0.9999, 0.999
     month = 30 * 24 * 60
     alone, closed = (1 - api) * month, (1 - api * limiter) * month
-    assert round(alone, 1) == 4.3 and round(closed, 1) == 47.5
+    assert round(alone, 1) == 4.3 and round(closed, 1) == 47.5 and int(closed) == 47
     waiting = scale()["peak"] * ENVOY_TIMEOUT_MS / 1000  # Little's law: arrivals x wait
     healthy = scale()["peak"] * 1 / 1000  # at a 1 ms check
     assert round(waiting) == 6_944 and round(healthy) == 347
@@ -228,6 +248,7 @@ if __name__ == "__main__":
     print("sliding counter", cloudflare_example())
     print("bucket and leak", bucket_and_leak())
     print("bucket, worst minute: burst 100, burst 10", bucket_worst_minute())
+    print("GCRA agrees with the bucket; passed", gcra_equals_bucket())
     print("race: admitted with one token", race_step())
     print("placement", placement())
     print("lease", lease(), lease_simulation())
