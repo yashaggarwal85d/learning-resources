@@ -37,7 +37,7 @@ const usePortrait = () => {
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** The house entrance curve (DESIGN.md → Motion): fast out, long settle, no overshoot. */
 const EASE = [0.16, 1, 0.3, 1] as const;
-const DOMAIN_CODE: Record<string, string> = { 'data-engineering': 'DE', 'data-structures-and-algorithms': 'DSA', 'rust-systems-engineering': 'RUST', 'system-design': 'SD' };
+const DOMAIN_CODE: Record<string, string> = { 'data-engineering': 'DE', 'data-structures-and-algorithms': 'DSA', 'rust-systems-engineering': 'RUST' };
 const nn = (n: number) => String(n).padStart(2, '0');
 
 export default function ReelPlayer({ meta, reel, active, startStep, next, onPlayNext, onOpenSheet, onOpenTree, onToast }: Props) {

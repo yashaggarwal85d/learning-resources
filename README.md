@@ -11,7 +11,6 @@ Three tracks, each with a full syllabus:
 | Data Engineering | [syllabus/data-engineering.md](syllabus/data-engineering.md) | in production (`/make-topic`, run by the owner in Claude Code) |
 | Data Structures & Algorithms | [syllabus/data-structures-and-algorithms.md](syllabus/data-structures-and-algorithms.md) | in production (`/make-topic`, run by the owner in Claude Code) |
 | Rust Systems Engineering | [syllabus/rust-systems-engineering.md](syllabus/rust-systems-engineering.md) | in production (`/make-topic`, run by the owner in Claude Code) |
-| System Design | [syllabus/system-design.md](syllabus/system-design.md) | syllabus drafted; topics not yet made |
 
 ## The documents that run the project
 
