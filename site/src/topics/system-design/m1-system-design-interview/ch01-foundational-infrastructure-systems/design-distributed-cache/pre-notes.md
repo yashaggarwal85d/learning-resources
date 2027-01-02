@@ -1,0 +1,9 @@
+- **Cache hit and miss**: a hit finds the item in the cache; a miss doesn't, and someone must fetch it from the slower store. *Where you meet it:* a 99% hit rate means 1 read in 100 reaches the database.
+- **Expiry (TTL)**: a time to live set on a key, after which the cache treats it as gone. *Where you meet it:* a profile cached for 10 minutes can be up to 10 minutes old.
+- **Redis and Memcached**: two widely used in-memory key-value stores. *Where you meet it:* the box labelled "cache" in most interview diagrams.
+- **Hash function**: turns any key into a fixed-size number that looks random but is always the same for that key. *Where you meet it:* deciding which machine holds `user:42`.
+- **Modulo**: the remainder after division, so `hash mod 22` is always between 0 and 21. *Where you meet it:* the simplest way to pick one of 22 machines.
+- **Source of truth**: the one store whose value counts when copies disagree. *Where you meet it:* the database behind a cache.
+- **Race condition**: a result that depends on which of two operations happens to finish first. *Where you meet it:* two servers updating the same key.
+- **Node**: one machine or process in a group that shares the work. *Where you meet it:* "the cache has 22 nodes".
+- **Popularity skew**: a few items get most of the reads and most items get very few. *Where you meet it:* celebrity profiles against everyone else's.

@@ -1,0 +1,402 @@
+{
+  "topic": "sd.design-distributed-cache",
+  "syllabus": [
+    {
+      "clause": "reported at Amazon, Google, Microsoft and Salesforce",
+      "at": [
+        {
+          "step": "Hits fall from 99% to 98%. The database falls over."
+        },
+        {
+          "step": "Requirements: fast, allowed to forget, never in the way"
+        }
+      ]
+    },
+    {
+      "clause": "and as a persistent cache with TTL/LRU eviction at Databricks",
+      "at": [
+        {
+          "deep": "Follow-up questions with worked answers"
+        }
+      ]
+    },
+    {
+      "clause": "an in-memory key-value layer (Redis/Memcached-shaped) in front of a slower store",
+      "at": [
+        {
+          "step": "Scale: how many nodes?"
+        },
+        {
+          "step": "Data model and API: read, fill, delete"
+        },
+        {
+          "step": "High-level design: the client knows the node"
+        }
+      ]
+    },
+    {
+      "clause": "consistent hashing for horizontal scaling and minimal reshuffling on node change",
+      "at": [
+        {
+          "step": "Predict: add one node, how many keys move?"
+        },
+        {
+          "step": "Consistent hashing: one new node, 4.3% of keys"
+        }
+      ]
+    },
+    {
+      "clause": "eviction policies (LRU/LFU/TTL) under a fixed memory budget",
+      "at": [
+        {
+          "step": "Predict: how much must fit for 99% hits?"
+        },
+        {
+          "step": "Eviction: one scan costs LRU 14 points"
+        }
+      ]
+    },
+    {
+      "clause": "cache-aside vs. write-through vs. write-behind",
+      "at": [
+        {
+          "step": "Data model and API: read, fill, delete"
+        },
+        {
+          "step": "Writes: three orders, three things to lose"
+        }
+      ]
+    },
+    {
+      "clause": "and the failure modes that matter in an interview — cache stampede on a hot key's expiry",
+      "at": [
+        {
+          "step": "Predict: the hottest key expires"
+        },
+        {
+          "step": "Better: refresh before it expires"
+        }
+      ]
+    },
+    {
+      "clause": "thundering herd on a cold start",
+      "at": [
+        {
+          "step": "One node dies: the database gets 5 times its limit"
+        },
+        {
+          "deep": "In production"
+        }
+      ]
+    },
+    {
+      "clause": "and staleness vs. invalidation cost",
+      "at": [
+        {
+          "step": "Better: refresh before it expires"
+        },
+        {
+          "step": "Predict: what does the cache hold now?"
+        },
+        {
+          "deep": "Into the internals"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source": "Scaling Memcache at Facebook",
+      "items": [
+        {
+          "item": "Look-aside caching: read, miss, fill; write the database, then delete",
+          "at": [
+            {
+              "step": "Data model and API: read, fill, delete"
+            }
+          ]
+        },
+        {
+          "item": "Leases against stale sets and thundering herds, 17K/s to 1.3K/s",
+          "at": [
+            {
+              "step": "Predict: the hottest key expires"
+            },
+            {
+              "step": "Predict: what does the cache hold now?"
+            },
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        },
+        {
+          "item": "Gutter: a small spare pool instead of rehashing",
+          "at": [
+            {
+              "step": "One node dies: the database gets 5 times its limit"
+            },
+            {
+              "deep": "In production"
+            }
+          ]
+        },
+        {
+          "item": "Invalidation from the database's commit log",
+          "at": [
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        },
+        {
+          "item": "Cold cluster warmup from a warm cluster",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Optimal Probabilistic Cache Stampede Prevention",
+      "items": [
+        {
+          "item": "Early expiration decided at random by each reader",
+          "at": [
+            {
+              "step": "Better: refresh before it expires"
+            },
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Redis — Key eviction",
+      "items": [
+        {
+          "item": "LRU, LFU, TTL policies",
+          "at": [
+            {
+              "step": "Eviction: one scan costs LRU 14 points"
+            }
+          ]
+        },
+        {
+          "item": "LRU is approximated by sampling",
+          "at": [
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Caching challenges and strategies",
+      "items": [
+        {
+          "item": "Services addicted to their cache",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        },
+        {
+          "item": "Soft and hard TTL",
+          "at": [
+            {
+              "step": "Better: refresh before it expires"
+            }
+          ]
+        },
+        {
+          "item": "Negative caching",
+          "at": [
+            {
+              "deep": "In production"
+            }
+          ]
+        },
+        {
+          "item": "Request coalescing",
+          "at": [
+            {
+              "step": "Predict: the hottest key expires"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "A Fast, Minimal Memory, Consistent Hash Algorithm",
+      "items": [
+        {
+          "item": "Hash modulo N moves almost everything",
+          "at": [
+            {
+              "step": "Predict: add one node, how many keys move?"
+            }
+          ]
+        },
+        {
+          "item": "Karger's ring and jump hash",
+          "at": [
+            {
+              "step": "Consistent hashing: one new node, 4.3% of keys"
+            },
+            {
+              "deep": "Into the internals"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "expert": {
+    "by": "self-review, written from the syllabus line and the sources before the storyboard",
+    "date": "2027-01-02",
+    "items": [
+      {
+        "item": "A small drop in hit rate is a large rise in database load",
+        "at": [
+          {
+            "step": "Hits fall from 99% to 98%. The database falls over."
+          }
+        ]
+      },
+      {
+        "item": "Node count from reads a second and from memory",
+        "at": [
+          {
+            "step": "Scale: how many nodes?"
+          },
+          {
+            "step": "Predict: how much must fit for 99% hits?"
+          }
+        ]
+      },
+      {
+        "item": "Diminishing returns of cache size",
+        "at": [
+          {
+            "step": "Predict: how much must fit for 99% hits?"
+          }
+        ]
+      },
+      {
+        "item": "Delete rather than update, and why",
+        "at": [
+          {
+            "step": "Data model and API: read, fill, delete"
+          },
+          {
+            "deep": "Follow-up questions with worked answers"
+          }
+        ]
+      },
+      {
+        "item": "Client-side routing against a proxy",
+        "at": [
+          {
+            "step": "High-level design: the client knows the node"
+          },
+          {
+            "deep": "Follow-up questions with worked answers"
+          }
+        ]
+      },
+      {
+        "item": "Modulo against consistent hashing, with virtual nodes",
+        "at": [
+          {
+            "step": "Predict: add one node, how many keys move?"
+          },
+          {
+            "step": "Consistent hashing: one new node, 4.3% of keys"
+          }
+        ]
+      },
+      {
+        "item": "Scan resistance",
+        "at": [
+          {
+            "step": "Eviction: one scan costs LRU 14 points"
+          }
+        ]
+      },
+      {
+        "item": "What write-behind can lose",
+        "at": [
+          {
+            "step": "Writes: three orders, three things to lose"
+          }
+        ]
+      },
+      {
+        "item": "Lock, lease, early refresh, jitter",
+        "at": [
+          {
+            "step": "Predict: the hottest key expires"
+          },
+          {
+            "step": "Better: refresh before it expires"
+          }
+        ]
+      },
+      {
+        "item": "The late-fill race",
+        "at": [
+          {
+            "step": "Predict: what does the cache hold now?"
+          }
+        ]
+      },
+      {
+        "item": "A dead node and a cold cache, and how the database is protected",
+        "at": [
+          {
+            "step": "One node dies: the database gets 5 times its limit"
+          },
+          {
+            "deep": "In production"
+          }
+        ]
+      },
+      {
+        "item": "A hot key that no extra node can fix",
+        "at": [
+          {
+            "step": "Defend it: one key, 300,000 reads a second"
+          }
+        ]
+      },
+      {
+        "item": "What to monitor",
+        "at": [
+          {
+            "deep": "The 45-minute walkthrough"
+          }
+        ]
+      },
+      {
+        "item": "Caching errors and missing items",
+        "at": [
+          {
+            "deep": "In production"
+          }
+        ]
+      }
+    ]
+  },
+  "gapReview": {
+    "date": "2027-01-02",
+    "by": "self-review",
+    "open": []
+  }
+}
